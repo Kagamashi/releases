@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="OpenAI Python SDK v3.76.0">
-<meta property="og:description" content="3.76.0 (2026-12-23) Features · api: show which project rate limits inherit organization defaults (#4547) (11629a3)">
+<meta property="og:description" content="OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/openai-python--v3.76.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.76.0** \u2014 23 Dec 2026\n\n3.76.0 (2026-12-23) Features \u00b7 api: show which project rate limits inherit organization defaults (#4547) (11629a3)\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.76.0)", "plain": "OpenAI Python SDK v3.76.0 - 23 Dec 2026\n\n3.76.0 (2026-12-23) Features \u00b7 api: show which project rate limits inherit organization defaults (#4547) (11629a3)\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.76.0", "slack": "*OpenAI Python SDK v3.76.0* \u2014 23 Dec 2026\n3.76.0 (2026-12-23) Features \u00b7 api: show which project rate limits inherit organization defaults (#4547) (11629a3)\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.76.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.76.0", "title": "OpenAI Python SDK v3.76.0", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.76.0** \u2014 23 Dec 2026\n\nOpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API\n\n- v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)\n- Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)\n- No breaking changes, security fixes, or deprecations listed in the notes\n- Release notes contain no details on field names, endpoints, or response shape changes\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.76.0)", "plain": "OpenAI Python SDK v3.76.0 - 23 Dec 2026\n\nOpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API\n\n* v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)\n* Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)\n* No breaking changes, security fixes, or deprecations listed in the notes\n* Release notes contain no details on field names, endpoints, or response shape changes\n\nImpact: Teams reading project rate-limit data can now see whether a limit is inherited from organization defaults; review any rate-limit tooling or dashboards that consume this data after upgrading.\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.76.0", "slack": "*OpenAI Python SDK v3.76.0* \u2014 23 Dec 2026\nOpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API\n\u2022 v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)\n\u2022 Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)\n\u2022 No breaking changes, security fixes, or deprecations listed in the notes\n\u2022 Release notes contain no details on field names, endpoints, or response shape changes\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.76.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.76.0", "title": "OpenAI Python SDK v3.76.0", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)</li><li>Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li><li>Release notes contain no details on field names, endpoints, or response shape changes</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams reading project rate-limit data can now see whether a limit is inherited from organization defaults; review any rate-limit tooling or dashboards that consume this data after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are given in the release notes. Upgrading is expected to be a drop-in bump, but the notes do not name the affected endpoint or response fields, so verify against the commit or changelog before relying on the new data.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.75.0...v3.76.0" rel="nofollow">3.76.0</a> (2026-12-23)</h5>
 <h6>Features</h6>
@@ -131,7 +148,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/openai-python/v3.76.1/">v3.76.1</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-23T03:12:19Z">23 Dec 2026</time>
       </li>
       <li>

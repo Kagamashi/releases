@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="OpenAI Python SDK v3.76.1">
-<meta property="og:description" content="3.76.1 (2026-12-23) Bug Fixes · api: remove source fields from project rate limits (#4549) (bd0b6f5)">
+<meta property="og:description" content="openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/openai-python--v3.76.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">sdk</span><span class="chip chip-tag">python</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">sdk</span><span class="chip chip-tag">python</span>    </div>
 
     <h1>
       OpenAI Python SDK
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.76.1** \u2014 23 Dec 2026\n\n3.76.1 (2026-12-23) Bug Fixes \u00b7 api: remove source fields from project rate limits (#4549) (bd0b6f5)\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.76.1)", "plain": "OpenAI Python SDK v3.76.1 - 23 Dec 2026\n\n3.76.1 (2026-12-23) Bug Fixes \u00b7 api: remove source fields from project rate limits (#4549) (bd0b6f5)\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.76.1", "slack": "*OpenAI Python SDK v3.76.1* \u2014 23 Dec 2026\n3.76.1 (2026-12-23) Bug Fixes \u00b7 api: remove source fields from project rate limits (#4549) (bd0b6f5)\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.76.1|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.76.1", "title": "OpenAI Python SDK v3.76.1", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.76.1** \u2014 23 Dec 2026\n\nopenai-python v3.76.1: removes source fields from project rate limits responses (bug fix)\n\n- v3.76.1 is a patch release with one bug fix, published 2026-12-23.\n- The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).\n- The notes do not name the removed fields or the exact models affected.\n- Code that reads those fields from project rate limit responses may break after upgrading.\n\n**Breaking changes**\n- Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values.\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.76.1)", "plain": "OpenAI Python SDK v3.76.1 - 23 Dec 2026\n\nopenai-python v3.76.1: removes source fields from project rate limits responses (bug fix)\n\n* v3.76.1 is a patch release with one bug fix, published 2026-12-23.\n* The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).\n* The notes do not name the removed fields or the exact models affected.\n* Code that reads those fields from project rate limit responses may break after upgrading.\n\nImpact: Teams that read project rate limits through openai-python should check for any use of the removed source fields and update that code before upgrading to v3.76.1.\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.76.1", "slack": "*OpenAI Python SDK v3.76.1* \u2014 23 Dec 2026\nopenai-python v3.76.1: removes source fields from project rate limits responses (bug fix)\n\u2022 v3.76.1 is a patch release with one bug fix, published 2026-12-23.\n\u2022 The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).\n\u2022 The notes do not name the removed fields or the exact models affected.\n\u2022 Code that reads those fields from project rate limit responses may break after upgrading.\n:warning: Breaking: Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values.\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.76.1|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.76.1", "title": "OpenAI Python SDK v3.76.1", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>v3.76.1 is a patch release with one bug fix, published 2026-12-23.</li><li>The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).</li><li>The notes do not name the removed fields or the exact models affected.</li><li>Code that reads those fields from project rate limit responses may break after upgrading.</li><li>No security fixes or deprecations are listed.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams that read project rate limits through openai-python should check for any use of the removed source fields and update that code before upgrading to v3.76.1.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, search your code for uses of project rate limit response objects and check for references to source fields. Check the linked commit bd0b6f5 or the SDK changelog for the exact removed field names. Test rate limit handling in staging, then upgrade.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">anyone calling project rate limits via the OpenAI Python SDK</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1" rel="nofollow">3.76.1</a> (2026-12-23)</h5>
 <h6>Bug Fixes</h6>

@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T18:52:22Z",
+  "generated_at": "2026-12-26T22:26:57Z",
   "stats": {
     "total": 208,
     "last_30_days": 122,
-    "breaking_30_days": 12,
+    "breaking_30_days": 17,
     "security_30_days": 8,
     "sources": 37
   },
@@ -550,7 +550,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix",
+        "tldr": [
+          "Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)",
+          "MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)",
+          "Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)",
+          "/v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)",
+          "Fixed the macOS install script failing to launch Ollama on some systems (#16640)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in these notes. Routine upgrade from v0.40.25 to v0.40.26 is expected to be safe; the cloud model authentication docs were also updated (#20763).",
+        "impact": "Teams running Ollama can upgrade without special migration steps, and should watch tool-calling and /v1/chat/completions behaviour if they rely on tool calls with empty arguments or on the MLX runner.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "ML/LLM application developers"
+        ]
+      }
     },
     {
       "id": "claude-code--v2.1.358",
@@ -601,14 +621,36 @@
       "compare_url": "https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)",
+        "tldr": [
+          "v3.76.1 is a patch release with one bug fix, published 2026-12-23.",
+          "The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).",
+          "The notes do not name the removed fields or the exact models affected.",
+          "Code that reads those fields from project rate limit responses may break after upgrading.",
+          "No security fixes or deprecations are listed."
+        ],
+        "breaking": [
+          "Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, search your code for uses of project rate limit response objects and check for references to source fields. Check the linked commit bd0b6f5 or the SDK changelog for the exact removed field names. Test rate limit handling in staging, then upgrade.",
+        "impact": "Teams that read project rate limits through openai-python should check for any use of the removed source fields and update that code before upgrading to v3.76.1.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "anyone calling project rate limits via the OpenAI Python SDK"
+        ]
+      }
     },
     {
       "id": "claude-code--v2.1.357",
@@ -666,7 +708,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API",
+        "tldr": [
+          "v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)",
+          "Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)",
+          "No breaking changes, security fixes, or deprecations listed in the notes",
+          "Release notes contain no details on field names, endpoints, or response shape changes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are given in the release notes. Upgrading is expected to be a drop-in bump, but the notes do not name the affected endpoint or response fields, so verify against the commit or changelog before relying on the new data.",
+        "impact": "Teams reading project rate-limit data can now see whether a limit is inherited from organization defaults; review any rate-limit tooling or dashboards that consume this data after upgrading.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-23-zerobus-ingest-persistent-streams-are-in-beta",
@@ -698,7 +758,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)",
+        "tldr": [
+          "Zerobus Ingest in Lakeflow Connect now offers persistent streams, currently in Beta",
+          "Persistent streams support exactly-once semantics",
+          "Clients can resume ingestion after a failure",
+          "No breaking changes, security fixes, or deprecations are listed in these notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required. Persistent streams are Beta, so evaluate them before production use. See the Persistent streams documentation linked from the release notes.",
+        "impact": "Teams using Zerobus Ingest can evaluate persistent streams for exactly-once ingestion with resume-after-failure, but should treat the Beta feature as unstable for production workloads.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "openai-python--v3.75.0",
@@ -727,7 +805,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes",
+        "tldr": [
+          "Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).",
+          "Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.",
+          "Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).",
+          "Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).",
+          "Many example-script fixes to rate-limit, Flex, and billing-denial handling; no breaking changes or CVEs listed."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The release notes list no breaking changes, security fixes, or deprecations. Review the 429 retry deadline change (#4544) if your code depends on retry duration. Changes to the Pydantic tagged union schema encoding (#4531) may affect code that inspects generated JSON schemas. The shared billing-pause and rate-limit changes are mainly in the examples directory, so apply them only if you use those scripts.",
+        "impact": "Teams using the SDK for Responses, embeddings, or image edits should test retry timing under 429 responses and any code that parses tagged-union JSON schemas before upgrading.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "backend developers using the Responses, embeddings, or image APIs"
+        ]
+      }
     },
     {
       "id": "google-deepmind--2026-12-22-how-we-got-gemini-back-to-the-frontier",
@@ -871,14 +969,43 @@
       "compare_url": "https://github.com/databricks/cli/compare/v1.32.0...v1.33.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in",
+        "tldr": [
+          "bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve",
+          "bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs",
+          "A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy",
+          "Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK",
+          "Several fixes: nil pointer panics in account list output, labs panics, pipelines run and logs behavior, and bundle resource key references starting with a digit"
+        ],
+        "breaking": [
+          "bundle deploy adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations require approval or --auto-approve",
+          "A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy",
+          "Adding grants while renaming their parent is rejected",
+          "bundle deploy no longer revokes secret scope ACLs when a permissions block is removed from the config; ACLs added outside the bundle are kept",
+          "bundle validate now rejects cluster policy permissions that name no principal, instead of failing at deploy or plan",
+          "Resource keys that start with - or end with _ or -, and that have permissions or grants or are referenced by other bundle resources, are now rejected by validate, plan and deploy",
+          "${var.foo.1}-style text is now parsed as a reference because segments after the first may be all digits"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, review bundles with grants or secret scope permissions: run bundle plan and check the proposed grant revocations and ACL changes, since deploy will now revoke grants not in config and no longer revokes removed secret scope permissions. Expect deploy to require --auto-approve for revocations in non-interactive pipelines. Check bundle resource keys for leading hyphens, trailing underscores or hyphens, and cluster policy permissions with no principal. The notes are truncated at the end, so later changes are not covered here.",
+        "impact": "Teams using bundle grants or secret scope permissions should run bundle plan before deploying v1.33.0 to see and approve any grant revocations, and make sure non-interactive pipelines pass --auto-approve only when intended.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "bundle authors",
+          "CI/CD pipeline owners"
+        ]
+      }
     },
     {
       "id": "anthropic-changelog--2026-12-22-projects-can-now-message-each-other",
@@ -998,7 +1125,32 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Terraform provider v1.149.0: removes lakewatch content library rule attributes, adds job power BI and trigger overrides",
+        "tldr": [
+          "Breaking: removes release_notes and revision attributes from databricks_lakewatch_content_library_rule and databricks_lakewatch_content_library_rules data sources",
+          "New: per-trigger job parameter values via triggers.overrides.job_parameters in databricks_job, plus Power BI incremental refresh config and columns",
+          "New: knowledge page resource and data sources, and health check and event recovery queue attributes for databricks_lakewatch_datasource(s)",
+          "Bug fixes: databricks_grants and databricks_grant keep privileges when ALL_PRIVILEGES is removed; databricks_app delete now waits until the app is gone; global init script position = 0 fixed"
+        ],
+        "breaking": [
+          "Removed release_notes attribute from data source databricks_lakewatch_content_library_rule",
+          "Removed revision attribute from data source databricks_lakewatch_content_library_rule",
+          "Removed content_library_rules.release_notes attribute from data source databricks_lakewatch_content_library_rules",
+          "Removed content_library_rules.revision attribute from data source databricks_lakewatch_content_library_rules"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Remove any references to release_notes and revision in configurations, outputs, or lookups that use databricks_lakewatch_content_library_rule or databricks_lakewatch_content_library_rules before upgrading. Also note that databricks_zero_ops_agent run_as is now optional, and databricks_app now has compute_type and effective_compute_type attributes.",
+        "impact": "Teams using the lakewatch content library data sources must remove release_notes and revision references before upgrading, or plans will fail; teams using databricks_grants should review ALL_PRIVILEGES changes, since lost privileges are now restored on apply.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "security",
+          "Lakewatch users"
+        ]
+      }
     },
     {
       "id": "elasticsearch--v9.5.9",
@@ -1088,7 +1240,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Lakewatch alerts can now route to Microsoft Teams and PagerDuty via workspace notification destinations",
+        "tldr": [
+          "Lakewatch can send alerts and system errors to Microsoft Teams and PagerDuty",
+          "Configure in Lakewatch Settings > Alerts by setting Alert destination to Databricks notification destination",
+          "Choose a Microsoft Teams or PagerDuty notification destination",
+          "Lakewatch posts at most one Teams card per new alert and opens one PagerDuty incident per new alert"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is described. To use this, set Lakewatch Settings > Alerts > Alert destination to Databricks notification destination, then select a Microsoft Teams or PagerDuty notification destination. Teams delivery is capped at one card per new alert; PagerDuty opens one incident per new alert.",
+        "impact": "Teams or PagerDuty users who rely on Lakewatch alerts can now receive them directly; review your alert destination settings and confirm the notification destination is configured.",
+        "risk": "low",
+        "audience": [
+          "security operations",
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-ai-functions-asynchronous-api-is-now-generally-a",
@@ -1119,7 +1290,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks AI Functions Asynchronous API reaches GA, adds ai_decide support",
+        "tldr": [
+          "AI Functions Asynchronous API is now generally available (Databricks / Azure Databricks, December 2026 changelog)",
+          "Supports ai_decide in addition to existing AI functions",
+          "Intended for batch workloads run from external applications and orchestrators",
+          "For batch pipelines on Azure Databricks, Databricks recommends AI Function tasks (Beta) in Lakeflow Jobs for ai_parse_document, ai_extract, and ai_classify",
+          "AI Function tasks read from and write to Delta tables and handle batching automatically"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or migrations are listed. Teams running batch AI workloads from external orchestrators can evaluate the GA Asynchronous API for ai_decide. Teams building batch pipelines on Azure Databricks should consider AI Function tasks (Beta) in Lakeflow Jobs for ai_parse_document, ai_extract, and ai_classify, noting the feature is still Beta.",
+        "impact": "If you run batch AI workloads from external applications or orchestrators, you can now rely on the Asynchronous API for production use including ai_decide; if you build batch pipelines on Azure Databricks, evaluate AI Function tasks (Beta) in Lakeflow Jobs, which is still Beta and therefore not yet GA.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr",
@@ -1150,7 +1340,27 @@
         "model": false
       },
       "risk": "medium",
-      "summary": null
+      "summary": {
+        "headline": "DeepSeek V4.1 Flash (1017) retires February 19, 2027; migrate to V4.1 Flash (1214)",
+        "tldr": [
+          "DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027.",
+          "DeepSeek V4.1 Flash (1214) is the recommended replacement.",
+          "Migration guidance is in the 'Legacy, deprecated, and retired models' documentation."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [
+          "DeepSeek V4.1 Flash (1017) retirement on February 19, 2027; recommended replacement is DeepSeek V4.1 Flash (1214)."
+        ],
+        "upgrade_notes": "Identify workloads and endpoints using DeepSeek V4.1 Flash (1017) and plan migration to DeepSeek V4.1 Flash (1214) before February 19, 2027. Follow the migration guidance in 'Legacy, deprecated, and retired models'.",
+        "impact": "Teams using DeepSeek V4.1 Flash (1017) should migrate to DeepSeek V4.1 Flash (1214) before February 19, 2027, or their calls to that model will stop working.",
+        "risk": "medium",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML/AI application teams"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-oracle-integrated-change-data-capture-cdc-connec",
@@ -1182,7 +1392,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Lakeflow Connect: Oracle integrated CDC connector reaches general availability (2026-12-22)",
+        "tldr": [
+          "Oracle integrated change data capture connector in Lakeflow Connect is now generally available",
+          "Reads Oracle changes via LogMiner and applies them to Unity Catalog tables in a single pipeline",
+          "No breaking changes, security fixes, or deprecations are listed in this entry"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or configuration changes are described in the notes. Refer to the linked Oracle integrated CDC connector documentation for setup details.",
+        "impact": "Teams wanting to replicate Oracle changes into Unity Catalog can now use the GA Lakeflow Connect connector for production workloads; no action is required for existing systems.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-restrict-workspace-admins-across-every-workspace",
@@ -1213,7 +1440,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks: account admins can apply RestrictWorkspaceAdmins account-wide, including to new workspaces (Dec 2026)",
+        "tldr": [
+          "Account admins can set RestrictWorkspaceAdmins at the account level, applying it to every workspace in the account",
+          "The account-level setting also covers workspaces created later",
+          "The setting can prevent workspace admins from creating domains (Public Preview)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is described. To use the feature, account admins set RestrictWorkspaceAdmins at the account level; see 'Apply the setting to the whole account' in the release notes. Domain restriction is in Public Preview; see 'Prevent workspace admins from creating domains'. Review workspace admin permissions if you rely on workspace admins creating domains.",
+        "impact": "Platform teams running multiple workspaces should review whether to enforce RestrictWorkspaceAdmins at account level so new workspaces inherit it, and test the Public Preview domain restriction before relying on it.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "security",
+          "account admins"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-notification-recipient-controls-apply-to-every-a",
@@ -1238,14 +1483,35 @@
       "compare_url": "",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "medium",
+      "summary": {
+        "headline": "Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027",
+        "tldr": [
+          "Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on",
+          "From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review",
+          "On February 1, 2027, the controls become generally available and apply to every account",
+          "After that date, turning off the preview no longer changes who receives notifications"
+        ],
+        "breaking": [
+          "From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before January 4, 2027, review the Allowed email domains and Email recipients lists on the account console Notifications tab. Before February 1, 2027, confirm that the approved domains and allowed recipients cover everyone who should receive notifications, since the controls will then apply to all accounts regardless of the preview setting.",
+        "impact": "Account admins should review the Notifications tab lists in the account console before February 1, 2027, because email notifications to recipients not on the approved domains or allowed list may stop after the controls become generally available.",
+        "risk": "medium",
+        "audience": [
+          "platform",
+          "account admins",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap",
@@ -1270,14 +1536,35 @@
       "compare_url": "",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Databricks AI Functions Async API drops text and path row keys starting January 31, 2027",
+        "tldr": [
+          "Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract",
+          "The path row key for ai_parse_document is also no longer accepted after that date",
+          "Migration: rename text or path to content in the body of each JSONL input line, e.g. {\"text\": \"...\"} becomes {\"content\": \"...\"}",
+          "Batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes"
+        ],
+        "breaking": [
+          "Starting January 31, 2027, the AI Functions Asynchronous API no longer accepts the text row key for ai_classify and ai_extract, or the path row key for ai_parse_document; JSONL inputs must use content instead"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before January 31, 2027, rename the text or path key to content in the body of each line of JSONL input files for ai_classify, ai_extract, and ai_parse_document batches. Volume-directory batches for ai_parse_document need no changes. See the document parsing, information extraction, and classification docs.",
+        "impact": "Teams running AI Functions async batch jobs with JSONL inputs using text or path keys must update the input files to content before January 31, 2027, or those batches will fail.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML/AI application teams"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-22-new-data-for-company-and-fund-research",
@@ -1308,7 +1595,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data",
+        "tldr": [
+          "ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage",
+          "Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&A",
+          "LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates",
+          "Fiscal.ai covers U.S. and Canadian ETFs and mutual funds: holdings, historical returns, and expense ratios",
+          "Datasets are available without a separate provider subscription or login; coverage varies by company, fund, and reporting period"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or configuration changes are described. The datasets are available in ChatGPT for Financial Services without a separate provider subscription or login. Coverage varies by company, fund, and reporting period, so verify data completeness for specific securities before relying on it.",
+        "impact": "Teams using ChatGPT for Financial Services for research should note the new Grata, LSEG I/B/E/S, and Fiscal.ai datasets and check coverage for the specific companies and funds they need.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "financial research teams",
+          "platform"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-22-new-features-in-chatgpt-for-financial-services",
@@ -1339,7 +1646,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT for Financial Services adds Company Screeners, email-based document comparison, and an updated financial search index",
+        "tldr": [
+          "Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures",
+          "Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions",
+          "Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration, removed APIs, or changed defaults are mentioned in the notes. No version number or flags are given.",
+        "impact": "No action is required from platform or data teams; this is a product feature update for ChatGPT for Financial Services, and the notes do not specify any configuration, API, or admin changes to verify.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "finance teams using ChatGPT for Financial Services"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-22-your-dot-can-follow-along-in-meetings",
@@ -1370,7 +1695,28 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT 'dot' can transcribe meetings and produce action items (macOS, Business/Enterprise)",
+        "tldr": [
+          "Your dot can now follow along in meetings and transcribe them, with everyone's permission",
+          "It uses the computer's audio and does not join the meeting as a participant",
+          "Users can privately message dot during a meeting to ask questions about what was agreed",
+          "When recording stops, dot produces meeting notes and action items stored in ChatGPT Space",
+          "Rolling out globally to eligible ChatGPT Business and Enterprise users on the macOS desktop app; Enterprise workspace admins must enable it first"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "On ChatGPT Enterprise, workspace admins must enable the meeting feature before users can access it. Feature is available only on the macOS desktop app for eligible Business and Enterprise users. Meeting consent is required from participants, per the notes.",
+        "impact": "Enterprise workspace admins should decide whether to enable meeting transcription, and teams should check that recording with participant permission and storing transcripts in ChatGPT Space fits their data handling policies.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "security",
+          "IT admins",
+          "ChatGPT Business and Enterprise users"
+        ]
+      }
     },
     {
       "id": "anthropic-changelog--2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c",
@@ -1602,14 +1948,47 @@
       "compare_url": "https://github.com/anthropics/claude-code/compare/v2.1.353...v2.1.354",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, with breaking default-model changes",
+        "tldr": [
+          "Opus 5.6 (claude-opus-5-6) and Sonnet 5.6 (claude-sonnet-5-6) are added and become the default Opus and Sonnet on most plans and providers.",
+          "Enterprise plans get 5.6 off by default until an admin enables it; the default stays on Opus 5.5 there for now.",
+          "Defaults change on Microsoft Foundry (Sonnet 5.6), Bedrock, Vertex and Claude Platform on AWS; without quota or deployments, requests can fail or hang unless env vars pin the models.",
+          "Saved effort and auto-compact settings for 5.5 models do not carry over to 5.6; sonnet with CLAUDE_CODE_EXTRA_BODY thinking disabled or between_tools now errors.",
+          "Many regression fixes for claude -p, subagents, worktrees, MCP sign-in, /usage stats and Windows long commands."
+        ],
+        "breaking": [
+          "Default Opus changes to a model that requires data retention unless the organization is confirmed for zero data retention; set ANTHROPIC_DEFAULT_OPUS_MODEL to claude-opus-5-5 to stay.",
+          "Default Sonnet on Microsoft Foundry changes to Sonnet 5.6; deploy claude-sonnet-5-6 or set ANTHROPIC_DEFAULT_SONNET_MODEL to a deployed model.",
+          "On Google Cloud's Agent Platform and most Bedrock regions, Opus and Sonnet move to 5.6; without quota requests fail or hang unless ANTHROPIC_DEFAULT_OPUS_MODEL and ANTHROPIC_DEFAULT_SONNET_MODEL are set.",
+          "sonnet and opusplan move to Sonnet 5.6 in most Bedrock regions (was 4.5) and on Claude Platform on AWS (was 4.6), which turns the to-do list off unless CLAUDE_CODE_ENABLE_TODO_TOOLS=1 is set.",
+          "Terminal and VS Code sessions on Amazon Bedrock with Sonnet 5.6 start in auto mode if no mode is set; set disableAutoMode to \"disable\" to stop this.",
+          "Changed (breaking) sonnet: Sonnet 5.6 errors if CLAUDE_CODE_EXTRA_BODY sets thinking to disabled or between_tools; remove that setting or pin Sonnet 5.5.",
+          "Claude apps gateway: auto_include_builtin_models leaves out Opus 5.6 and Sonnet 5.6, which are refused until an admin lists them under models.",
+          "Opus 5.6 and Sonnet 5.6 are not yet available on Amazon Bedrock Mantle (bedrock-mantle).",
+          "Changed fastMode in --settings: Opus 5.6 now runs fast on Google Cloud's Agent Platform at double the price (global, us and eu regions; no notice in -p).",
+          "Changed mcp_tool hooks to retry (may run twice) instead of blocking when the MCP server restarts or drops connections; set \"onFailure\": \"block\" to keep blocking.",
+          "Changed managed PostToolUse hooks: a failed tool call stays an error even when the hook rewrites its output."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, decide whether to adopt 5.6 or pin 5.5: set ANTHROPIC_DEFAULT_OPUS_MODEL and ANTHROPIC_DEFAULT_SONNET_MODEL explicitly on Vertex, Bedrock and Foundry, deploy claude-sonnet-5-6 on Foundry, confirm quota and data-retention status for Opus 5.6, and check CLAUDE_CODE_EXTRA_BODY thinking settings. Re-set /effort and /autocompact if needed. Enterprise admins must enable 5.6 under models for the gateway. Set disableAutoMode if auto mode should not start by default on Bedrock. Note that /usage token totals drop after this release because responses are now counted once.",
+        "impact": "If you run Claude Code on Bedrock, Vertex, Foundry or a gateway, pin the Opus and Sonnet model env vars before upgrading or check quota for 5.6, and watch for requests that fail or hang.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "security",
+          "admins managing Claude Code on Bedrock, Vertex, Foundry or an enterprise gateway"
+        ]
+      }
     },
     {
       "id": "anthropic-changelog--2026-12-21-introducing-claude-3d-builds-now-in-beta",
@@ -1698,7 +2077,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support",
+        "tldr": [
+          "Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.",
+          "PIIMiddleware now detects IPv6 addresses (#42521).",
+          "PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).",
+          "The default trace policy is now applied to the `model` node (#42569).",
+          "Python 3.15 support added to model-profiles standard-tests, text-splitters and langchain_v1 (#42385)."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are listed in the notes. Upgrading from 1.7.0 to 1.7.1 is a patch update. If you use PIIMiddleware, review your PII redaction coverage after upgrading, since IPv6 and edited user messages were previously not checked. The notes do not classify these PII fixes as security fixes or CVEs.",
+        "impact": "Upgrade to 1.7.1 if you rely on PIIMiddleware for PII handling, and verify that IPv6 addresses and edited user messages are now caught in your pipelines; the notes do not state any other action is required.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s",
@@ -1730,7 +2129,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)",
+        "tldr": [
+          "Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip",
+          "Tag can be applied to a table, column, schema, or catalog",
+          "Skipped tables and columns are not scanned or classified",
+          "Existing classification results for skipped objects are kept",
+          "Feature is in Beta"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required. To exclude data from scans, assign the system.data_classification_scan_strategy tag with value skip to the relevant table, column, schema, or catalog. Note that the feature is Beta and results for skipped objects are retained, not cleared. See the 'Skip tables and columns in scans' documentation.",
+        "impact": "Teams using Data Classification can tag tables, columns, schemas, or catalogs with skip to reduce scan scope, but should be aware the feature is Beta and previously stored classification results remain after skipping.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "governance"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-unwrap-cribl-text-logs-in-lakewatch",
@@ -1762,7 +2181,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs",
+        "tldr": [
+          "Lakewatch Cribl unwrapping now accepts the Text input format",
+          "Applies to Cribl records whose _raw value is a single line of text",
+          "Fields are extracted per line with a text-extraction parser",
+          "Set the Text input format when creating a JSON or JSONL cloud storage datasource"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required. To use this, when creating a JSON or JSONL cloud storage datasource for Cribl records with single-line _raw text, set the Text input format and add a text-extraction parser. See Unwrap Cribl records in the source documentation.",
+        "impact": "Teams ingesting Cribl logs into Lakewatch with single-line text in _raw can now unwrap them by selecting the Text input format and a text-extraction parser; no existing pipelines are affected.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-view-the-stats-of-a-single-lakewatch-datasource",
@@ -1794,7 +2231,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Databricks Lakewatch: per-run stats panel added to datasource Run history tab",
+        "tldr": [
+          "Run history tab of Lakewatch cloud storage and existing-table datasources gains a Stats column",
+          "Stats column opens a Run Stats panel for a single datasource run",
+          "Panel shows rows and bytes read and written, a trend across the run's writes, and parsed rows per parser",
+          "Details are in the 'View a run's stats' documentation linked from the release note"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or configuration change is described in the notes. Existing Lakewatch datasources should show the new Stats column in the Run history tab; no action is required beyond optionally reviewing the linked 'View a run's stats' documentation.",
+        "impact": "Teams running Lakewatch cloud storage or existing-table datasources can now inspect per-run read/write row and byte totals and per-parser parsed rows from the Run history tab, which is useful for troubleshooting ingestion runs.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-adobe-analytics-connector-is-available-in-beta",
@@ -1826,7 +2281,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Lakeflow Connect adds Adobe Analytics connector in Beta (Dec 2026)",
+        "tldr": [
+          "Managed Adobe Analytics connector is now in Beta in Lakeflow Connect",
+          "Enabled by workspace admins on the Previews page",
+          "Ingests custom Adobe Analytics reports via Reporting API 2.0",
+          "Report config covers report suites, metrics, calculated metrics, dimensions, and segments",
+          "Aggregation window is selectable, e.g. hourly or daily"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required. Workspace admins who want to evaluate the connector must enable Lakeflow Connect for Adobe Analytics on the Previews page. The notes do not describe authentication setup, rate limits, or pricing.",
+        "impact": "Teams wanting Adobe Analytics data in Azure Databricks can trial the Beta connector via Lakeflow Connect after an admin enables it, but should treat it as Beta and verify report configuration and aggregation window choices before relying on it in production.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform admins"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-control-who-receives-email-notifications-from-yo",
@@ -1857,7 +2331,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Databricks adds account-level control over external email notification recipients (Beta)",
+        "tldr": [
+          "Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications",
+          "Configured on the Notifications tab of the account console settings",
+          "Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page",
+          "Feature is in Beta; existing recipients continue receiving notifications"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "To use the feature, an account admin enables the Notification Recipient Admin Controls preview from the account console Previews page, then configures approved domains and allowed or blocked recipients on the Notifications tab of account console settings. Existing recipients are not affected. See https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#control-who-receives-email-notifications-from-your-account-beta for details.",
+        "impact": "If your team sends job, pipeline, or alert emails to addresses outside the account, consider enabling this Beta preview to restrict recipients, noting that existing recipients keep receiving notifications and the feature is still Beta.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "security",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-custom-model-serving-is-now-available-in-southaf",

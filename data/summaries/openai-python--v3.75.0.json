@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.75.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:25:58Z",
+  "summary": {
+    "headline": "OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes",
+    "tldr": [
+      "Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).",
+      "Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.",
+      "Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).",
+      "Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).",
+      "Many example-script fixes to rate-limit, Flex, and billing-denial handling; no breaking changes or CVEs listed."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The release notes list no breaking changes, security fixes, or deprecations. Review the 429 retry deadline change (#4544) if your code depends on retry duration. Changes to the Pydantic tagged union schema encoding (#4531) may affect code that inspects generated JSON schemas. The shared billing-pause and rate-limit changes are mainly in the examples directory, so apply them only if you use those scripts.",
+    "impact": "Teams using the SDK for Responses, embeddings, or image edits should test retry timing under 429 responses and any code that parses tagged-union JSON schemas before upgrading.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "backend developers using the Responses, embeddings, or image APIs"
+    ]
+  }
+}

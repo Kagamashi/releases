@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "databricks-cli--v1.33.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:05Z",
+  "summary": {
+    "headline": "Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in",
+    "tldr": [
+      "bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve",
+      "bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs",
+      "A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy",
+      "Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK",
+      "Several fixes: nil pointer panics in account list output, labs panics, pipelines run and logs behavior, and bundle resource key references starting with a digit"
+    ],
+    "breaking": [
+      "bundle deploy adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations require approval or --auto-approve",
+      "A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy",
+      "Adding grants while renaming their parent is rejected",
+      "bundle deploy no longer revokes secret scope ACLs when a permissions block is removed from the config; ACLs added outside the bundle are kept",
+      "bundle validate now rejects cluster policy permissions that name no principal, instead of failing at deploy or plan",
+      "Resource keys that start with - or end with _ or -, and that have permissions or grants or are referenced by other bundle resources, are now rejected by validate, plan and deploy",
+      "${var.foo.1}-style text is now parsed as a reference because segments after the first may be all digits"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, review bundles with grants or secret scope permissions: run bundle plan and check the proposed grant revocations and ACL changes, since deploy will now revoke grants not in config and no longer revokes removed secret scope permissions. Expect deploy to require --auto-approve for revocations in non-interactive pipelines. Check bundle resource keys for leading hyphens, trailing underscores or hyphens, and cluster policy permissions with no principal. The notes are truncated at the end, so later changes are not covered here.",
+    "impact": "Teams using bundle grants or secret scope permissions should run bundle plan before deploying v1.33.0 to see and approve any grant revocations, and make sure non-interactive pipelines pass --auto-approve only when intended.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "bundle authors",
+      "CI/CD pipeline owners"
+    ]
+  }
+}

@@ -79,7 +79,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>5</dd>
+        <dd>7</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -178,7 +178,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-24T04:43:37Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.26 v0.40.26 inference local">
+         data-search="ollama ollama v0.40.26 v0.40.26 inference local ollama v0.40.26: tool-calling reliability, mlx prompt cache, responses api streaming, macos install fix tool calling is more reliable with muse glimmer 1.0 and 1.5 (#20728, #20855) mlx runner keeps the prompt cache when a client edits a reply before sending it back, speeding up claude code (#20855) long streaming responses through the openai-compatible responses api are faster (#20733) /v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595) fixed the macos install script failing to launch ollama on some systems (#16640)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -198,7 +198,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) · Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) ·…</p>
+  <ul class="card-tldr">
+<li>Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)</li><li>MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)</li><li>Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">2 days ago</time>
@@ -248,18 +249,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="OpenAI Python SDK"
          data-category="ai"
          data-vendor="OpenAI"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-23T03:12:19Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="openai python sdk openai v3.76.1 v3.76.1 sdk python">
+         data-flags="breaking"
+         data-search="openai python sdk openai v3.76.1 v3.76.1 sdk python openai-python v3.76.1: removes source fields from project rate limits responses (bug fix) v3.76.1 is a patch release with one bug fix, published 2026-12-23. the fix removes source fields from project rate limits (api, pr #4549, commit bd0b6f5). the notes do not name the removed fields or the exact models affected. code that reads those fields from project rate limit responses may break after upgrading. no security fixes or deprecations are listed.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="openai-python"
             aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
@@ -272,7 +273,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">3.76.1 (2026-12-23) Bug Fixes · api: remove source fields from project rate limits (#4549) (bd0b6f5)</p>
+  <ul class="card-tldr">
+<li>v3.76.1 is a patch release with one bug fix, published 2026-12-23.</li><li>The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).</li><li>The notes do not name the removed fields or the exact models affected.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">3 days ago</time>
@@ -326,7 +328,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-23T00:37:11Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.76.0 v3.76.0 sdk python">
+         data-search="openai python sdk openai v3.76.0 v3.76.0 sdk python openai python sdk v3.76.0: adds project rate-limit inheritance display in the api v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0) single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3) no breaking changes, security fixes, or deprecations listed in the notes release notes contain no details on field names, endpoints, or response shape changes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -346,7 +348,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">3.76.0 (2026-12-23) Features · api: show which project rate limits inherit organization defaults (#4547) (11629a3)</p>
+  <ul class="card-tldr">
+<li>v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)</li><li>Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">3 days ago</time>
@@ -363,7 +366,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-22T19:29:29Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.75.0 v3.75.0 sdk python">
+         data-search="openai python sdk openai v3.75.0 v3.75.0 sdk python openai python sdk v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes adds image edits by saved request id or image reference, and model family and api source cost filters (#4434, #4543). sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run. adds shared verified billing pauses across async workers for embeddings and responses examples (#4528, #4511, #4524). fixes pydantic tagged unions to encode with anyof (#4531) and stops responses tool runner retries after cancellation (#4534). many example-script fixes to rate-limit, flex, and billing-denial handling; no breaking changes or cves listed.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -383,7 +386,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">3.75.0 (2026-12-22) Features · api: add model family and API source cost filters (#4434) (0f1856b) · api: support image edits by saved request ID or image reference (#4543) (309c255) · embeddings: share verified…</p>
+  <ul class="card-tldr">
+<li>Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).</li><li>Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.</li><li>Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">4 days ago</time>
@@ -661,7 +665,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai new data for company and fund research gpt llm api chatgpt">
+         data-search="openai release notes openai new data for company and fund research gpt llm api chatgpt chatgpt for financial services adds grata, lseg i/b/e/s and fiscal.ai fund data chatgpt for financial services now includes grata company data, lseg i/b/e/s analyst estimates, and expanded fiscal.ai fund coverage grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and m&amp;a lseg i/b/e/s provides consensus estimates for nine financial metrics, compared against the past five years of estimates fiscal.ai covers u.s. and canadian etfs and mutual funds: holdings, historical returns, and expense ratios datasets are available without a separate provider subscription or login; coverage varies by company, fund, and reporting period">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -682,7 +686,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">New data for company and fund research</p>
 
-  <p class="card-excerpt">ChatGPT for Financial Services now includes data from Grata and LSEG I/B/E/S, along with expanded fund coverage from Fiscal.ai. You can use these datasets without a separate provider subscription or login. Research…</p>
+  <ul class="card-tldr">
+<li>ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage</li><li>Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&amp;A</li><li>LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -699,7 +704,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai new features in chatgpt for financial services gpt llm api chatgpt">
+         data-search="openai release notes openai new features in chatgpt for financial services gpt llm api chatgpt chatgpt for financial services adds company screeners, email-based document comparison, and an updated financial search index company screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures email with chatgpt: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -720,7 +725,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">New features in ChatGPT for Financial Services</p>
 
-  <p class="card-excerpt">ChatGPT for Financial Services now includes tools for screening companies and working with financial documents directly from your inbox. Find companies that meet your investment criteria with Company Screeners. Build a…</p>
+  <ul class="card-tldr">
+<li>Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures</li><li>Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions</li><li>Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -737,7 +743,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai your dot can follow along in meetings gpt llm api chatgpt">
+         data-search="openai release notes openai your dot can follow along in meetings gpt llm api chatgpt chatgpt &#39;dot&#39; can transcribe meetings and produce action items (macos, business/enterprise) your dot can now follow along in meetings and transcribe them, with everyone&#39;s permission it uses the computer&#39;s audio and does not join the meeting as a participant users can privately message dot during a meeting to ask questions about what was agreed when recording stops, dot produces meeting notes and action items stored in chatgpt space rolling out globally to eligible chatgpt business and enterprise users on the macos desktop app; enterprise workspace admins must enable it first">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -758,7 +764,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Your dot can follow along in meetings</p>
 
-  <p class="card-excerpt">With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant. While you’re…</p>
+  <ul class="card-tldr">
+<li>Your dot can now follow along in meetings and transcribe them, with everyone&#39;s permission</li><li>It uses the computer&#39;s audio and does not join the meeting as a participant</li><li>Users can privately message dot during a meeting to ask questions about what was agreed</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -1030,18 +1037,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="Claude Code"
          data-category="ai"
          data-vendor="Anthropic"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-21T19:35:06Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="claude code anthropic v2.1.354 v2.1.354 cli agents">
+         data-flags="breaking"
+         data-search="claude code anthropic v2.1.354 v2.1.354 cli agents claude code v2.1.354: opus 5.6 and sonnet 5.6 become defaults, with breaking default-model changes opus 5.6 (claude-opus-5-6) and sonnet 5.6 (claude-sonnet-5-6) are added and become the default opus and sonnet on most plans and providers. enterprise plans get 5.6 off by default until an admin enables it; the default stays on opus 5.5 there for now. defaults change on microsoft foundry (sonnet 5.6), bedrock, vertex and claude platform on aws; without quota or deployments, requests can fail or hang unless env vars pin the models. saved effort and auto-compact settings for 5.5 models do not carry over to 5.6; sonnet with claude_code_extra_body thinking disabled or between_tools now errors. many regression fixes for claude -p, subagents, worktrees, mcp sign-in, /usage stats and windows long commands.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="claude-code"
             aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
@@ -1054,7 +1061,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans…</p>
+  <ul class="card-tldr">
+<li>Opus 5.6 (claude-opus-5-6) and Sonnet 5.6 (claude-sonnet-5-6) are added and become the default Opus and Sonnet on most plans and providers.</li><li>Enterprise plans get 5.6 off by default until an admin enables it; the default stays on Opus 5.5 there for now.</li><li>Defaults change on Microsoft Foundry (Sonnet 5.6), Bedrock, Vertex and Claude Platform on AWS; without quota or deployments, requests can fail or hang unless env vars pin the models.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T19:35:06Z" title="21 Dec 2026">5 days ago</time>
@@ -1145,7 +1153,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-21T06:50:01Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="langchain langchain langchain==1.7.1 langchain==1.7.1 framework python">
+         data-search="langchain langchain langchain==1.7.1 langchain==1.7.1 framework python langchain 1.7.1: patch fixing piimiddleware detection gaps and model node trace policy, adds python 3.15 support patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes. piimiddleware now detects ipv6 addresses (#42521). piimiddleware now checks new and edited user messages, not only earlier ones (#42519). the default trace policy is now applied to the `model` node (#42569). python 3.15 support added to model-profiles standard-tests, text-splitters and langchain_v1 (#42385).">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1165,7 +1173,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in PIIMiddleware (#42521) fix(langchain): check…</p>
+  <ul class="card-tldr">
+<li>Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.</li><li>PIIMiddleware now detects IPv6 addresses (#42521).</li><li>PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">5 days ago</time>

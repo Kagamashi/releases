@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:17Z",
+  "summary": {
+    "headline": "DeepSeek V4.1 Flash (1017) retires February 19, 2027; migrate to V4.1 Flash (1214)",
+    "tldr": [
+      "DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027.",
+      "DeepSeek V4.1 Flash (1214) is the recommended replacement.",
+      "Migration guidance is in the 'Legacy, deprecated, and retired models' documentation."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [
+      "DeepSeek V4.1 Flash (1017) retirement on February 19, 2027; recommended replacement is DeepSeek V4.1 Flash (1214)."
+    ],
+    "upgrade_notes": "Identify workloads and endpoints using DeepSeek V4.1 Flash (1017) and plan migration to DeepSeek V4.1 Flash (1214) before February 19, 2027. Follow the migration guidance in 'Legacy, deprecated, and retired models'.",
+    "impact": "Teams using DeepSeek V4.1 Flash (1017) should migrate to DeepSeek V4.1 Flash (1214) before February 19, 2027, or their calls to that model will stop working.",
+    "risk": "medium",
+    "audience": [
+      "data engineers",
+      "platform",
+      "ML/AI application teams"
+    ]
+  }
+}

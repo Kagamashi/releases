@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="Azure Databricks ">
-<meta property="og:description" content="Starting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To prepare, rename the…">
+<meta property="og:description" content="Databricks AI Functions Async API drops text and path row keys starting January 31, 2027">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-azure--2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">machine learning &amp; ai</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">machine learning &amp; ai</span>    </div>
 
     <h1>
       Azure Databricks
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 22 Dec 2026\n\nStarting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys)", "plain": "Azure Databricks - 22 Dec 2026\n\nStarting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys", "slack": "*Azure Databricks* \u2014 22 Dec 2026\nStarting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 22 Dec 2026\n\nDatabricks AI Functions Async API drops text and path row keys starting January 31, 2027\n\n- Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract\n- The path row key for ai_parse_document is also no longer accepted after that date\n- Migration: rename text or path to content in the body of each JSONL input line, e.g. {\"text\": \"...\"} becomes {\"content\": \"...\"}\n- Batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes\n\n**Breaking changes**\n- Starting January 31, 2027, the AI Functions Asynchronous API no longer accepts the text row key for ai_classify and ai_extract, or the path row key for ai_parse_document; JSONL inputs must use content instead\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys)", "plain": "Azure Databricks - 22 Dec 2026\n\nDatabricks AI Functions Async API drops text and path row keys starting January 31, 2027\n\n* Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract\n* The path row key for ai_parse_document is also no longer accepted after that date\n* Migration: rename text or path to content in the body of each JSONL input line, e.g. {\"text\": \"...\"} becomes {\"content\": \"...\"}\n* Batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes\n\nImpact: Teams running AI Functions async batch jobs with JSONL inputs using text or path keys must update the input files to content before January 31, 2027, or those batches will fail.\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys", "slack": "*Azure Databricks* \u2014 22 Dec 2026\nDatabricks AI Functions Async API drops text and path row keys starting January 31, 2027\n\u2022 Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract\n\u2022 The path row key for ai_parse_document is also no longer accepted after that date\n\u2022 Migration: rename text or path to content in the body of each JSONL input line, e.g. {\"text\": \"...\"} becomes {\"content\": \"...\"}\n\u2022 Batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes\n:warning: Breaking: Starting January 31, 2027, the AI Functions Asynchronous API no longer accepts the text row key for ai_classify and ai_extract, or the path row key for ai_parse_document; JSONL inputs must use content instead\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks AI Functions Async API drops text and path row keys starting January 31, 2027</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract</li><li>The path row key for ai_parse_document is also no longer accepted after that date</li><li>Migration: rename text or path to content in the body of each JSONL input line, e.g. {&#34;text&#34;: &#34;...&#34;} becomes {&#34;content&#34;: &#34;...&#34;}</li><li>Batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Starting January 31, 2027, the AI Functions Asynchronous API no longer accepts the text row key for ai_classify and ai_extract, or the path row key for ai_parse_document; JSONL inputs must use content instead</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running AI Functions async batch jobs with JSONL inputs using text or path keys must update the input files to content before January 31, 2027, or those batches will fail.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before January 31, 2027, rename the text or path key to content in the body of each line of JSONL input files for ai_classify, ai_extract, and ai_parse_document batches. Volume-directory batches for ai_parse_document need no changes. See the document parsing, information extraction, and classification docs.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">ML/AI application teams</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Starting January 31, 2027, the AI Functions Asynchronous API will no longer accept the <code>text</code> row key for <code>ai_classify</code> and <code>ai_extract</code> or the <code>path</code> row key for <code>ai_parse_document</code>.</p>
 <p>To prepare, rename the <code>text</code> or <code>path</code> key in the <code>body</code> of each line of your JSONL input files to <code>content</code>, which matches the SQL argument name. For example, change <code>{"text": "..."}</code> to <code>{"content": "..."}</code>. Batches of <code>ai_parse_document</code> that read a volume directory instead of an input file don't use row keys and need no changes.</p>

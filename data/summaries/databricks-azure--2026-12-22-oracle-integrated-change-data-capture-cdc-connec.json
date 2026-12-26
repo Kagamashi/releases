@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-22-oracle-integrated-change-data-capture-cdc-connec",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:19Z",
+  "summary": {
+    "headline": "Databricks Lakeflow Connect: Oracle integrated CDC connector reaches general availability (2026-12-22)",
+    "tldr": [
+      "Oracle integrated change data capture connector in Lakeflow Connect is now generally available",
+      "Reads Oracle changes via LogMiner and applies them to Unity Catalog tables in a single pipeline",
+      "No breaking changes, security fixes, or deprecations are listed in this entry"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or configuration changes are described in the notes. Refer to the linked Oracle integrated CDC connector documentation for setup details.",
+    "impact": "Teams wanting to replicate Oracle changes into Unity Catalog can now use the GA Lakeflow Connect connector for production workloads; no action is required for existing systems.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

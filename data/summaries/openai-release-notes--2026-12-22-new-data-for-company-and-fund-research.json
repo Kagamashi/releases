@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-22-new-data-for-company-and-fund-research",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:29Z",
+  "summary": {
+    "headline": "ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data",
+    "tldr": [
+      "ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage",
+      "Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&A",
+      "LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates",
+      "Fiscal.ai covers U.S. and Canadian ETFs and mutual funds: holdings, historical returns, and expense ratios",
+      "Datasets are available without a separate provider subscription or login; coverage varies by company, fund, and reporting period"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or configuration changes are described. The datasets are available in ChatGPT for Financial Services without a separate provider subscription or login. Coverage varies by company, fund, and reporting period, so verify data completeness for specific securities before relying on it.",
+    "impact": "Teams using ChatGPT for Financial Services for research should note the new Grata, LSEG I/B/E/S, and Fiscal.ai datasets and check coverage for the specific companies and funds they need.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "financial research teams",
+      "platform"
+    ]
+  }
+}

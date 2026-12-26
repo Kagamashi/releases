@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="Azure Databricks ">
-<meta property="og:description" content="Notification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in Beta and apply only to…">
+<meta property="og:description" content="Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-azure--2026-12-22-notification-recipient-controls-apply-to-every-a.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">administration</span>    </div>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">administration</span>    </div>
 
     <h1>
       Azure Databricks
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 22 Dec 2026\n\nNotification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027)", "plain": "Azure Databricks - 22 Dec 2026\n\nNotification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027", "slack": "*Azure Databricks* \u2014 22 Dec 2026\nNotification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 22 Dec 2026\n\nNotification recipient controls apply to all Azure Databricks accounts starting February 1, 2027\n\n- Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on\n- From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review\n- On February 1, 2027, the controls become generally available and apply to every account\n- After that date, turning off the preview no longer changes who receives notifications\n\n**Breaking changes**\n- From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027)", "plain": "Azure Databricks - 22 Dec 2026\n\nNotification recipient controls apply to all Azure Databricks accounts starting February 1, 2027\n\n* Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on\n* From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review\n* On February 1, 2027, the controls become generally available and apply to every account\n* After that date, turning off the preview no longer changes who receives notifications\n\nImpact: Account admins should review the Notifications tab lists in the account console before February 1, 2027, because email notifications to recipients not on the approved domains or allowed list may stop after the controls become generally available.\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027", "slack": "*Azure Databricks* \u2014 22 Dec 2026\nNotification recipient controls apply to all Azure Databricks accounts starting February 1, 2027\n\u2022 Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on\n\u2022 From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review\n\u2022 On February 1, 2027, the controls become generally available and apply to every account\n\u2022 After that date, turning off the preview no longer changes who receives notifications\n:warning: Breaking: From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on</li><li>From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review</li><li>On February 1, 2027, the controls become generally available and apply to every account</li><li>After that date, turning off the preview no longer changes who receives notifications</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Account admins should review the Notifications tab lists in the account console before February 1, 2027, because email notifications to recipients not on the approved domains or allowed list may stop after the controls become generally available.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before January 4, 2027, review the Allowed email domains and Email recipients lists on the account console Notifications tab. Before February 1, 2027, confirm that the approved domains and allowed recipients cover everyone who should receive notifications, since the controls will then apply to all accounts regardless of the preview setting.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">account admins</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p><a target="_blank" rel="noopener nofollow ugc" href="/azure/databricks/admin/account-settings/notification-recipients">Notification recipient controls</a> let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in Beta and apply only to accounts that turn on the <strong>Notification Recipient Admin Controls</strong> preview.</p>
 <ul>

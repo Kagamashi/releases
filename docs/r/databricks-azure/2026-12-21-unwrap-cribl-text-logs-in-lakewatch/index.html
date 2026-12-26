@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="Azure Databricks ">
-<meta property="og:description" content="Lakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction parser. You set the…">
+<meta property="og:description" content="Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-azure--2026-12-21-unwrap-cribl-text-logs-in-lakewatch.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 21 Dec 2026\n\nLakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch)", "plain": "Azure Databricks - 21 Dec 2026\n\nLakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch", "slack": "*Azure Databricks* \u2014 21 Dec 2026\nLakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 21 Dec 2026\n\nLakewatch adds Text input format for unwrapping Cribl _raw single-line logs\n\n- Lakewatch Cribl unwrapping now accepts the Text input format\n- Applies to Cribl records whose _raw value is a single line of text\n- Fields are extracted per line with a text-extraction parser\n- Set the Text input format when creating a JSON or JSONL cloud storage datasource\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch)", "plain": "Azure Databricks - 21 Dec 2026\n\nLakewatch adds Text input format for unwrapping Cribl _raw single-line logs\n\n* Lakewatch Cribl unwrapping now accepts the Text input format\n* Applies to Cribl records whose _raw value is a single line of text\n* Fields are extracted per line with a text-extraction parser\n* Set the Text input format when creating a JSON or JSONL cloud storage datasource\n\nImpact: Teams ingesting Cribl logs into Lakewatch with single-line text in _raw can now unwrap them by selecting the Text input format and a text-extraction parser; no existing pipelines are affected.\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch", "slack": "*Azure Databricks* \u2014 21 Dec 2026\nLakewatch adds Text input format for unwrapping Cribl _raw single-line logs\n\u2022 Lakewatch Cribl unwrapping now accepts the Text input format\n\u2022 Applies to Cribl records whose _raw value is a single line of text\n\u2022 Fields are extracted per line with a text-extraction parser\n\u2022 Set the Text input format when creating a JSON or JSONL cloud storage datasource\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Lakewatch Cribl unwrapping now accepts the Text input format</li><li>Applies to Cribl records whose _raw value is a single line of text</li><li>Fields are extracted per line with a text-extraction parser</li><li>Set the Text input format when creating a JSON or JSONL cloud storage datasource</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams ingesting Cribl logs into Lakewatch with single-line text in _raw can now unwrap them by selecting the Text input format and a text-extraction parser; no existing pipelines are affected.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration required. To use this, when creating a JSON or JSONL cloud storage datasource for Cribl records with single-line _raw text, set the Text input format and add a text-extraction parser. See Unwrap Cribl records in the source documentation.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Lakewatch Cribl unwrapping now supports the <strong>Text</strong> input format, for Cribl records whose <code>_raw</code> value is a single line of text. Extract fields from each line with a text-extraction parser. You set the <strong>Text</strong> input format when you create a JSON or JSONL cloud storage datasource. See <a target="_blank" rel="noopener nofollow ugc" href="/azure/databricks/lakewatch/ingest-data/ingestion-methods/cloud-storage#unwrap-cribl-records">Unwrap Cribl records</a>.</p></div>
   </details>

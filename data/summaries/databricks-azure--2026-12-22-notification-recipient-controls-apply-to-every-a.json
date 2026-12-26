@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-22-notification-recipient-controls-apply-to-every-a",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:24Z",
+  "summary": {
+    "headline": "Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027",
+    "tldr": [
+      "Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on",
+      "From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review",
+      "On February 1, 2027, the controls become generally available and apply to every account",
+      "After that date, turning off the preview no longer changes who receives notifications"
+    ],
+    "breaking": [
+      "From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before January 4, 2027, review the Allowed email domains and Email recipients lists on the account console Notifications tab. Before February 1, 2027, confirm that the approved domains and allowed recipients cover everyone who should receive notifications, since the controls will then apply to all accounts regardless of the preview setting.",
+    "impact": "Account admins should review the Notifications tab lists in the account console before February 1, 2027, because email notifications to recipients not on the approved domains or allowed list may stop after the controls become generally available.",
+    "risk": "medium",
+    "audience": [
+      "platform",
+      "account admins",
+      "data engineers"
+    ]
+  }
+}

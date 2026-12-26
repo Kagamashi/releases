@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Persistent streams for Zerobus Ingest in Lakeflow Connect are in Beta . They support exactly-once semantics and let your client resume ingestion after a failure. See Persistent streams .</description>
+      <description>Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)</description>
     </item>
     <item>
       <title>Databricks CLI v1.33.0</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/</guid>
       <pubDate>Tue, 22 Dec 2026 16:06:42 +0000</pubDate>
       <category>data</category>
-      <description>Notable Changes · bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need approval or --auto-approve. A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy, and adding…</description>
+      <description>Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in</description>
     </item>
     <item>
       <title>Elasticsearch v8.19.27</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/</guid>
       <pubDate>Tue, 22 Dec 2026 13:00:19 +0000</pubDate>
       <category>data</category>
-      <description>Breaking Changes · Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. · Remove revision attribute from data source databricks_lakewatch_content_library_rule. · Remove content_library_rules.release_notes attribute from data source…</description>
+      <description>Databricks Terraform provider v1.149.0: removes lakewatch content library rule attributes, adds job power BI and trigger overrides</description>
     </item>
     <item>
       <title>Elasticsearch v9.5.9</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Lakewatch can now send alerts and system errors to Microsoft Teams and PagerDuty through a workspace notification destination. In Lakewatch Settings &gt; Alerts , set Alert destination to Databricks notification destination , and then choose a Microsoft Teams or PagerDuty notification destination.…</description>
+      <description>Lakewatch alerts can now route to Microsoft Teams and PagerDuty via workspace notification destinations</description>
     </item>
     <item>
       <title>Azure Databricks AI Functions Asynchronous API is now generally available</title>
@@ -61,7 +61,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>The AI Functions Asynchronous API is now generally available and supports ai_decide . Use it to run batch workloads from external applications and orchestrators. For batch pipelines on Azure Databricks, Databricks recommends AI Function tasks (Beta) in Lakeflow Jobs for ai_parse_document ,…</description>
+      <description>Databricks AI Functions Asynchronous API reaches GA, adds ai_decide support</description>
     </item>
     <item>
       <title>Azure Databricks DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027. DeepSeek V4.1 Flash (1214) is the recommended replacement. See Legacy, deprecated, and retired models for migration guidance.</description>
+      <description>DeepSeek V4.1 Flash (1017) retires February 19, 2027; migrate to V4.1 Flash (1214)</description>
     </item>
     <item>
       <title>Azure Databricks Oracle integrated change data capture (CDC) connector is now generally available</title>
@@ -77,7 +77,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>The Oracle integrated CDC connector in Lakeflow Connect is now generally available. It reads changes from Oracle with LogMiner and applies them to Unity Catalog tables in one pipeline. See Oracle integrated CDC connector .</description>
+      <description>Databricks Lakeflow Connect: Oracle integrated CDC connector reaches general availability (2026-12-22)</description>
     </item>
     <item>
       <title>Azure Databricks Restrict workspace admins across every workspace in an account</title>
@@ -85,7 +85,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Account admins can now set the RestrictWorkspaceAdmins setting at the account level to apply it to every workspace in the account, including new workspaces. See Apply the setting to the whole account . The setting can also prevent workspace admins from creating domains, in Public Preview. See…</description>
+      <description>Databricks: account admins can apply RestrictWorkspaceAdmins account-wide, including to new workspaces (Dec 2026)</description>
     </item>
     <item>
       <title>Azure Databricks Notification recipient controls apply to every account starting February 1, 2027</title>
@@ -93,7 +93,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Notification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in Beta and apply only to accounts that turn on the Notification Recipient Admin Controls preview. Starting January 4, 2027,…</description>
+      <description>Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027</description>
     </item>
     <item>
       <title>Azure Databricks Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</title>
@@ -101,7 +101,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Starting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To prepare, rename the text or path key in the body of each line of your JSONL input files to content , which matches the…</description>
+      <description>Databricks AI Functions Async API drops text and path row keys starting January 31, 2027</description>
     </item>
     <item>
       <title>Azure Databricks Skip tables and columns in Data Classification scans (Beta)</title>
@@ -109,7 +109,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Data Classification scans now skip tables and columns that have the system.data_classification_scan_strategy system tag set to skip . You can assign the tag to a table, column, schema, or catalog. Skipped tables and columns aren&#39;t scanned or classified, and their existing results are kept. This is…</description>
+      <description>Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)</description>
     </item>
     <item>
       <title>Azure Databricks Unwrap Cribl text logs in Lakewatch</title>
@@ -117,7 +117,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Lakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction parser. You set the Text input format when you create a JSON or JSONL cloud storage datasource. See Unwrap Cribl records .</description>
+      <description>Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs</description>
     </item>
     <item>
       <title>Azure Databricks View the stats of a single Lakewatch datasource run</title>
@@ -125,7 +125,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>The Run history tab of a Lakewatch cloud storage or existing-table datasource now has a Stats column. It opens the Run Stats panel, which shows what one run read and wrote: its row and byte totals, a trend across the run&#39;s writes, and its parsed rows for each parser. See View a run&#39;s stats .</description>
+      <description>Azure Databricks Lakewatch: per-run stats panel added to datasource Run history tab</description>
     </item>
     <item>
       <title>Azure Databricks Adobe Analytics connector is available in Beta</title>
@@ -133,7 +133,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>The managed Adobe Analytics connector is now available in Beta in Lakeflow Connect. Workspace admins can enable Lakeflow Connect for Adobe Analytics on the Previews page . Use the connector to ingest custom reports from Adobe Analytics into Azure Databricks. Define each report&#39;s report suites,…</description>
+      <description>Databricks Lakeflow Connect adds Adobe Analytics connector in Beta (Dec 2026)</description>
     </item>
     <item>
       <title>Azure Databricks Control who receives email notifications from your account (Beta)</title>
@@ -141,7 +141,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Account admins can now control which email addresses outside the account receive Azure Databricks email notifications, such as job, pipeline, and alert notifications. Approve email domains, and allow or block individual recipients, on the Notifications tab of the account console settings. Existing…</description>
+      <description>Azure Databricks adds account-level control over external email notification recipients (Beta)</description>
     </item>
     <item>
       <title>Azure Databricks Custom Model Serving is now available in southafricanorth</title>

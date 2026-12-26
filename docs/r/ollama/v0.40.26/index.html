@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="Ollama v0.40.26">
-<meta property="og:description" content="More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) · Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending…">
+<meta property="og:description" content="Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/ollama--v0.40.26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.26** \u2014 24 Dec 2026\n\nMore reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) \u00b7 Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.26)", "plain": "Ollama v0.40.26 - 24 Dec 2026\n\nMore reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) \u00b7 Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.26", "slack": "*Ollama v0.40.26* \u2014 24 Dec 2026\nMore reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) \u00b7 Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.26|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.26", "title": "Ollama v0.40.26", "url": "https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.26** \u2014 24 Dec 2026\n\nOllama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix\n\n- Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)\n- MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)\n- Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)\n- /v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)\n\n[Details](https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.26)", "plain": "Ollama v0.40.26 - 24 Dec 2026\n\nOllama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix\n\n* Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)\n* MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)\n* Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)\n* /v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)\n\nImpact: Teams running Ollama can upgrade without special migration steps, and should watch tool-calling and /v1/chat/completions behaviour if they rely on tool calls with empty arguments or on the MLX runner.\n\nDetails: https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.26", "slack": "*Ollama v0.40.26* \u2014 24 Dec 2026\nOllama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix\n\u2022 Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)\n\u2022 MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)\n\u2022 Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)\n\u2022 /v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)\n\u003chttps://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.26|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.26", "title": "Ollama v0.40.26", "url": "https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)</li><li>MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)</li><li>Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)</li><li>/v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)</li><li>Fixed the macOS install script failing to launch Ollama on some systems (#16640)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Ollama can upgrade without special migration steps, and should watch tool-calling and /v1/chat/completions behaviour if they rely on tool calls with empty arguments or on the MLX runner.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes, or deprecations are listed in these notes. Routine upgrade from v0.40.25 to v0.40.26 is expected to be safe; the cloud model authentication docs were also updated (#20763).</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">ML/LLM application developers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>What's Changed</h5>
 <ul>

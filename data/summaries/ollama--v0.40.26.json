@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "ollama--v0.40.26",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:25:45Z",
+  "summary": {
+    "headline": "Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix",
+    "tldr": [
+      "Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)",
+      "MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)",
+      "Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)",
+      "/v1/chat/completions no longer errors when an earlier tool call has empty arguments (#20595)",
+      "Fixed the macOS install script failing to launch Ollama on some systems (#16640)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in these notes. Routine upgrade from v0.40.25 to v0.40.26 is expected to be safe; the cloud model authentication docs were also updated (#20763).",
+    "impact": "Teams running Ollama can upgrade without special migration steps, and should watch tool-calling and /v1/chat/completions behaviour if they rely on tool calls with empty arguments or on the MLX runner.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "ML/LLM application developers"
+    ]
+  }
+}

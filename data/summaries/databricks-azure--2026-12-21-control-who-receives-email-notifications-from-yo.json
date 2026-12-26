@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-21-control-who-receives-email-notifications-from-yo",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:57Z",
+  "summary": {
+    "headline": "Azure Databricks adds account-level control over external email notification recipients (Beta)",
+    "tldr": [
+      "Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications",
+      "Configured on the Notifications tab of the account console settings",
+      "Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page",
+      "Feature is in Beta; existing recipients continue receiving notifications"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "To use the feature, an account admin enables the Notification Recipient Admin Controls preview from the account console Previews page, then configures approved domains and allowed or blocked recipients on the Notifications tab of account console settings. Existing recipients are not affected. See https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#control-who-receives-email-notifications-from-your-account-beta for details.",
+    "impact": "If your team sends job, pipeline, or alert emails to addresses outside the account, consider enabling this Beta preview to restrict recipients, noting that existing recipients keep receiving notifications and the feature is still Beta.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "security",
+      "data engineers"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "langchain--langchain-1.7.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:46Z",
+  "summary": {
+    "headline": "langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support",
+    "tldr": [
+      "Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.",
+      "PIIMiddleware now detects IPv6 addresses (#42521).",
+      "PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).",
+      "The default trace policy is now applied to the `model` node (#42569).",
+      "Python 3.15 support added to model-profiles standard-tests, text-splitters and langchain_v1 (#42385)."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are listed in the notes. Upgrading from 1.7.0 to 1.7.1 is a patch update. If you use PIIMiddleware, review your PII redaction coverage after upgrading, since IPv6 and edited user messages were previously not checked. The notes do not classify these PII fixes as security fixes or CVEs.",
+    "impact": "Upgrade to 1.7.1 if you rely on PIIMiddleware for PII handling, and verify that IPv6 addresses and edited user messages are now caught in your pipelines; the notes do not state any other action is required.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "security"
+    ]
+  }
+}

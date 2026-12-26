@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-22-ai-functions-asynchronous-api-is-now-generally-a",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:14Z",
+  "summary": {
+    "headline": "Databricks AI Functions Asynchronous API reaches GA, adds ai_decide support",
+    "tldr": [
+      "AI Functions Asynchronous API is now generally available (Databricks / Azure Databricks, December 2026 changelog)",
+      "Supports ai_decide in addition to existing AI functions",
+      "Intended for batch workloads run from external applications and orchestrators",
+      "For batch pipelines on Azure Databricks, Databricks recommends AI Function tasks (Beta) in Lakeflow Jobs for ai_parse_document, ai_extract, and ai_classify",
+      "AI Function tasks read from and write to Delta tables and handle batching automatically"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or migrations are listed. Teams running batch AI workloads from external orchestrators can evaluate the GA Asynchronous API for ai_decide. Teams building batch pipelines on Azure Databricks should consider AI Function tasks (Beta) in Lakeflow Jobs for ai_parse_document, ai_extract, and ai_classify, noting the feature is still Beta.",
+    "impact": "If you run batch AI workloads from external applications or orchestrators, you can now rely on the Asynchronous API for production use including ai_decide; if you build batch pipelines on Azure Databricks, evaluate AI Function tasks (Beta) in Lakeflow Jobs, which is still Beta and therefore not yet GA.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

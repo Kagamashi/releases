@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="OpenAI Python SDK v3.75.0">
-<meta property="og:description" content="3.75.0 (2026-12-22) Features · api: add model family and API source cost filters (#4434) (0f1856b) · api: support image edits by saved request ID or image reference (#4543) (309c255) · embeddings:…">
+<meta property="og:description" content="OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/openai-python--v3.75.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.75.0** \u2014 22 Dec 2026\n\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.75.0)", "plain": "OpenAI Python SDK v3.75.0 - 22 Dec 2026\n\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.75.0", "slack": "*OpenAI Python SDK v3.75.0* \u2014 22 Dec 2026\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.75.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.75.0", "title": "OpenAI Python SDK v3.75.0", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.75.0** \u2014 22 Dec 2026\n\nOpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes\n\n- Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).\n- Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.\n- Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).\n- Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.75.0)", "plain": "OpenAI Python SDK v3.75.0 - 22 Dec 2026\n\nOpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes\n\n* Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).\n* Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.\n* Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).\n* Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).\n\nImpact: Teams using the SDK for Responses, embeddings, or image edits should test retry timing under 429 responses and any code that parses tagged-union JSON schemas before upgrading.\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.75.0", "slack": "*OpenAI Python SDK v3.75.0* \u2014 22 Dec 2026\nOpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes\n\u2022 Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).\n\u2022 Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.\n\u2022 Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).\n\u2022 Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.75.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.75.0", "title": "OpenAI Python SDK v3.75.0", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).</li><li>Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.</li><li>Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).</li><li>Fixes Pydantic tagged unions to encode with anyOf (#4531) and stops Responses tool runner retries after cancellation (#4534).</li><li>Many example-script fixes to rate-limit, Flex, and billing-denial handling; no breaking changes or CVEs listed.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using the SDK for Responses, embeddings, or image edits should test retry timing under 429 responses and any code that parses tagged-union JSON schemas before upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> The release notes list no breaking changes, security fixes, or deprecations. Review the 429 retry deadline change (#4544) if your code depends on retry duration. Changes to the Pydantic tagged union schema encoding (#4531) may affect code that inspects generated JSON schemas. The shared billing-pause and rate-limit changes are mainly in the examples directory, so apply them only if you use those scripts.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">backend developers using the Responses, embeddings, or image APIs</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.74.1...v3.75.0" rel="nofollow">3.75.0</a> (2026-12-22)</h5>
 <h6>Features</h6>
@@ -169,7 +186,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/openai-python/v3.76.1/">v3.76.1</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-23T03:12:19Z">23 Dec 2026</time>
       </li>
       <li>

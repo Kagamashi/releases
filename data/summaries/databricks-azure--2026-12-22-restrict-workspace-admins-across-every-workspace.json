@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-22-restrict-workspace-admins-across-every-workspace",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:22Z",
+  "summary": {
+    "headline": "Databricks: account admins can apply RestrictWorkspaceAdmins account-wide, including to new workspaces (Dec 2026)",
+    "tldr": [
+      "Account admins can set RestrictWorkspaceAdmins at the account level, applying it to every workspace in the account",
+      "The account-level setting also covers workspaces created later",
+      "The setting can prevent workspace admins from creating domains (Public Preview)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is described. To use the feature, account admins set RestrictWorkspaceAdmins at the account level; see 'Apply the setting to the whole account' in the release notes. Domain restriction is in Public Preview; see 'Prevent workspace admins from creating domains'. Review workspace admin permissions if you rely on workspace admins creating domains.",
+    "impact": "Platform teams running multiple workspaces should review whether to enforce RestrictWorkspaceAdmins at account level so new workspaces inherit it, and test the Public Preview domain restriction before relying on it.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "security",
+      "account admins"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:48Z",
+  "summary": {
+    "headline": "Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)",
+    "tldr": [
+      "Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip",
+      "Tag can be applied to a table, column, schema, or catalog",
+      "Skipped tables and columns are not scanned or classified",
+      "Existing classification results for skipped objects are kept",
+      "Feature is in Beta"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required. To exclude data from scans, assign the system.data_classification_scan_strategy tag with value skip to the relevant table, column, schema, or catalog. Note that the feature is Beta and results for skipped objects are retained, not cleared. See the 'Skip tables and columns in scans' documentation.",
+    "impact": "Teams using Data Classification can tag tables, columns, schemas, or catalogs with skip to reduce scan scope, but should be aware the feature is Beta and previously stored classification results remain after skipping.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "governance"
+    ]
+  }
+}

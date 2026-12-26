@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-23-zerobus-ingest-persistent-streams-are-in-beta",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:25:54Z",
+  "summary": {
+    "headline": "Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)",
+    "tldr": [
+      "Zerobus Ingest in Lakeflow Connect now offers persistent streams, currently in Beta",
+      "Persistent streams support exactly-once semantics",
+      "Clients can resume ingestion after a failure",
+      "No breaking changes, security fixes, or deprecations are listed in these notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required. Persistent streams are Beta, so evaluate them before production use. See the Persistent streams documentation linked from the release notes.",
+    "impact": "Teams using Zerobus Ingest can evaluate persistent streams for exactly-once ingestion with resume-after-failure, but should treat the Beta feature as unstable for production workloads.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

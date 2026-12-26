@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="LangChain langchain==1.7.1">
-<meta property="og:description" content="Changes since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in PIIMiddleware (#42521)…">
+<meta property="og:description" content="langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/langchain--langchain-1.7.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.7.1** \u2014 21 Dec 2026\n\nChanges since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1)", "plain": "LangChain langchain==1.7.1 - 21 Dec 2026\n\nChanges since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1", "slack": "*LangChain langchain==1.7.1* \u2014 21 Dec 2026\nChanges since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.7.1", "title": "LangChain langchain==1.7.1", "url": "https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.7.1** \u2014 21 Dec 2026\n\nlangchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support\n\n- Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.\n- PIIMiddleware now detects IPv6 addresses (#42521).\n- PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).\n- The default trace policy is now applied to the `model` node (#42569).\n\n[Details](https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1)", "plain": "LangChain langchain==1.7.1 - 21 Dec 2026\n\nlangchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support\n\n* Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.\n* PIIMiddleware now detects IPv6 addresses (#42521).\n* PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).\n* The default trace policy is now applied to the `model` node (#42569).\n\nImpact: Upgrade to 1.7.1 if you rely on PIIMiddleware for PII handling, and verify that IPv6 addresses and edited user messages are now caught in your pipelines; the notes do not state any other action is required.\n\nDetails: https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1", "slack": "*LangChain langchain==1.7.1* \u2014 21 Dec 2026\nlangchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support\n\u2022 Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.\n\u2022 PIIMiddleware now detects IPv6 addresses (#42521).\n\u2022 PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).\n\u2022 The default trace policy is now applied to the `model` node (#42569).\n\u003chttps://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.7.1", "title": "LangChain langchain==1.7.1", "url": "https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.</li><li>PIIMiddleware now detects IPv6 addresses (#42521).</li><li>PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).</li><li>The default trace policy is now applied to the `model` node (#42569).</li><li>Python 3.15 support added to model-profiles standard-tests, text-splitters and langchain_v1 (#42385).</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade to 1.7.1 if you rely on PIIMiddleware for PII handling, and verify that IPv6 addresses and edited user messages are now caught in your pipelines; the notes do not state any other action is required.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are listed in the notes. Upgrading from 1.7.0 to 1.7.1 is a patch update. If you use PIIMiddleware, review your PII redaction coverage after upgrading, since IPv6 and edited user messages were previously not checked. The notes do not classify these PII fixes as security fixes or CVEs.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Changes since langchain==1.7.0</p>
 <p>release(langchain): 1.7.1 (#42573)<br>

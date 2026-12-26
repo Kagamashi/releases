@@ -79,7 +79,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>5</dd>
+        <dd>8</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -141,7 +141,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-23T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks zerobus ingest persistent streams are in beta lakehouse azure product ingestion lakeflow connect">
+         data-search="azure databricks databricks zerobus ingest persistent streams are in beta lakehouse azure product ingestion lakeflow connect zerobus ingest persistent streams enter beta (azure databricks, dec 2026) zerobus ingest in lakeflow connect now offers persistent streams, currently in beta persistent streams support exactly-once semantics clients can resume ingestion after a failure no breaking changes, security fixes, or deprecations are listed in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -162,7 +162,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Zerobus Ingest persistent streams are in Beta</p>
 
-  <p class="card-excerpt">Persistent streams for Zerobus Ingest in Lakeflow Connect are in Beta . They support exactly-once semantics and let your client resume ingestion after a failure. See Persistent streams .</p>
+  <ul class="card-tldr">
+<li>Zerobus Ingest in Lakeflow Connect now offers persistent streams, currently in Beta</li><li>Persistent streams support exactly-once semantics</li><li>Clients can resume ingestion after a failure</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">3 days ago</time>
@@ -175,18 +176,18 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-source-name="Databricks CLI"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-22T16:06:42Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="databricks cli databricks v1.33.0 v1.33.0 cli asset-bundles">
+         data-flags="breaking"
+         data-search="databricks cli databricks v1.33.0 v1.33.0 cli asset-bundles databricks cli v1.33.0: bundle grants and secret-scope acl behavior changes, modular go sdk opt-in bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve bundle deploy leaves secret scope acls alone when the config has no permissions block, so removing permissions no longer revokes granted acls a failed grants read (such as http 403) now fails bundle plan and bundle deploy experimental databricks_cli_go_sdk=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic sdk several fixes: nil pointer panics in account list output, labs panics, pipelines run and logs behavior, and bundle resource key references starting with a digit">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-cli"
             aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
@@ -199,7 +200,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Notable Changes · bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need approval or --auto-approve. A failed…</p>
+  <ul class="card-tldr">
+<li>bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve</li><li>bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">4 days ago</time>
@@ -254,7 +256,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T13:00:19Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking security"
-         data-search="databricks terraform provider databricks v1.149.0 v1.149.0 terraform iac">
+         data-search="databricks terraform provider databricks v1.149.0 v1.149.0 terraform iac databricks terraform provider v1.149.0: removes lakewatch content library rule attributes, adds job power bi and trigger overrides breaking: removes release_notes and revision attributes from databricks_lakewatch_content_library_rule and databricks_lakewatch_content_library_rules data sources new: per-trigger job parameter values via triggers.overrides.job_parameters in databricks_job, plus power bi incremental refresh config and columns new: knowledge page resource and data sources, and health check and event recovery queue attributes for databricks_lakewatch_datasource(s) bug fixes: databricks_grants and databricks_grant keep privileges when all_privileges is removed; databricks_app delete now waits until the app is gone; global init script position = 0 fixed">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -274,7 +276,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Breaking Changes · Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. · Remove revision attribute from data source databricks_lakewatch_content_library_rule. · Remove…</p>
+  <ul class="card-tldr">
+<li>Breaking: removes release_notes and revision attributes from databricks_lakewatch_content_library_rule and databricks_lakewatch_content_library_rules data sources</li><li>New: per-trigger job parameter values via triggers.overrides.job_parameters in databricks_job, plus Power BI incremental refresh config and columns</li><li>New: knowledge page resource and data sources, and health check and event recovery queue attributes for databricks_lakewatch_datasource(s)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">4 days ago</time>
@@ -329,7 +332,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks send lakewatch alerts to microsoft teams and pagerduty lakehouse azure product security lakewatch">
+         data-search="azure databricks databricks send lakewatch alerts to microsoft teams and pagerduty lakehouse azure product security lakewatch lakewatch alerts can now route to microsoft teams and pagerduty via workspace notification destinations lakewatch can send alerts and system errors to microsoft teams and pagerduty configure in lakewatch settings &gt; alerts by setting alert destination to databricks notification destination choose a microsoft teams or pagerduty notification destination lakewatch posts at most one teams card per new alert and opens one pagerduty incident per new alert">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -350,7 +353,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Send Lakewatch alerts to Microsoft Teams and PagerDuty</p>
 
-  <p class="card-excerpt">Lakewatch can now send alerts and system errors to Microsoft Teams and PagerDuty through a workspace notification destination. In Lakewatch Settings &gt; Alerts , set Alert destination to Databricks notification…</p>
+  <ul class="card-tldr">
+<li>Lakewatch can send alerts and system errors to Microsoft Teams and PagerDuty</li><li>Configure in Lakewatch Settings &gt; Alerts by setting Alert destination to Databricks notification destination</li><li>Choose a Microsoft Teams or PagerDuty notification destination</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -367,7 +371,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks ai functions asynchronous api is now generally available lakehouse azure product generative ai">
+         data-search="azure databricks databricks ai functions asynchronous api is now generally available lakehouse azure product generative ai databricks ai functions asynchronous api reaches ga, adds ai_decide support ai functions asynchronous api is now generally available (databricks / azure databricks, december 2026 changelog) supports ai_decide in addition to existing ai functions intended for batch workloads run from external applications and orchestrators for batch pipelines on azure databricks, databricks recommends ai function tasks (beta) in lakeflow jobs for ai_parse_document, ai_extract, and ai_classify ai function tasks read from and write to delta tables and handle batching automatically">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -388,7 +392,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">AI Functions Asynchronous API is now generally available</p>
 
-  <p class="card-excerpt">The AI Functions Asynchronous API is now generally available and supports ai_decide . Use it to run batch workloads from external applications and orchestrators. For batch pipelines on Azure Databricks, Databricks…</p>
+  <ul class="card-tldr">
+<li>AI Functions Asynchronous API is now generally available (Databricks / Azure Databricks, December 2026 changelog)</li><li>Supports ai_decide in addition to existing AI functions</li><li>Intended for batch workloads run from external applications and orchestrators</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -405,7 +410,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="deprecation"
-         data-search="azure databricks databricks deepseek v4.1 flash (1017) will be retired on february 19, 2027 lakehouse azure generative ai product">
+         data-search="azure databricks databricks deepseek v4.1 flash (1017) will be retired on february 19, 2027 lakehouse azure generative ai product deepseek v4.1 flash (1017) retires february 19, 2027; migrate to v4.1 flash (1214) deepseek v4.1 flash (1017) will be retired on february 19, 2027. deepseek v4.1 flash (1214) is the recommended replacement. migration guidance is in the &#39;legacy, deprecated, and retired models&#39; documentation.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -426,7 +431,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</p>
 
-  <p class="card-excerpt">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027. DeepSeek V4.1 Flash (1214) is the recommended replacement. See Legacy, deprecated, and retired models for migration guidance.</p>
+  <ul class="card-tldr">
+<li>DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027.</li><li>DeepSeek V4.1 Flash (1214) is the recommended replacement.</li><li>Migration guidance is in the &#39;Legacy, deprecated, and retired models&#39; documentation.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -443,7 +449,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks oracle integrated change data capture (cdc) connector is now generally available lakehouse azure product ingestion lakeflow connect">
+         data-search="azure databricks databricks oracle integrated change data capture (cdc) connector is now generally available lakehouse azure product ingestion lakeflow connect databricks lakeflow connect: oracle integrated cdc connector reaches general availability (2026-12-22) oracle integrated change data capture connector in lakeflow connect is now generally available reads oracle changes via logminer and applies them to unity catalog tables in a single pipeline no breaking changes, security fixes, or deprecations are listed in this entry">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -464,7 +470,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Oracle integrated change data capture (CDC) connector is now generally available</p>
 
-  <p class="card-excerpt">The Oracle integrated CDC connector in Lakeflow Connect is now generally available. It reads changes from Oracle with LogMiner and applies them to Unity Catalog tables in one pipeline. See Oracle integrated CDC…</p>
+  <ul class="card-tldr">
+<li>Oracle integrated change data capture connector in Lakeflow Connect is now generally available</li><li>Reads Oracle changes via LogMiner and applies them to Unity Catalog tables in a single pipeline</li><li>No breaking changes, security fixes, or deprecations are listed in this entry</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -481,7 +488,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks restrict workspace admins across every workspace in an account lakehouse azure product security">
+         data-search="azure databricks databricks restrict workspace admins across every workspace in an account lakehouse azure product security databricks: account admins can apply restrictworkspaceadmins account-wide, including to new workspaces (dec 2026) account admins can set restrictworkspaceadmins at the account level, applying it to every workspace in the account the account-level setting also covers workspaces created later the setting can prevent workspace admins from creating domains (public preview)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -502,7 +509,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Restrict workspace admins across every workspace in an account</p>
 
-  <p class="card-excerpt">Account admins can now set the RestrictWorkspaceAdmins setting at the account level to apply it to every workspace in the account, including new workspaces. See Apply the setting to the whole account . The setting can…</p>
+  <ul class="card-tldr">
+<li>Account admins can set RestrictWorkspaceAdmins at the account level, applying it to every workspace in the account</li><li>The account-level setting also covers workspaces created later</li><li>The setting can prevent workspace admins from creating domains (Public Preview)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -515,18 +523,18 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-source-name="Azure Databricks"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="low"
+         data-risk="medium"
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="azure databricks databricks notification recipient controls apply to every account starting february 1, 2027 lakehouse azure product administration whatscoming">
+         data-flags="breaking"
+         data-search="azure databricks databricks notification recipient controls apply to every account starting february 1, 2027 lakehouse azure product administration whatscoming notification recipient controls apply to all azure databricks accounts starting february 1, 2027 account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently beta and apply only to accounts with the notification recipient admin controls preview on from january 4, 2027, the allowed email domains and email recipients sections appear on the account console notifications tab even with the preview off, for review on february 1, 2027, the controls become generally available and apply to every account after that date, turning off the preview no longer changes who receives notifications">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-azure"
             aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
@@ -540,7 +548,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Notification recipient controls apply to every account starting February 1, 2027</p>
 
-  <p class="card-excerpt">Notification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in Beta and apply only to accounts that turn…</p>
+  <ul class="card-tldr">
+<li>Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on</li><li>From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review</li><li>On February 1, 2027, the controls become generally available and apply to every account</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -553,18 +562,18 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-source-name="Azure Databricks"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-22T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="azure databricks databricks upcoming change: the ai functions asynchronous api will no longer accept text and path row keys lakehouse azure product machine learning &amp; ai whatscoming">
+         data-flags="breaking"
+         data-search="azure databricks databricks upcoming change: the ai functions asynchronous api will no longer accept text and path row keys lakehouse azure product machine learning &amp; ai whatscoming databricks ai functions async api drops text and path row keys starting january 31, 2027 starting january 31, 2027, the ai functions asynchronous api stops accepting the text row key for ai_classify and ai_extract the path row key for ai_parse_document is also no longer accepted after that date migration: rename text or path to content in the body of each jsonl input line, e.g. {&#34;text&#34;: &#34;...&#34;} becomes {&#34;content&#34;: &#34;...&#34;} batch ai_parse_document jobs that read a volume directory instead of an input file use no row keys and need no changes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-azure"
             aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
@@ -578,7 +587,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</p>
 
-  <p class="card-excerpt">Starting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To prepare, rename the text or path key in…</p>
+  <ul class="card-tldr">
+<li>Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract</li><li>The path row key for ai_parse_document is also no longer accepted after that date</li><li>Migration: rename text or path to content in the body of each JSONL input line, e.g. {&#34;text&#34;: &#34;...&#34;} becomes {&#34;content&#34;: &#34;...&#34;}</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
@@ -595,7 +605,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks skip tables and columns in data classification scans (beta) lakehouse azure product unity catalog data classification">
+         data-search="azure databricks databricks skip tables and columns in data classification scans (beta) lakehouse azure product unity catalog data classification databricks data classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (beta) data classification scans now honor the system tag system.data_classification_scan_strategy set to skip tag can be applied to a table, column, schema, or catalog skipped tables and columns are not scanned or classified existing classification results for skipped objects are kept feature is in beta">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -616,7 +626,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Skip tables and columns in Data Classification scans (Beta)</p>
 
-  <p class="card-excerpt">Data Classification scans now skip tables and columns that have the system.data_classification_scan_strategy system tag set to skip . You can assign the tag to a table, column, schema, or catalog. Skipped tables and…</p>
+  <ul class="card-tldr">
+<li>Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip</li><li>Tag can be applied to a table, column, schema, or catalog</li><li>Skipped tables and columns are not scanned or classified</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
@@ -633,7 +644,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks unwrap cribl text logs in lakewatch lakehouse azure product security lakewatch">
+         data-search="azure databricks databricks unwrap cribl text logs in lakewatch lakehouse azure product security lakewatch lakewatch adds text input format for unwrapping cribl _raw single-line logs lakewatch cribl unwrapping now accepts the text input format applies to cribl records whose _raw value is a single line of text fields are extracted per line with a text-extraction parser set the text input format when creating a json or jsonl cloud storage datasource">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -654,7 +665,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Unwrap Cribl text logs in Lakewatch</p>
 
-  <p class="card-excerpt">Lakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction parser. You set the Text input format…</p>
+  <ul class="card-tldr">
+<li>Lakewatch Cribl unwrapping now accepts the Text input format</li><li>Applies to Cribl records whose _raw value is a single line of text</li><li>Fields are extracted per line with a text-extraction parser</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
@@ -671,7 +683,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks view the stats of a single lakewatch datasource run lakehouse azure product security lakewatch">
+         data-search="azure databricks databricks view the stats of a single lakewatch datasource run lakehouse azure product security lakewatch azure databricks lakewatch: per-run stats panel added to datasource run history tab run history tab of lakewatch cloud storage and existing-table datasources gains a stats column stats column opens a run stats panel for a single datasource run panel shows rows and bytes read and written, a trend across the run&#39;s writes, and parsed rows per parser details are in the &#39;view a run&#39;s stats&#39; documentation linked from the release note">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -692,7 +704,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">View the stats of a single Lakewatch datasource run</p>
 
-  <p class="card-excerpt">The Run history tab of a Lakewatch cloud storage or existing-table datasource now has a Stats column. It opens the Run Stats panel, which shows what one run read and wrote: its row and byte totals, a trend across the…</p>
+  <ul class="card-tldr">
+<li>Run history tab of Lakewatch cloud storage and existing-table datasources gains a Stats column</li><li>Stats column opens a Run Stats panel for a single datasource run</li><li>Panel shows rows and bytes read and written, a trend across the run&#39;s writes, and parsed rows per parser</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
@@ -709,7 +722,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks adobe analytics connector is available in beta lakehouse azure product ingestion lakeflow connect">
+         data-search="azure databricks databricks adobe analytics connector is available in beta lakehouse azure product ingestion lakeflow connect databricks lakeflow connect adds adobe analytics connector in beta (dec 2026) managed adobe analytics connector is now in beta in lakeflow connect enabled by workspace admins on the previews page ingests custom adobe analytics reports via reporting api 2.0 report config covers report suites, metrics, calculated metrics, dimensions, and segments aggregation window is selectable, e.g. hourly or daily">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -730,7 +743,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Adobe Analytics connector is available in Beta</p>
 
-  <p class="card-excerpt">The managed Adobe Analytics connector is now available in Beta in Lakeflow Connect. Workspace admins can enable Lakeflow Connect for Adobe Analytics on the Previews page . Use the connector to ingest custom reports…</p>
+  <ul class="card-tldr">
+<li>Managed Adobe Analytics connector is now in Beta in Lakeflow Connect</li><li>Enabled by workspace admins on the Previews page</li><li>Ingests custom Adobe Analytics reports via Reporting API 2.0</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
@@ -747,7 +761,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks control who receives email notifications from your account (beta) lakehouse azure product administration">
+         data-search="azure databricks databricks control who receives email notifications from your account (beta) lakehouse azure product administration azure databricks adds account-level control over external email notification recipients (beta) account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications configured on the notifications tab of the account console settings controlled by the notification recipient admin controls preview, enabled from the account console previews page feature is in beta; existing recipients continue receiving notifications">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -768,7 +782,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Control who receives email notifications from your account (Beta)</p>
 
-  <p class="card-excerpt">Account admins can now control which email addresses outside the account receive Azure Databricks email notifications, such as job, pipeline, and alert notifications. Approve email domains, and allow or block…</p>
+  <ul class="card-tldr">
+<li>Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications</li><li>Configured on the Notifications tab of the account console settings</li><li>Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>

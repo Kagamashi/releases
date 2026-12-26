@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Release Freshener">
 <meta property="og:title" content="Databricks CLI v1.33.0">
-<meta property="og:description" content="Notable Changes · bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need approval or…">
+<meta property="og:description" content="Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in">
 <meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-cli--v1.33.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
 
     <h1>
       Databricks CLI
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.33.0** \u2014 22 Dec 2026\n\nNotable Changes \u00b7 bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.33.0)", "plain": "Databricks CLI v1.33.0 - 22 Dec 2026\n\nNotable Changes \u00b7 bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.33.0", "slack": "*Databricks CLI v1.33.0* \u2014 22 Dec 2026\nNotable Changes \u00b7 bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.33.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.33.0", "title": "Databricks CLI v1.33.0", "url": "https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.33.0** \u2014 22 Dec 2026\n\nDatabricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in\n\n- bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve\n- bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs\n- A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy\n- Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK\n\n**Breaking changes**\n- bundle deploy adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations require approval or --auto-approve\n- A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy\n- Adding grants while renaming their parent is rejected\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.33.0)", "plain": "Databricks CLI v1.33.0 - 22 Dec 2026\n\nDatabricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in\n\n* bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve\n* bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs\n* A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy\n* Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK\n\nImpact: Teams using bundle grants or secret scope permissions should run bundle plan before deploying v1.33.0 to see and approve any grant revocations, and make sure non-interactive pipelines pass --auto-approve only when intended.\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.33.0", "slack": "*Databricks CLI v1.33.0* \u2014 22 Dec 2026\nDatabricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in\n\u2022 bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve\n\u2022 bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs\n\u2022 A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy\n\u2022 Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK\n:warning: Breaking: bundle deploy adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations require approval or --auto-approve\n:warning: Breaking: A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.33.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.33.0", "title": "Databricks CLI v1.33.0", "url": "https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.33.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve</li><li>bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li><li>Experimental DATABRICKS_CLI_GO_SDK=modular opt-in extends to many account and workspace command groups; unset or legacy keeps the classic SDK</li><li>Several fixes: nil pointer panics in account list output, labs panics, pipelines run and logs behavior, and bundle resource key references starting with a digit</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>bundle deploy adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations require approval or --auto-approve</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li><li>Adding grants while renaming their parent is rejected</li><li>bundle deploy no longer revokes secret scope ACLs when a permissions block is removed from the config; ACLs added outside the bundle are kept</li><li>bundle validate now rejects cluster policy permissions that name no principal, instead of failing at deploy or plan</li><li>Resource keys that start with - or end with _ or -, and that have permissions or grants or are referenced by other bundle resources, are now rejected by validate, plan and deploy</li><li>${var.foo.1}-style text is now parsed as a reference because segments after the first may be all digits</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using bundle grants or secret scope permissions should run bundle plan before deploying v1.33.0 to see and approve any grant revocations, and make sure non-interactive pipelines pass --auto-approve only when intended.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, review bundles with grants or secret scope permissions: run bundle plan and check the proposed grant revocations and ACL changes, since deploy will now revoke grants not in config and no longer revokes removed secret scope permissions. Expect deploy to require --auto-approve for revocations in non-interactive pipelines. Check bundle resource keys for leading hyphens, trailing underscores or hyphens, and cluster policy permissions with no principal. The notes are truncated at the end, so later changes are not covered here.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">bundle authors</span><span class="chip chip-tag">CI/CD pipeline owners</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h6>Notable Changes</h6>
 <ul>

@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/ollama/v0.40.26/</guid>
       <pubDate>Thu, 24 Dec 2026 04:43:37 +0000</pubDate>
       <category>ai</category>
-      <description>More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) · Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) · Faster streaming of long responses through the OpenAI-compatible Responses API…</description>
+      <description>Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix</description>
     </item>
     <item>
       <title>Claude Code v2.1.358</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.1/</guid>
       <pubDate>Wed, 23 Dec 2026 03:12:19 +0000</pubDate>
       <category>ai</category>
-      <description>3.76.1 (2026-12-23) Bug Fixes · api: remove source fields from project rate limits (#4549) (bd0b6f5)</description>
+      <description>openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)</description>
     </item>
     <item>
       <title>Claude Code v2.1.357</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-python/v3.76.0/</guid>
       <pubDate>Wed, 23 Dec 2026 00:37:11 +0000</pubDate>
       <category>ai</category>
-      <description>3.76.0 (2026-12-23) Features · api: show which project rate limits inherit organization defaults (#4547) (11629a3)</description>
+      <description>OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.75.0</title>
@@ -61,7 +61,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/</guid>
       <pubDate>Tue, 22 Dec 2026 19:29:29 +0000</pubDate>
       <category>ai</category>
-      <description>3.75.0 (2026-12-22) Features · api: add model family and API source cost filters (#4434) (0f1856b) · api: support image edits by saved request ID or image reference (#4543) (309c255) · embeddings: share verified billing pauses across async workers (#4528) (16c8f48) · examples: pace Responses…</description>
+      <description>OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes</description>
     </item>
     <item>
       <title>Google DeepMind How we got Gemini back to the frontier</title>
@@ -125,7 +125,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>ChatGPT for Financial Services now includes data from Grata and LSEG I/B/E/S, along with expanded fund coverage from Fiscal.ai. You can use these datasets without a separate provider subscription or login. Research middle-market companies with Grata. Explore company profiles, industry…</description>
+      <description>ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data</description>
     </item>
     <item>
       <title>OpenAI Release Notes New features in ChatGPT for Financial Services</title>
@@ -133,7 +133,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>ChatGPT for Financial Services now includes tools for screening companies and working with financial documents directly from your inbox. Find companies that meet your investment criteria with Company Screeners. Build a shortlist of companies based on criteria such as industry, revenue growth, and…</description>
+      <description>ChatGPT for Financial Services adds Company Screeners, email-based document comparison, and an updated financial search index</description>
     </item>
     <item>
       <title>OpenAI Release Notes Your dot can follow along in meetings</title>
@@ -141,7 +141,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant. While you’re talking, you can message your dot privately to ask questions like “Did we agree to…</description>
+      <description>ChatGPT &#39;dot&#39; can transcribe meetings and produce action items (macOS, Business/Enterprise)</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) You can now choose a model and effort level in Claude Duet</title>
@@ -205,7 +205,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/claude-code/v2.1.354/</guid>
       <pubDate>Mon, 21 Dec 2026 19:35:06 +0000</pubDate>
       <category>ai</category>
-      <description>Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok · Changed Opus 5.5 and Sonnet 5.5…</description>
+      <description>Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, with breaking default-model changes</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Introducing Claude 3D Builds, now in beta</title>
@@ -229,7 +229,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/</guid>
       <pubDate>Mon, 21 Dec 2026 06:50:01 +0000</pubDate>
       <category>ai</category>
-      <description>Changes since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in PIIMiddleware (#42521) fix(langchain): check new and edited user messages in PIIMiddleware (#42519) feat: support Python 3.15…</description>
+      <description>langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support</description>
     </item>
     <item>
       <title>OpenAI Release Notes GPT-6.2 Cyber in the Responses API</title>

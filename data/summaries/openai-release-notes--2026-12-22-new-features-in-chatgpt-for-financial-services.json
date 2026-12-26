@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-22-new-features-in-chatgpt-for-financial-services",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:31Z",
+  "summary": {
+    "headline": "ChatGPT for Financial Services adds Company Screeners, email-based document comparison, and an updated financial search index",
+    "tldr": [
+      "Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures",
+      "Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions",
+      "Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration, removed APIs, or changed defaults are mentioned in the notes. No version number or flags are given.",
+    "impact": "No action is required from platform or data teams; this is a product feature update for ChatGPT for Financial Services, and the notes do not specify any configuration, API, or admin changes to verify.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "finance teams using ChatGPT for Financial Services"
+    ]
+  }
+}

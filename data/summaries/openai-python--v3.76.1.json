@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.76.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:25:50Z",
+  "summary": {
+    "headline": "openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)",
+    "tldr": [
+      "v3.76.1 is a patch release with one bug fix, published 2026-12-23.",
+      "The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).",
+      "The notes do not name the removed fields or the exact models affected.",
+      "Code that reads those fields from project rate limit responses may break after upgrading.",
+      "No security fixes or deprecations are listed."
+    ],
+    "breaking": [
+      "Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, search your code for uses of project rate limit response objects and check for references to source fields. Check the linked commit bd0b6f5 or the SDK changelog for the exact removed field names. Test rate limit handling in staging, then upgrade.",
+    "impact": "Teams that read project rate limits through openai-python should check for any use of the removed source fields and update that code before upgrading to v3.76.1.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "anyone calling project rate limits via the OpenAI Python SDK"
+    ]
+  }
+}

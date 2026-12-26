@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-21-unwrap-cribl-text-logs-in-lakewatch",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:26:50Z",
+  "summary": {
+    "headline": "Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs",
+    "tldr": [
+      "Lakewatch Cribl unwrapping now accepts the Text input format",
+      "Applies to Cribl records whose _raw value is a single line of text",
+      "Fields are extracted per line with a text-extraction parser",
+      "Set the Text input format when creating a JSON or JSONL cloud storage datasource"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration required. To use this, when creating a JSON or JSONL cloud storage datasource for Cribl records with single-line _raw text, set the Text input format and add a text-extraction parser. See Unwrap Cribl records in the source documentation.",
+    "impact": "Teams ingesting Cribl logs into Lakewatch with single-line text in _raw can now unwrap them by selecting the Text input format and a text-extraction parser; no existing pipelines are affected.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

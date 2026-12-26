@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.76.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-26T22:25:53Z",
+  "summary": {
+    "headline": "OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API",
+    "tldr": [
+      "v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)",
+      "Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)",
+      "No breaking changes, security fixes, or deprecations listed in the notes",
+      "Release notes contain no details on field names, endpoints, or response shape changes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are given in the release notes. Upgrading is expected to be a drop-in bump, but the notes do not name the affected endpoint or response fields, so verify against the commit or changelog before relying on the new data.",
+    "impact": "Teams reading project rate-limit data can now see whether a limit is inherited from organization defaults; review any rate-limit tooling or dashboards that consume this data after upgrading.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers"
+    ]
+  }
+}
