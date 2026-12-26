@@ -1,0 +1,170 @@
+name: Refresh releases
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Pull deeper history for every source (slow, ignores caches)"
+        type: boolean
+        default: false
+      send_digest:
+        description: "Send the e-mail digest after the refresh"
+        type: choice
+        options: ["no", "daily", "weekly"]
+        default: "no"
+      force_digest:
+        description: "Ignore the weekly weekday gate"
+        type: boolean
+        default: false
+
+# Two cron entries can otherwise overlap and race on the push.
+concurrency:
+  group: refresh-releases
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch releases
+        env:
+          # Raises the GitHub API limit from 60 to 5000 requests/hour.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m freshener fetch ${{ inputs.backfill && '--backfill' || '' }}
+
+      - name: Summarise new releases
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        # Without the secret this logs a warning and the build falls back to
+        # the heuristic flags, so it must not fail the run.
+        continue-on-error: true
+        run: python -m freshener summarize
+
+      - name: Build the site
+        run: python -m freshener build
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs data state
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to commit."
+          else
+            git commit -m "Refresh releases [skip ci]"
+            # The scheduled run can race with a push to main.
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send e-mail digest
+        if: inputs.send_digest != 'no' && inputs.send_digest != ''
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          DIGEST_SUBSCRIBERS: ${{ secrets.DIGEST_SUBSCRIBERS }}
+        run: |
+          python -m freshener notify \
+            --frequency "${{ inputs.send_digest }}" \
+            ${{ inputs.force_digest && '--force' || '' }}
+
+      - name: Report failing sources
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY' > /tmp/failing.md
+          import json, pathlib
+          data = json.loads(pathlib.Path("state/last_run.json").read_text())
+          failed = {k: v for k, v in data["status"].items() if v["status"] == "error"}
+          if failed:
+              print("The following sources could not be refreshed:\n")
+              for name, info in sorted(failed.items()):
+                  tag = " (fragile)" if info.get("fragile") else ""
+                  print(f"- **{name}**{tag}: `{info['message']}`")
+              print("\nFix the entry in `sources.yaml` or remove it. "
+                    "The site keeps serving the last known good data meanwhile.")
+          PY
+          if [ -s /tmp/failing.md ]; then
+            gh label create source-failure --color B60205 \
+              --description "A tracked release source stopped working" 2>/dev/null || true
+            existing=$(gh issue list --state open --label source-failure --json number --jq '.[0].number')
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body-file /tmp/failing.md
+            else
+              gh issue create --title "Some release sources are failing" \
+                --label source-failure --body-file /tmp/failing.md
+            fi
+          fi
+
+  digest:
+    # Scheduled digests: daily on every run, weekly gated inside the CLI.
+    needs: refresh
+    if: github.event_name == 'schedule' && github.event.schedule == '0 6 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Send digests
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          DIGEST_SUBSCRIBERS: ${{ secrets.DIGEST_SUBSCRIBERS }}
+        run: |
+          if [ -z "$SMTP_HOST" ]; then
+            echo "SMTP is not configured - skipping digests."
+            exit 0
+          fi
+          python -m freshener notify --frequency daily
+          python -m freshener notify --frequency weekly
+
+      - name: Commit digest markers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || {
+            git commit -m "Record digest send [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push
+          }
