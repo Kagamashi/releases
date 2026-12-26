@@ -32,6 +32,9 @@ summaries:
   max_per_run: 25
   # Release notes longer than this are truncated before being sent to the model.
   max_input_chars: 20000
+  # Ceiling for the generated summary. Too low and a large release is truncated,
+  # discarded and retried forever; only tokens actually generated are billed.
+  max_output_tokens: 4000
 
 notify:
   # A daily digest only goes out for releases at/above this risk level.

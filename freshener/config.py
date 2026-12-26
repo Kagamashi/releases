@@ -33,6 +33,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "language": "en",
         "max_per_run": 25,
         "max_input_chars": 20000,
+        "max_output_tokens": 4000,
     },
     "notify": {
         "daily_min_risk": "medium",

@@ -117,7 +117,11 @@ def summarise_item(client, cfg: Config, item: ReleaseItem) -> dict[str, Any]:
     settings = cfg.settings["summaries"]
     response = client.messages.create(
         model=settings["model"],
-        max_tokens=2000,
+        # A release with hundreds of breaking changes fills the schema and runs
+        # past a tight budget; the truncated JSON is then thrown away and the
+        # release is retried on every later run. Only generated tokens are billed,
+        # so a roomy ceiling costs nothing on the ordinary small release.
+        max_tokens=int(settings.get("max_output_tokens", 4000)),
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": _build_prompt(cfg, item)}],
         output_config={
