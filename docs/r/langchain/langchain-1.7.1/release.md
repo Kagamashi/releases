@@ -9,4 +9,4 @@ langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace 
 - Python 3.15 support added to model-profiles standard-tests, text-splitters and langchain_v1 (#42385).
 
 Source: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1
-Permalink: https://kagamashi.github.io/release-freshener/r/langchain/langchain-1.7.1/
+Permalink: https://kagamashi.github.io/releases/r/langchain/langchain-1.7.1/

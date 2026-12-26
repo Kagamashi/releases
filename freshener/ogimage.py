@@ -117,7 +117,7 @@ def render(item: ReleaseItem, cfg: Config, path: Path) -> None:
         if item.flags.get(flag):
             x = _pill(draw, (x, HEIGHT - 150), label, f_small, (139, 148, 158))
 
-    footer = f"{item.published_at[:10]}   \u00b7   {cfg.site.get('title', 'Release Freshener')}"
+    footer = f"{item.published_at[:10]}   \u00b7   {cfg.site.get('title', 'Releases')}"
     draw.text((92, HEIGHT - 92), footer, font=f_foot, fill=MUTED)
 
     path.parent.mkdir(parents=True, exist_ok=True)

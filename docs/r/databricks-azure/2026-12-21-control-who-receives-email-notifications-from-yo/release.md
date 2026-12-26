@@ -8,4 +8,4 @@ Azure Databricks adds account-level control over external email notification rec
 - Feature is in Beta; existing recipients continue receiving notifications
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#control-who-receives-email-notifications-from-your-account-beta
-Permalink: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/
+Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/

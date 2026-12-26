@@ -8,4 +8,4 @@ Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)
 - No breaking changes, security fixes, or deprecations are listed in these notes
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#zerobus-ingest-persistent-streams-are-in-beta
-Permalink: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/
+Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/

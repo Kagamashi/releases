@@ -1,232 +1,232 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Release Freshener – Cloud &amp; Azure</title>
-    <link>https://kagamashi.github.io/release-freshener/c/cloud/</link>
+    <title>Releases – Cloud &amp; Azure</title>
+    <link>https://kagamashi.github.io/releases/c/cloud/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Fri, 18 Dec 2026 18:22:05 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/release-freshener/c/cloud/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/releases/c/cloud/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Azure Service Updates [Launched] Generally Available: Azure Databricks Private network gateway</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/</guid>
       <pubDate>Fri, 18 Dec 2026 18:22:05 +0000</pubDate>
       <category>cloud</category>
       <description>Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer&#39;s virtual network (VNet), and to networks connected to it, through a single managed gateway. Customers can</description>
     </item>
     <item>
       <title>Azure Service Updates [Launched] Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/</guid>
       <pubDate>Mon, 14 Dec 2026 18:39:50 +0000</pubDate>
       <category>cloud</category>
       <description>Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automa</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.94.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.94.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.94.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.1/</guid>
       <pubDate>Mon, 07 Dec 2026 22:59:46 +0000</pubDate>
       <category>cloud</category>
       <description>SHA256 hashes of the release artifacts</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</guid>
       <pubDate>Mon, 07 Dec 2026 17:34:29 +0000</pubDate>
       <category>cloud</category>
       <description>Customers who meet the prerequisites can now open a support case with Databricks directly from their Azure Databricks workspace, using the Get support form. The feature is in Public Preview and is currently available in global Azure public regions only. T</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.16.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.16.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.16.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.16.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.16.0/</guid>
       <pubDate>Thu, 03 Dec 2026 17:09:09 +0000</pubDate>
       <category>cloud</category>
       <description>5.16.0 (December 3, 2026) FEATURES: · New Data Source: azurerm_machine_learning_registry (#32613) · New List Resource: azurerm_machine_learning_registry (#32613) · New Resource: azurerm_machine_learning_registry (#32613) ENHANCEMENTS: · dependencies: go-azure-sdk - update to v0.20261120.1084759…</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.94.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.94.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.94.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.0/</guid>
       <pubDate>Mon, 30 Nov 2026 23:33:41 +0000</pubDate>
       <category>cloud</category>
       <description>SHA256 hashes of the release artifacts</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: IPv6 support for Azure Storage</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/</guid>
       <pubDate>Mon, 30 Nov 2026 19:57:41 +0000</pubDate>
       <category>cloud</category>
       <description>Azure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications and devices can connect natively without translation gateways or proxies. Your</description>
     </item>
     <item>
       <title>Azure Service Updates Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/</guid>
       <pubDate>Mon, 30 Nov 2026 17:41:29 +0000</pubDate>
       <category>cloud</category>
       <description>Azure File Sync enables seamless tiering of data from on-premises Windows Servers to Azure Files for hybrid use cases and simplified migration. It also enables you to leverage the performance, flexibility and compatibility of your on-premises Windows file</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Optimize agents from insights in Foundry Agent Service</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/</guid>
       <pubDate>Tue, 24 Nov 2026 16:52:07 +0000</pubDate>
       <category>cloud</category>
       <description>Optimization from insights is in public preview in Foundry Agent Service. In the Foundry portal, start from an eligible insight in a prompt-agent trace to generate and evaluate candidate changes to the agent&#39;s instructions and function-calling tool descri</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Govern MCP tools with your own gateway in Microsoft Foundry Agent Service</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/</guid>
       <pubDate>Tue, 24 Nov 2026 16:50:47 +0000</pubDate>
       <category>cloud</category>
       <description>In public preview, Microsoft Foundry Agent Service lets you route MCP tool traffic through existing AI Gateway or Azure API Management endpoints that your organization manages. Configure the MCP route in the gateway first, then enter the gateway-routed en</description>
     </item>
     <item>
       <title>Azure Service Updates [Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/</guid>
       <pubDate>Tue, 24 Nov 2026 16:49:39 +0000</pubDate>
       <category>cloud</category>
       <description>Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI agents return content based on each user&#39;s access. This reduces the need to cre</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/</guid>
       <pubDate>Tue, 24 Nov 2026 16:45:59 +0000</pubDate>
       <category>cloud</category>
       <description>Within Microsoft Foundry, use azd ai cu commands to analyze documents with Azure Document Intelligence and Content Understanding in Foundry Tools. The extension for Azure Developer CLI (azd) can save analysis results as Markdown or JSON.You can start with</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Cost controls for model and agent spending in Microsoft Foundry</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/</guid>
       <pubDate>Tue, 24 Nov 2026 16:43:40 +0000</pubDate>
       <category>cloud</category>
       <description>Within Microsoft Foundry, cost controls set a spending or token budget for a Foundry resource or project. When usage reaches a threshold that you set, a cost control sends an alert through Azure Event Grid or blocks new requests.You can apply a budget to</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/</guid>
       <pubDate>Tue, 24 Nov 2026 16:42:20 +0000</pubDate>
       <category>cloud</category>
       <description>Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy before creating an agent version. The egress policy then controls outbound request</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.15.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.15.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.15.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.15.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.15.0/</guid>
       <pubDate>Tue, 24 Nov 2026 00:29:13 +0000</pubDate>
       <category>cloud</category>
       <description>5.15.0 (November 23, 2026) FEATURES: · New List Resource: azurerm_cdn_frontdoor_edge_action (#33825) · New List Resource: azurerm_data_protection_backup_vault_resource_guard_association (#32416) · New List Resource: azurerm_horizondb_cluster (#33865) · New List Resource:…</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Enterprise Knowledge Graph in Foundry IQ</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/</guid>
       <pubDate>Mon, 23 Nov 2026 21:16:32 +0000</pubDate>
       <category>cloud</category>
       <description>Foundry IQ adds Enterprise Knowledge Graph as a knowledge source for questions that depend on relationships across your content.During indexing, it extracts entities and relationships from unstructured content, guided by an ontology you provide. Agents ca</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Updated Guardrails experience in Microsoft Foundry</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/</guid>
       <pubDate>Mon, 23 Nov 2026 21:15:04 +0000</pubDate>
       <category>cloud</category>
       <description>In Microsoft Foundry, Guardrails helps developers configure runtime safety controls for agents, including classifiers, deterministic rules, and LLM-based judges.When an administrator policy requires controls for a project, Guardrails surfaces those requir</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: IQ Retriever Zero in Foundry IQ</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/</guid>
       <pubDate>Mon, 23 Nov 2026 21:13:44 +0000</pubDate>
       <category>cloud</category>
       <description>Foundry IQ can use an iterative retrieval model to break complex questions into focused searches. The model reviews search results and searches again when needed, within a configured budget, then passes the retrieved evidence to the model that answers the</description>
     </item>
     <item>
       <title>Azure Service Updates [Launched] Public Preview: Style and instruction control for HD V3 voices in Azure Speech in Foundry Tools</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/</guid>
       <pubDate>Mon, 23 Nov 2026 21:12:25 +0000</pubDate>
       <category>cloud</category>
       <description>Azure Speech in Foundry Tools provides HD V3 voices with style and instruction control in public preview.Use supported controls to shape voice delivery for voice agents, narration, and other speech experiences.Learn more.</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.93.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.93.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.93.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.93.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.93.0/</guid>
       <pubDate>Sun, 15 Nov 2026 23:14:00 +0000</pubDate>
       <category>cloud</category>
       <description>SHA256 hashes of the release artifacts</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.14.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.14.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.14.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/</guid>
       <pubDate>Fri, 13 Nov 2026 16:47:27 +0000</pubDate>
       <category>cloud</category>
       <description>5.14.0 (November 13, 2026) FEATURES: · New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) · New Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) ENHANCEMENTS: · dependencies: cdn - update API version to 2026-10-01 (#33752) · dependencies:…</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.13.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.13.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.13.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.13.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.13.0/</guid>
       <pubDate>Thu, 05 Nov 2026 20:00:39 +0000</pubDate>
       <category>cloud</category>
       <description>5.13.0 (November 5, 2026) FEATURES: · New List Resource: azurerm_automation_runtime_environment_package (#33742) · New List Resource: azurerm_data_protection_backup_instance_cosmosdb_account (#33535) · New Resource: azurerm_data_protection_backup_instance_cosmosdb_account (#33535) ENHANCEMENTS: ·…</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.92.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.92.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.92.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.92.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.92.0/</guid>
       <pubDate>Tue, 03 Nov 2026 00:37:22 +0000</pubDate>
       <category>cloud</category>
       <description>SHA256 hashes of the release artifacts</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.12.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/</guid>
       <pubDate>Thu, 29 Oct 2026 14:59:45 +0000</pubDate>
       <category>cloud</category>
       <description>5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk - update to v0.20261027.1151402 (#33734) · dependencies: golang.org/x/crypto - update to 0.58.0…</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.91.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.91.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/azure-cli/azure-cli-2.91.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.91.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.91.0/</guid>
       <pubDate>Mon, 05 Oct 2026 23:39:45 +0000</pubDate>
       <category>cloud</category>
       <description>SHA256 hashes of the release artifacts</description>
     </item>
     <item>
       <title>Terraform Provider AzureDevOps v1.16.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.16.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.16.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/</guid>
       <pubDate>Fri, 17 Jul 2026 03:43:25 +0000</pubDate>
       <category>cloud</category>
       <description>ENHANCEMENTS · New resource: azuredevops_area (#1568) · New data source: azuredevops_serviceendpoint_type (#1543) · New data source: azuredevops_serviceendpoint_types (#1543) · azuredevops_serviceendpoint_bitbucket - Support email + api token authentication (#1578) · azuredevops_build_definition -…</description>
     </item>
     <item>
       <title>Terraform Provider AzureDevOps v1.15.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.15.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.15.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.1/</guid>
       <pubDate>Tue, 28 Apr 2026 04:25:50 +0000</pubDate>
       <category>cloud</category>
       <description>BUG FIXES · azurredevops_elastic_pool - supress casing diff for azure_resource_id (#1546)</description>
     </item>
     <item>
       <title>Terraform Provider AzureDevOps v1.15.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.15.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform-provider-azuredevops/v1.15.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/</guid>
       <pubDate>Tue, 24 Mar 2026 02:46:45 +0000</pubDate>
       <category>cloud</category>
       <description>ENHANCEMENTS · azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES · azuredevops_group(s): Added filter to filter out project-scoped groups when project_id is specified (#1523) DEPENDENCIES · Bump google.golang.org/grpc from 1.75.1 to 1.79.3 (#1527)</description>

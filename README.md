@@ -1,4 +1,4 @@
-# Release Freshener
+# Releases
 
 Tracks the releases of the tools a data/platform team actually runs — Databricks, Airflow,
 Airbyte, Kubernetes, Terraform — plus the AI vendors whose models change under you
@@ -6,7 +6,7 @@ Airbyte, Kubernetes, Terraform — plus the AI vendors whose models change under
 breaking and security changes, optionally summarises each one with Claude, and publishes a
 static site on GitHub Pages where **every release has its own shareable link**.
 
-**Site:** https://kagamashi.github.io/release-freshener/
+**Site:** https://kagamashi.github.io/releases/
 
 ---
 
@@ -177,7 +177,7 @@ To actually send, set these repository secrets (Settings → Secrets → Actions
 | `SMTP_PORT` | `587` (STARTTLS) or `465` (implicit TLS) |
 | `SMTP_USER` | `bot@example.com` |
 | `SMTP_PASSWORD` | an app password, not your account password |
-| `MAIL_FROM` | `Release Freshener <bot@example.com>` |
+| `MAIL_FROM` | `Releases <bot@example.com>` |
 | `DIGEST_SUBSCRIBERS` | optional — recipients, keeping them out of a public repo |
 
 With Gmail, `SMTP_PASSWORD` must be a 16-character [app password](https://myaccount.google.com/apppasswords)
@@ -194,7 +194,7 @@ Send one manually: **Actions → Refresh releases → Run workflow → `send_dig
 ## Sharing a single release
 
 Every release gets its own page, for example
-`https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-23-zerobus/`.
+`https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus/`.
 
 That page carries `og:title`, `og:description` and a generated `og:image`, so pasting the
 link into Slack or Teams produces a proper preview card. Next to it, `release.md` is the

@@ -202,7 +202,7 @@ class SiteRenderer:
             items=items,
             stats=stats,
             active_category=None,
-            page_title=cfg.site.get("title", "Release Freshener"),
+            page_title=cfg.site.get("title", "Releases"),
             page_description=cfg.site.get("tagline", ""),
             canonical=f"{cfg.base_url}/",
             **common,
@@ -280,7 +280,7 @@ class SiteRenderer:
             self.env.get_template("feed.xml").render(
                 items=items[:50],
                 generated_at=generated_at,
-                feed_title=cfg.site.get("title", "Release Freshener"),
+                feed_title=cfg.site.get("title", "Releases"),
                 feed_url=f"{cfg.base_url}/feed.xml",
                 link=f"{cfg.base_url}/",
             ),

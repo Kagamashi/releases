@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vLLM v0.33.0rc3</title>
 <meta name="description" content="What shipped, what breaks, what you need to do about it.">
-<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/"><meta property="og:type" content="article">
-<meta property="og:site_name" content="Release Freshener">
+<link rel="canonical" href="https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Releases">
 <meta property="og:title" content="vLLM v0.33.0rc3">
 <meta property="og:description" content="v0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! · New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074), Yandex…">
-<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/vllm--v0.33.0rc3.png">
+<meta property="og:url" content="https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/vllm--v0.33.0rc3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Releases" href="https://kagamashi.github.io/releases/feed.xml">
 <link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
 <script>
@@ -33,7 +33,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../../../">
       <span class="brand-mark">RF</span>
-      <span class="brand-text">Release Freshener</span>
+      <span class="brand-text">Releases</span>
     </a>
 
     <nav class="nav" aria-label="Categories">
@@ -105,7 +105,7 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**vLLM v0.33.0rc3** \u2014 02 Nov 2026\n\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n\n\n**Breaking changes**\n- CUDA 12.9 wheels and images are no longer published (#62575).\n- Medusa and the MLP speculator were removed (#61701). The legacy Ray compiled-graph executor was removed and VLLM_USE_RAY_V2_EXECUTOR_BACKEND is gone; RayExecutorV2 is the only Ray executor (#61712, #62228).\n- Deprecated: --mamba-cache-mode (no effect, #60043), --ir-op-priority (removal in v0.34.0, #63371), and the LM Format Enforcer structured-output backend (opt-in in v0.34.0, removal in v0.35.0, #63423).\n\n**Security**\n- Per-request budgets for downloaded and decoded media bytes (#61226); speculators checkpoint metadata can no longer reference local verifier paths (#61587); certifi\u003e=2026.10.19 and refreshed CA certificates (#62868); raised floors for aiohttp, Pillow, MCP and multidict (#62835).\n\n[Details](https://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/) \u00b7 [Original release notes](https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3)", "plain": "vLLM v0.33.0rc3 - 02 Nov 2026\n\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/\nRelease notes: https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3", "slack": "*vLLM v0.33.0rc3* \u2014 02 Nov 2026\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n:warning: Breaking: CUDA 12.9 wheels and images are no longer published (#62575).\n:warning: Breaking: Medusa and the MLP speculator were removed (#61701). The legacy Ray compiled-graph executor was removed and VLLM_USE_RAY_V2_EXECUTOR_BACKEND is gone; RayExecutorV2 is the only Ray executor (#61712, #62228).\n:lock: Security: Per-request budgets for downloaded and decoded media bytes (#61226); speculators checkpoint metadata can no longer reference local verifier paths (#61587); certifi\u003e=2026.10.19 and refreshed CA certificates (#62868); raised floors for aiohttp, Pillow, MCP and multidict (#62835).\n\u003chttps://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/|Details\u003e \u00b7 \u003chttps://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3|Original release notes\u003e", "subject": "[Releases] vLLM v0.33.0rc3", "title": "vLLM v0.33.0rc3", "url": "https://kagamashi.github.io/release-freshener/r/vllm/v0.33.0rc3/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**vLLM v0.33.0rc3** \u2014 02 Nov 2026\n\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n\n\n**Breaking changes**\n- CUDA 12.9 wheels and images are no longer published (#62575).\n- Medusa and the MLP speculator were removed (#61701). The legacy Ray compiled-graph executor was removed and VLLM_USE_RAY_V2_EXECUTOR_BACKEND is gone; RayExecutorV2 is the only Ray executor (#61712, #62228).\n- Deprecated: --mamba-cache-mode (no effect, #60043), --ir-op-priority (removal in v0.34.0, #63371), and the LM Format Enforcer structured-output backend (opt-in in v0.34.0, removal in v0.35.0, #63423).\n\n**Security**\n- Per-request budgets for downloaded and decoded media bytes (#61226); speculators checkpoint metadata can no longer reference local verifier paths (#61587); certifi\u003e=2026.10.19 and refreshed CA certificates (#62868); raised floors for aiohttp, Pillow, MCP and multidict (#62835).\n\n[Details](https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/) \u00b7 [Original release notes](https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3)", "plain": "vLLM v0.33.0rc3 - 02 Nov 2026\n\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/\nRelease notes: https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3", "slack": "*vLLM v0.33.0rc3* \u2014 02 Nov 2026\nv0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! \u00b7 New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074),\u2026\n:warning: Breaking: CUDA 12.9 wheels and images are no longer published (#62575).\n:warning: Breaking: Medusa and the MLP speculator were removed (#61701). The legacy Ray compiled-graph executor was removed and VLLM_USE_RAY_V2_EXECUTOR_BACKEND is gone; RayExecutorV2 is the only Ray executor (#61712, #62228).\n:lock: Security: Per-request budgets for downloaded and decoded media bytes (#61226); speculators checkpoint metadata can no longer reference local verifier paths (#61587); certifi\u003e=2026.10.19 and refreshed CA certificates (#62868); raised floors for aiohttp, Pillow, MCP and multidict (#62835).\n\u003chttps://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/|Details\u003e \u00b7 \u003chttps://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3|Original release notes\u003e", "subject": "[Releases] vLLM v0.33.0rc3", "title": "vLLM v0.33.0rc3", "url": "https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/"}</script>
   </header>
 
     <section class="summary-grid">
@@ -457,9 +457,9 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
 <p>
-  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
-  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
-  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+  <a href="https://kagamashi.github.io/releases/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/releases/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
 </p>
   </div>
 </footer>

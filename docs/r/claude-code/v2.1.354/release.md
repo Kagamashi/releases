@@ -22,4 +22,4 @@ Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, with breaking def
 - Changed managed PostToolUse hooks: a failed tool call stays an error even when the hook rewrites its output.
 
 Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
-Permalink: https://kagamashi.github.io/release-freshener/r/claude-code/v2.1.354/
+Permalink: https://kagamashi.github.io/releases/r/claude-code/v2.1.354/

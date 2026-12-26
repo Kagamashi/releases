@@ -15,10 +15,10 @@ ROOT = Path(os.environ.get("FRESHENER_ROOT", Path(__file__).resolve().parent.par
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "site": {
-        "title": "Release Freshener",
+        "title": "Releases",
         "tagline": "",
         "base_url": "",
-        "author": "Release Freshener",
+        "author": "Releases",
     },
     "fetch": {"per_source": 5, "backfill_per_source": 20, "timeout": 30},
     "retention": {

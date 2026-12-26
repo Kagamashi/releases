@@ -9,4 +9,4 @@ Databricks Lakeflow Connect adds Adobe Analytics connector in Beta (Dec 2026)
 - Aggregation window is selectable, e.g. hourly or daily
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#adobe-analytics-connector-is-available-in-beta
-Permalink: https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/
+Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/

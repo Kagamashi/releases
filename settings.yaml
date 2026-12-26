@@ -1,11 +1,11 @@
-# Global configuration for Release Freshener.
+# Global configuration for Releases.
 
 site:
-  title: "Release Freshener"
+  title: "Releases"
   tagline: "What shipped, what breaks, what you need to do about it."
   # Used for permalinks, og:url, RSS feeds and e-mail links.
-  base_url: "https://kagamashi.github.io/release-freshener"
-  author: "Release Freshener"
+  base_url: "https://kagamashi.github.io/releases"
+  author: "Releases"
 
 fetch:
   # Releases pulled per source on a normal run.

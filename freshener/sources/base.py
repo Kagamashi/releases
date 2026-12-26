@@ -13,6 +13,9 @@ from .. import __version__
 
 log = logging.getLogger(__name__)
 
+# Names the software to the servers we poll, and nothing else: no repository
+# URL and no contact address, so no personal detail leaves with the request.
+# Deliberately not "releases/x" - that tells an upstream operator nothing.
 USER_AGENT = f"release-freshener/{__version__}"
 
 

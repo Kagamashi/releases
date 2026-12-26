@@ -1,256 +1,256 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Release Freshener – Kubernetes</title>
-    <link>https://kagamashi.github.io/release-freshener/c/k8s/</link>
+    <title>Releases – Kubernetes</title>
+    <link>https://kagamashi.github.io/releases/c/k8s/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Thu, 17 Dec 2026 15:34:32 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/release-freshener/c/k8s/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/releases/c/k8s/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Istio 1.32.2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.32.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.32.2/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.32.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.32.2/</guid>
       <pubDate>Thu, 17 Dec 2026 15:34:32 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.31.6</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.31.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.31.6/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.31.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.6/</guid>
       <pubDate>Thu, 17 Dec 2026 15:34:02 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.30.10</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.30.10/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.30.10/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.30.10/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.30.10/</guid>
       <pubDate>Thu, 17 Dec 2026 15:33:41 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kubernetes v1.38.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.38.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.38.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/</guid>
       <pubDate>Wed, 16 Dec 2026 16:26:03 +0000</pubDate>
       <category>k8s</category>
       <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
     </item>
     <item>
       <title>KEDA v2.21.2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/</guid>
+      <link>https://kagamashi.github.io/releases/r/keda/v2.21.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.2/</guid>
       <pubDate>Wed, 16 Dec 2026 10:14:37 +0000</pubDate>
       <category>k8s</category>
       <description>We are happy to release KEDA 2.21.2 🎉 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read &#34;Before upgrading&#34; below. Before upgrading from 2.20.x or older, review the 2.21 migration guide and the…</description>
     </item>
     <item>
       <title>Argo CD v3.5.13</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.5.13/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.5.13/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/</guid>
       <pubDate>Tue, 15 Dec 2026 18:09:44 +0000</pubDate>
       <category>k8s</category>
       <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
     </item>
     <item>
       <title>Argo CD v3.4.19</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:04 +0000</pubDate>
       <category>k8s</category>
       <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
     </item>
     <item>
       <title>Argo CD v3.6.7</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.7/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.7/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/</guid>
       <pubDate>Tue, 15 Dec 2026 17:59:32 +0000</pubDate>
       <category>k8s</category>
       <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
     </item>
     <item>
       <title>Argo CD v3.6.6</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.6/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/</guid>
       <pubDate>Thu, 10 Dec 2026 00:04:47 +0000</pubDate>
       <category>k8s</category>
       <description>[!NOTE] v3.6.5 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub release exist for v3.6.5. v3.6.6 is the next release after v3.6.4 and includes every change that was planned for v3.6.5.…</description>
     </item>
     <item>
       <title>Argo CD v3.4.18</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.18/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.18/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/</guid>
       <pubDate>Wed, 09 Dec 2026 23:50:14 +0000</pubDate>
       <category>k8s</category>
       <description>[!NOTE] v3.4.17 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub release exist for v3.4.17. v3.4.18 is the next release after v3.4.16 and includes every change that was planned for v3.4.17.…</description>
     </item>
     <item>
       <title>Kubernetes v1.35.12</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.35.12/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.35.12/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.35.12/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.35.12/</guid>
       <pubDate>Wed, 09 Dec 2026 00:35:58 +0000</pubDate>
       <category>k8s</category>
       <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
     </item>
     <item>
       <title>Kubernetes v1.36.8</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.36.8/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.36.8/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.36.8/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.36.8/</guid>
       <pubDate>Wed, 09 Dec 2026 00:35:03 +0000</pubDate>
       <category>k8s</category>
       <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
     </item>
     <item>
       <title>Kubernetes v1.37.4</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.37.4/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.37.4/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.37.4/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.37.4/</guid>
       <pubDate>Wed, 09 Dec 2026 00:34:31 +0000</pubDate>
       <category>k8s</category>
       <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
     </item>
     <item>
       <title>Istio 1.32.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.32.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.32.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.32.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.32.1/</guid>
       <pubDate>Wed, 02 Dec 2026 15:26:36 +0000</pubDate>
       <category>k8s</category>
       <description>Artifacts Release Notes</description>
     </item>
     <item>
       <title>Istio 1.31.5</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.31.5/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.31.5/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.31.5/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.5/</guid>
       <pubDate>Wed, 02 Dec 2026 15:26:18 +0000</pubDate>
       <category>k8s</category>
       <description>Artifacts Release Notes</description>
     </item>
     <item>
       <title>Kubernetes v1.35.11</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.35.11/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.35.11/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/</guid>
       <pubDate>Wed, 25 Nov 2026 14:57:49 +0000</pubDate>
       <category>k8s</category>
       <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
     </item>
     <item>
       <title>KEDA v2.21.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/keda/v2.21.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/keda/v2.21.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/keda/v2.21.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.1/</guid>
       <pubDate>Sun, 15 Nov 2026 23:50:50 +0000</pubDate>
       <category>k8s</category>
       <description>We are happy to release KEDA 2.21.1 🎉 Improvements · e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) · 3b98b80 : Dependencies: Update Go toolchain to v1.27.3 (release/v2.21) (#8316) (@JorTurFer) Fixes · 43b5dfc : General: Only manage HPAs owned by the…</description>
     </item>
     <item>
       <title>Argo CD v3.6.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/argo-cd/v3.6.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.1/</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kubernetes v1.37.2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubernetes/v1.37.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubernetes/v1.37.2/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.37.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.37.2/</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.31.3</title>
-      <link>https://kagamashi.github.io/release-freshener/r/istio/1.31.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/istio/1.31.3/</guid>
+      <link>https://kagamashi.github.io/releases/r/istio/1.31.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.3/</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kustomize v5.8.3</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kustomize/v5.8.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kustomize/v5.8.3/</guid>
+      <link>https://kagamashi.github.io/releases/r/kustomize/v5.8.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/v5.8.3/</guid>
       <pubDate>Thu, 08 Oct 2026 11:49:11 +0000</pubDate>
       <category>k8s</category>
       <description>This release eliminates dependencies and compressed blobs that were an issue when bumping kustomize-in-kubectl. No functional changes in kustomize. chore 6310: chore: bump to Go 1.27 and latest kube-openapi 6318: Update kyaml to v0.21.3 6320: Update cmd/config to v0.21.3 6321: Update api to v0.21.3</description>
     </item>
     <item>
       <title>Kustomize kyaml/v0.21.3</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kustomize/kyaml-v0.21.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kustomize/kyaml-v0.21.3/</guid>
+      <link>https://kagamashi.github.io/releases/r/kustomize/kyaml-v0.21.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/kyaml-v0.21.3/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kustomize v5.8.2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kustomize/v5.8.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kustomize/v5.8.2/</guid>
+      <link>https://kagamashi.github.io/releases/r/kustomize/v5.8.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/v5.8.2/</guid>
       <pubDate>Wed, 30 Sep 2026 13:09:38 +0000</pubDate>
       <category>k8s</category>
       <description>Introduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit remove component commands. #6037 #6083 The built-in OpenAPI schema is now loaded from a pre-compiled bundle embedded in…</description>
     </item>
     <item>
       <title>KEDA v2.21.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/keda/v2.21.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/keda/v2.21.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/keda/v2.21.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.0/</guid>
       <pubDate>Wed, 23 Sep 2026 16:20:41 +0000</pubDate>
       <category>k8s</category>
       <description>We are happy to release KEDA 2.21.0 🎉 [!IMPORTANT] KEDA 2.21.0 contains three breaking changes. If you are upgrading from KEDA 2.20, review Upgrading from KEDA 2.20 to 2.21 before upgrading. Before upgrading from KEDA 2.20 Service account token audience enforcement (CVE-2026-77524) KEDA 2.21 fixes…</description>
     </item>
     <item>
       <title>Kubebuilder v4.16.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/</guid>
       <pubDate>Thu, 10 Sep 2026 10:25:59 +0000</pubDate>
       <category>k8s</category>
       <description>🚀 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update. Both use the same update logic: they regenerate your project from scratch, reapply…</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/</guid>
       <pubDate>Sat, 29 Aug 2026 15:57:45 +0000</pubDate>
       <category>k8s</category>
       <description>(2026-08-29) Bug Fixes · point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) · update n8n to 2.36.8 (#312) (721b89c)</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/</guid>
       <pubDate>Fri, 21 Aug 2026 11:32:06 +0000</pubDate>
       <category>k8s</category>
       <description>n8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n&#39;s latest and stable Docker tags currently point to. If you do not set image.tag in your values, your next helm upgrade moves you from the n8n 1.x line to 2.x. Pin image.tag: &#34;1.123.75&#34;…</description>
     </item>
     <item>
       <title>KEDA v2.20.2</title>
-      <link>https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/</guid>
+      <link>https://kagamashi.github.io/releases/r/keda/v2.20.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.20.2/</guid>
       <pubDate>Fri, 31 Jul 2026 08:14:38 +0000</pubDate>
       <category>k8s</category>
       <description>Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on ScaledObject mirroring the HPA&#39;s own ScalingActive status, so transient HPA metric gaps no longer flip the…</description>
     </item>
     <item>
       <title>Kubebuilder v4.15.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/</guid>
       <pubDate>Mon, 15 Jun 2026 08:25:53 +0000</pubDate>
       <category>k8s</category>
       <description>🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update. Both use the same update logic to keep your project scaffold aligned with the latest…</description>
     </item>
     <item>
       <title>Kubebuilder v4.14.0</title>
-      <link>https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.14.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.14.0/</guid>
+      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/</guid>
       <pubDate>Thu, 30 Apr 2026 08:15:51 +0000</pubDate>
       <category>k8s</category>
       <description>🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the smoothest path, enable the AutoUpdate Plugin (uses GitHub Actions)) or run kubebuilder alpha update…</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.0.1</title>
-      <link>https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.0.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.0.1/</guid>
+      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/</guid>
       <pubDate>Tue, 02 Dec 2025 23:47:52 +0000</pubDate>
       <category>k8s</category>
       <description>Breaking Change [!WARNING] You now have to set pathType: Prefix &lt;img width=&#34;1954&#34; height=&#34;572&#34; alt=&#34;image&#34; src=&#34; /&gt; Sorry! 😿 What&#39;s Changed · [#251] Removed hardcoded pathType: Prefix by @krufab in New Contributors · @krufab made their first contribution in Full Changelog:</description>
