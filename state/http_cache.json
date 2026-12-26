@@ -2,52 +2,52 @@
   "rss:anthropic-changelog": {
     "etag": "",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "rss:openai-release-notes": {
     "etag": "",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "rss:gemini-vertex": {
     "etag": "",
     "last_modified": "Mon, 13 Jul 2026 20:40:48 GMT",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "rss:google-deepmind": {
     "etag": "",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:claude-code:releases": {
-    "etag": "W/\"e01db8277fd5089d645c9e0f9924c1505e9483b218d13fca04bf1cfac899a790\"",
+    "etag": "W/\"7d2186c2e0f7d64e78f14d15cbb498a73973d51cf8e069fc573e7b01ebff98b8\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:openai-python:releases": {
-    "etag": "W/\"0c2815e2e5fccc0d713078fe86df012b37d1fbcca82775c7c0e468ad12247e6d\"",
+    "etag": "W/\"571b2fa9e2a1c9df839e1551e693830a8d2623bc66807b1dd0ce68e330b3e7c9\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:langchain:releases": {
-    "etag": "W/\"5c6807adb4cd2029d2af60c1e0d5363a5cd73e4e31006026568f6780dc92933a\"",
+    "etag": "W/\"a5cf7492067311585cd7de9f3a11469def88fc1de029b896e54dd262516de297\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:vllm:releases": {
-    "etag": "W/\"6d67c01c6e909dc68dd43137985a358a2ed1342ea30062453299eda0a6ee57f7\"",
+    "etag": "W/\"83add83b1ade14956f7517370bd5963f8d2da0ad13e4b171c69713a08516a88e\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:ollama:releases": {
-    "etag": "W/\"272c266575bda103a1ac9e9bfa4f6066af4ab2aacb407df3a856907a92f7a7e0\"",
+    "etag": "W/\"c659ffd337e7e71162ea607fb8190a5fea5092dd8e7d999cd8102001576f8816\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:transformers:releases": {
-    "etag": "W/\"f815bbf4d5272924774bf36cbeac2e53294f3dc80c622642daa97f2fec544ae5\"",
+    "etag": "W/\"541d2db3674f691385d1936f749252ec560a43bcba953282bc8a258a3965e53b\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "rss:databricks-azure": {
     "etag": "\"QH4x/Y6lxDrznEmdKK7JcN1OCeI=\"",
@@ -55,133 +55,133 @@
     "checked_at": "2026-12-26T18:47:05Z"
   },
   "github:databricks-cli:releases": {
-    "etag": "W/\"6b63f1775cafe27f34b8acf755b4a90a791a158b6c6bd708da57427bb0966175\"",
+    "etag": "W/\"fc46cb9e44f83536bd4bb46f0ef6f327f43db8365a6e7921a3552feba118c9b3\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:databricks-terraform:releases": {
-    "etag": "W/\"b91bf84c185d620dcd6abf48a967bfb918140847ca9c0f943ac7c7f661c35ae4\"",
+    "etag": "W/\"f375216fbfabac4819048ab74c87a06cee26428530830b517570108c785c114d\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:airflow:releases": {
-    "etag": "W/\"4e37773af7688f112d6e2285a1851f613e277c88686670752738021a5577b692\"",
+    "etag": "W/\"ac90fe78809b44e03f8286af5280df72ca023175c6cd5edd5488e55e7e547317\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:airflow-helm-chart:releases": {
-    "etag": "W/\"4e37773af7688f112d6e2285a1851f613e277c88686670752738021a5577b692\"",
+    "etag": "W/\"ac90fe78809b44e03f8286af5280df72ca023175c6cd5edd5488e55e7e547317\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:airbyte:releases": {
-    "etag": "W/\"4a472b0d3ff2889d2aea1cdcf933c6153e468634b487cc2c4c9deefab37302ba\"",
+    "etag": "W/\"20277343df7441a931429992319619c103073f2d69516b06d2a567ec197a1e0f\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:dbt-core:releases": {
-    "etag": "W/\"5e83e74b5178b00b7482e7856ab9806fa45ce721463b96199927f2ff48bb42e8\"",
+    "etag": "W/\"61f9302a5794fa3658e2badf3a700f79b53030f49527490d73a7b2590427eb5b\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:spark:releases": {
-    "etag": "\"8cc964d12541fdf99276298ae0e8ea863a07bc84ff3a541f97fb361f96cc91df\"",
+    "etag": "\"b620d6152be899d137314577e78803cf246cb099b524143b813024411525c8d9\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:delta-lake:releases": {
-    "etag": "W/\"00ca29dc3c0bf67440ce6e4a15d4c4c9f27ca64fcb9c6f6d2835559d6fec33f5\"",
+    "etag": "W/\"bceb298eebe2bbdc26d6bb21e5ad8192dbd8031f9e5a5592d1e8c8e29ad4ff53\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:iceberg:releases": {
-    "etag": "W/\"ee5ab84acb11db14e1d68d5c894da6e7c59a2fb22e26990cfe9b86b6363b6cbf\"",
+    "etag": "W/\"0a839cf6ff4134f3d674c790e02cf65a09b6341213032cdb7ecc08c81232aa8e\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:trino:releases": {
-    "etag": "W/\"c2a3dee657f3fafc11c340e17d6605418aeab81da462b38a3ccd99fc0513960b\"",
+    "etag": "W/\"4fa9bb212cdddd7847b65c1fb017b34bfef1d116cf7c0464d918ff2bee49b481\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:duckdb:releases": {
-    "etag": "W/\"865205841d6d116faef0a419a315a4768c275eae3b96a01e75bba623c6b27417\"",
+    "etag": "W/\"ef0be06a30fdd7e01a72b2119930dc05c81d3a589f6e14bead493e69fec22054\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:polars:releases": {
-    "etag": "W/\"0cf33450443d8db391165c9907019b2e06b0e19de6b5a40b5d5fd4fb3ada8e65\"",
+    "etag": "W/\"1e4f86171cf48118a358793af306dfd6b0b2cae4a773490ecabc8a5847cfe480\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:dagster:releases": {
-    "etag": "W/\"56b7e019d13177c1b60c598a369c5a264194830c443d9e520e8d13e3a08d80d5\"",
+    "etag": "W/\"75b0d955ff38681d7a56379ee23d3e4075cbcd0991ed3b09fcbff8e1a4083cd4\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:elasticsearch:releases": {
-    "etag": "W/\"e0e24ed6ddaf864a5d077e20251f274859c7d74efc229b839009183dc2543427\"",
+    "etag": "W/\"8a582d356053d2ad8c6b52c6cd75ebf3183144b97e86feb5fe0a93a42634e19f\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:azure-cli:releases": {
-    "etag": "W/\"7ba1e6095362b645f66e09f876e8c8ac5317ad15a56266870507e502aa11f83f\"",
+    "etag": "W/\"afe94cd007f786f1620ff68d9db4e3b7cf3c3bf1c9502f2cbde87d64c36db42c\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:terraform-provider-azurerm:releases": {
-    "etag": "W/\"ab60129010e760c190f32608a84b7db575096370438af3fac7904656182d11e0\"",
+    "etag": "W/\"1308ad4f516bf1866fde5e8a2ea10e86bf118f12263dd96c9420a6de603dfeab\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:terraform-provider-azuredevops:releases": {
-    "etag": "W/\"eab8ec9e8c058f46af5ef1eb35f099cf583d383f693878c234018bdde7847585\"",
+    "etag": "W/\"e38c0cacbcb6fd71702e6f3c40c33ee262a510911701bd14f766cfae43fa512a\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "rss:azure-updates": {
     "etag": "",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:kubernetes:releases": {
-    "etag": "W/\"aa4b6d6802e02a25acc4c95bbe0b03691eb65f807260df5248ac4a04ed390069\"",
+    "etag": "W/\"19a4ac2bc3de8e2529b228d7064a7c7888640950b0540313036e7f9c6c398879\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:keda:releases": {
-    "etag": "W/\"bf22ca02c123b9c0f356455be9956e7b42f8f164616d49565bcdf2278a77de33\"",
+    "etag": "W/\"fae999542896e00d6f39a25ecc8ab0321448fb6dd3bebd18107a9a0ed15db8a8\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:istio:releases": {
-    "etag": "W/\"7cebef1ea9dbab54f5df8e40e37765976995848dac88678e332cac49d693519d\"",
+    "etag": "W/\"0294968e56505f7bef79ee281a6eac32bf7d1364fd3a50eb84e3121acb65c2e7\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:argo-cd:releases": {
-    "etag": "W/\"bf1a552c8fd3a6c46b5965a757b5cbf236c7b7ab0ed1e5250b3e1a4b7e38915c\"",
+    "etag": "W/\"1f6eddc3297eb8d9a7959a1794cd9df9a2b96e1bdf54631e7473119bb6118f7b\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:kubebuilder:releases": {
-    "etag": "W/\"b8de6c9bff16aab3ae2d3d97988ede7daf6e312195146f04e7f7e2fc7ba79e6a\"",
+    "etag": "W/\"71243102140d4d36662f7e020d43f80e2e297f2015d56dc61ce726ef6835c5a5\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:kustomize:releases": {
-    "etag": "W/\"5c16d9068a216757ddd6b15ef9769d90767987cdcdf71c70468a2d3e464b4963\"",
+    "etag": "W/\"9e08f9ba80f83e53d4679086b213680a27775f6101acaa518cbeea9e827a21e3\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:n8n-helm-chart:releases": {
-    "etag": "W/\"a1965363df0811d942925f08301484d7df7a9294f5efbd30efeed81296cda689\"",
+    "etag": "W/\"cf90540ddf5e40bc4aec0978e3d2db9d6c809903d432a2dc38500638fed9d655\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   },
   "github:terraform:releases": {
-    "etag": "W/\"a7480643d3f26b99f7ea1b2c8db8c0a0440aad58742adafc23c6c78ff7e20c2e\"",
+    "etag": "W/\"ab3ee0a370ac642b27cf882c373ba230683df9bff7556b2fb6713e1e676a5f30\"",
     "last_modified": "",
-    "checked_at": "2026-12-26T22:10:43Z"
+    "checked_at": "2026-12-26T22:16:12Z"
   }
 }
