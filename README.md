@@ -1,138 +1,247 @@
-# GitHub Main Releases Checker
+# Release Freshener
 
-A **daily-updated** site that displays stable (non-draft, non-pre-release, non-hotfix) GitHub releases in a **responsive table**. The project leverages:
+Tracks the releases of the tools a data/platform team actually runs — Databricks, Airflow,
+Airbyte, Kubernetes, Terraform — plus the AI vendors whose models change under you
+(Anthropic, OpenAI, Google). It pulls them from GitHub, RSS and changelog pages, flags the
+breaking and security changes, optionally summarises each one with Claude, and publishes a
+static site on GitHub Pages where **every release has its own shareable link**.
 
-- **Python** + **GitHub Actions** to fetch and filter releases.
-- **docs/** folder for hosting via **GitHub Pages**.
-- **Responsive** table layout (and optional SCSS if desired) for a pretty display of release data.
-
----
-
-## How It Works
-
-1. **Daily Fetch & JSON Generation**  
-   - A **GitHub Action** runs a Python script each day.  
-   - The script retrieves all releases from the specified repositories, **skips** drafts, pre-releases, and hotfixes, then **parses** the data and saves it to `docs/data/releases.json`.
-
-2. **GitHub Pages Hosting**  
-   - The `docs/` folder contains a static website.  
-   - **GitHub Pages** builds from `/docs`, so the **JSON** file and **HTML** page(s) become publicly available.  
-   - The site fetches `data/releases.json` and displays it in a **table**.
+**Site:** https://kagamashi.github.io/release-freshener/
 
 ---
 
-## Repository Structure
+## What it gives you
+
+| | |
+|---|---|
+| **One page for everything** | Cards / compact table / timeline, search, filters (breaking, security, major, last 7 days), dark mode, "My stack" pinning, `/` to search and `j`/`k` to move. |
+| **A link per release** | `…/r/<source>/<version>/` — TL;DR, breaking changes, security, full notes, with an Open Graph preview image so it unfurls properly in Slack, Teams and Outlook. |
+| **Copy buttons** | Copy link · Copy for Slack · Copy for Teams · Share via e-mail — pre-formatted, no reformatting by hand. |
+| **E-mail digests** | Daily (breaking/security only, by default) and weekly, per recipient, straight from GitHub Actions over SMTP. |
+| **AI summaries** | Claude Haiku turns a 400-line changelog into 3–5 bullets, a breaking-change list and "what this means for us". Cached in the repo, so each release is paid for once. |
+| **Model tracker** | `…/models/` — AI model launches, GA promotions and shutdown dates in one table. |
+| **Feeds** | `feed.xml` for everything and one per category, so you can subscribe from Teams or an RSS reader. |
+| **JSON API** | `docs/data/releases.json` — normalised, schema-versioned, free to consume from anything else; `data/status.json` says when each source was last checked. |
+
+---
+
+## How it works
 
 ```
-.
-├─ main.py                # Python script that fetches stable releases
-├─ docs/
-│  ├─ index.html          # The main HTML page (responsive table layout)
-│  ├─ data/
-│  │  └─ releases.json    # Generated daily by GitHub Actions
-│  ├─ _config.yml         # Jekyll config (if using Jekyll-based Pages)
-│  └─ (optionally style.scss or other assets)
-├─ .github/
-│  └─ workflows/
-│      └─ scraper.yml     # GitHub Action for daily JSON generation & commit
-├─ requirements.txt       # Python dependencies (e.g., requests)
-└─ README.md              # Project documentation
+sources.yaml ──► fetch ──► store ──► summarize ──► build ──► docs/ ──► GitHub Pages
+                   │                    │                      │
+          GitHub API / RSS /      Claude Haiku           Jinja2 + CSS
+          changelog scraper      (cached on disk)        + OG images
+                                                              │
+                                                           notify ──► SMTP
 ```
 
-1. **`main.py`**  
-   - Fetches releases from the GitHub API.  
-   - Skips draft/pre-release/hotfix.  
-   - Includes `tag_name`, `name`, `html_url`, `published_at`.  
-   - Writes JSON to `docs/data/releases.json`.
-
-2. **`docs/`**  
-   - **`index.html`**: A responsive web page that fetches and displays the JSON data in a table.  
-   - **`data/releases.json`**: The final JSON file with stable releases, updated daily.  
-   - **`_config.yml`** (Optional): If you use Jekyll themes or custom Sass.
-
-3. **`.github/workflows/scraper.yml`**  
-   - The workflow that runs daily (via cron) or on-demand.  
-   - Installs `requests`, runs `main.py`, and commits changes if any.
+Everything is a static artefact committed to the repo — there is no backend, no database
+and no hosting cost. GitHub Actions runs the pipeline twice a day.
 
 ---
 
-## Setup & Usage
+## Quick start (local)
 
-1. **Clone** this repo (or fork it).
-2. **Install Python dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   (If there’s no file, just `pip install requests`.)
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
 
-3. **Edit `main.py`** to list the repositories you want to track:
-   ```python
-   repos = [
-       {"owner": "kedacore", "repo": "keda"},
-       {"owner": "istio", "repo": "istio"},
-       # add more...
-   ]
-   ```
-   Make sure to include:
-   ```python
-   "name": release.get("name", "")
-   ```
-   so the release name is captured.
+python -m freshener check                 # validate the config, print what is tracked
+GITHUB_TOKEN=$(gh auth token) \
+  python -m freshener fetch               # pull releases (anonymous works, 60 req/h)
+python -m freshener build                 # render docs/
+python -m http.server -d docs 8000        # open http://localhost:8000
+```
 
-4. **Run locally** (optional):
-   ```bash
-   python main.py
-   ```
-   This generates or updates `docs/data/releases.json`.
+Commands:
 
-5. **GitHub Actions**  
-   - The `scraper.yml` workflow is set to **run daily** (via `cron`).  
-   - It commits **any new release data** to `docs/data/releases.json`.  
-   - Check [Actions tab](../../actions) to see logs or manually trigger the workflow.
-
-6. **GitHub Pages**  
-   - Go to **Settings** → **Pages** → Choose `Branch: main / Folder: /docs` → Save.  
-   - The site will be published at:  
-     ```
-     https://<username>.github.io/<repo>/
-     ```
-   - `data/releases.json` is served at:  
-     ```
-     https://<username>.github.io/<repo>/data/releases.json
-     ```
-
-7. **View the Site**  
-   - Open the GitHub Pages URL in your browser to see a **responsive table** of stable releases.  
-   - The **Published** column is now **wider** to accommodate longer dates.  
-   - The **Name** column is populated with the release name, or a dash (—) if missing.
+| Command | Does |
+|---|---|
+| `fetch` | Pull every enabled source. `--source <id>` to limit, `--backfill` for deeper history, `--dry-run` to write nothing, `--strict` to exit non-zero when a non-fragile source fails. |
+| `summarize` | Generate missing AI summaries. `--limit N` overrides the per-run cap, `--force` re-summarises. |
+| `build` | Render the site into `docs/`. `--no-og` skips preview images. |
+| `notify` | Send or preview the digest. `--frequency daily\|weekly`, `--dry-run`, `--force`. |
+| `all` | `fetch` + `summarize` + `build`. |
+| `check` | Validate `sources.yaml` / `settings.yaml` and print a summary. |
 
 ---
 
-## Customization
+## Adding a tool
 
-- **Rearrange Columns**: In `index.html`, reorder the `<th>` and the corresponding `<td>`.
-- **Column Widths**:
-  ```css
-  table {
-    table-layout: fixed;
-  }
-  th:nth-child(4), td:nth-child(4) {
-    width: 30%;
-  }
-  ```
-- **Add SCSS**: Put a `style.scss` in `docs/assets/css`, configure `_config.yml` to compile it, and enjoy **Sass** features.
-- **Tailwind / Bootstrap**: Instead of custom CSS, load a CSS framework for a modern design quickly.
+One entry in [`sources.yaml`](sources.yaml) — nothing else to change.
+
+```yaml
+  - id: my-tool                 # also the URL segment: /r/my-tool/<version>/
+    name: My Tool
+    vendor: Acme
+    kind: github                # github | rss | html
+    repo: acme/my-tool
+    category: data              # must exist in settings.yaml
+    tags: [orchestration]
+```
+
+**`kind: github`** — reads GitHub Releases. Drafts, pre-releases and hotfixes are skipped.
+Useful options: `tag_include` / `tag_exclude` (regexes — this is how one repo becomes two
+sources, e.g. Airflow core vs. its Helm chart), `include_prerelease`, and
+`fallback_to_tags` for repos that tag but never publish release objects.
+
+**`kind: rss`** — any RSS/Atom changelog. `max_items` caps noisy vendor feeds,
+`filter_any` / `exclude_any` are regexes over "title + categories" (that is how the
+Azure feed is narrowed to the services we care about), and `title_from_body` derives a
+real title for feeds that title every entry with its date (Gemini, Vertex AI).
+
+**`kind: html`** — last resort for vendors with no feed: parses a "heading per release"
+changelog page. Mark these `fragile: true` so a layout change warns instead of failing.
+
+Set `enabled: false` to mute a source without deleting its history.
 
 ---
 
-## Contributing
+## AI summaries
 
-1. **Fork** this repository.
-2. **Create a feature branch**, commit your changes.
-3. **Open a Pull Request** describing your enhancements.
+Off by default unless a key is present; the site degrades cleanly without one — it falls
+back to keyword heuristics plus the "Breaking changes"/"Security" sections pulled straight
+out of the notes.
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...        # or: ant auth login
+python -m freshener summarize
+```
+
+- Model and language live in `settings.yaml` (`summaries.model`, `summaries.language: en|pl`).
+- `summaries.max_per_run` (default 25) is a hard spend ceiling per run.
+- Results are cached in `data/summaries/<id>.json` and committed, so a release is never
+  summarised twice — the ongoing cost is only what is genuinely new (cents per month on Haiku).
+- Malformed or truncated model output is discarded, never cached.
+
+In CI, add `ANTHROPIC_API_KEY` to the repository secrets.
+
+To authenticate locally: `ant auth login` — or set `ANTHROPIC_API_KEY`
+(`ant` CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
 
 ---
+
+## E-mail digests
+
+Recipients live in [`subscribers.yaml`](subscribers.yaml):
+
+```yaml
+subscribers:
+  - email: me@example.com
+    name: Marcin
+    frequency: daily          # daily | weekly
+    categories: [ai, data]    # or [all]
+    min_risk: medium          # low | medium | high
+  - email: platform-team@example.com
+    frequency: weekly
+    categories: [all]
+```
+
+**If the repository is public**, that file publishes the addresses. Set the repository secret
+`DIGEST_SUBSCRIBERS` instead — when present it replaces the file. It takes either a plain list
+
+```
+me@example.com, platform-team@example.com
+```
+
+or the same YAML as above (with or without the `subscribers:` key) for per-recipient filters.
+
+Preview without sending anything:
+
+```bash
+python -m freshener notify --frequency daily --dry-run
+open .preview/email-daily-0.html
+```
+
+To actually send, set these repository secrets (Settings → Secrets → Actions):
+
+| Secret | Example |
+|---|---|
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` (STARTTLS) or `465` (implicit TLS) |
+| `SMTP_USER` | `bot@example.com` |
+| `SMTP_PASSWORD` | an app password, not your account password |
+| `MAIL_FROM` | `Release Freshener <bot@example.com>` |
+| `DIGEST_SUBSCRIBERS` | optional — recipients, keeping them out of a public repo |
+
+With Gmail, `SMTP_PASSWORD` must be a 16-character [app password](https://myaccount.google.com/apppasswords)
+(needs 2-step verification); the normal account password is rejected.
+
+The daily digest only carries releases at or above `notify.daily_min_risk`; the weekly one
+carries everything and runs on `notify.weekly_weekday` (0 = Monday). Nothing is sent while
+`subscribers.yaml` is empty, so the workflow is safe to enable before SMTP exists.
+
+Send one manually: **Actions → Refresh releases → Run workflow → `send_digest: daily`**.
+
+---
+
+## Sharing a single release
+
+Every release gets its own page, for example
+`https://kagamashi.github.io/release-freshener/r/databricks-azure/2026-12-23-zerobus/`.
+
+That page carries `og:title`, `og:description` and a generated `og:image`, so pasting the
+link into Slack or Teams produces a proper preview card. Next to it, `release.md` is the
+same content as plain markdown for tickets and PR descriptions.
+
+---
+
+## Layout
+
+```
+freshener/            pipeline package
+  sources/            github.py · rss.py · html_changelog.py (+ base.py HTTP plumbing)
+  models.py           ReleaseItem / Source
+  store.py            merge, first_seen_at, retention, JSON output
+  enrich.py           breaking / security / deprecation heuristics
+  summarize.py        Claude Haiku summaries + on-disk cache
+  render.py           Jinja2 → docs/
+  ogimage.py          Open Graph PNGs
+  notify.py           SMTP digests
+  cli.py              python -m freshener …
+sources.yaml          the source catalogue
+settings.yaml         site, retention, summary and digest settings
+subscribers.yaml      digest recipients
+templates/ assets/    page templates, CSS and JS (no npm, no build step)
+data/summaries/       committed AI summary cache
+state/                ETags, last run status, digest markers
+docs/                 generated site (GitHub Pages serves this folder)
+tests/                pytest, no network
+```
+
+GitHub Pages is configured as **branch `main`, folder `/docs`**. `docs/.nojekyll` is
+generated so Pages serves the files as-is.
+
+---
+
+## Operations
+
+- **Schedule:** `.github/workflows/update.yaml` runs at 06:00 and 14:00 UTC, with a
+  `concurrency` group so the two runs cannot race on the push.
+- **Failing sources** never break a run: the site keeps serving the last known good data,
+  the footer says which sources are stale, and the workflow opens (or comments on) an issue
+  labelled `source-failure`.
+- **Rate limits:** the workflow passes `GITHUB_TOKEN`, which raises the GitHub API limit
+  from 60 to 5000 requests/hour. ETags mean an unchanged source costs a 304.
+- **Retention** is set in `settings.yaml`: `docs/data/releases.json` holds 180 days
+  (15 per source) and `docs/data/history.json` a year (40 per source). The three newest
+  entries of every source are always kept, so a dormant tool still shows its current version.
+- **Tests:** `python -m pytest -q` — no network, run on every PR.
+- **The build is reproducible on purpose.** Pages and data files are only rewritten when
+  their content actually changes (timestamps are day-precision, the per-run check time
+  lives in `docs/data/status.json`), so a run that finds nothing new produces an empty
+  diff instead of committing several megabytes twice a day.
+
+---
+
+## Upgrading from 1.x
+
+`docs/data/releases.json` from the old script is migrated automatically on first run: the
+owner/repo rows are matched against `sources.yaml` and their dates converted from
+`DD-MM-YYYY` to ISO-8601, so no tracked repository loses its history. The old `main.py`,
+`docs/index.md`, `docs/_old.html` and the Jekyll `_config.yaml` are gone.
 
 ## License
 
-This project is open source under the [MIT License](LICENSE). Feel free to modify and distribute it as you wish.
+MIT.
