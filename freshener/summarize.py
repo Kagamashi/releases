@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from datetime import datetime, timezone
 from typing import Any
 
@@ -178,8 +179,15 @@ def _is_credential_error(exc: Exception) -> bool:
 def _default_client():
     import anthropic  # imported lazily so the rest of the CLI works without the SDK
 
-    # Resolves ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an `ant auth login`
-    # profile - do not pre-check the env var, it is only one of the options.
+    # A key pasted into a CI secret easily keeps a trailing newline, and the API
+    # answers that with a flat 401 that looks like a revoked key. Strip it.
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if key and key != key.strip():
+        log.warning("ANTHROPIC_API_KEY has surrounding whitespace - trimming it")
+        return anthropic.Anthropic(api_key=key.strip())
+
+    # Otherwise resolve normally: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an
+    # `ant auth login` profile - do not pre-check the env var, it is one of several.
     return anthropic.Anthropic()
 
 
