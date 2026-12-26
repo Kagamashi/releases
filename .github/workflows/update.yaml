@@ -55,7 +55,10 @@ jobs:
 
       - name: Summarise new releases
         env:
+          # Set either the first-party key or the Foundry pair, not both.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FOUNDRY_API_KEY: ${{ secrets.ANTHROPIC_FOUNDRY_API_KEY }}
+          ANTHROPIC_FOUNDRY_RESOURCE: ${{ secrets.ANTHROPIC_FOUNDRY_RESOURCE }}
         # Without the secret this logs a warning and the build falls back to
         # the heuristic flags, so it must not fail the run.
         continue-on-error: true

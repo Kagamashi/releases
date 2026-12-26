@@ -176,18 +176,46 @@ def _is_credential_error(exc: Exception) -> bool:
     return any(hint in message for hint in CREDENTIAL_HINTS)
 
 
+def _env(name: str) -> str:
+    """Read an env var, tolerating the newline a pasted CI secret keeps.
+
+    Without this a stray newline comes back from the API as a flat 401
+    authentication_error, which reads exactly like a revoked key.
+    """
+    value = (os.environ.get(name) or "").strip()
+    if value and value != os.environ.get(name):
+        log.warning("%s has surrounding whitespace - trimming it", name)
+    return value
+
+
 def _default_client():
     import anthropic  # imported lazily so the rest of the CLI works without the SDK
 
-    # A key pasted into a CI secret easily keeps a trailing newline, and the API
-    # answers that with a flat 401 that looks like a revoked key. Strip it.
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if key and key != key.strip():
-        log.warning("ANTHROPIC_API_KEY has surrounding whitespace - trimming it")
-        return anthropic.Anthropic(api_key=key.strip())
+    # Claude on Microsoft Foundry is a different endpoint with its own
+    # credentials; the first-party client cannot reach it, so a Foundry key
+    # handed to anthropic.Anthropic() just 401s. Pick the client from the env.
+    foundry_key = _env("ANTHROPIC_FOUNDRY_API_KEY")
+    if foundry_key:
+        resource = _env("ANTHROPIC_FOUNDRY_RESOURCE")
+        base_url = _env("ANTHROPIC_FOUNDRY_BASE_URL")
+        if not resource and not base_url:
+            raise ValueError(
+                "ANTHROPIC_FOUNDRY_API_KEY is set but the endpoint is not: also set "
+                "ANTHROPIC_FOUNDRY_RESOURCE (the resource name in "
+                "https://<resource>.services.ai.azure.com/anthropic/) "
+                "or ANTHROPIC_FOUNDRY_BASE_URL"
+            )
+        # resource and base_url are mutually exclusive in the SDK.
+        endpoint = {"base_url": base_url} if base_url else {"resource": resource}
+        log.info("using Claude on Microsoft Foundry (%s)", base_url or resource)
+        return anthropic.AnthropicFoundry(api_key=foundry_key, **endpoint)
 
-    # Otherwise resolve normally: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an
-    # `ant auth login` profile - do not pre-check the env var, it is one of several.
+    key = _env("ANTHROPIC_API_KEY")
+    if key:
+        return anthropic.Anthropic(api_key=key)
+
+    # No key anywhere: let the SDK resolve ANTHROPIC_AUTH_TOKEN or an
+    # `ant auth login` profile - the env var is only one of several options.
     return anthropic.Anthropic()
 
 

@@ -198,6 +198,35 @@ def test_missing_credentials_degrade_gracefully(cfg, monkeypatch):
     assert counts == {"cached": 0, "generated": 0, "skipped": 1, "failed": 0}
 
 
+def test_a_foundry_key_selects_the_foundry_client(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_FOUNDRY_API_KEY", "fk-test\n")
+    monkeypatch.setenv("ANTHROPIC_FOUNDRY_RESOURCE", "my-resource")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-should-be-ignored")
+
+    client = summarize._default_client()
+
+    assert type(client).__name__ == "AnthropicFoundry"
+    # The newline a pasted secret keeps must not reach the Authorization header.
+    assert client.api_key == "fk-test"
+    assert str(client.base_url).startswith("https://my-resource.services.ai.azure.com/anthropic")
+
+
+def test_a_foundry_key_without_an_endpoint_says_what_is_missing(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_FOUNDRY_API_KEY", "fk-test")
+    monkeypatch.delenv("ANTHROPIC_FOUNDRY_RESOURCE", raising=False)
+    monkeypatch.delenv("ANTHROPIC_FOUNDRY_BASE_URL", raising=False)
+
+    with pytest.raises(ValueError, match="ANTHROPIC_FOUNDRY_RESOURCE"):
+        summarize._default_client()
+
+
+def test_without_a_foundry_key_the_first_party_client_is_used(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_FOUNDRY_API_KEY", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
+
+    assert type(summarize._default_client()).__name__ == "Anthropic"
+
+
 def test_hydrate_attaches_cached_summaries_without_the_api(cfg):
     target = long_item()
     summarize.run_summaries(cfg, [target], _client_factory=lambda: FakeClient([FakeMessage(json.dumps(VALID))]))

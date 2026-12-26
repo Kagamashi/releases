@@ -120,6 +120,21 @@ In CI, add `ANTHROPIC_API_KEY` to the repository secrets.
 To authenticate locally: `ant auth login` — or set `ANTHROPIC_API_KEY`
 (`ant` CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
 
+### Claude on Microsoft Foundry
+
+A Foundry key is not interchangeable with a first-party one — it is a different endpoint,
+and `anthropic.Anthropic()` answers it with a 401. Set the pair instead and the Foundry
+client is selected automatically:
+
+```bash
+export ANTHROPIC_FOUNDRY_API_KEY=...
+export ANTHROPIC_FOUNDRY_RESOURCE=my-resource   # https://my-resource.services.ai.azure.com/anthropic/
+```
+
+`summaries.model` must then name a **deployment** in that resource, not an Anthropic model id —
+they match only if the deployment was named after the model. The same two names work as
+repository secrets.
+
 ---
 
 ## E-mail digests
