@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set models_page = true %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Model tracker</h1>
+    <p class="hero-tagline">
+      Launches, GA promotions and shutdown dates picked out of the Anthropic, OpenAI and Google
+      changelogs. Dates are quoted from the vendor announcement — always confirm before you plan a migration.
+    </p>
+  </div>
+</section>
+
+<div class="wrap">
+  {% if items %}
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Vendor</th>
+          <th scope="col">Announcement</th>
+          <th scope="col">Status</th>
+          <th scope="col">Shutdown / removal</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        {% set status = item|status_guess %}
+        <tr>
+          <td><time datetime="{{ item.published_at }}">{{ item.published_at|date }}</time></td>
+          <td>{{ item.vendor }}</td>
+          <td>
+            <a href="{{ prefix }}{{ item.path }}">{{ (item.summary or {}).get('headline') or item.title }}</a>
+          </td>
+          <td><span class="chip chip-status chip-status-{{ status|lower }}">{{ status }}</span></td>
+          <td class="shutdown-cell">{{ item|shutdown_date or '—' }}</td>
+          <td><a class="button button-ghost button-small" href="{{ item.url }}" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">No model announcements captured yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

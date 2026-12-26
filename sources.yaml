@@ -1,0 +1,389 @@
+# Source catalogue. Add a tool by adding one entry here - nothing else to change.
+#
+# Common fields:
+#   id          unique slug, also used in permalink URLs (docs/r/<id>/<version>/)
+#   name        display name
+#   vendor      grouping label shown on cards
+#   kind        github | rss | html
+#   category    must match a category id in settings.yaml
+#   tags        free-form labels, searchable on the site
+#   homepage    optional "learn more" link
+#   enabled     set to false to mute a source without deleting it
+#
+# kind: github
+#   repo              "owner/name"
+#   tag_include       regex - only tags matching are kept
+#   tag_exclude       regex - tags matching are dropped
+#   include_prerelease  default false
+#   fallback_to_tags  use the tags API when the repo publishes no GitHub Releases
+#
+# kind: rss
+#   feed              RSS/Atom URL
+#   max_items         cap per fetch (noisy vendor feeds)
+#   title_strip       regex removed from entry titles
+#   title_from_body   derive a title from the body when the feed titles entries by date
+#   filter_any        regex over "title + tags" - only matching entries are kept
+#   exclude_any       regex over "title + tags" - matching entries are dropped
+#
+# kind: html           (last resort - only for vendors with no feed at all)
+#   url               changelog page URL
+#   selector          optional CSS selector narrowing the parsed region
+#   heading_level     heading tag that starts a release block (default h2)
+#   fragile: true     failures warn instead of failing the run
+
+sources:
+
+  # ---------------------------------------------------------------- AI & models
+  - id: anthropic-changelog
+    name: Claude (apps, Code, Platform)
+    vendor: Anthropic
+    kind: rss
+    feed: https://claude.com/changelog/rss.xml
+    category: ai
+    tags: [claude, llm, api]
+    homepage: https://claude.com/changelog
+    max_items: 12
+
+  - id: openai-release-notes
+    name: OpenAI Release Notes
+    vendor: OpenAI
+    kind: rss
+    feed: https://openai.com/products/release-notes/rss.xml
+    category: ai
+    tags: [gpt, llm, api]
+    homepage: https://openai.com/products/release-notes/
+    max_items: 12
+
+  # Model launches, GA promotions and shutdown dates on Vertex AI. This is the
+  # authoritative Google feed for Gemini model lifecycle; the Gemini API docs page
+  # (ai.google.dev) is a client-side app and cannot be scraped server-side.
+  - id: gemini-vertex
+    name: Gemini & Generative AI on Vertex
+    vendor: Google
+    kind: rss
+    feed: https://docs.cloud.google.com/feeds/generative-ai-on-vertex-ai-release-notes.xml
+    category: ai
+    tags: [gemini, google-cloud, llm]
+    homepage: https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes
+    # Every entry in this feed is titled with just its date - derive a real one.
+    title_from_body: true
+    max_items: 12
+
+  - id: google-deepmind
+    name: Google DeepMind
+    vendor: Google
+    kind: rss
+    feed: https://blog.google/technology/google-deepmind/rss/
+    category: ai
+    tags: [gemini, research, llm]
+    homepage: https://blog.google/technology/google-deepmind/
+    # The blog also covers research and policy - keep the model announcements.
+    filter_any: 'gemini|gemma|veo|imagen|nano banana|model|flash|pro |api'
+    max_items: 10
+
+  - id: claude-code
+    name: Claude Code
+    vendor: Anthropic
+    kind: github
+    repo: anthropics/claude-code
+    fallback_to_tags: true
+    category: ai
+    tags: [cli, agents]
+
+  - id: openai-python
+    name: OpenAI Python SDK
+    vendor: OpenAI
+    kind: github
+    repo: openai/openai-python
+    category: ai
+    tags: [sdk, python]
+
+  - id: langchain
+    name: LangChain
+    vendor: LangChain
+    kind: github
+    repo: langchain-ai/langchain
+    tag_include: '^langchain=='
+    category: ai
+    tags: [framework, python]
+
+  - id: vllm
+    name: vLLM
+    vendor: vLLM
+    kind: github
+    repo: vllm-project/vllm
+    category: ai
+    tags: [inference, serving]
+
+  - id: ollama
+    name: Ollama
+    vendor: Ollama
+    kind: github
+    repo: ollama/ollama
+    category: ai
+    tags: [inference, local]
+
+  - id: transformers
+    name: Transformers
+    vendor: Hugging Face
+    kind: github
+    repo: huggingface/transformers
+    category: ai
+    tags: [library, python]
+
+  # ------------------------------------------------------- Data & orchestration
+  # Databricks publishes the same release notes per cloud. Keep ONE enabled,
+  # otherwise every platform change shows up twice.
+  - id: databricks-azure
+    name: Azure Databricks
+    vendor: Databricks
+    kind: rss
+    feed: https://learn.microsoft.com/en-us/azure/databricks/feed.xml
+    category: data
+    tags: [lakehouse, azure]
+    homepage: https://learn.microsoft.com/en-us/azure/databricks/release-notes/
+    max_items: 15
+
+  - id: databricks-platform
+    name: Databricks Platform (AWS docs)
+    vendor: Databricks
+    kind: rss
+    feed: https://docs.databricks.com/aws/en/feed.xml
+    category: data
+    tags: [lakehouse, platform]
+    homepage: https://docs.databricks.com/aws/en/release-notes/product/
+    max_items: 15
+    # Duplicate of databricks-azure - flip these two if you move off Azure.
+    enabled: false
+
+  - id: databricks-cli
+    name: Databricks CLI
+    vendor: Databricks
+    kind: github
+    repo: databricks/cli
+    category: data
+    tags: [cli, asset-bundles]
+
+  - id: databricks-terraform
+    name: Databricks Terraform Provider
+    vendor: Databricks
+    kind: github
+    repo: databricks/terraform-provider-databricks
+    category: data
+    tags: [terraform, iac]
+
+  # The repo tags core, the Helm chart, the SDKs and airflow-ctl together.
+  # Core releases are the bare version numbers.
+  - id: airflow
+    name: Apache Airflow
+    vendor: Apache
+    kind: github
+    repo: apache/airflow
+    tag_include: '^\d+\.\d+'
+    category: data
+    tags: [orchestration, python]
+    homepage: https://airflow.apache.org
+
+  - id: airflow-helm-chart
+    name: Airflow Helm Chart
+    vendor: Apache
+    kind: github
+    repo: apache/airflow
+    tag_include: '^helm-chart/'
+    category: data
+    tags: [orchestration, helm]
+
+  - id: airbyte
+    name: Airbyte
+    vendor: Airbyte
+    kind: github
+    repo: airbytehq/airbyte
+    category: data
+    tags: [ingestion, elt]
+    homepage: https://airbyte.com
+
+  - id: dbt-core
+    name: dbt Core
+    vendor: dbt Labs
+    kind: github
+    repo: dbt-labs/dbt-core
+    category: data
+    tags: [transformation, sql]
+
+  # Note: dbt-labs/dbt-databricks publishes neither GitHub Releases nor tags
+  # (its versions only land on PyPI), and dbt-labs/dbt-adapters stopped cutting
+  # releases in 2024 - so neither is trackable here. dbt-core below still is.
+
+  - id: spark
+    name: Apache Spark
+    vendor: Apache
+    kind: github
+    repo: apache/spark
+    fallback_to_tags: true
+    tag_include: '^v\d'
+    category: data
+    tags: [compute, jvm]
+
+  - id: delta-lake
+    name: Delta Lake
+    vendor: Delta
+    kind: github
+    repo: delta-io/delta
+    category: data
+    tags: [table-format, lakehouse]
+
+  - id: iceberg
+    name: Apache Iceberg
+    vendor: Apache
+    kind: github
+    repo: apache/iceberg
+    category: data
+    tags: [table-format, lakehouse]
+
+  - id: trino
+    name: Trino
+    vendor: Trino
+    kind: github
+    repo: trinodb/trino
+    category: data
+    tags: [query-engine, sql]
+
+  - id: duckdb
+    name: DuckDB
+    vendor: DuckDB
+    kind: github
+    repo: duckdb/duckdb
+    category: data
+    tags: [olap, embedded]
+
+  - id: polars
+    name: Polars (Python)
+    vendor: Polars
+    kind: github
+    repo: pola-rs/polars
+    tag_include: '^py-'
+    category: data
+    tags: [dataframes, python]
+
+  - id: dagster
+    name: Dagster
+    vendor: Dagster Labs
+    kind: github
+    repo: dagster-io/dagster
+    category: data
+    tags: [orchestration, python]
+
+  - id: elasticsearch
+    name: Elasticsearch
+    vendor: Elastic
+    kind: github
+    repo: elastic/elasticsearch
+    category: data
+    tags: [search, storage]
+
+  # ------------------------------------------------------------- Cloud & Azure
+  - id: azure-cli
+    name: Azure CLI
+    vendor: Microsoft
+    kind: github
+    repo: Azure/azure-cli
+    category: cloud
+    tags: [cli, azure]
+
+  - id: terraform-provider-azurerm
+    name: Terraform Provider AzureRM
+    vendor: HashiCorp
+    kind: github
+    repo: hashicorp/terraform-provider-azurerm
+    category: cloud
+    tags: [terraform, azure]
+
+  - id: terraform-provider-azuredevops
+    name: Terraform Provider AzureDevOps
+    vendor: Microsoft
+    kind: github
+    repo: microsoft/terraform-provider-azuredevops
+    category: cloud
+    tags: [terraform, azure]
+
+  - id: azure-updates
+    name: Azure Service Updates
+    vendor: Microsoft
+    kind: rss
+    feed: https://www.microsoft.com/releasecommunications/api/v2/azure/rss
+    category: cloud
+    tags: [azure, platform]
+    homepage: https://azure.microsoft.com/updates
+    # The raw feed covers all of Azure (200+ open items), so keep only what is
+    # relevant to a data/AI platform. Widen this regex to follow more services.
+    filter_any: 'databricks|data factory|synapse|fabric|openai|ai foundry|machine learning|event hub|storage|kubernetes|aks|key vault|purview|analytics'
+    max_items: 15
+
+  # --------------------------------------------------------------- Kubernetes
+  - id: kubernetes
+    name: Kubernetes
+    vendor: CNCF
+    kind: github
+    repo: kubernetes/kubernetes
+    category: k8s
+    tags: [orchestration, core]
+    homepage: https://kubernetes.io
+
+  - id: keda
+    name: KEDA
+    vendor: CNCF
+    kind: github
+    repo: kedacore/keda
+    category: k8s
+    tags: [autoscaling]
+
+  - id: istio
+    name: Istio
+    vendor: CNCF
+    kind: github
+    repo: istio/istio
+    category: k8s
+    tags: [service-mesh]
+
+  - id: argo-cd
+    name: Argo CD
+    vendor: CNCF
+    kind: github
+    repo: argoproj/argo-cd
+    category: k8s
+    tags: [gitops, cd]
+
+  - id: kubebuilder
+    name: Kubebuilder
+    vendor: Kubernetes SIGs
+    kind: github
+    repo: kubernetes-sigs/kubebuilder
+    category: k8s
+    tags: [operators, sdk]
+
+  - id: kustomize
+    name: Kustomize
+    vendor: Kubernetes SIGs
+    kind: github
+    repo: kubernetes-sigs/kustomize
+    tag_include: '^kustomize/'
+    category: k8s
+    tags: [manifests, config]
+
+  - id: n8n-helm-chart
+    name: n8n Helm Chart
+    vendor: 8gears
+    kind: github
+    repo: 8gears/n8n-helm-chart
+    category: k8s
+    tags: [helm, automation]
+
+  # ------------------------------------------------------------ IaC & platform
+  - id: terraform
+    name: Terraform
+    vendor: HashiCorp
+    kind: github
+    repo: hashicorp/terraform
+    category: iac
+    tags: [iac, core]
+    homepage: https://developer.hashicorp.com/terraform

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% set release_page = true %}
+{% set summary = item.summary or {} %}
+{% set extracted = {} if summary else item|highlights %}
+
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ item.source_name }} {{ item.version }}{% endblock %}
+{% block og_description %}{{ summary.headline or item|excerpt(200) }}{% endblock %}
+{% block og_image %}
+<meta property="og:image" content="{{ base_url }}/og/{{ item.id }}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endblock %}
+{% block twitter_card %}summary_large_image{% endblock %}
+
+{% block content %}
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ prefix }}">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ prefix }}c/{{ item.category }}/">{{ category.name }}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ item.source_name }}</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: {{ category.color }}">{{ category.name }}</span>
+      <span class="chip chip-risk chip-risk-{{ item.risk }}">{{ risk_labels[item.risk] }} risk</span>
+      {% if item.flags.breaking %}<span class="chip chip-flag chip-breaking">Breaking change</span>{% endif %}
+      {% if item.flags.security %}<span class="chip chip-flag chip-security">Security</span>{% endif %}
+      {% if item.flags.deprecation %}<span class="chip chip-flag">Deprecation</span>{% endif %}
+      {% for tag in item.tags[:4] %}<span class="chip chip-tag">{{ tag }}</span>{% endfor %}
+    </div>
+
+    <h1>
+      {{ item.source_name }}
+      {% if item.version %}<span class="release-version">{{ item.version }}</span>{% endif %}
+    </h1>
+    {% if item.title and item.title != item.version %}
+    <p class="release-subtitle">{{ item.title }}</p>
+    {% endif %}
+
+    <p class="release-meta">
+      <strong>{{ item.vendor }}</strong>
+      · published <time datetime="{{ item.published_at }}">{{ item.published_at|date }}</time>
+      ({{ item.published_at|relative }})
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="{{ item.url }}" target="_blank" rel="noopener">Original notes ↗</a>
+      {% if item.compare_url %}
+      <a class="button button-ghost" href="{{ item.compare_url }}" target="_blank" rel="noopener">Diff ↗</a>
+      {% endif %}
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{{ share|tojson }}</script>
+  </header>
+
+  {% if summary %}
+  <section class="summary-grid">
+    {% if summary.headline %}
+    <p class="summary-headline">{{ summary.headline }}</p>
+    {% endif %}
+
+    {% if summary.tldr %}
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul>{% for bullet in summary.tldr %}<li>{{ bullet }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if summary.breaking %}
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul>{% for bullet in summary.breaking %}<li>{{ bullet }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if summary.security %}
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul>{% for bullet in summary.security %}<li>{{ bullet }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if summary.deprecations %}
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul>{% for bullet in summary.deprecations %}<li>{{ bullet }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if summary.impact or summary.upgrade_notes %}
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+      {% if summary.impact %}<p>{{ summary.impact }}</p>{% endif %}
+      {% if summary.upgrade_notes %}<p class="upgrade-notes"><strong>Upgrade notes:</strong> {{ summary.upgrade_notes }}</p>{% endif %}
+      {% if summary.audience %}
+      <p class="audience">{% for who in summary.audience %}<span class="chip chip-tag">{{ who }}</span>{% endfor %}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+  {% else %}
+    {% if extracted %}
+    <section class="summary-grid">
+      {% if extracted.breaking %}
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul>{% for bullet in extracted.breaking %}<li>{{ bullet }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if extracted.security %}
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul>{% for bullet in extracted.security %}<li>{{ bullet }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if extracted.deprecations %}
+      <div class="panel panel-deprecation">
+        <h2>Deprecations</h2>
+        <ul>{% for bullet in extracted.deprecations %}<li>{{ bullet }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+    {% endif %}
+  {% endif %}
+
+  {% if item|body %}
+  <details class="release-body" {% if not summary and not extracted %}open{% endif %}>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose">{{ item|body }}</div>
+  </details>
+  {% else %}
+  <p class="empty-state">This source publishes no release body — open the
+    <a href="{{ item.url }}" target="_blank" rel="noopener">original notes</a>.</p>
+  {% endif %}
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    {% if older %}
+    <a class="release-nav-link" href="{{ prefix }}{{ older.path }}">
+      <span>← Previous</span><strong>{{ older.version or older.title|truncate(40) }}</strong>
+    </a>
+    {% endif %}
+    {% if newer %}
+    <a class="release-nav-link release-nav-next" href="{{ prefix }}{{ newer.path }}">
+      <span>Next →</span><strong>{{ newer.version or newer.title|truncate(40) }}</strong>
+    </a>
+    {% endif %}
+  </nav>
+
+  {% if related %}
+  <section class="related">
+    <h2>More from {{ item.source_name }}</h2>
+    <ul class="related-list">
+      {% for other in related %}
+      <li>
+        <a href="{{ prefix }}{{ other.path }}">{{ other.version or other.title }}</a>
+        <span class="chip chip-risk chip-risk-{{ other.risk }}">{{ risk_labels[other.risk] }}</span>
+        <time datetime="{{ other.published_at }}">{{ other.published_at|date }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
+
+{% block footer_meta %}
+<p>
+  <a href="{{ base_url }}/">All tracked releases</a> ·
+  <a href="{{ base_url }}/c/{{ item.category }}/">{{ category.name }}</a> ·
+  <a href="{{ base_url }}/feed.xml">RSS</a>
+</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ prefix }}assets/js/release.js?v={{ version }}" defer></script>
+{% endblock %}

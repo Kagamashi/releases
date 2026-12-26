@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description|default(site.tagline) }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{% block og_title %}{{ page_title }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ page_description|default(site.tagline) }}{% endblock %}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+{% block og_image %}{% endblock %}
+<meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ base_url }}/feed.xml">
+<link rel="stylesheet" href="{{ prefix|default('') }}assets/css/style.css?v={{ version }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ prefix|default('') or './' }}">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">{{ site.title }}</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="{{ prefix|default('') or './' }}" class="nav-link{% if not active_category and not models_page %} is-active{% endif %}">All</a>
+      {% for category in categories %}
+      <a href="{{ prefix|default('') }}c/{{ category.id }}/"
+         class="nav-link{% if active_category and active_category.id == category.id %} is-active{% endif %}">
+        {{ category.name }}
+        {# Counts move with every new release, so permalinks leave them out and
+           stay byte-identical between builds. #}
+        {% if not release_page %}<span class="nav-count">{{ category_counts.get(category.id, 0) }}</span>{% endif %}
+      </a>
+      {% endfor %}
+      <a href="{{ prefix|default('') }}models/" class="nav-link{% if models_page %} is-active{% endif %}">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    {# Release permalinks override this: anything that changes every run would
+       rewrite all of them on every build and bloat the repository. #}
+    {% block footer_meta %}
+    <p>
+      {# Day precision on purpose: a per-minute stamp would rewrite these pages on
+         every scheduled run. The exact check time lives in data/status.json. #}
+      Updated {{ generated_at.strftime('%d %b %Y') }} ·
+      {{ stats.total }} releases from {{ stats.sources }} sources ·
+      <a href="{{ base_url }}/feed.xml">RSS</a>
+    </p>
+    {% if failures %}
+    <p class="footer-warning">
+      {{ failures|length }} source{{ 's' if failures|length > 1 else '' }} could not be refreshed on the last run:
+      {{ failures|map(attribute='id')|join(', ') }} — the entries below are the last known good data.
+    </p>
+    {% endif %}
+    {% endblock %}
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+<script src="{{ prefix|default('') }}assets/js/app.js?v={{ version }}" defer></script>
+</body>
+</html>

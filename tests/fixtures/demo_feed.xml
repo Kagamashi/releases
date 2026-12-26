@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Demo Vendor Release Notes</title>
+    <link>https://example.test/notes</link>
+    <description>Changes</description>
+    <item>
+      <title>December 22, 2026</title>
+      <link>https://example.test/notes#dec-22</link>
+      <pubDate>Mon, 22 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Product</category>
+      <category>Security</category>
+      <description>&lt;p&gt;Gemini Helium is generally available. The older model is deprecated and will be shut down after March 2, 2027.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Breaking change: the v1 endpoint is removed</title>
+      <link>https://example.test/notes#v1-removed</link>
+      <pubDate>Sun, 21 Dec 2026 08:30:00 GMT</pubDate>
+      <category>Platform</category>
+      <description>&lt;p&gt;The v1 endpoint is gone. Migrate to v2. CVE-2026-11111 is also fixed.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Quiet maintenance note</title>
+      <link>https://example.test/notes#quiet</link>
+      <pubDate>Sat, 20 Dec 2026 08:30:00 GMT</pubDate>
+      <description>&lt;p&gt;Minor copy tweaks.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

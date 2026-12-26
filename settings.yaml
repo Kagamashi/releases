@@ -1,0 +1,71 @@
+# Global configuration for Release Freshener.
+
+site:
+  title: "Release Freshener"
+  tagline: "What shipped, what breaks, what you need to do about it."
+  # Used for permalinks, og:url, RSS feeds and e-mail links.
+  base_url: "https://kagamashi.github.io/release-freshener"
+  author: "Release Freshener"
+
+fetch:
+  # Releases pulled per source on a normal run.
+  per_source: 5
+  # Releases pulled per source when running `fetch --backfill`.
+  backfill_per_source: 20
+  # Per-request timeout in seconds.
+  timeout: 30
+
+retention:
+  # docs/data/releases.json - what the landing page loads on first paint.
+  main_days: 180
+  main_per_source: 15
+  # docs/data/history.json - deeper archive, lazy-loaded by the timeline view.
+  history_days: 365
+  history_per_source: 40
+
+summaries:
+  enabled: true
+  model: "claude-haiku-5-5"
+  # Language of the generated summaries: "en" or "pl".
+  language: "en"
+  # Hard cost ceiling: how many *new* releases may be summarised per run.
+  max_per_run: 25
+  # Release notes longer than this are truncated before being sent to the model.
+  max_input_chars: 20000
+
+notify:
+  # A daily digest only goes out for releases at/above this risk level.
+  # Set to "low" to receive everything daily.
+  daily_min_risk: "medium"
+  # Weekday for the weekly digest (0 = Monday).
+  weekly_weekday: 0
+  subject_prefix: "[Releases]"
+  # Releases listed in one e-mail; the rest become a "...and N more" link.
+  max_items: 25
+
+categories:
+  - id: ai
+    name: "AI & Models"
+    description: "Model launches, deprecations and platform changes from Anthropic, OpenAI and Google."
+    icon: "AI"
+    color: "#8b5cf6"
+  - id: data
+    name: "Data & Orchestration"
+    description: "Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack."
+    icon: "DT"
+    color: "#0ea5e9"
+  - id: cloud
+    name: "Cloud & Azure"
+    description: "Azure services, CLIs and Terraform providers."
+    icon: "CL"
+    color: "#2563eb"
+  - id: k8s
+    name: "Kubernetes"
+    description: "Kubernetes and the cloud-native tooling around it."
+    icon: "K8"
+    color: "#14b8a6"
+  - id: iac
+    name: "IaC & Platform"
+    description: "Terraform, providers and platform tooling."
+    icon: "IA"
+    color: "#f59e0b"

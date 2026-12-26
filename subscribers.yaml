@@ -1,0 +1,33 @@
+# E-mail digest recipients.
+#
+# Each entry:
+#   email       recipient address (required)
+#   name        optional, used in the greeting
+#   frequency   daily | weekly   (daily is filtered by notify.daily_min_risk in settings.yaml)
+#   categories  list of category ids, or [all]
+#   sources     optional allow-list of source ids; when set, only these are sent
+#   min_risk    low | medium | high - overrides the global daily threshold
+#
+# Nothing is sent while this list is empty, so the workflow is safe to enable
+# before you have configured SMTP.
+#
+# THIS FILE IS PUBLIC. If you do not want the addresses in the repository, set
+# the repository secret DIGEST_SUBSCRIBERS instead - when it is present it
+# replaces this file entirely. It accepts either a plain list of addresses
+#
+#     a@example.com, b@example.com
+#
+# or the same YAML structure as below, for per-recipient filters.
+
+subscribers: []
+
+# Example:
+# subscribers:
+#   - email: me@example.com
+#     name: Marcin
+#     frequency: daily
+#     categories: [ai, data]
+#     min_risk: medium
+#   - email: platform-team@example.com
+#     frequency: weekly
+#     categories: [all]

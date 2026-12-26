@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{% if active_category %}{{ active_category.name }}{% else %}{{ site.title }}{% endif %}</h1>
+    <p class="hero-tagline">
+      {% if active_category %}{{ active_category.description }}{% else %}{{ site.tagline }}{% endif %}
+    </p>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Releases (30 days)</dt>
+        <dd>{{ stats.last_30_days }}</dd>
+      </div>
+      <div class="stat stat-breaking">
+        <dt>Breaking changes</dt>
+        <dd>{{ stats.breaking_30_days }}</dd>
+      </div>
+      <div class="stat stat-security">
+        <dt>Security fixes</dt>
+        <dd>{{ stats.security_30_days }}</dd>
+      </div>
+      <div class="stat">
+        <dt>Sources tracked</dt>
+        <dd>{{ stats.sources }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="controls-bar">
+  <div class="wrap controls">
+    <div class="search-wrap">
+      <input type="search" id="search" class="search-input" placeholder="Search releases, vendors, versions…"
+             autocomplete="off" aria-label="Search releases">
+      <kbd class="search-hint">/</kbd>
+    </div>
+
+    <div class="filter-chips" role="group" aria-label="Filters">
+      <button type="button" class="toggle-chip" data-filter="breaking">Breaking</button>
+      <button type="button" class="toggle-chip" data-filter="security">Security</button>
+      <button type="button" class="toggle-chip" data-filter="major">Major</button>
+      <button type="button" class="toggle-chip" data-filter="recent">Last 7 days</button>
+      <button type="button" class="toggle-chip" data-filter="starred">My stack</button>
+    </div>
+
+    <div class="control-group">
+      <label class="visually-hidden" for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="date">Newest first</option>
+        <option value="risk">Highest risk</option>
+        <option value="vendor">Vendor A–Z</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button type="button" class="view-button is-active" data-view="cards" title="Cards">▦</button>
+        <button type="button" class="view-button" data-view="table" title="Compact table">☰</button>
+        <button type="button" class="view-button" data-view="timeline" title="Timeline">⏱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
+  <div class="release-list view-cards" id="release-list">
+    {% set ns = namespace(month='') %}
+    {% for item in items %}
+      {% set month = item.published_at[:7] %}
+      {% if month != ns.month %}
+        {% set ns.month = month %}
+        <div class="timeline-separator" data-month="{{ month }}">{{ item.published_at|date }}</div>
+      {% endif %}
+      {% include "partials/card.html" %}
+    {% else %}
+      <p class="empty-state">No releases yet. Run <code>python -m freshener fetch</code> to populate the site.</p>
+    {% endfor %}
+  </div>
+
+  <p class="empty-state" id="no-results" hidden>Nothing matches those filters.</p>
+</div>
+
+<section class="wrap sources-section">
+  <h2>Tracked sources</h2>
+  <p class="section-note">Click the star on any release to pin that tool to <strong>My stack</strong>.</p>
+  <ul class="source-grid">
+    {% for source in sources %}
+    <li class="source-pill{% if source_status.get(source.id, {}).get('status') == 'error' %} is-failing{% endif %}">
+      <a href="{{ source.link }}" target="_blank" rel="noopener">{{ source.name }}</a>
+      <span class="source-vendor">{{ source.vendor or source.name }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

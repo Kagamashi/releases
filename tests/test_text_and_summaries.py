@@ -1,0 +1,234 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from conftest import item
+from freshener import summarize
+from freshener.textutil import excerpt, markdown_to_html, render_body, sanitize_html
+
+
+# -------------------------------------------------------------------- safety
+def test_scripts_and_event_handlers_are_stripped():
+    hostile = '<p onclick="steal()">hi</p><script>alert(1)</script><img src=x onerror=alert(1)>'
+    cleaned = sanitize_html(hostile)
+    assert "script" not in cleaned.lower()
+    assert "onclick" not in cleaned and "onerror" not in cleaned
+    assert "hi" in cleaned
+
+
+def test_javascript_urls_are_removed():
+    assert "javascript:" not in sanitize_html('<a href="javascript:alert(1)">x</a>')
+
+
+def test_release_headings_are_demoted_under_the_page_h1():
+    html = markdown_to_html("# Title\n\n## Sub\n\ntext")
+    assert "<h4>Title</h4>" in html and "<h5>Sub</h5>" in html
+
+
+def test_links_open_in_a_new_tab_without_passing_referrer_trust():
+    html = markdown_to_html("[x](https://example.test)")
+    assert 'target="_blank"' in html and "noopener" in html
+
+
+def test_markdown_tables_and_code_survive():
+    html = markdown_to_html("| a | b |\n| - | - |\n| 1 | 2 |\n\n```py\nx=1\n```")
+    assert "<table>" in html and "<code>" in html
+
+
+def test_html_bodies_pass_through_the_sanitiser():
+    assert "<b>" in render_body(item(body="<b>hi</b><script>x</script>", body_format="html"))
+
+
+# ------------------------------------------------------------------ excerpts
+def test_excerpt_strips_markdown_syntax():
+    body = "## Highlights\n\n* **New models**: [see docs](https://example.test/a/very/long/link)\n* `--flag` added"
+    text = excerpt(item(body=body))
+    assert "**" not in text and "##" not in text and "](" not in text
+    assert "New models" in text and "see docs" in text
+
+
+def test_excerpt_drops_a_leading_repeat_of_the_version():
+    text = excerpt(item(version="v0.36.0", body="v0.36.0 ## Highlights This release features 1,055 commits"))
+    assert not text.startswith("v0.36.0")
+    assert text.startswith("This release features")
+
+
+def test_excerpt_prefers_the_ai_headline():
+    assert excerpt(item(body="long body", summary={"headline": "Short and sharp"})) == "Short and sharp"
+
+
+def test_excerpt_is_truncated_on_a_word_boundary():
+    text = excerpt(item(body="word " * 200), length=50)
+    assert len(text) <= 50 and text.endswith("\u2026")
+
+
+# ----------------------------------------------------------------- summaries
+VALID = {
+    "headline": "Adds async ingest",
+    "tldr": ["Async ingest", "New CLI flag"],
+    "breaking": ["Removes the v1 endpoint"],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Re-run the migration.",
+    "impact": "Update the ingest job before upgrading.",
+    "risk": "high",
+    "audience": ["data engineers"],
+}
+
+
+class FakeBlock:
+    type = "text"
+
+    def __init__(self, text):
+        self.text = text
+
+
+class FakeMessage:
+    def __init__(self, text, stop_reason="end_turn"):
+        self.content = [FakeBlock(text)]
+        self.stop_reason = stop_reason
+
+
+class FakeMessages:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        result = self.responses.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+
+class FakeClient:
+    def __init__(self, responses):
+        self.messages = FakeMessages(responses)
+
+
+def long_item(**kwargs):
+    base = dict(body="Release notes. " * 40)
+    base.update(kwargs)
+    return item(**base)
+
+
+def test_summary_is_validated_and_cached(cfg):
+    client = FakeClient([FakeMessage(json.dumps(VALID))])
+    target = long_item()
+
+    result = summarize.summarise_item(client, cfg, target)
+    assert result["risk"] == "high"
+
+    request = client.messages.calls[0]
+    assert request["model"] == "claude-haiku-5-5"
+    assert request["output_config"]["format"]["type"] == "json_schema"
+    assert request["output_config"]["effort"] == "low"
+
+
+def test_run_summaries_writes_the_cache_and_applies_the_risk(cfg):
+    target = long_item(version="v1.2.3")
+    client = FakeClient([FakeMessage(json.dumps(VALID))])
+
+    counts = summarize.run_summaries(
+        cfg, [target], _client_factory=lambda: client
+    )
+    assert counts["generated"] == 1
+    assert target.summary["headline"] == "Adds async ingest"
+    assert target.risk == "high"  # raised by the summary
+    assert (cfg.paths.summaries / f"{target.id}.json").exists()
+
+
+def test_cached_summaries_are_reused_without_calling_the_api(cfg):
+    target = long_item()
+    summarize.run_summaries(cfg, [target], _client_factory=lambda: FakeClient([FakeMessage(json.dumps(VALID))]))
+
+    fresh = long_item()
+    counts = summarize.run_summaries(
+        cfg, [fresh], _client_factory=lambda: pytest.fail("API must not be called")
+    )
+    assert counts == {"cached": 1, "generated": 0, "skipped": 0, "failed": 0}
+    assert fresh.summary["headline"] == "Adds async ingest"
+
+
+def test_malformed_model_output_is_skipped_not_crashed(cfg):
+    target = long_item()
+    counts = summarize.run_summaries(
+        cfg, [target], _client_factory=lambda: FakeClient([FakeMessage("not json at all")])
+    )
+    assert counts["failed"] == 1
+    assert target.summary is None
+    assert not (cfg.paths.summaries / f"{target.id}.json").exists()
+
+
+def test_truncated_output_is_rejected(cfg):
+    target = long_item()
+    counts = summarize.run_summaries(
+        cfg,
+        [target],
+        _client_factory=lambda: FakeClient([FakeMessage(json.dumps(VALID), stop_reason="max_tokens")]),
+    )
+    assert counts["failed"] == 1
+
+
+def test_short_bodies_are_not_sent_to_the_model(cfg):
+    counts = summarize.run_summaries(
+        cfg, [item(body="tiny")], _client_factory=lambda: pytest.fail("API must not be called")
+    )
+    assert counts["skipped"] == 1
+
+
+def test_max_per_run_caps_spend(cfg):
+    items = [long_item(id=f"demo-tool--{n}", version=f"v1.{n}") for n in range(5)]
+    client = FakeClient([FakeMessage(json.dumps(VALID)) for _ in range(5)])
+
+    counts = summarize.run_summaries(cfg, items, limit=2, _client_factory=lambda: client)
+    assert counts["generated"] == 2
+    assert counts["skipped"] == 3
+    assert len(client.messages.calls) == 2
+
+
+def test_missing_credentials_degrade_gracefully(cfg, monkeypatch):
+    def boom():
+        raise RuntimeError("api_key client option must be set")
+
+    counts = summarize.run_summaries(cfg, [long_item()], _client_factory=boom)
+    assert counts == {"cached": 0, "generated": 0, "skipped": 1, "failed": 0}
+
+
+def test_hydrate_attaches_cached_summaries_without_the_api(cfg):
+    target = long_item()
+    summarize.run_summaries(cfg, [target], _client_factory=lambda: FakeClient([FakeMessage(json.dumps(VALID))]))
+
+    rebuilt = long_item()
+    assert summarize.hydrate(cfg, [rebuilt]) == 1
+    assert rebuilt.risk == "high"
+
+
+def test_credential_failure_on_the_first_call_stops_the_whole_batch(cfg):
+    """The SDK reports missing credentials per request, not at construction."""
+    items = [long_item(id=f"demo-tool--{n}", version=f"v2.{n}") for n in range(4)]
+    boom = TypeError(
+        "Could not resolve authentication method. Expected one of api_key, "
+        "auth_token, or credentials to be set."
+    )
+    client = FakeClient([boom, boom, boom, boom])
+
+    counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
+
+    assert counts == {"cached": 0, "generated": 0, "skipped": 4, "failed": 0}
+    assert len(client.messages.calls) == 1  # gave up after the first failure
+
+
+def test_a_single_bad_release_does_not_stop_the_others(cfg):
+    items = [long_item(id=f"demo-tool--{n}", version=f"v3.{n}") for n in range(3)]
+    client = FakeClient([
+        RuntimeError("upstream hiccup"),
+        FakeMessage(json.dumps(VALID)),
+        FakeMessage(json.dumps(VALID)),
+    ])
+
+    counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
+    assert counts["failed"] == 1 and counts["generated"] == 2

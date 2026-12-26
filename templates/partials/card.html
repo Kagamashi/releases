@@ -1,0 +1,52 @@
+{% set summary = item.summary or {} %}
+<article class="card"
+         data-id="{{ item.id }}"
+         data-source="{{ item.source_id }}"
+         data-source-name="{{ item.source_name }}"
+         data-category="{{ item.category }}"
+         data-vendor="{{ item.vendor }}"
+         data-risk="{{ item.risk }}"
+         data-date="{{ item.published_at }}"
+         data-first-seen="{{ item.first_seen_at }}"
+         data-flags="{{ item|flag_list }}"
+         data-search="{{ item|search_blob }}">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: {{ cfg_category_color(item.category) }}">
+        {{ cfg_category_name(item.category) }}
+      </span>
+      <span class="chip chip-risk chip-risk-{{ item.risk }}">{{ risk_labels[item.risk] }} risk</span>
+      {% if item.flags.breaking %}<span class="chip chip-flag chip-breaking">Breaking</span>{% endif %}
+      {% if item.flags.security %}<span class="chip chip-flag chip-security">Security</span>{% endif %}
+      {% if item.flags.deprecation %}<span class="chip chip-flag">Deprecation</span>{% endif %}
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="{{ item.source_id }}"
+            aria-label="Pin {{ item.source_name }} to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="{{ prefix|default('') }}{{ item.path }}">
+      <span class="card-product">{{ item.source_name }}</span>
+      {% if item.version %}<span class="card-version">{{ item.version }}</span>{% endif %}
+    </a>
+  </h3>
+
+  {% if item.title and item.title != item.version %}
+  <p class="card-title">{{ item.title }}</p>
+  {% endif %}
+
+  {% if summary.tldr %}
+  <ul class="card-tldr">
+    {% for bullet in summary.tldr[:3] %}<li>{{ bullet }}</li>{% endfor %}
+  </ul>
+  {% elif item|excerpt %}
+  <p class="card-excerpt">{{ item|excerpt }}</p>
+  {% endif %}
+
+  <div class="card-meta">
+    <time datetime="{{ item.published_at }}" title="{{ item.published_at|date }}">{{ item.published_at|relative }}</time>
+    <span class="card-vendor">{{ item.vendor }}</span>
+    <a class="card-permalink" href="{{ prefix|default('') }}{{ item.path }}">Details &rarr;</a>
+  </div>
+</article>

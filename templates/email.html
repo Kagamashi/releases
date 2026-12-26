@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ heading }}</title>
+</head>
+<body style="margin:0; padding:0; background:#f1f3f6; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#16191f;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f1f3f6; padding:24px 12px;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:100%; background:#ffffff; border:1px solid #dfe3e9; border-radius:12px; overflow:hidden;">
+
+        <tr>
+          <td style="padding:22px 26px 10px; border-bottom:1px solid #eceef2;">
+            <p style="margin:0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#5b5bd6; font-weight:700;">
+              {{ site.title }} · {{ frequency }} digest
+            </p>
+            <h1 style="margin:8px 0 0; font-size:22px; line-height:1.3; color:#16191f;">{{ heading }}</h1>
+            <p style="margin:6px 0 14px; font-size:13px; color:#5d6673;">
+              {% if name %}Hi {{ name }}, {% endif %}here is what shipped since {{ since[:10] }}.
+            </p>
+          </td>
+        </tr>
+
+        {% for item in items %}
+        {% set summary = item.summary or {} %}
+        <tr>
+          <td style="padding:18px 26px; border-bottom:1px solid #eceef2;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <span style="display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px;
+                    {% if item.risk == 'high' %}background:#fdecec; color:#c23030;
+                    {% elif item.risk == 'medium' %}background:#fdf3e0; color:#9a6400;
+                    {% else %}background:#e8f6ed; color:#1a7f45;{% endif %}">
+                    {{ item.risk|upper }} RISK
+                  </span>
+                  {% if item.flags.breaking %}
+                  <span style="display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:#fdecec; color:#c23030;">BREAKING</span>
+                  {% endif %}
+                  {% if item.flags.security %}
+                  <span style="display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:#fdf3e0; color:#9a6400;">SECURITY</span>
+                  {% endif %}
+                  <span style="font-size:12px; color:#858d9a;">&nbsp;{{ item.published_at|date }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding-top:8px;">
+                  {% if not item.version %}
+                  <span style="font-size:12px; color:#858d9a;">{{ item.source_name }}</span><br>
+                  {% endif %}
+                  <a href="{{ base_url }}/{{ item.path }}" style="font-size:17px; font-weight:650; color:#16191f; text-decoration:none;">
+                    {% if item.version %}
+                    {{ item.source_name }} <span style="color:#5b5bd6; font-family:Menlo,Consolas,monospace; font-size:15px;">{{ item.version }}</span>
+                    {% else %}
+                    {{ item.title }}
+                    {% endif %}
+                  </a>
+                </td>
+              </tr>
+              {% if summary.headline %}
+              <tr><td style="padding-top:6px; font-size:14px; color:#2f3744;">{{ summary.headline }}</td></tr>
+              {% elif item|excerpt(180) %}
+              <tr><td style="padding-top:6px; font-size:14px; color:#2f3744;">{{ item|excerpt(180) }}</td></tr>
+              {% endif %}
+
+              {% if summary.tldr %}
+              <tr>
+                <td style="padding-top:8px;">
+                  <ul style="margin:0; padding-left:18px; font-size:13.5px; color:#5d6673;">
+                    {% for bullet in summary.tldr[:3] %}<li style="margin-bottom:3px;">{{ bullet }}</li>{% endfor %}
+                  </ul>
+                </td>
+              </tr>
+              {% endif %}
+
+              {% if summary.breaking %}
+              <tr>
+                <td style="padding-top:10px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fdecec; border-left:3px solid #c23030; border-radius:6px;">
+                    <tr><td style="padding:10px 12px; font-size:13px; color:#7a1f1f;">
+                      <strong>Breaking:</strong>
+                      {% for bullet in summary.breaking[:2] %}{{ bullet }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+                    </td></tr>
+                  </table>
+                </td>
+              </tr>
+              {% endif %}
+
+              <tr>
+                <td style="padding-top:10px; font-size:13px;">
+                  <a href="{{ base_url }}/{{ item.path }}" style="color:#5b5bd6; font-weight:600; text-decoration:none;">Read the summary &rarr;</a>
+                  <span style="color:#c7cdd6;">&nbsp;|&nbsp;</span>
+                  <a href="{{ item.url }}" style="color:#5d6673; text-decoration:none;">Original notes</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        {% endfor %}
+
+        {% if overflow %}
+        <tr>
+          <td style="padding:14px 26px; font-size:13px; color:#5d6673; background:#f6f7f9;">
+            …and {{ overflow }} more release{{ 's' if overflow != 1 else '' }} —
+            <a href="{{ base_url }}/" style="color:#5b5bd6; text-decoration:none;">see them all on the site</a>.
+          </td>
+        </tr>
+        {% endif %}
+
+        <tr>
+          <td style="padding:18px 26px; font-size:12px; color:#858d9a;">
+            <a href="{{ base_url }}/" style="color:#5b5bd6; text-decoration:none;">Browse all releases</a>
+            &nbsp;·&nbsp;
+            <a href="{{ base_url }}/feed.xml" style="color:#5b5bd6; text-decoration:none;">RSS</a>
+            <br><br>
+            Generated {{ generated_at.strftime('%d %b %Y %H:%M UTC') }}.
+            To change what you receive, edit <code>subscribers.yaml</code> in the repository.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

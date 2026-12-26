@@ -1,0 +1,276 @@
+"""AI summaries of release notes, cached on disk so each release is paid for once."""
+
+from __future__ import annotations
+
+import logging
+from datetime import datetime, timezone
+from typing import Any
+
+from pydantic import BaseModel, Field, ValidationError
+
+from .config import Config
+from .enrich import apply_summary_risk, plain_text
+from .models import ReleaseItem
+from .store import load_json, save_json
+
+log = logging.getLogger(__name__)
+
+CACHE_SCHEMA = 1
+MIN_BODY_CHARS = 200
+
+SYSTEM_PROMPT = """You summarise software release notes for a platform/data engineering team.
+
+Rules:
+- Be concrete. Name the feature, the flag, the API, the version. No marketing adjectives.
+- "breaking" lists only changes that can break a running system: removed or renamed APIs,
+  changed defaults, incompatible formats, required migrations. If there are none, return [].
+- "security" lists CVEs and security fixes only. If there are none, return [].
+- "deprecations" lists things announced as deprecated/retired, with the date when given.
+- "impact" is one sentence: what a team running this tool should actually do or watch out for.
+- "risk" is "high" only for breaking changes or security fixes, "medium" for deprecations or
+  a major version bump, otherwise "low".
+- Never invent details that are not in the notes. An empty list is a valid answer.
+"""
+
+OUTPUT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "headline": {"type": "string", "description": "One line, max 100 chars."},
+        "tldr": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "3-5 bullets covering the most important changes.",
+        },
+        "breaking": {"type": "array", "items": {"type": "string"}},
+        "security": {"type": "array", "items": {"type": "string"}},
+        "deprecations": {"type": "array", "items": {"type": "string"}},
+        "upgrade_notes": {"type": "string"},
+        "impact": {"type": "string"},
+        "risk": {"type": "string", "enum": ["low", "medium", "high"]},
+        "audience": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Who should care, e.g. data engineers, platform, security.",
+        },
+    },
+    "required": [
+        "headline",
+        "tldr",
+        "breaking",
+        "security",
+        "deprecations",
+        "upgrade_notes",
+        "impact",
+        "risk",
+        "audience",
+    ],
+    "additionalProperties": False,
+}
+
+
+class ReleaseSummary(BaseModel):
+    headline: str
+    tldr: list[str] = Field(default_factory=list)
+    breaking: list[str] = Field(default_factory=list)
+    security: list[str] = Field(default_factory=list)
+    deprecations: list[str] = Field(default_factory=list)
+    upgrade_notes: str = ""
+    impact: str = ""
+    risk: str = "low"
+    audience: list[str] = Field(default_factory=list)
+
+
+class SummaryUnavailable(RuntimeError):
+    """No API key, or the model did not return usable output."""
+
+
+def _cache_path(cfg: Config, item: ReleaseItem):
+    return cfg.paths.summaries / f"{item.id}.json"
+
+
+def load_cached(cfg: Config, item: ReleaseItem) -> dict[str, Any] | None:
+    data = load_json(_cache_path(cfg, item))
+    if isinstance(data, dict) and data.get("schema") == CACHE_SCHEMA:
+        return data.get("summary")
+    return None
+
+
+def _build_prompt(cfg: Config, item: ReleaseItem) -> str:
+    settings = cfg.settings["summaries"]
+    language = {"pl": "Polish", "en": "English"}.get(settings["language"], "English")
+    body = plain_text(item)[: settings["max_input_chars"]]
+    header = (
+        f"Product: {item.vendor} / {item.source_name}\n"
+        f"Version: {item.version or '(dated changelog entry)'}\n"
+        f"Published: {item.published_at}\n"
+        f"Title: {item.title}\n"
+        f"Source: {item.url}\n"
+    )
+    return (
+        f"Write the summary in {language}.\n\n"
+        f"{header}\n--- RELEASE NOTES ---\n{body}\n--- END ---"
+    )
+
+
+def summarise_item(client, cfg: Config, item: ReleaseItem) -> dict[str, Any]:
+    settings = cfg.settings["summaries"]
+    response = client.messages.create(
+        model=settings["model"],
+        max_tokens=2000,
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": _build_prompt(cfg, item)}],
+        output_config={
+            # Haiku 5.5 defaults to "medium" effort; this is a bounded extraction task.
+            "effort": "low",
+            "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA},
+        },
+    )
+    if response.stop_reason != "end_turn":
+        raise SummaryUnavailable(f"stop_reason={response.stop_reason}")
+
+    text = next((b.text for b in reversed(response.content) if b.type == "text"), "")
+    if not text:
+        raise SummaryUnavailable("empty response")
+    try:
+        summary = ReleaseSummary.model_validate_json(text)
+    except ValidationError as exc:
+        raise SummaryUnavailable(f"schema validation failed: {exc}") from exc
+    return summary.model_dump()
+
+
+def hydrate(cfg: Config, items: list[ReleaseItem]) -> int:
+    """Attach already-cached summaries without calling the API (used by `build`)."""
+    attached = 0
+    for item in items:
+        if item.summary:
+            apply_summary_risk(item)
+            continue
+        cached = load_cached(cfg, item)
+        if cached:
+            item.summary = cached
+            apply_summary_risk(item)
+            attached += 1
+    return attached
+
+
+def needs_summary(item: ReleaseItem) -> bool:
+    if item.summary:
+        return False
+    return len(plain_text(item)) >= MIN_BODY_CHARS
+
+
+CREDENTIAL_HINTS = (
+    "could not resolve authentication",
+    "api_key",
+    "auth_token",
+    "authentication_error",
+    "invalid x-api-key",
+)
+
+
+def _is_credential_error(exc: Exception) -> bool:
+    if type(exc).__name__ in {"AuthenticationError", "PermissionDeniedError"}:
+        return True
+    message = str(exc).lower()
+    return any(hint in message for hint in CREDENTIAL_HINTS)
+
+
+def _default_client():
+    import anthropic  # imported lazily so the rest of the CLI works without the SDK
+
+    # Resolves ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an `ant auth login`
+    # profile - do not pre-check the env var, it is only one of the options.
+    return anthropic.Anthropic()
+
+
+def run_summaries(
+    cfg: Config,
+    items: list[ReleaseItem],
+    *,
+    force: bool = False,
+    limit: int | None = None,
+    _client_factory=None,
+) -> dict[str, int]:
+    """Fill in missing summaries, newest first. Returns counters for the CLI."""
+    settings = cfg.settings["summaries"]
+    counts = {"cached": 0, "generated": 0, "skipped": 0, "failed": 0}
+
+    if not settings["enabled"]:
+        log.info("summaries disabled in settings.yaml")
+        return counts
+
+    pending: list[ReleaseItem] = []
+    for item in sorted(items, key=lambda i: i.published_at, reverse=True):
+        if not force:
+            cached = load_cached(cfg, item)
+            if cached:
+                item.summary = cached
+                apply_summary_risk(item)
+                counts["cached"] += 1
+                continue
+        if force or needs_summary(item):
+            pending.append(item)
+        else:
+            counts["skipped"] += 1
+
+    budget = limit if limit is not None else settings["max_per_run"]
+    if len(pending) > budget:
+        log.info("%d releases need a summary; capped at %d this run", len(pending), budget)
+        counts["skipped"] += len(pending) - budget
+        pending = pending[:budget]
+
+    if not pending:
+        return counts
+
+    try:
+        client = (_client_factory or _default_client)()
+    except Exception as exc:  # noqa: BLE001
+        log.warning(
+            "no Claude credentials (%s) - skipping %d summaries; "
+            "the site still builds from the heuristic flags",
+            exc,
+            len(pending),
+        )
+        counts["skipped"] += len(pending)
+        return counts
+    for index, item in enumerate(pending):
+        try:
+            summary = summarise_item(client, cfg, item)
+        except SummaryUnavailable as exc:
+            log.warning("%s: no summary (%s)", item.id, exc)
+            counts["failed"] += 1
+            continue
+        except Exception as exc:  # noqa: BLE001 - never let the API break the build
+            # The SDK only reports missing/invalid credentials on the first
+            # request, so stop the whole batch instead of logging it N times.
+            if _is_credential_error(exc):
+                remaining = len(pending) - index
+                log.warning(
+                    "no usable Claude credentials (%s) - skipping %d summaries; "
+                    "the site still builds from the heuristic flags",
+                    exc,
+                    remaining,
+                )
+                counts["skipped"] += remaining
+                break
+            log.warning("%s: summary failed (%s: %s)", item.id, type(exc).__name__, exc)
+            counts["failed"] += 1
+            continue
+
+        item.summary = summary
+        apply_summary_risk(item)
+        save_json(
+            _cache_path(cfg, item),
+            {
+                "schema": CACHE_SCHEMA,
+                "id": item.id,
+                "model": settings["model"],
+                "language": settings["language"],
+                "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "summary": summary,
+            },
+        )
+        counts["generated"] += 1
+        log.info("%s: summarised (risk=%s)", item.id, summary.get("risk"))
+
+    return counts
