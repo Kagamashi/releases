@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbyte v1.7.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Airbyte v1.7.0">
+<meta property="og:description" content="People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We&#39;re excited to share new improvements and changes to the Airbyte…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airbyte--v1.7.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Airbyte</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
+
+    <h1>
+      Airbyte
+<span class="release-version">v1.7.0</span>    </h1>
+    <p class="release-subtitle">Airbyte 1.7</p>
+
+    <p class="release-meta">
+      <strong>Airbyte</strong>
+      · published <time datetime="2025-06-17T22:23:06Z">17 Jun 2025</time>
+      (17 Jun 2025)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/airbytehq/airbyte/releases/tag/v1.7.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/airbytehq/airbyte/compare/v1.6.0...v1.7.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v1.7.0** \u2014 17 Jun 2025\n\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v1.7.0)", "plain": "Airbyte v1.7.0 - 17 Jun 2025\n\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v1.7.0", "slack": "*Airbyte v1.7.0* \u2014 17 Jun 2025\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v1.7.0|Original release notes\u003e", "subject": "[Releases] Airbyte v1.7.0", "title": "Airbyte v1.7.0", "url": "https://kagamashi.github.io/release-freshener/r/airbyte/v1.7.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-deprecation">
+        <h2>Deprecations</h2>
+        <ul><li>Most airbyte-ci commands have simpler equivalents in Poe the Poet.</li><li>Airbyte&#39;s GitHub repository provides new, more helpful messages in your pull requests.</li><li>Airbyte has removed 8 legacy GitHub workflows that were no longer necessary.</li><li>The new Connector CI suite of checks is between 2 and 10 times faster for rapid iteration with less waiting.</li><li>Maintainers can still manually run connector acceptance tests (CATs 🐈) if needed.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We're excited to share new improvements and changes to the Airbyte platform.</p>
+<h5>Platform changes</h5>
+<p>These changes improve Airbyte for everyone.</p>
+<h6>Move files and records together</h6>
+<p>Airbyte now supports moving files and records in the same connection. The combination of structured and unstructured data drives more robust knowledge systems that have more context, which is critical to successful AI systems.</p>
+<ul>
+<li>
+<p>In <strong>connectors that move structured data</strong> but also contain attachments, like ZenDesk Support, when you set up your connection, you can choose to move attachments as a separate stream in the same connection. Airbyte also generates metadata describing those files.</p>
+</li>
+<li>
+<p>In <strong>file-based connectors</strong>, like S3 or Google Drive, when you choose <strong>Copy raw files</strong> as your delivery method, Airbyte generates metadata describing those files.</p>
+</li>
+<li>
+<p>You choose the format and content of the metadata the same way you already manage your streams.</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener nofollow ugc" href="/platform/using-airbyte/sync-files-and-records" rel="nofollow"><strong>Learn more &gt;</strong></a></p>
+<h6>Connector Builder and low-code improvements</h6>
+<p>Airbyte's Connector Builder and low-code CDK have new features to interact with a wider range of more complex APIs. These changes allow Airbyte to migrate more connectors to the low-code format. Low-code connectors are forkable, faster, and easier for everyone to contribute to.</p>
+<h4>Stream templates</h4>
+<p>Use stream templates to generate multiple similar streams from a single template configuration. Stream templates are ideal for APIs that have multiple regions or a large number of resources that have predictable endpoint structures. <a target="_blank" rel="noopener nofollow ugc" href="/platform/connector-development/connector-builder-ui/stream-templates" rel="nofollow"><strong>Learn more&nbsp;&gt;</strong></a></p>
+<h4>File syncing</h4>
+<p>The low-code CDK now supports syncing files up to 1.5-GB. You can implement this feature with <code>manifest.yaml</code> files in a manifest-only or hybrid connector when making requests from endpoints that return files. <a target="_blank" rel="noopener nofollow ugc" href="/platform/connector-development/config-based/understanding-the-yaml-file/file-syncing" rel="nofollow"><strong>Learn more&nbsp;&gt;</strong></a></p>
+<h4>Property chunking</h4>
+<p>Some APIs don't send a complete set of properties for a record in a single API request, so connectors have to make a series of requests, then merge those responses into a single record. Connector developers working with the low-code CDK can now chunk properties, specify the chunk size, and statically or dynamically define the list of properties to fetch. <a target="_blank" rel="noopener nofollow ugc" href="/platform/connector-development/config-based/understanding-the-yaml-file/property-chunking" rel="nofollow"><strong>Learn more&nbsp;&gt;</strong></a></p>
+<h4>Config normalization rules</h4>
+<p>The Spec component in the low-code CDK now supports <code>config_normalizaton_rules</code>. Use this to automatically modify, migrate, and validate user configurations before your connector uses them and without needing to write custom Python code. It consists of three arrays.</p>
+<ul>
+<li>
+<p><code>config_migrations</code>: Apply discrete, one-time transformations to migrate user configurations from old formats to new ones.</p>
+</li>
+<li>
+<p><code>transformations</code>: Apply configuration modifications at the start of each sync, dynamically modifying configurations based on current values.</p>
+</li>
+<li>
+<p><code>validations</code>: Apply validation checks after the connector completes transformations to ensure data integrity and proper formatting.</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/airbytehq/airbyte-python-cdk/blob/e44362a81b4830848f38cf799a0c7c6929b5aa04/airbyte_cdk/sources/declarative/declarative_component_schema.yaml#L3821-L3850" rel="nofollow"><strong>Learn more&nbsp;&gt;</strong></a></p>
+<h5>Self-Managed Enterprise changes</h5>
+<p>These changes bring new capabilities to Airbyte's Self-Managed Enterprise customers.</p>
+<p>:::danger Breaking Change<br>
+Before upgrading from version 1.5.1 or earlier, you must upgrade your service account permissions. If you don't, Airbyte doesn't permit you to begin the upgrade. <a target="_blank" rel="noopener nofollow ugc" href="/platform/enterprise-setup/upgrade-service-account" rel="nofollow">Learn more&nbsp;&gt;</a><br>
+:::</p>
+<h6>Audit logs</h6>
+<p>Self-Managed Enterprise now supports audit logging. Audit logging gives you visibility into data, environment, user, and permission changes. This data ensures you have records of any unauthorized changes and insider threats, making it easy to continue meeting your compliance obligations while using Airbyte.</p>
+<p>Audit logging requires you to configure a blob storage solution (S3, GCS, Azure Blob Storage). This bucket must be accessible by Airbyte's pods using the same credentials it uses to access your log and state storage. Then, you configure Airbyte to read from and write to your bucket with Airbyte’s values.yaml file:</p>
+<p>Once enabled, Airbyte writes audit logs to the <code>/audit-logging/</code> directory as JSON files named in this format: <code>&lt;yyyyMMddHHmmss&gt;_&lt;hostname&gt;_&lt;random UUID&gt;</code>.</p>
+<p><code>json title="Sample audit log"
+{
+  "id": "8478fcbd-d369-4bda-8d9b-b782cea5ad40",
+  "timestamp": 1746724563299,
+  "actor": {
+    "actorId": "1c26c465-58h8-43e6-8jko-2252b7g8a9e2",
+    "email": "user@airbyte.io",
+    "ipAddress": "192.000.000.0",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+  },
+  "operation": "deleteWorkspace",
+  "request": "&lt;request object&gt;",
+  "response": "&lt;response object&gt;",
+  "success": true,
+  "errorMessage": null
+}</code></p>
+<p><a target="_blank" rel="noopener nofollow ugc" href="/platform/enterprise-setup/audit-logging" rel="nofollow"><strong>Learn more&nbsp;&gt;</strong></a></p>
+<h6>Assign data planes from Airbyte's UI</h6>
+<p>If you're using multiple data planes, you can now assign a workspace to a region from Airbyte's workspace settings. Previously, you could only do this with the API. <a target="_blank" rel="noopener nofollow ugc" href="/platform/enterprise-setup/multi-region" rel="nofollow"><strong>Learn more &gt;</strong></a></p>
+<p><img alt="Choosing a new region from the dropdown menu on the Workspace settings page." src="https://docs.airbyte.com/assets/images/1-7-regions-1720cc31b9310b165c703aabb6588001.png"></p>
+<h6>Known issues</h6>
+<ul>
+<li>Customers using generic OIDC for single sign on (rare) can't use the Connector Builder due to an authentication issue. If you use generic OIDC, Airbyte recommends that you don't upgrade to 1.7 until a patch is available for this issue.</li>
+</ul>
+<h5>Contributors: <code>airbyte-ci</code> is deprecated</h5>
+<p>Everyone is welcome to contribute to Airbyte. In most cases, the best way to contribute to Marketplace connectors is with Airbyte's Connector Builder. Some connectors still require using one of Airbyte's connector development kits (CDKs), though.</p>
+<p>To simplify and speed up connector development, Airbyte has deprecated the <code>airbyte-ci</code> tool.</p>
+<ul>
+<li>
+<p>Most <code>airbyte-ci</code> commands have simpler equivalents in Poe the Poet.</p>
+</li>
+<li>
+<p>Airbyte's GitHub repository provides new, more helpful messages in your pull requests.</p>
+</li>
+<li>
+<p>Airbyte has removed 8 legacy GitHub workflows that were no longer necessary.</p>
+</li>
+<li>
+<p>The new Connector CI suite of checks is between 2 and 10 times faster for rapid iteration with less waiting.</p>
+</li>
+<li>
+<p>Maintainers can still manually run connector acceptance tests (CATs 🐈) if needed.</p>
+</li>
+</ul>
+<p>For help developing your own connectors, see <a target="_blank" rel="noopener nofollow ugc" href="/platform/connector-development/local-connector-development" rel="nofollow">Developing connectors locally</a>.</p>
+<p><img alt="alt text" src="https://docs.airbyte.com/assets/images/1-7-github-messages-12a8f7a6a3fb92b271233863d4471c58.png"></p>
+<h5>Connector Builder off in low resource mode</h5>
+<p>In abctl <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/airbytehq/abctl/releases" rel="nofollow">version 0.26.0</a>, if you deploy Airbyte in low resource mode, the Connector Builder is now turned off. To access the Connector Builder, allocate Airbyte's <a target="_blank" rel="noopener nofollow ugc" href="/platform/using-airbyte/getting-started/oss-quickstart#suggested-resources" rel="nofollow">suggested resources</a> and re-deploy Airbyte without setting the <code>--low-resource-mode</code> flag.</p>
+</div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/airbyte/v1.8.0/">
+      <span>Next →</span><strong>v1.8.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Airbyte</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airbyte/v2.0.0/">v2.0.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2025-10-15T21:21:41Z">15 Oct 2025</time>
+      </li>
+      <li>
+        <a href="../../../r/airbyte/v1.8.0/">v1.8.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2025-08-14T17:41:49Z">14 Aug 2025</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubebuilder v4.15.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Kubebuilder v4.15.0">
+<meta property="og:description" content="🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/kubebuilder--v4.15.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Kubebuilder</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">operators</span><span class="chip chip-tag">sdk</span>    </div>
+
+    <h1>
+      Kubebuilder
+<span class="release-version">v4.15.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Kubernetes SIGs</strong>
+      · published <time datetime="2026-06-15T08:25:53Z">15 Jun 2026</time>
+      (6 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.15.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/kubernetes-sigs/kubebuilder/compare/v4.14.0...v4.15.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Kubebuilder v4.15.0** \u2014 15 Jun 2026\n\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.15.0)", "plain": "Kubebuilder v4.15.0 - 15 Jun 2026\n\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/\nRelease notes: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.15.0", "slack": "*Kubebuilder v4.15.0* \u2014 15 Jun 2026\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.15.0|Original release notes\u003e", "subject": "[Releases] Kubebuilder v4.15.0", "title": "Kubebuilder v4.15.0", "url": "https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.15.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>🚀 Keep Your Scaffold Updated</h5>
+<p>The <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/migrations.html" rel="nofollow">migration guide</a> covers upgrading from any supported version to the latest release.</p>
+<p>For the smoothest upgrade path, use the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha" rel="nofollow">AutoUpdate Plugin</a> or run <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update" rel="nofollow"><code>kubebuilder alpha update</code></a>. Both use the same update logic to keep your project scaffold aligned with the latest Kubebuilder changes.</p>
+<p>Other upgrade options are mainly intended for older projects that do not yet have <code>cliVersion</code> in their <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/project-config.html" rel="nofollow">PROJECT</a> file. Use them as a one-time step to reach a supported version, then continue using these update workflows.</p>
+<h5>⚠️ Breaking Changes</h5>
+<h6>Only for users of the Helm Plugin (<code>helm/v2-alpha</code>)</h6>
+<ul>
+<li>Standardize feature toggle naming from <code>enable</code> to <code>enabled</code> (#5736)</li>
+</ul>
+<p><strong>Action Required</strong></p>
+<p>Run:</p>
+<pre><code>kubebuilder edit --plugins=helm/v2-alpha --force
+</code></pre>
+<p>Then ensure that all occurrences of <code>enable</code> are renamed to <code>enabled</code> in:</p>
+<pre><code>&lt;path&gt;/chart/values.yaml
+</code></pre>
+<h5>✨ Upgrades</h5>
+<p>Adds support for Kubernetes <code>1.36</code> and Go <code>1.26</code>.</p>
+<ul>
+<li><strong>(go/v4)</strong> Upgrade Go from <code>1.25.7</code> to <code>1.26.0</code> (#5670)</li>
+<li><strong>(go/v4)</strong> Upgrade controller-runtime from <code>v0.23.3</code> to <code>v0.24.1</code> and Kubernetes dependencies to support Kubernetes <code>1.36</code> (#5671, #5710)</li>
+<li><strong>(go/v4)</strong> Upgrade controller-tools from <code>v0.20.1</code> to <code>v0.21.0</code> (#5683)</li>
+<li><strong>(go/v4)</strong> Upgrade golangci-lint from <code>v2.11.4</code> to <code>v2.12.2</code> (#5711)</li>
+</ul>
+<h5>✨ New Features</h5>
+<ul>
+<li><strong>(go/v4)</strong> Pin ENVTEST version in generated projects (supported starting with controller-runtime <code>v0.24.0</code>) (#5684)</li>
+<li><strong>(helm/v2-alpha)</strong> Generate optional NetworkPolicy resources by default when none are defined in the provided Kustomize configuration (#5708)</li>
+<li><strong>(go/v4)</strong> Add a <code>depguard</code> rule to deny usage of the Go <code>sort</code> package (#5755)</li>
+</ul>
+<h5>🐛 Bug Fixes</h5>
+<ul>
+<li><strong>(helm/v2-alpha)</strong> Fix indentation of conditional volume mounts in generated manifests (#5678)</li>
+<li><strong>(API)</strong> Fix file descriptor leak caused by deferred file closing inside loops in the external plugin handler (#5688)</li>
+<li><strong>(API)</strong> Preserve external plugin flag values containing double hyphens (<code>--</code>) (#5716)</li>
+<li><strong>(CLI)</strong> Fix panic caused by an unchecked type assertion in deprecation warning handling (#5689)</li>
+<li><strong>(CLI)</strong> Fix <code>CloseFileError</code> wrapping <code>nil</code> instead of the actual close error (#5681)</li>
+<li><strong>(CLI)</strong> Fix redundant guard and swallowed checkout error in <code>alpha update push</code> (#5694)</li>
+<li><strong>(CLI)</strong> Add context timeout to HTTP calls used by <code>alpha update</code> (#5695)</li>
+<li><strong>(CLI)</strong> Correct capture group handling and improve error messages (#5714)</li>
+<li><strong>(grafana/v1-alpha)</strong> Fix file handle leak when configuration loading fails (#5682)</li>
+<li><strong>(helm/v2-alpha)</strong> Fix <code>edit</code> hanging on malformed <code>dist/install.yaml</code> files (#5753)</li>
+</ul>
+<h5>What's Changed</h5>
+<ul>
+<li>🌱 chore: Pin setup-envtest to commit hash by @vitorfloriano in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5666" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5666</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from 0.35.4 to 0.36.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5656" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5656</a></li>
+<li>✨ chore(go/v4): Upgrade golang version from 1.25.7 to 1.26.0 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5670" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5670</a></li>
+<li>✨ (go/v4): Upgrade controller-runtime from v0.23.3 to v0.24.0 and k8s dependencies to support k8s 1.26 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5671" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5671</a></li>
+<li>📖 (External Plugin Sample) Update <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from  v0.35.4 to v0.36.0 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5673" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5673</a></li>
+<li>🌱 Bump github/codeql-action from 4.35.2 to 4.35.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5675" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5675</a></li>
+<li>🌱 Bump github/codeql-action from 4.35.3 to 4.35.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5680" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5680</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a> from 0.36.0 to 0.37.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5687" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5687</a></li>
+<li>✨ (go/v4) Upgrade controller-tools from v0.20.1 to v0.21.0 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5683" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5683</a></li>
+<li>🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a> from 0.44.0 to 0.45.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5686" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5686</a></li>
+<li>🐛 fix(helm/v2-alpha): correct indentation of conditional volume mounts by @felix-kaestner in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5678" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5678</a></li>
+<li>🐛 (API): Fix file descriptor leak from defer inside loop in external plugin handler by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5688" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5688</a></li>
+<li>🐛 (CLI): Fix panic from unchecked type assertion in printDeprecationWarnings by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5689" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5689</a></li>
+<li>🐛 (CLI): Fix CloseFileError wrapping nil instead of actual close error by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5681" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5681</a></li>
+<li>✨ (go/v4): Pin the ENVTEST version in the scaffold, now supported starting with controller-runtime release v0.24.0 by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5684" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5684</a></li>
+<li>🐛 (grafana/v1alpha): Fix file handle leak on config read error by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5682" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5682</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://helm.sh/helm/v3" rel="nofollow">helm.sh/helm/v3</a> from 3.20.2 to 3.21.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5696" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5696</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from 0.36.0 to 0.36.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5691" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5691</a></li>
+<li>🌱  Bump zizmorcore/zizmor-action from 0.5.3 to 0.5.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5698" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5698</a></li>
+<li>🌱 Bump github/codeql-action from 4.35.4 to 4.35.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5697" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5697</a></li>
+<li>🐛 (CLI): Fix redundant guard and swallowed checkout error in alpha update push by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5694" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5694</a></li>
+<li>🐛 (CLI): Add context timeout to HTTP calls in alpha update by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5695" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5695</a></li>
+<li>🌱 Bump zizmorcore/zizmor-action from 0.5.4 to 0.5.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5699" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5699</a></li>
+<li>🌱 Bump goreleaser/goreleaser-action from 7.2.1 to 7.2.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5700" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5700</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.28.3 to 2.29.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5702" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5702</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.40.0 to 1.41.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5701" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5701</a></li>
+<li>📖  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.28.3 to 2.29.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5703" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5703</a></li>
+<li>📖 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.40.0 to 1.41.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5704" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5704</a></li>
+<li>✨  (go/v4) Upgrade controller-runtime from v0.24.0 to v0.24.1 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5710" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5710</a></li>
+<li>🌱 Bump golangci/golangci-lint-action from 9.2.0 to 9.2.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5713" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5713</a></li>
+<li>🌱 Bump github/codeql-action from 4.35.5 to 4.36.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5712" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5712</a></li>
+<li>✨ (helm/v2-alpha): Helm charts now include optional NetworkPolicy resources by default when none are defined in the informed Kustomize file. by @mattsu2020 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5708" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5708</a></li>
+<li>🌱 (CLI): Add support for k8s 1.36 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5674" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5674</a></li>
+<li>🐛 (CLI) fix: correct wrong capture group and fix typos in error messages by @immanuwell in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5714" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5714</a></li>
+<li>📖 (go/v4): Enhance create webhook command help  by @cmallikarjunah in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5720" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5720</a></li>
+<li>🌱 Bump actions/checkout from 6.0.2 to 6.0.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5721" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5721</a></li>
+<li>🌱  Bump github/codeql-action from 4.36.0 to 4.36.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5722" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5722</a></li>
+<li>🌱 Bump devcontainers/ci from 0.3.1900000449 to 0.3.1900000450 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5723" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5723</a></li>
+<li>🌱 (makefile): Add missing make lint command without fix flag by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5724" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5724</a></li>
+<li>📖 docs(helm/v2-alpha): list specific NetworkPolicy fallback files preserved without --force by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5727" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5727</a></li>
+<li>🌱 Bump github/codeql-action from 4.36.1 to 4.36.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5728" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5728</a></li>
+<li>✨(go/v4) Upgrade golang-ci from v2.11.4 to v2.12.2 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5711" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5711</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a> from 0.37.0 to 0.38.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5729" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5729</a></li>
+<li>🐛 (API) Preserve external plugin flag values containing double hyphens by @immanuwell in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5716" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5716</a></li>
+<li>🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/mod" rel="nofollow">golang.org/x/mod</a> from 0.36.0 to 0.37.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5730" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5730</a></li>
+<li>📖 docs(externalPlugin) Update dependencies for external plugin sample by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5734" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5734</a></li>
+<li>🌱 chore(externalPlugins): Update go deps by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5739" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5739</a></li>
+<li>🌱  Rename depguard sort rule by @Yurii201811 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5744" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5744</a></li>
+<li>🌱 fix(CLI): Lint issues faced with goconts checks and ensure better coverage to avoid regressions by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5735" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5735</a></li>
+<li>⚠️ fix(helm/v2alpha): standardize feature toggle naming from enable to enabled by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5736" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5736</a></li>
+<li>🌱Enforce golangci-lint formatting in verify-lint by @popsiclelmlm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5745" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5745</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a> from 0.45.0 to 0.46.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5761" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5761</a></li>
+<li>📖  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.29.0 to 2.30.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5760" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5760</a></li>
+<li>✨ (go/v4) Add depguard linter to golangci.yml by @afzal442 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5755" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5755</a></li>
+<li>🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.29.0 to 2.30.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5759" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5759</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://helm.sh/helm/v3" rel="nofollow">helm.sh/helm/v3</a> from 3.21.0 to 3.21.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5762" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5762</a></li>
+<li>🐛 (helm/v2-alpha): fix edit hang on malformed dist/install.yaml by @tanayarun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5753" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5753</a></li>
+<li>🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from 0.36.1 to 0.36.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5763" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5763</a></li>
+</ul>
+<h5>New Contributors</h5>
+<ul>
+<li>@SebTardif made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5688" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5688</a></li>
+<li>@mattsu2020 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5708" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5708</a></li>
+<li>@immanuwell made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5714" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5714</a></li>
+<li>@Yurii201811 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5744" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5744</a></li>
+<li>@popsiclelmlm made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5745" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5745</a></li>
+<li>@tanayarun made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5753" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5753</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/compare/v4.14.0...v4.15.0" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/compare/v4.14.0...v4.15.0</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/kubebuilder/v4.14.0/">
+      <span>← Previous</span><strong>v4.14.0</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/kubebuilder/v4.16.0/">
+      <span>Next →</span><strong>v4.16.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Kubebuilder</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/kubebuilder/v4.16.0/">v4.16.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-09-10T10:25:59Z">10 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/kubebuilder/v4.14.0/">v4.14.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-04-30T08:15:51Z">30 Apr 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

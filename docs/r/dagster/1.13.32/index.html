@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagster 1.13.32</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/dagster/1.13.32/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Dagster 1.13.32">
+<meta property="og:description" content="Breaking Changes · [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts,…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/dagster/1.13.32/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/dagster--1.13.32.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Dagster</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Dagster
+<span class="release-version">1.13.32</span>    </h1>
+    <p class="release-subtitle">1.13.32 (core) / 0.29.32 (libraries)</p>
+
+    <p class="release-meta">
+      <strong>Dagster Labs</strong>
+      · published <time datetime="2026-12-04T20:32:34Z">04 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/dagster-io/dagster/releases/tag/1.13.32" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/dagster-io/dagster/compare/1.13.31...1.13.32" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Dagster 1.13.32** \u2014 04 Dec 2026\n\nBreaking Changes \u00b7 [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in\u2026\n\n\n**Breaking changes**\n- [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new known_hosts_file, or the connection fails. Set no_host_key_check=True to accept hosts that are not in known_hosts, as before. get_tunnel also verifies host keys, and dagster-ssh now requires paramiko 2.12 or later.\n\n[Details](https://kagamashi.github.io/release-freshener/r/dagster/1.13.32/) \u00b7 [Original release notes](https://github.com/dagster-io/dagster/releases/tag/1.13.32)", "plain": "Dagster 1.13.32 - 04 Dec 2026\n\nBreaking Changes \u00b7 [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/dagster/1.13.32/\nRelease notes: https://github.com/dagster-io/dagster/releases/tag/1.13.32", "slack": "*Dagster 1.13.32* \u2014 04 Dec 2026\nBreaking Changes \u00b7 [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in\u2026\n:warning: Breaking: [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new known_hosts_file, or the connection fails. Set no_host_key_check=True to accept hosts that are not in known_hosts, as before. get_tunnel also verifies host keys, and dagster-ssh now requires paramiko 2.12 or later.\n\u003chttps://kagamashi.github.io/release-freshener/r/dagster/1.13.32/|Details\u003e \u00b7 \u003chttps://github.com/dagster-io/dagster/releases/tag/1.13.32|Original release notes\u003e", "subject": "[Releases] Dagster 1.13.32", "title": "Dagster 1.13.32", "url": "https://kagamashi.github.io/release-freshener/r/dagster/1.13.32/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>[dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new known_hosts_file, or the connection fails. Set no_host_key_check=True to accept hosts that are not in known_hosts, as before. get_tunnel also verifies host keys, and dagster-ssh now requires paramiko 2.12 or later.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Breaking Changes</h6>
+<ul>
+<li>[dagster-ssh] <code>SSHResource</code> and <code>ssh_resource</code> now verify host keys by default: <code>no_host_key_check</code> defaults to <code>False</code>. Hosts must be listed in <code>/etc/ssh/ssh_known_hosts</code>, <code>~/.ssh/known_hosts</code> or the new <code>known_hosts_file</code>, or the connection fails. Set <code>no_host_key_check=True</code> to accept hosts that are not in known_hosts, as before. <code>get_tunnel</code> also verifies host keys, and <code>dagster-ssh</code> now requires paramiko 2.12 or later.</li>
+</ul>
+<h6>New</h6>
+<ul>
+<li>The DuckDB, Snowflake and BigQuery I/O managers, the BigQuery and Snowflake <code>fetch_last_updated_timestamps</code> helpers, and the Snowflake dbt project component now validate the schema, table, database and column names they write into SQL, and raise a <code>DagsterInvariantViolationError</code> before running any statement when a name is not a plain or dialect-quoted identifier. <code>columns</code> entries that are aliases (<code>a AS b</code>), expressions (<code>count(*)</code>), Snowflake semi-structured paths (<code>v:path</code>) or dotted names on Snowflake are no longer accepted, and an output whose definition metadata has a <code>columns</code> key is now checked before the write.</li>
+<li>[ui] The run timeline popover now shows an icon when a run is a retry.</li>
+<li>[ui] Reduced background re-rendering in the asset catalog and asset pages when polling returns unchanged data.</li>
+<li>[ui] Reduced the size of workspace responses for code locations whose sensors have large cursors.</li>
+<li>[ui] Reduced the number of requests made by the asset overview page for assets with many upstream or downstream assets.</li>
+<li>[dagster-dbt] Support for the dbt Fusion engine (dbt v2) has moved from preview to beta.</li>
+<li>[dagster-dbt] <code>dagster-dbt</code> now supports Python 3.14. On Python 3.14, it requires dbt-core 1.12 or dbt v2 (Fusion). (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kang8" rel="nofollow">@kang8</a>!)</li>
+<li>[dagster-dbt] <code>DbtProjectComponent</code> and <code>DbtProject</code> now accept a <code>dbt_executable</code> setting that selects the dbt binary used for both project preparation and execution.</li>
+<li>[dagster-dbt] Added an opt-in <code>enable_materialization_kinds</code> translator setting that surfaces dbt's <code>config.materialized</code> as a Dagster asset kind.</li>
+<li>[dagster-dbt] Asset check results from dbt tests run with dbt Fusion now include <code>dagster_dbt/failed_row_count</code> metadata.</li>
+<li>[dagster-dbt] Column lineage is now emitted for models that select from ephemeral models, tracing through the ephemeral model to its upstream assets.</li>
+<li>[dagster-dbt] Column lineage is now faster to compute for wide dbt models. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/DobsX" rel="nofollow">@DobsX</a>!)</li>
+<li>[dagster-dbt] <code>@dbt_assets</code> now raises a <code>DagsterInvalidDefinitionError</code> at definition time when distinct dbt tests map to the same asset check. Previously, one of the checks was silently dropped and the run failed later. Give each colliding test a unique <code>name</code> in your dbt YAML to resolve it. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/RealBhupesh" rel="nofollow">@RealBhupesh</a>!)</li>
+<li>[dagster-dbt] <code>@dbt_assets</code> and <code>DbtProjectComponent</code> now raise a <code>DagsterInvalidDefinitionError</code> at definition time when the translator returns more than one distinct partitions definition, instead of failing at run time with an unclear partition key parsing error. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/TheGlitching" rel="nofollow">@TheGlitching</a>!)</li>
+<li>[dagster-dbt] With dbt Fusion, <code>@dbt_assets</code> now raises an error when <code>selector</code> is combined with <code>select</code> or <code>exclude</code>, matching dbt-core.</li>
+<li>[dagster-dbt] With dbt Fusion, a <code>dbt list</code> that fails while evaluating an <code>@dbt_assets</code> selection now raises dbt's error instead of loading the definition with no assets. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hoangchunghien" rel="nofollow">@hoangchunghien</a>!)</li>
+<li>[dagster-dbt] <code>DbtCliResource</code> now honors the <code>DBT_PROFILE</code> and <code>DBT_TARGET</code> environment variables when building the dbt adapter used for metadata fetches, matching the dbt subprocess. Explicit <code>profile</code> and <code>target</code> configuration still takes precedence. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Vamsi-klu" rel="nofollow">@Vamsi-klu</a>!)</li>
+<li>[dagster-dbt] <code>dagster-dbt</code> no longer depends on GitPython, and importing it no longer requires git. Remote dbt projects are now shallow-cloned with the <code>git</code> CLI, which must be on <code>PATH</code>. Set <code>DAGSTER_DBT_GIT_CLONE_TIMEOUT_SECONDS</code> to change the default 30-minute clone timeout. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Vamsi-klu" rel="nofollow">@Vamsi-klu</a>!)</li>
+<li>[dagster-dbt] <code>dagster-dbt</code> now depends on <code>sqlglot[c]&gt;=29</code> instead of the deprecated <code>sqlglot[rs]</code>, which drops the unmaintained <code>sqlglotrs</code> package and its import-time <code>DeprecationWarning</code>. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vibhanshu-s" rel="nofollow">@vibhanshu-s</a>!)</li>
+<li>[dagster-fivetran] <code>FivetranWorkspace</code> and <code>FivetranResource</code> now emit a deprecation warning when <code>disable_schedule_on_trigger</code> is left unset. The default will change from <code>True</code> to <code>False</code> in a future release, so set it explicitly to keep the current behavior.</li>
+<li>[dagster-sling] <code>fetch_row_count()</code> now skips the row count, with a warning, when the table name is not a plain or backtick-quoted identifier.</li>
+<li>[helm] User code deployments now apply <code>grpc</code>, <code>httpGet</code> and <code>tcpSocket</code> handlers set on <code>readinessProbe</code>, <code>livenessProbe</code> and <code>startupProbe</code>. Previously, the chart replaced a readiness or liveness handler with the default <code>exec</code> probe, and added a second handler to a startup probe, which Kubernetes rejected. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/benritchie" rel="nofollow">@benritchie</a>!)</li>
+<li>[helm] The chart's default PostgreSQL image is now <code>postgres:14.25</code> and its default busybox image is now <code>busybox:1.37.0</code>, and the chart no longer uses <code>bitnami/minideb</code>. An existing bundled PostgreSQL database may report a collation version mismatch after the upgrade; reindex text indexes on persisted databases.</li>
+</ul>
+<h6>Bugfixes</h6>
+<ul>
+<li>Fixed an issue where a job backfill could move to <code>FAILING</code> and cancel its already-submitted runs when the daemon restarted while the backfill was still submitting runs. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/HynekBlaha" rel="nofollow">@HynekBlaha</a>!)</li>
+<li>Fixed an issue where an <code>AutomationConditionSensorDefinition</code> with <code>use_user_code_server=True</code> could lose its cursor after a tick was interrupted while submitting runs, which made conditions such as <code>on_cron</code> skip a cycle.</li>
+<li>[dg] <code>dg api</code> schedule and sensor commands now report the next tick time instead of leaving it empty.</li>
+<li>[dagster-dbt] Fixed an issue where running <code>dbt build</code> through <code>DbtCliResource</code> on dbt Fusion failed with a <code>KeyError</code> when the build included unit tests. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/theonedom" rel="nofollow">@theonedom</a>!)</li>
+<li>[dagster-dbt] Fixed a <code>KeyError</code> when streaming events from <code>dbt source freshness</code> with dbt Fusion.</li>
+<li>[dagster-dbt] Fixed a <code>KeyError</code> when streaming events from a dbt Fusion <code>dbt build</code> that runs dbt functions.</li>
+<li>[dagster-dbt] Fixed column lineage being dropped, and the event stream failing on tests, for dbt models and tests that call a dbt function (UDF). A singular test that refs one model and calls a function is now loaded as an asset check on that model.</li>
+<li>[dagster-dbt] With dbt Fusion, evaluating an <code>@dbt_assets</code> selection with <code>dbt list</code> no longer leaves a <code>target/&lt;invocation-id&gt;/</code> directory behind on every definitions load. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hoangchunghien" rel="nofollow">@hoangchunghien</a>!)</li>
+<li>[dagster-dbt] Materializing a large subset of dbt assets (over 200 dbt resources) no longer leaves a full copy of the dbt project, including <code>target/</code>, behind in the temp directory.</li>
+<li>[dagster-dbt] The <code>exclude</code> set on <code>@dbt_assets</code> or <code>DbtProjectComponent</code> now also applies when only some of the dbt assets are materialized, so resources it excludes, such as dbt unit tests (<code>resource_type:unit_test</code>), no longer run in subsetted runs. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/avison9" rel="nofollow">@avison9</a>!)</li>
+<li>[dagster-dbt] Fixed a race in <code>DbtProject.prepare_if_dev()</code> where concurrent processes could run <code>dbt deps</code> while another process was running <code>dbt parse</code>, which caused failures in parallel backfills. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Sakshamm-Goyal" rel="nofollow">@Sakshamm-Goyal</a>!)</li>
+<li>[dagster-dbt] Fixed an issue where a <code>DbtProjectComponent</code> <code>translation</code> that sets <code>key</code> or <code>key_prefix</code> overrode an explicit <code>meta.dagster.asset_key</code> on a dbt node, which broke downstream dependencies. An explicit <code>meta.dagster.asset_key</code> now takes precedence. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/SHANNWD" rel="nofollow">@SHANNWD</a>!)</li>
+<li>[dagster-dbt] Fixed an issue where <code>build_freshness_checks_from_dbt_assets</code> could target last-update freshness checks at the wrong asset key when given multiple <code>@dbt_assets</code> definitions with different translators. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Vivek1898" rel="nofollow">@Vivek1898</a>!)</li>
+<li>[dagster-dbt] Fixed YAML selectors that reference other selectors (<code>method: selector</code>) failing with dbt-core 1.12. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Gout999" rel="nofollow">@Gout999</a>!)</li>
+<li>[dagster-dbt] Fixed a <code>TypeError</code> when a YAML selector used <code>indirect_selection: cautious</code> or <code>buildable</code>. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/drakeo338" rel="nofollow">@drakeo338</a>!)</li>
+<li>[dagster-dbt] Fixed a <code>Conflicting metadata found on AssetDeps</code> error when multiple <code>DbtProjectComponent</code>s built from the same dbt project depend on the same source. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/zhaowj000" rel="nofollow">@zhaowj000</a>!)</li>
+<li>[dagster-dlt] Fixed the row count query for tables whose names need quoting.</li>
+<li>[dagster-fivetran] Fixed custom <code>DagsterFivetranTranslator</code> subclasses that read <code>database</code>, <code>service</code> or scheduling fields producing mismatched asset keys, or failing, when materializing with <code>sync_and_poll</code> or the polling sensor. Run-time <code>storage_kind</code> metadata is now the destination service, matching load time.</li>
+<li>[dagster-ssh] <code>SSHResource</code> without a <code>username</code> now connects as the current OS user, and <code>SSHResource</code> without a <code>password</code>, <code>key_file</code> or <code>key_string</code> now uses the host's <code>IdentityFile</code> from <code>~/.ssh/config</code>. Both previously raised a <code>DagsterInvalidInvocationError</code>.</li>
+</ul>
+<h6>Dagster Plus</h6>
+<ul>
+<li>Organization admins can now view and revoke every user token in their organization from the Tokens settings page, by selecting "All users".</li>
+<li>The Dagster+ MCP server adds tools to launch, check and cancel backfills, manage custom metrics, redeploy a code location, and get an asset's column lineage.</li>
+<li>[ui] The Jobs item in the navigation now appears without waiting for every code location to load.</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/dagster/1.13.31/">
+      <span>← Previous</span><strong>1.13.31</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/dagster/1.13.33/">
+      <span>Next →</span><strong>1.13.33</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Dagster</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/dagster/1.13.35/">1.13.35</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-18T23:05:01Z">18 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.34/">1.13.34</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-15T19:43:42Z">15 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.33/">1.13.33</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-10T17:41:41Z">10 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.31/">1.13.31</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-19T22:35:08Z">19 Nov 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

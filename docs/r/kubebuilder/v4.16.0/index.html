@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubebuilder v4.16.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Kubebuilder v4.16.0">
+<meta property="og:description" content="🚀 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/kubebuilder--v4.16.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Kubebuilder</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">operators</span><span class="chip chip-tag">sdk</span>    </div>
+
+    <h1>
+      Kubebuilder
+<span class="release-version">v4.16.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Kubernetes SIGs</strong>
+      · published <time datetime="2026-09-10T10:25:59Z">10 Sep 2026</time>
+      (3 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/kubernetes-sigs/kubebuilder/compare/v4.15.0...v4.16.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Kubebuilder v4.16.0** \u2014 10 Sep 2026\n\n\ud83d\ude80 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate\u2026\n\n\n**Breaking changes**\n- manager.healthProbe.port is new, and the chart has no default for it. If you do not add it, the chart fails to render with nil pointer evaluating interface {}.port. Add it under manager: #5866, #5888\n- serviceAccount.name is now required when you set serviceAccount.enabled: false. Before, the chart rendered and pointed at a ServiceAccount that did not exist. Now it fails instead. Set a name, or use name: default to use the namespace default ServiceAccount. #5833\n- Helm now runs the values in manager.args through the tpl function. If an argument contains {{ }}, Helm evaluates it as a template. Before, it passed the argument through as plain text. #5927\n\n[Details](https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0)", "plain": "Kubebuilder v4.16.0 - 10 Sep 2026\n\n\ud83d\ude80 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/\nRelease notes: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0", "slack": "*Kubebuilder v4.16.0* \u2014 10 Sep 2026\n\ud83d\ude80 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate\u2026\n:warning: Breaking: manager.healthProbe.port is new, and the chart has no default for it. If you do not add it, the chart fails to render with nil pointer evaluating interface {}.port. Add it under manager: #5866, #5888\n:warning: Breaking: serviceAccount.name is now required when you set serviceAccount.enabled: false. Before, the chart rendered and pointed at a ServiceAccount that did not exist. Now it fails instead. Set a name, or use name: default to use the namespace default ServiceAccount. #5833\n\u003chttps://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0|Original release notes\u003e", "subject": "[Releases] Kubebuilder v4.16.0", "title": "Kubebuilder v4.16.0", "url": "https://kagamashi.github.io/release-freshener/r/kubebuilder/v4.16.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>manager.healthProbe.port is new, and the chart has no default for it. If you do not add it, the chart fails to render with nil pointer evaluating interface {}.port. Add it under manager: #5866, #5888</li><li>serviceAccount.name is now required when you set serviceAccount.enabled: false. Before, the chart rendered and pointed at a ServiceAccount that did not exist. Now it fails instead. Set a name, or use name: default to use the namespace default ServiceAccount. #5833</li><li>Helm now runs the values in manager.args through the tpl function. If an argument contains {{ }}, Helm evaluates it as a template. Before, it passed the argument through as plain text. #5927</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>🚀 Automation to Upgrade your Project</h5>
+<p>The <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/migrations.html" rel="nofollow">migration guide</a> covers upgrading from any supported version to the latest release.</p>
+<p>For the smoothest upgrade path, use the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha" rel="nofollow">AutoUpdate Plugin</a> or run <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update" rel="nofollow"><code>kubebuilder alpha update</code></a>. Both use the same update logic: they regenerate your project from scratch, reapply your changes, and bring in everything listed below. Your <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/project-config.html" rel="nofollow">PROJECT</a> file needs <code>cliVersion</code> for this to work.</p>
+<p>Other upgrade options are mainly intended for older projects that do not yet have <code>cliVersion</code> in their PROJECT file. These are the paths in the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/migrations.html" rel="nofollow">migration guide</a>: follow the AI instructions, or make the changes by hand, to re-scaffold your project with the latest version and put your own changes back on top. Use them as a one-time step to reach a supported version, then continue using these update workflows.</p>
+<h5>❗Recommended Scaffold Fixes to Apply</h5>
+<p>These are not breaking changes but are significant bug fixes. If you upgrade with <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update.html" rel="nofollow"><code>alpha update</code></a> or the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha" rel="nofollow">AutoUpdate Plugin</a>, you get them automatically. Apply them by hand only if you update your project manually.</p>
+<details>
+<summary><b>Fix the default webhook names to align with the controller-runtime interfaces</b></summary>
+
+Applies to projects with webhooks. The generated webhook structs were renamed. [#5877](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5877" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5877</a>)
+
+`&lt;Kind&gt;CustomDefaulter` is now `&lt;Kind&gt;Defaulter`, and `&lt;Kind&gt;CustomValidator` is now `&lt;Kind&gt;Validator`.
+
+To apply this by hand, open `internal/webhook/&lt;version&gt;/&lt;kind&gt;_webhook.go` and rename both types. Then update three more places: the method receivers, the `WithDefaulter` and `WithValidator` calls in `Setup&lt;Kind&gt;WebhookWithManager`, and `&lt;kind&gt;_webhook_test.go`.
+
+&gt; For example, the sample: [`captain_webhook.go`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/captain_webhook.go" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/captain_webhook.go</a>) and [`captain_webhook_test.go`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/captain_webhook_test.go" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/captain_webhook_test.go</a>).
+
+</details>
+
+<p><strong>If you skip it:</strong> nothing breaks. Your code still compiles and runs. But the next webhook you add with <code>create webhook</code> uses the new names, so one project ends up with both <code>&lt;Kind&gt;CustomValidator</code> and <code>&lt;Kind&gt;Validator</code>.</p>
+<details>
+<summary><b>Fix the <code>envtest</code> suite teardown</b></summary>
+
+Applies to every project with an API or a webhook. `AfterSuite` no longer retries `testEnv.Stop()`. [#5838](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5838" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5838</a>)
+
+The teardown used to run inside `Eventually`, which kept retrying after a `SIGKILL`. That hid real shutdown failures. Kubebuilder now checks the result once.
+
+To apply this by hand, replace the `AfterSuite` body in `suite_test.go` and `webhook_suite_test.go` with:
+
+<pre><code>     err := testEnv.Stop()
+     Expect(err).NotTo(HaveOccurred())
+</code></pre>
+
+
+Suites that passed before may now fail. The failure was always there. The retry only hid it.
+
+&gt; For example, the sample: [`suite_test.go`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/controller/suite_test.go" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/controller/suite_test.go</a>) and [`webhook_suite_test.go`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/webhook_suite_test.go" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1/webhook_suite_test.go</a>). To learn more, see [Configuring envtest](<a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/envtest" rel="nofollow">https://book.kubebuilder.io/reference/envtest</a>).
+
+</details>
+
+<p><strong>If you skip it:</strong> your tests keep passing, and that is the problem. A failing <code>testEnv.Stop()</code> is retried away instead of reported, so a control plane that did not shut down leaves <code>kube-apiserver</code> and <code>etcd</code> processes behind without telling you.</p>
+<details>
+<summary><b>Fix the webhook NetworkPolicy</b></summary>
+
+Applies to every project. It matters most if you uncommented `- ../network-policy` in `config/default/kustomization.yaml`. The webhook [NetworkPolicy](<a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" rel="nofollow">https://kubernetes.io/docs/concepts/services-networking/network-policies/</a>) was fixed. [#5905](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5905" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5905</a>)
+
+The old policy allowed traffic on port `443`, and only from namespaces labeled `webhook: enabled`. Two things were wrong with that. Port `443` is the Service port, not the port the manager listens on. And the API server does not run in a labeled namespace. So turning the policy on blocked every webhook call.
+
+To apply this by hand, replace the `ingress` block in `config/network-policy/allow-webhook-traffic.yaml` with:
+
+<pre><code>   ingress:
+     - ports:
+         - port: 9443
+           protocol: TCP
+</code></pre>
+
+
+If you set `--webhook-port`, use your own port instead of `9443`. You can also remove the `webhook: enabled` label from your namespaces, because nothing uses it now.
+
+To limit which namespaces a webhook applies to, use [`namespaceSelector`](<a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#matching-requests-namespaceselector" rel="nofollow">https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#matching-requests-namespaceselector</a>) instead. This release ships [controller-tools `v0.22.0`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools/releases/tag/v0.22.0" rel="nofollow">https://github.com/kubernetes-sigs/controller-tools/releases/tag/v0.22.0</a>), which adds a `patch` option to the webhook marker, so you can set the selector in your code ([controller-tools#1339](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools/pull/1339)):" rel="nofollow">https://github.com/kubernetes-sigs/controller-tools/pull/1339)):</a>
+
+
+<pre><code>// +kubebuilder:webhook:path=/mutate-v1-pod,mutating=true,...,patch=`{&quot;namespaceSelector&quot;:{&quot;matchLabels&quot;:{&quot;webhook-enabled&quot;:&quot;true&quot;}}}`
+</code></pre>
+
+Run `make manifests` to regenerate your `MutatingWebhookConfiguration` and `ValidatingWebhookConfiguration`.
+
+&gt; For example, the sample: [`allow-webhook-traffic.yaml`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/config/network-policy/allow-webhook-traffic.yaml" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/config/network-policy/allow-webhook-traffic.yaml</a>).
+
+</details>
+
+<p><strong>If you skip it:</strong> on a cluster whose CNI does not enforce NetworkPolicy, nothing changes. On one that does, such as Calico or Cilium, enabling the policy blocks webhook traffic: the rule allows pod port <code>443</code>, but the manager listens on <code>9443</code>. Either way, the <code>webhook: enabled</code> label gave a false sense of protection. NetworkPolicy cannot decide which namespaces a webhook applies to — only <code>namespaceSelector</code> in the webhook configuration can.</p>
+<h4>What's Changed</h4>
+<h5>⚠️ Breaking Changes</h5>
+<details>
+<summary><b>Only for projects using the AutoUpdate plugin (<a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha" rel="nofollow"><code>autoupdate/v1-alpha</code></a>)</b></summary>
+
+GitHub Models support has been removed. [#5777](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5777" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5777</a>)
+
+Update the plugin and review the changes:
+
+<pre><code>kubebuilder edit --plugins=autoupdate/v1-alpha --force
+</code></pre>
+
+
+&gt; For example, the sample: [`auto_update.yml`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/.github/workflows/auto_update.yml" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/.github/workflows/auto_update.yml</a>).
+
+</details>
+
+<details>
+<summary><b>Only for projects using the Helm plugin (<a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/helm-v2-alpha" rel="nofollow"><code>helm/v2-alpha</code></a>)</b></summary>
+
+Two chart values are now required. Without them, your chart fails to render.
+
+Upgrade your project using [`alpha update`](<a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update.html" rel="nofollow">https://book.kubebuilder.io/reference/commands/alpha_update.html</a>) or alternatively, regenerate the chart with:
+
+<pre><code>kubebuilder edit --plugins=helm/v2-alpha --force
+</code></pre>
+
+New values are not added automatically. Add them manually by comparing your chart with the [`v4.16.0` sample values file](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/values.yaml" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/values.yaml</a>).
+
+Three changes need your attention:
+
+- `manager.healthProbe.port` is new, and the chart has no default for it. If you do not add it, the chart fails to render with `nil pointer evaluating interface {}.port`. Add it under `manager`: [#5866](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5866" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5866</a>), [#5888](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5888" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5888</a>)
+
+<pre><code>   manager:
+     healthProbe:
+       port: 8081
+</code></pre>
+
+- `<a target="_blank" rel="noopener nofollow ugc" href="http://serviceAccount.name" rel="nofollow">serviceAccount.name</a>` is now required when you set `serviceAccount.enabled: false`. Before, the chart rendered and pointed at a [ServiceAccount](<a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/concepts/security/service-accounts/" rel="nofollow">https://kubernetes.io/docs/concepts/security/service-accounts/</a>) that did not exist. Now it fails instead. Set a name, or use `name: default` to use the namespace default ServiceAccount. [#5833](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5833" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5833</a>)
+- Helm now runs the values in `manager.args` through the [`tpl` function](<a target="_blank" rel="noopener nofollow ugc" href="https://helm.sh/docs/howto/charts_tips_and_tricks/#using-the-tpl-function" rel="nofollow">https://helm.sh/docs/howto/charts_tips_and_tricks/#using-the-tpl-function</a>). If an argument contains `{{ }}`, Helm evaluates it as a template. Before, it passed the argument through as plain text. [#5927](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5927" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5927</a>)
+
+&gt; For example, the sample: [`values.yaml`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/values.yaml" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/values.yaml</a>), [`manager.yaml`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/templates/manager/manager.yaml" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/templates/manager/manager.yaml</a>), and [`_helpers.tpl`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/templates/_helpers.tpl" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4-with-plugins/dist/chart/templates/_helpers.tpl</a>).
+
+</details>
+
+<details>
+<summary><b>Only for projects with webhooks under <code>api/&lt;version&gt;/</code></b></summary>
+
+The deprecated `--legacy` flag has been removed. Projects already using `internal/webhook/&lt;version&gt;/` are not affected. [#5837](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5837" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5837</a>)
+
+Move your webhooks from `api/&lt;version&gt;/` to `internal/webhook/&lt;version&gt;/` and update them to use interfaces compatible with controller-runtime `v0.20.0` and later. Follow the [migration guide with AI instructions](<a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/migration/reorganize-layout.html" rel="nofollow">https://book.kubebuilder.io/migration/reorganize-layout.html</a>).
+
+&gt; For example, the sample: [`internal/webhook/v1/`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/blob/v4.16.0/testdata/project-v4/internal/webhook/v1</a>). For more context, see the [Kubebuilder v4.3.0 release notes](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.3.0" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.3.0</a>), where the `--legacy` flag was introduced to help users migrate from controller-runtime deprecations.
+
+</details>
+
+<h5>✨ Upgrades</h5>
+<ul>
+<li><strong>(go/v4)</strong> Upgrade <a target="_blank" rel="noopener nofollow ugc" href="https://cert-manager.io/" rel="nofollow">cert-manager</a> from <code>v1.20.2</code> to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/cert-manager/cert-manager/releases/tag/v1.21.1" rel="nofollow"><code>v1.21.1</code></a> (#5799, #5861, #6000)</li>
+<li><strong>(go/v4, <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/deploy-image-plugin-v1-alpha" rel="nofollow">deploy-image/v1-alpha</a>)</strong> Upgrade <a target="_blank" rel="noopener nofollow ugc" href="https://golangci-lint.run/" rel="nofollow">golangci-lint</a> to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/golangci/golangci-lint/releases/tag/v2.13.1" rel="nofollow"><code>v2.13.1</code></a>, and replace the deprecated <code>Requeue</code> field with <code>RequeueAfter</code> in the scaffolds and the docs (#5992)</li>
+<li><strong>(go/v4)</strong> Upgrade <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools" rel="nofollow">controller-tools</a> from <code>v0.21.0</code> to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools/releases/tag/v0.22.0" rel="nofollow"><code>v0.22.0</code></a> (#6025)</li>
+<li><strong>(go/v4)</strong> Upgrade <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-runtime" rel="nofollow">controller-runtime</a> from <code>v0.24.1</code> to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-runtime/releases/tag/v0.25.0" rel="nofollow"><code>v0.25.0</code></a> (#6026)</li>
+<li><strong>(go/v4)</strong> Add support for <a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/releases/" rel="nofollow">Kubernetes 1.37</a>. This upgrades the <code><a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/*" rel="nofollow">k8s.io/*</a></code> dependencies from <code>v0.36.0</code> to <code>v0.37.0</code>, makes <code>kubebuilder version</code> report Kubernetes <code>1.37.0</code>, and runs the end-to-end tests against <a target="_blank" rel="noopener nofollow ugc" href="https://kind.sigs.k8s.io/" rel="nofollow">KIND</a> <code>v1.37.0</code> (#6027)</li>
+</ul>
+<h5>✨ New Features</h5>
+<ul>
+<li><strong>(go/v4)</strong> Add alpha <a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/reference/using-api/server-side-apply/" rel="nofollow">Server-Side Apply</a> scaffolding with <code>create api --ssa</code>. See <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/server-side-apply" rel="nofollow">Server-Side Apply</a> (#5458, #5829, #5840, #5939, #6024)</li>
+<li><strong>(go/v4)</strong> Let you change the base image used to build the manager with the <code>BASE_IMAGE</code> build argument (#5915)</li>
+<li><strong>(go/v4, API)</strong> Check the path of an <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/using_an_external_resource" rel="nofollow">external API</a> sooner, reject a path that is only a domain, and show a clearer error when the path is wrong (#5766, #5903)</li>
+<li><strong>(go/v4)</strong> Set webhook configuration fields such as <code>namespaceSelector</code> and <code>objectSelector</code> directly from the <code>+kubebuilder:webhook:</code> marker, using the new <code>patch</code> option that comes with <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools/releases/tag/v0.22.0" rel="nofollow">controller-tools <code>v0.22.0</code></a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/controller-tools/pull/1339" rel="nofollow">controller-tools#1339</a>)</li>
+<li><strong>(CLI)</strong> Show the plugin prefix in the CLI help only when it is needed, so the help is easier to read (#5843)</li>
+<li><strong>(helm/v2-alpha)</strong> Let you set the manager health probe port with <code>manager.healthProbe.port</code> (#5866, #5888) — see <a target="_blank" rel="noopener nofollow ugc" href="#️-breaking-changes" rel="nofollow">Breaking Changes</a></li>
+<li><strong>(go/v4, helm/v2-alpha)</strong> Let you set a custom webhook port, and keep the manager and the Helm chart using the same value (#5868, #5884, #5896)</li>
+<li><strong>(helm/v2-alpha)</strong> Let you use Helm templates in <code>manager.args</code> values (#5927) — see <a target="_blank" rel="noopener nofollow ugc" href="#️-breaking-changes" rel="nofollow">Breaking Changes</a></li>
+<li><strong>(helm/v2-alpha)</strong> Let you add your own labels and annotations to the ServiceMonitor. See <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/metrics" rel="nofollow">Metrics</a> (#5994)</li>
+<li><strong>(helm/v2-alpha, go/v4)</strong> add support for stop the webhook server when webhook.enabled=false (#6031,6034)</li>
+</ul>
+<h5>🐛 Bug Fixes</h5>
+<ul>
+<li><strong>(go/v4)</strong> Rename the generated webhook types from <code>&lt;Kind&gt;CustomDefaulter</code> and <code>&lt;Kind&gt;CustomValidator</code> to <code>&lt;Kind&gt;Defaulter</code> and <code>&lt;Kind&gt;Validator</code>, and correct the comments that name the interfaces they implement (#5877) — see <a target="_blank" rel="noopener nofollow ugc" href="#-recommended-scaffold-fixes" rel="nofollow">Recommended Scaffold Fixes</a></li>
+<li><strong>(go/v4)</strong> Use the Go 1.26 <code>new(expr)</code> syntax in generated code instead of <code><a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/utils/ptr" rel="nofollow">k8s.io/utils/ptr</a></code>, and stop turning off the <code>newexpr</code> check in the generated <code>.golangci.yml</code> (#5775)</li>
+<li><strong>(go/v4)</strong> Report <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/envtest" rel="nofollow"><code>envtest</code></a> shutdown failures instead of hiding them behind retries (#5838) — see <a target="_blank" rel="noopener nofollow ugc" href="#-recommended-scaffold-fixes" rel="nofollow">Recommended Scaffold Fixes</a></li>
+<li><strong>(go/v4)</strong> Find the right resource when you run <code>create webhook</code> for an <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/using_an_external_resource" rel="nofollow">external API</a>. Kubebuilder now reuses the configuration already recorded in <code>PROJECT</code>, matches on Group, Version and Kind because the caller does not know the domain, and lets you pick with <code>--external-api-domain</code> when more than one recorded resource matches (#5792, #5917, #5932)</li>
+<li><strong>(go/v4)</strong> Fix the generated webhook code and tests for external APIs, for projects with several APIs, and when you add webhooks one at a time (#5839, #5871)</li>
+<li><strong>(go/v4)</strong> Explain the Podman limitation in the generated <code>.dockerignore</code>, so you can find the workaround when a Podman build fails (#5887, #5914)</li>
+<li><strong>(go/v4, CLI)</strong> Replace the <code>YEAR</code> placeholder only when it stands alone, so words that contain <code>YEAR</code> are left alone (#5809)</li>
+<li><strong>(go/v4, helm/v2-alpha)</strong> Fix the webhook <a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" rel="nofollow">NetworkPolicy</a>, which stopped the API server from reaching your webhooks (#5905) — see <a target="_blank" rel="noopener nofollow ugc" href="#-recommended-scaffold-fixes" rel="nofollow">Recommended Scaffold Fixes</a></li>
+<li><strong>(helm/v2-alpha)</strong> Make <code>make helm-deploy</code> use the controller image you configured (#5765)</li>
+<li><strong>(helm/v2-alpha)</strong> Find the right manager Deployment and container, even when the file holds several Deployments or the YAML fields are in a different order (#5781, #5784)</li>
+<li><strong>(helm/v2-alpha)</strong> Fix the <a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.io/docs/concepts/security/service-accounts/" rel="nofollow">ServiceAccount</a> name, keep its labels and annotations, and require a name when you turn ServiceAccount creation off (#5757, #5833, #5852) — see <a target="_blank" rel="noopener nofollow ugc" href="#️-breaking-changes" rel="nofollow">Breaking Changes</a></li>
+<li><strong>(helm/v2-alpha)</strong> Stop adding your custom volumes twice (#5764)</li>
+<li><strong>(helm/v2-alpha)</strong> Stop the chart from failing to render when you do not set pod annotations (#5795)</li>
+<li><strong>(helm/v2-alpha)</strong> Set <code>prometheus.enabled</code> from the generated kustomize output, instead of always setting it to <code>false</code> (#5913)</li>
+<li><strong>(helm/v2-alpha)</strong> Pass the manager <code>--metrics-secure</code> argument through to the chart's <code>metrics.secure</code> value. See <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/metrics" rel="nofollow">Metrics</a> (#5951)</li>
+<li><strong>(CLI)</strong> Delete the temporary files and Git branches that <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update" rel="nofollow"><code>alpha update</code></a> creates, including when it fails (#5705, #5830)</li>
+<li><strong>(CLI)</strong> Read the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/project-config.html" rel="nofollow"><code>PROJECT</code></a> file only for the commands that need it. <code>version</code>, <code>help</code>, and <code>completion</code> now work even when the current directory holds an invalid <code>PROJECT</code> file (#5845, #5942, #6030)</li>
+<li><strong>(CLI)</strong> Delete the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_generate" rel="nofollow"><code>alpha generate</code></a> output directory without calling the shell, which removes a shell injection risk (#5920)</li>
+<li><strong>(CLI)</strong> Stop <code>alpha generate</code> from deleting the current directory when you use <code>--input-dir</code> without <code>--output-dir</code>. It now regenerates the project in place (#5957)</li>
+<li><strong>(CLI)</strong> Keep your <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/grafana-v1-alpha" rel="nofollow">Grafana</a> changes when <code>alpha generate</code> runs in place (#5968)</li>
+<li><strong>(CLI)</strong> Update retired Go plugin keys in <code>PROJECT</code> to <code><a target="_blank" rel="noopener nofollow ugc" href="http://go.kubebuilder.io/v4" rel="nofollow">go.kubebuilder.io/v4</a></code>. <code>go/v3-alpha</code> used to become <code>go/v4-alpha</code>, which does not exist, because <code>go/v3</code> matched first. <code>go/v4-alpha</code> is now retired too (#6023)</li>
+</ul>
+<details>
+<summary> <b>Full Changelog and New contributors</b></summary>
+
+## What Changed
+
+* 🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.41.0 to 1.42.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5768" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5768</a>
+* 📖 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.41.0 to 1.42.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5770" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5770</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.30.0 to 2.31.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5769" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5769</a>
+* 📖 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.30.0 to 2.31.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5771" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5771</a>
+* 📖 (building-cronjob): uncomment make command by @stevedotmt in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5773" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5773</a>
+* 🐛 Clean up temp directory in regenerateProjectWithVersion by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5705" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5705</a>
+* 🐛 (helm/v2-alpha): Fix templates to correctly resolve controller image repositories during make helm-deploy. by @naminari in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5765" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5765</a>
+* 🐛(go/v4): Use Go 1.26 new(expr) syntax instead of <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/utils/ptr" rel="nofollow">k8s.io/utils/ptr</a> by @antonincms in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5775" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5775</a>
+* 🌱 : Bump actions/checkout from 6.0.3 to 7.0.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5779" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5779</a>
+* ⚠️ (autoupdate/v1-alpha): Remove GitHub Models integration from Kubebuilder and its auto-update tooling, as the service is no longer available to new users by @dongjiang1989 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5777" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5777</a>
+* 🐛 fix(helm/v2-alpha): strip custom volumes from manager template to prevent duplication by @prash2512 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5764" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5764</a>
+* 🐛 fix(helm/v2-alpha):  now properly identify controller-manager Deployment with a manager container by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5781" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5781</a>
+* 📖  (CLI) Improve CLI help text and examples by @mattsu2020 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5707" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5707</a>
+* ✨ (go/v4): (Alpha) Add support to Server-Side Apply by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5458" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5458</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.31.0 to 2.32.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5785" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5785</a>
+* 🌱 Bump zizmorcore/zizmor-action from 0.5.6 to 0.5.7 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5786" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5786</a>
+* 📖 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.31.0 to 2.32.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5788" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5788</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://helm.sh/helm/v3" rel="nofollow">helm.sh/helm/v3</a> from 3.21.1 to 3.21.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5787" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5787</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.42.0 to 1.42.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5790" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5790</a>
+* 🐛 fix(templates): update serviceAccountName condition to use string com… by @afzal442 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5757" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5757</a>
+* ✨ (go/v4, API): Validate Resource.Path for external and non-external resources by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5766" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5766</a>
+* 📖 : Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.42.0 to 1.42.1 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5791" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5791</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a> from 0.46.0 to 0.47.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5796" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5796</a>
+* 🌱 Bump actions/setup-go from 6.4.0 to 6.5.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5794" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5794</a>
+* 📖 fix(docs): correct CronJob tutorial job pruning order by @RooobinYe in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5780" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5780</a>
+* ✨ (go/v4): upgrade certmanager from v1.20.2 to v1.20.3 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5799" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5799</a>
+* 🐛 fix(helm/v2-alpha): fix nil pointer in pod annotations template by @prash2512 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5795" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5795</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/containerd/containerd" rel="nofollow">github.com/containerd/containerd</a> from 1.7.32 to 1.7.33 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5800" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5800</a>
+* 🌱 Bump golangci/golangci-lint-action from 9.2.1 to 9.3.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5802" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5802</a>
+* 🌱 Bump goreleaser/goreleaser-action from 7.2.2 to 7.2.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5801" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5801</a>
+* 🐛 (go/v4,CLI): Restrict YEAR placeholder substitution by @sanmaxdev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5809" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5809</a>
+* 🌱 Bump github/codeql-action/upload-sarif from 4.36.2 to 4.36.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5816" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5816</a>
+* 🌱 Bump github/codeql-action/init from 4.36.2 to 4.36.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5814" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5814</a>
+* 🌱 fix: cleanup fix docs marker by @sats-23 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5811" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5811</a>
+* 🌱  Bump github/codeql-action/analyze from 4.36.2 to 4.36.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5815" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5815</a>
+* 📖 Document the ssa PROJECT field and add a --ssa example to create api help by @didiberman in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5823" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5823</a>
+* 🌱 Rewrite boilerplate YEAR test in Ginkgo and extend SubstituteYear coverage by @didiberman in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5824" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5824</a>
+* 🐛 (CLI): always clean up alpha update temporary branches by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5830" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5830</a>
+* 🌱 (go/v4): Add missing test coverage for the --ssa workflow by @BadisLaffet1 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5831" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5831</a>
+* ⚠️ (go/v4): Remove deprecated `legacy` webhook flag introduced to help users migrate to the new layout where webhooks are under internal path by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5837" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5837</a>
+* ✨ (go/v4) Follow-up on #5458 (unreleased): Always emit resource:path for cluster-scoped SSA resources by @didiberman in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5829" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5829</a>
+* 🐛 (go/v4) Scaffolded test suites no longer wrap testEnv.Stop() in Eventually, which masked teardown failures by retrying after a SIGKILL. Teardown is now asserted once. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5838" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5838</a>
+* 🌱 Configure Dependabot to monitor scaffolded GitHub Actions by @Vaishnav88sk in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5842" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5842</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a> from 0.38.0 to 0.39.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5846" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5846</a>
+* ✨ Follow-up on #5458 (unreleased): `create api --ssa` warns and continues when markers cannot be injected, with more robust file updates and better test coverage. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5840" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5840</a>
+* ✨ (CLI): Hide For plugin prefix in CLI help unless explicitly needed by @Vaishnav88sk in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5843" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5843</a>
+* 🐛 fix(helm/v2-alpha): FindManagerContainerRange for yaml.Marshal sorted fields by @prash2512 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5784" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5784</a>
+* 🐛 fix(helm/v2-alpha) points to an SA that does not exist when sa.enabled: false and no name is set and ensure properly coverage of SA variantes documented by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5833" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5833</a>
+* 🐛 fix(helm/v2-alpha) labels and annotations preserved without duplications by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5852" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5852</a>
+* 🌱 Bump github/codeql-action/init from 4.36.3 to 4.37.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5858" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5858</a>
+* 🌱 Bump github/codeql-action/analyze from 4.36.3 to 4.37.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5854" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5854</a>
+* 🌱 Bump github/codeql-action/upload-sarif from 4.36.3 to 4.37.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5857" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5857</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a> from 0.39.0 to 0.40.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5856" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5856</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/mod" rel="nofollow">golang.org/x/mod</a> from 0.37.0 to 0.38.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5855" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5855</a>
+* 🌱 Avoid file dependency in license check by @sanmaxdev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5860" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5860</a>
+* ✨ (go/v4): Upgrade cert-manager to 1.21.0 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5861" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5861</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a> from 0.47.0 to 0.48.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5862" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5862</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://helm.sh/helm/v3" rel="nofollow">helm.sh/helm/v3</a> from 3.21.2 to 3.21.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5863" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5863</a>
+* ✨ (helm/v2-alpha): make the manager health probe port configurable by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5866" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5866</a>
+* 🐛 fix(go/v4) Webhook suite tests now register the scheme for all kinds in the suite, not only the first. Fixes "no kind is registered for the type" when testing webhooks for External APIs. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5839" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5839</a>
+* 🐛 (CLI) Ignore invalid PROJECT paths for version and help by @immanuwell in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5845" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5845</a>
+* 📖 Correct “Edge-Base” to “Edge-Based” by @tp in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5869" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5869</a>
+* 🐛 (go/v4) Fix webhook scaffold for external types by matching resources by Group+Version+Kind only — Domain is unknown to callers looking up external resources by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5792" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5792</a>
+* ✨ (go/v4,helm/v2-alpha): Add support for custom webhook ports to the manager by @flyzstu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5868" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5868</a>
+* 🌱 (helm/v2-alpha) pin manager label applier tests in  by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5873" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5873</a>
+* 🐛(go/v4): drop Custom prefix from scaffolded webhook struct names by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5877" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5877</a>
+* 🌱 Bump zizmorcore/zizmor-action from 0.5.7 to 0.6.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5879" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5879</a>
+* 🌱 Bump github/codeql-action/upload-sarif from 4.37.0 to 4.37.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5880" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5880</a>
+* 🌱 Bump actions/setup-go from 6.5.0 to 7.0.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5881" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5881</a>
+* 🌱 Bump github/codeql-action/analyze from 4.37.0 to 4.37.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5882" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5882</a>
+* 🌱 Bump github/codeql-action/init from 4.37.0 to 4.37.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5883" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5883</a>
+* 🐛 (helm/v2-alpha): Gate webhook port argument (follow-up to #5868) by @flyzstu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5884" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5884</a>
+* 🐛 (go/v4): Add context import for incremental webhooks by @immanuwell in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5871" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5871</a>
+* ✨ (helm/v2-alpha): document health port options and extend coverage. Move health probe under the manager ( follow up #5866 ) by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5888" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5888</a>
+* 🌱 Bump actions/checkout from 7.0.0 to 7.0.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5889" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5889</a>
+* 🌱 Bump github/codeql-action/upload-sarif from 4.37.1 to 4.37.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5893" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5893</a>
+* 🌱 Bump github/codeql-action/init from 4.37.1 to 4.37.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5894" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5894</a>
+* 🌱 Bump github/codeql-action/analyze from 4.37.1 to 4.37.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5895" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5895</a>
+* 🌱 (ci): authenticate pinact with GITHUB_TOKEN to avoid API rate limits by @somaz94 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5864" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5864</a>
+* 🌱 (helm/v2-alpha): Extract webhook port from manager --webhook-port argument (follow up of #5884 and #5868) by @flyzstu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5896" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5896</a>
+* 🐛 (go/v4): make scaffolded .dockerignore build on Podman and the classic Docker builder by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5887" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5887</a>
+* 🌱 Bump github/codeql-action/upload-sarif from 4.37.2 to 4.37.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5899" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5899</a>
+* 🌱 Bump github/codeql-action/init from 4.37.2 to 4.37.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5897" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5897</a>
+* 🌱 Bump actions/checkout from 7.0.0 to 7.0.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5898" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5898</a>
+* 🌱 Bump github/codeql-action/analyze from 4.37.2 to 4.37.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5900" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5900</a>
+* 🌱 refactor(helm/v2-alpha): centralize label helpers in labels.go by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5875" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5875</a>
+* 🌱 Bump ossf/scorecard-action from 2.4.3 to 2.4.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5907" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5907</a>
+* 🌱  Bump zizmorcore/zizmor-action from 0.6.0 to 0.6.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5908" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5908</a>
+* 🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from 0.36.2 to 0.36.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5909" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5909</a>
+* ✨ (go/v4, API): reject bare-domain external Resource.Path by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5903" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5903</a>
+* 🐛 (helm/v2-alpha): `prometheus.enabled` in the generated chart now reflects the kustomize output (true when a ServiceMonitor is present) instead of always defaulting to false. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5913" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5913</a>
+* 🌱 (go/v4): Assert domain is preserved when external flags are not re-supplied by @tanayarun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5924" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5924</a>
+* 🐛 (CLI): clean alpha generate output dir without shell injection by @SebTardif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5920" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5920</a>
+* 🌱  Bump <a target="_blank" rel="noopener nofollow ugc" href="http://go.yaml.in/yaml/v3" rel="nofollow">go.yaml.in/yaml/v3</a> from 3.0.4 to 3.0.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5925" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5925</a>
+* 🌱 (go/v4): revert #5887 scaffold change before release and document the Podman limitation. Keep CI check and enhance it. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5914" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5914</a>
+* 🐛 fix(golang/v4): reuse external API config when creating webhooks by @GaurangKhanderay in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5917" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5917</a>
+* ✨ (helm/v2-alpha): Allow `manager.args` values to be templated by @asergeant01 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5927" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5927</a>
+* ✨ (go/v4): Allow overriding the manager build base image via BASE_IMAGE build argument by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5915" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5915</a>
+* 📖 (docs): fix the cert-manager examples for external APIs by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5934" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5934</a>
+* 📖 Update testdata samples external plugin go deps by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5940" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5940</a>
+* 🌱added unit tests for the per-API ssa field by @v47 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5943" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5943</a>
+* 🐛 (go/v4): keep the SSA markers when re-running create api --force without --ssa ( follow up, ssa not released yet ) by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5939" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5939</a>
+* 🌱  bump github/codeql-action/init from 4.37.3 to 4.37.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5944" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5944</a>
+* 🌱  bump github/codeql-action/upload-sarif from 4.37.3 to 4.37.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5945" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5945</a>
+* 🌱 bump github/codeql-action/analyze from 4.37.3 to 4.37.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5946" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5946</a>
+* 🌱 bump zizmorcore/zizmor-action from 0.6.1 to 0.6.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5950" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5950</a>
+* 🐛 (helm/v2-alpha): map --metrics-secure to the metrics.secure value by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5951" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5951</a>
+* 🌱 (ci): point the alpha generate workflow at internal/cli/alpha by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5954" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5954</a>
+* 🌱  bump oras.land/oras-go/v2 from 2.6.1 to 2.6.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5952" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5952</a>
+* 🌱 bump github/codeql-action/analyze from 4.37.4 to 4.37.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5958" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5958</a>
+* 🌱 bump github/codeql-action/init from 4.37.4 to 4.37.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5959" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5959</a>
+* 🌱  bump github/codeql-action/upload-sarif from 4.37.4 to 4.37.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5960" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5960</a>
+* 🌱  bump github/codeql-action/analyze from 4.37.5 to 4.37.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5963" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5963</a>
+* 🌱 bump github/codeql-action/init from 4.37.5 to 4.37.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5964" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5964</a>
+* 🌱 bump github/codeql-action/upload-sarif from 4.37.5 to 4.37.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5965" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5965</a>
+* 🐛 Fixed `alpha generate` deleting the current working directory when `--input-dir` was used without `--output-dir`. It now regenerates the project directory it read from. by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5957" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5957</a>
+* 🌱 Test mixed-case and versioned import paths by @floze-the-genius in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5971" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5971</a>
+* 🌱  bump shogo82148/actions-goveralls from 1.11.0 to 1.11.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5972" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5972</a>
+* 🐛 (CLI) only read PROJECT for commands that consume it by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5942" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5942</a>
+* 🌱 Move the alpha generate CI-only test scenario into the integration tests by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5969" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5969</a>
+* 📖 bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.32.0 to 2.32.1 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5973" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5973</a>
+* 🐛 (CLI; alpha generate) Preserve the customised Grafana config when alpha generate runs in place by @hexbinoct in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5968" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5968</a>
+* 🌱bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/ginkgo/v2" rel="nofollow">github.com/onsi/ginkgo/v2</a> from 2.32.0 to 2.32.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5974" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5974</a>
+* 🌱 bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/mod" rel="nofollow">golang.org/x/mod</a> from 0.38.0 to 0.39.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5975" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5975</a>
+* 🌱 bump github/codeql-action/analyze from 4.37.6 to 4.37.7 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5985" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5985</a>
+* 🌱 bump github/codeql-action/upload-sarif from 4.37.6 to 4.37.7 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5984" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5984</a>
+* 🌱 bump github/codeql-action/init from 4.37.6 to 4.37.7 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5983" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5983</a>
+* 🌱 bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a> from 0.40.0 to 0.41.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5979" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5979</a>
+* 🌱 bump <a target="_blank" rel="noopener nofollow ugc" href="http://helm.sh/helm/v3" rel="nofollow">helm.sh/helm/v3</a> from 3.21.3 to 3.21.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5981" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5981</a>
+* 🌱 bump github/codeql-action/analyze from 4.37.7 to 4.37.8 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5991" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5991</a>
+* 🌱 bump github/codeql-action/upload-sarif from 4.37.7 to 4.37.8 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5990" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5990</a>
+* 🌱 bump github/codeql-action/init from 4.37.7 to 4.37.8 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5989" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5989</a>
+* 🌱 bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io/apimachinery" rel="nofollow">k8s.io/apimachinery</a> from 0.36.3 to 0.36.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5988" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5988</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a> from 0.48.0 to 0.49.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5982" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5982</a>
+* 🌱 (config/v3): add test coverage for yaml error paths by @yashisrani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5996" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5996</a>
+* 🌱 (external): remove outdated TODO comment for metadata tests by @yashisrani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5997" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5997</a>
+* 🌱 Bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/mod" rel="nofollow">golang.org/x/mod</a> from 0.39.0 to 0.40.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5980" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5980</a>
+* ✨ (go/v4): Upgrade cert-manager from v1.20.2 to v1.21.1 by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6000" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6000</a>
+* 🌱  bump anchore/sbom-action/download-syft from 0.24.0 to 0.24.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6011" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6011</a>
+* 🌱  bump github/codeql-action/init from 4.37.8 to 4.37.9 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6007" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6007</a>
+* 🌱  bump shogo82148/actions-goveralls from 1.11.1 to 1.11.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6008" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6008</a>
+* 🌱  bump github/codeql-action/upload-sarif from 4.37.8 to 4.37.9 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6009" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6009</a>
+* 🌱  bump github/codeql-action/analyze from 4.37.8 to 4.37.9 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6010" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6010</a>
+* 📖 bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.42.1 to 1.43.0 in /docs/book/src/simple-external-plugin-tutorial/testdata/sampleexternalplugin/v1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6006" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6006</a>
+* 🌱  bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/onsi/gomega" rel="nofollow">github.com/onsi/gomega</a> from 1.42.1 to 1.43.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/6005" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/6005</a>
+* 🐛 (go/v4, helm/v2-alpha): ensure NetworkPolicies are correct and consistent by @camilamacedo86 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kubernetes-sigs/kubebuilder/pull/5905" rel="nofollow">https://github.com/kubernetes-sigs/kubebuilder/pull/5905</a>
+* 📖 fix grammatical errors and typos in document</details></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/kubebuilder/v4.15.0/">
+      <span>← Previous</span><strong>v4.15.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Kubebuilder</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/kubebuilder/v4.15.0/">v4.15.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-06-15T08:25:53Z">15 Jun 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/kubebuilder/v4.14.0/">v4.14.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-04-30T08:15:51Z">30 Apr 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

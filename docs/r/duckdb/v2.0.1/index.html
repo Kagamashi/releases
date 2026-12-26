@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuckDB v2.0.1</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="DuckDB v2.0.1">
+<meta property="og:description" content="This is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What&#39;s Changed · Merge Rust extension CI groups by @smvv in…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/duckdb--v2.0.1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>DuckDB</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">olap</span><span class="chip chip-tag">embedded</span>    </div>
+
+    <h1>
+      DuckDB
+<span class="release-version">v2.0.1</span>    </h1>
+    <p class="release-subtitle">DuckDB v2.0.1 Bugfix Release</p>
+
+    <p class="release-meta">
+      <strong>DuckDB</strong>
+      · published <time datetime="2026-11-20T13:34:16Z">20 Nov 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/duckdb/duckdb/releases/tag/v2.0.1" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.1** \u2014 20 Nov 2026\n\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.1)", "plain": "DuckDB v2.0.1 - 20 Nov 2026\n\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.1", "slack": "*DuckDB v2.0.1* \u2014 20 Nov 2026\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.1|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.1", "title": "DuckDB v2.0.1", "url": "https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.1/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>This is a bug fix release for various issues discovered after we released v2.0.0.</p>
+<p>Please also refer to the announcement blog post: <a target="_blank" rel="noopener nofollow ugc" href="https://duckdb.org/2026/11/20/announcing-duckdb-201.html" rel="nofollow">https://duckdb.org/2026/11/20/announcing-duckdb-201.html</a></p>
+<h5>What's Changed</h5>
+<ul>
+<li>Merge Rust extension CI groups by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27600" rel="nofollow">https://github.com/duckdb/duckdb/pull/27600</a></li>
+<li>Print the profiler's trailing blank line through the renderer's print sink by @h4nsmuller in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27604" rel="nofollow">https://github.com/duckdb/duckdb/pull/27604</a></li>
+<li>Fix StagedUpload.yml by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27610" rel="nofollow">https://github.com/duckdb/duckdb/pull/27610</a></li>
+<li>Fix StagedUpload.yml by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27612" rel="nofollow">https://github.com/duckdb/duckdb/pull/27612</a></li>
+<li>Run more release checks on non-main branch by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27548" rel="nofollow">https://github.com/duckdb/duckdb/pull/27548</a></li>
+<li>Fix appending chunks larger than the vector size that need a cast by @iremcaginyurtturk in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27665" rel="nofollow">https://github.com/duckdb/duckdb/pull/27665</a></li>
+<li>Backport labeled fixes to v2.0-cyanoptera by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27684" rel="nofollow">https://github.com/duckdb/duckdb/pull/27684</a></li>
+<li>Compare ANY and ALL of ARRAY(SELECT ...) against the elements of the list by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27781" rel="nofollow">https://github.com/duckdb/duckdb/pull/27781</a></li>
+<li>Parquet writer: keep a column's min/max in RETURN_STATS when a row group holds only NULLs for it by @h4nsmuller in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27875" rel="nofollow">https://github.com/duckdb/duckdb/pull/27875</a></li>
+<li>Add casts from TIMESTAMPTZ_NS to TIMESTAMP by @kdmodii in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27928" rel="nofollow">https://github.com/duckdb/duckdb/pull/27928</a></li>
+<li>Add a parquet_can_have_nan setting as the default for the can_have_nan option by @kdmodii in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27969" rel="nofollow">https://github.com/duckdb/duckdb/pull/27969</a></li>
+<li>[v2.0-cyanoptera] Backport labeled fixes through #27935 by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/27965" rel="nofollow">https://github.com/duckdb/duckdb/pull/27965</a></li>
+<li>[AUTOMATED_EDIT] Add v2.0.1 to version_map.json by @maiadegraaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28020" rel="nofollow">https://github.com/duckdb/duckdb/pull/28020</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28072" rel="nofollow">https://github.com/duckdb/duckdb/pull/28072</a></li>
+<li>Treat error() as non-volatile when deciding duplicate elimination in decorrelation by @EtgarDev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28125" rel="nofollow">https://github.com/duckdb/duckdb/pull/28125</a></li>
+<li>Cyanoptera revert unmerged by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28247" rel="nofollow">https://github.com/duckdb/duckdb/pull/28247</a></li>
+<li>[v2.0-cyanoptera] Backport #28129: free a segment's buffer once its data is copied into a partial block by @ywelsch in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28139" rel="nofollow">https://github.com/duckdb/duckdb/pull/28139</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (2) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28290" rel="nofollow">https://github.com/duckdb/duckdb/pull/28290</a></li>
+<li>Keep the incoming join order as a candidate in greedy join ordering by @DinosL in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28362" rel="nofollow">https://github.com/duckdb/duckdb/pull/28362</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (3) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28396" rel="nofollow">https://github.com/duckdb/duckdb/pull/28396</a></li>
+<li>Link Wasm extensions against vcpkg_installed/${VCPKG_TARGET_TRIPLET}, on cyanoptera by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28545" rel="nofollow">https://github.com/duckdb/duckdb/pull/28545</a></li>
+<li>Bump aws to c2f2568 (name + resolve callbacks for both resource types), on cyanoptera by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28519" rel="nofollow">https://github.com/duckdb/duckdb/pull/28519</a></li>
+<li>[Testing] Fix problems with error logging for certain error paths by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28577" rel="nofollow">https://github.com/duckdb/duckdb/pull/28577</a></li>
+<li>[v2.0-cyanoptera] Backport #27943: size partitioned COPY batches from the written columns by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28589" rel="nofollow">https://github.com/duckdb/duckdb/pull/28589</a></li>
+<li>Look up the columns of a multi-file scan by name through an index when reading their statistics by @h4nsmuller in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28638" rel="nofollow">https://github.com/duckdb/duckdb/pull/28638</a></li>
+<li>Update Postgres, MySQL and SQLite (2.0.1) by @staticlibs in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28575" rel="nofollow">https://github.com/duckdb/duckdb/pull/28575</a></li>
+<li>[v2.0-cyanoptera] Bump avro to b7b157f50dd0 by @autograaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28657" rel="nofollow">https://github.com/duckdb/duckdb/pull/28657</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (4) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28602" rel="nofollow">https://github.com/duckdb/duckdb/pull/28602</a></li>
+<li>Backport 28373 28427 by @Tmonster in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28733" rel="nofollow">https://github.com/duckdb/duckdb/pull/28733</a></li>
+<li>bump iceberg and glue by @Tmonster in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28459" rel="nofollow">https://github.com/duckdb/duckdb/pull/28459</a></li>
+<li>[v2.0-cyanoptera] Bump spatial by @autograaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28644" rel="nofollow">https://github.com/duckdb/duckdb/pull/28644</a></li>
+<li>chore: pin delta, unity_catalog and azure for the v2.0.1 patch release by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28699" rel="nofollow">https://github.com/duckdb/duckdb/pull/28699</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (5) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28710" rel="nofollow">https://github.com/duckdb/duckdb/pull/28710</a></li>
+<li>[v2.0-cyanoptera] Bump vortex to 89091fc7 and enable it on Windows by @autograaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28705" rel="nofollow">https://github.com/duckdb/duckdb/pull/28705</a></li>
+<li>[Secrets] Redact the <code>refresh_info</code> in safe mode by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28679" rel="nofollow">https://github.com/duckdb/duckdb/pull/28679</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (6) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28746" rel="nofollow">https://github.com/duckdb/duckdb/pull/28746</a></li>
+<li>reenable iceberg tests by @Tmonster in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28762" rel="nofollow">https://github.com/duckdb/duckdb/pull/28762</a></li>
+<li>CREATE EXTENSION REPOSITORY &lt;host&gt;: the host names its repository (#28719) by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28805" rel="nofollow">https://github.com/duckdb/duckdb/pull/28805</a></li>
+<li>[v2.0] Backport Vortex build fix by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28868" rel="nofollow">https://github.com/duckdb/duckdb/pull/28868</a></li>
+<li>[v2.0] Bump httpfs for S3 throttling and per-file credentials by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28863" rel="nofollow">https://github.com/duckdb/duckdb/pull/28863</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (7) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28812" rel="nofollow">https://github.com/duckdb/duckdb/pull/28812</a></li>
+<li>[v2.0-cyanoptera] Fix preparation and Summary runner selection by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28919" rel="nofollow">https://github.com/duckdb/duckdb/pull/28919</a></li>
+<li>Bump avro, remove wasm patch by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28911" rel="nofollow">https://github.com/duckdb/duckdb/pull/28911</a></li>
+<li>Bump aws, remove patches, fixup autoload, build for wasm, on cyanoptera by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28854" rel="nofollow">https://github.com/duckdb/duckdb/pull/28854</a></li>
+<li>List glue and legacy_parser among the default extensions, let glue autoload (backport #28820) by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28918" rel="nofollow">https://github.com/duckdb/duckdb/pull/28918</a></li>
+<li>Bump glue, remove patch, and enable for wasm, on cyanoptera by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28855" rel="nofollow">https://github.com/duckdb/duckdb/pull/28855</a></li>
+<li>Keep the loaded-copy extension test path under Windows MAX_PATH (#28783) by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28921" rel="nofollow">https://github.com/duckdb/duckdb/pull/28921</a></li>
+<li>Bump azure to bf93a0a by @benomatic42 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28816" rel="nofollow">https://github.com/duckdb/duckdb/pull/28816</a></li>
+<li>[v2.0-cyanoptera] Bump Quack and remove upstreamed patch by @sebastiaan-dev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28964" rel="nofollow">https://github.com/duckdb/duckdb/pull/28964</a></li>
+<li>[v2.0-cyanoptera] Backport merged labeled fixes (8) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28978" rel="nofollow">https://github.com/duckdb/duckdb/pull/28978</a></li>
+<li>bump glue by @Tmonster in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28980" rel="nofollow">https://github.com/duckdb/duckdb/pull/28980</a></li>
+<li>chore: update Sirius loader revision by @mbrobbel in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28835" rel="nofollow">https://github.com/duckdb/duckdb/pull/28835</a></li>
+<li>Revert "Refuse CREATE SECRET when enable_external_access is false" by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29007" rel="nofollow">https://github.com/duckdb/duckdb/pull/29007</a></li>
+<li>Bump ducklake to latest v2.0-cyanoptera by @autograaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28959" rel="nofollow">https://github.com/duckdb/duckdb/pull/28959</a></li>
+<li>[v2.0] Preserve row mappings in runtime filters by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29019" rel="nofollow">https://github.com/duckdb/duckdb/pull/29019</a></li>
+<li>[v2.0-cyanoptera] Bump fts and iceberg by @maiadegraaf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/28975" rel="nofollow">https://github.com/duckdb/duckdb/pull/28975</a></li>
+<li>[v2.0] Bump aws, remove patch, fix external resources naming by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29026" rel="nofollow">https://github.com/duckdb/duckdb/pull/29026</a></li>
+<li>[v2.0] Bump mysql to e04d8eef94c94e70c5d5663895610b1bb475d506 by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29028" rel="nofollow">https://github.com/duckdb/duckdb/pull/29028</a></li>
+<li>[v2.0] Bump aws by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29046" rel="nofollow">https://github.com/duckdb/duckdb/pull/29046</a></li>
+<li>[v2.0-cyanoptera] External resource type dotted (#28996, with #28749) by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29056" rel="nofollow">https://github.com/duckdb/duckdb/pull/29056</a></li>
+<li>[v2.0-cyanoptera] Install LLVM 22 for the Windows ARM64 build by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29064" rel="nofollow">https://github.com/duckdb/duckdb/pull/29064</a></li>
+<li>[v2.0] Export only the entrypoint from C API loadable extensions by @Robinho-MR in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/29057" rel="nofollow">https://github.com/duckdb/duckdb/pull/29057</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1" rel="nofollow">https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/duckdb/v2.0.0/">
+      <span>← Previous</span><strong>v2.0.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from DuckDB</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/duckdb/v2.0.0/">v2.0.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-10-21T12:49:12Z">21 Oct 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/duckdb/v1.5.6/">v1.5.6</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-09-28T13:35:11Z">28 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/duckdb/v1.5.5/">v1.5.5</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-07-22T10:51:50Z">22 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

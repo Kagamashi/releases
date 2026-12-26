@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polars (Python) py-2.2.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Polars (Python) py-2.2.0">
+<meta property="og:description" content="🏆 Highlights · Out-of-core joins (#30679) 💥 Breaking changes · Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026) · Require scalar function arguments at plan time…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/polars--py-2.2.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Polars (Python)</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">dataframes</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Polars (Python)
+<span class="release-version">py-2.2.0</span>    </h1>
+    <p class="release-subtitle">Python Polars 2.2.0</p>
+
+    <p class="release-meta">
+      <strong>Polars</strong>
+      · published <time datetime="2026-11-24T18:19:22Z">24 Nov 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/pola-rs/polars/releases/tag/py-2.2.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/pola-rs/polars/compare/py-2.1.0...py-2.2.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Polars (Python) py-2.2.0** \u2014 24 Nov 2026\n\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n\n\n**Breaking changes**\n- Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026)\n- Require scalar function arguments at plan time (#30914)\n- Make SQL DELETE change the registered table in a SQLContext (#30869)\n\n[Details](https://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/) \u00b7 [Original release notes](https://github.com/pola-rs/polars/releases/tag/py-2.2.0)", "plain": "Polars (Python) py-2.2.0 - 24 Nov 2026\n\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/\nRelease notes: https://github.com/pola-rs/polars/releases/tag/py-2.2.0", "slack": "*Polars (Python) py-2.2.0* \u2014 24 Nov 2026\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n:warning: Breaking: Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026)\n:warning: Breaking: Require scalar function arguments at plan time (#30914)\n\u003chttps://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/|Details\u003e \u00b7 \u003chttps://github.com/pola-rs/polars/releases/tag/py-2.2.0|Original release notes\u003e", "subject": "[Releases] Polars (Python) py-2.2.0", "title": "Polars (Python) py-2.2.0", "url": "https://kagamashi.github.io/release-freshener/r/polars/py-2.2.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026)</li><li>Require scalar function arguments at plan time (#30914)</li><li>Make SQL DELETE change the registered table in a SQLContext (#30869)</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>🏆 Highlights</h5>
+<ul>
+<li>Out-of-core joins (#30679)</li>
+</ul>
+<h5>💥 Breaking changes</h5>
+<ul>
+<li>Add Expr.bin.find(_many), and return char offsets in Expr.str.find(_many) (#31026)</li>
+<li>Require scalar function arguments at plan time (#30914)</li>
+<li>Make SQL <code>DELETE</code> change the registered table in a <code>SQLContext</code> (#30869)</li>
+</ul>
+<h5>🚀 Performance improvements</h5>
+<ul>
+<li>Parallel streaming cumulative aggregations (#31062)</li>
+<li>Properly assign <code>Timestamp</code> unit on ingest (#29699)</li>
+<li>Optimize single-char strip (#31052)</li>
+<li>Add null-equal join support to SQL (#31049)</li>
+<li>Drop the entries of null Map rows without memory per entry (#31014)</li>
+<li>Don't publish join runtime filters to scans too small to skip much (#31025)</li>
+<li>Compare dictionary codes with one code when a single dictionary value matches (#31023)</li>
+<li>Probe ordered streaming joins sync and build one table for small build sides (#31019)</li>
+<li>Avoid redundant dictionary scans and byte-array copies in Parquet writes (#30982)</li>
+<li>Cache plugin symbol lookups (#31013)</li>
+<li>Use the rolling kernels on chunked input in window aggregations (#30472)</li>
+<li>Abandon stalled cloud reads after a stall timeout (#30966)</li>
+<li>Drop unused projections in join (#30740)</li>
+<li>Skip files by predicates on the <code>include_file_paths</code> column (#30802)</li>
+<li>Run the SQL lambda resolver through dynamic dispatch (#30930)</li>
+<li>Skip key deduplication when materializing a scalar Map (#30862)</li>
+<li>Don't generate the run reduction for order-dependent reducers (#30929)</li>
+<li>Compare columns through one non-generic function (#30931)</li>
+<li>Skip row groups for <code>is_in</code> with an imploded <code>Series</code> (#30925)</li>
+<li>Drop unused projections in sort (#30739)</li>
+<li>Store 128-bit group-by keys next to the hash table instead of in it (#30830)</li>
+<li>Reduce runs of consecutive rows of one group as slices in streaming group-by (#30813)</li>
+<li>Skip the hot table for runs of equal dictionary codes in streaming group-by (#30812)</li>
+<li>Keep the probe columns as is in streaming joins on unique build keys (#30807)</li>
+<li>Reduce runs of equal groups locally in sum, mean, min and max (#30808)</li>
+<li>Keep parquet dictionary-encoded String columns as <code>Column::Dictionary</code> (#30522)</li>
+<li>Skip repeated values of a group in streaming unique and n_unique (#30804)</li>
+<li>Handle nulls in horizontal min/max without a per-type option kernel (#30806)</li>
+<li>Reuse the hash table lookup for runs of equal string keys in join probes (#30803)</li>
+<li>Pushdown filters on the <code>include_file_paths</code> column (#30785)</li>
+<li>Skip hashing and hot table lookups for runs of equal string keys (#30794)</li>
+<li>Compute rolling_*_by windows outside the generic aggregation (#30795)</li>
+<li>Build dictionaries in casts with u32 or u64 keys (#30790)</li>
+<li>Compute date parts with integer arithmetic (#30777)</li>
+<li>Read IPC buffers through a reader trait object (#30772)</li>
+<li>Rewrite <code>get(arg_max())</code> to <code>max_by</code> (#30773)</li>
+<li>Gather string views before translating their buffers (#30766)</li>
+<li>Run parallel quantile selection on integer keys (#30761)</li>
+<li>Select quantile order statistics in parallel (#30570)</li>
+<li>Use exact integer ranges of large parquet files for packed keys (#30717)</li>
+<li>Pack multi-column join and group-by keys into fixed-width integers (#30708)</li>
+<li>Compute quantiles and quantile/rank bins by selection instead of sorting (#30569)</li>
+<li>Skip the probe side of joins without non-null build keys (#30692)</li>
+<li>Search sorted numeric slices with branchless binary searches (#30568)</li>
+<li>Optimise decoding of small Parquet <code>String</code> and <code>Binary</code> columns (#30632)</li>
+<li>Vectorize Decimal mean and sum reductions (#30704)</li>
+<li>Use estimated rows to choose the build side of streaming equi joins (#30681)</li>
+<li>Out-of-core joins (#30679)</li>
+<li>Move inner and semi/anti joins below left joins in more cases (#30694)</li>
+<li>Let null-rejecting string predicates downgrade outer joins (#30693)</li>
+<li>Use column equalities between joined inputs as join keys when reordering joins (#30680)</li>
+<li>Prune unused struct fields in projection pushdown (#30598)</li>
+<li>Implement more fold iterators (#30670)</li>
+<li>Count distinct join keys of in-memory frames for join estimates (#30667)</li>
+<li>Evaluate conditions reading both inputs inside outer equi joins (#30654)</li>
+<li>Use the streaming group-by for <code>value_counts</code> with <code>sort</code> or <code>normalize</code> (#30636)</li>
+<li>Pass plan statistics through row index nodes (#30658)</li>
+<li>Keep statistics of passed-through columns next to a computed column in a select (#30660)</li>
+<li>Use an exact bitset as runtime filter for integer join keys in a small range (#30662)</li>
+<li>Estimate the sizes of streaming group-by results in parallel (#30661)</li>
+<li>Use a hash join for outer joins on an equality and a condition on one input (#30651)</li>
+<li>Parse CSV columns at a time over a mask based field index (#30639)</li>
+<li>Let local Parquet scans grow their prefetch window (#30640)</li>
+<li>Speed up inline binary view construction for short strings (#30628)</li>
+<li>Add dedicated kernel for <code>concat_list</code> (#30604)</li>
+<li>Improve TrueIdxIter and use in IEJoin (#30612)</li>
+<li>Always inline CSV field splitting (#30626)</li>
+<li>Build inline binary views without a memcpy call (#30609)</li>
+<li>Decrease threshold for parallel column decoding for Parquet (#30610)</li>
+<li>Let the scan pipeline window follow the in-flight byte budget (#30098)</li>
+<li>Let the cloud read rate limiter follow demand (#30102)</li>
+<li>Optimise decoding of Parquet <code>Struct</code>, <code>Map</code>, <code>Array</code> and <code>List</code> rows (#30601)</li>
+<li>Admit parked cloud reads in issue order (#29982)</li>
+<li>Reuse CSV field end masks for unquoted fields (#30597)</li>
+<li>Probe in-flight byte budget for cloud reads (#29766)</li>
+<li>Increase prefetch window for ordered Parquet and IPC scans (#29728)</li>
+<li>Avoid rescanning null runs in the streaming merge-join (#30575)</li>
+<li>Make the streaming equi-join build side fully spillable (#30558)</li>
+<li>Ingest approx-quantile items per chunk (#30516)</li>
+<li>Optimise <code>DataType::eq</code> comparison (#30557)</li>
+<li>Rewrite filters on the first row number of unordered windows into a group-by (#30509)</li>
+<li>Add memory grant system and use in group_by (#30524)</li>
+<li>Estimate horizontal concatenations so the joins above them can be reordered (#30539)</li>
+<li>Evaluate fused group-by inputs per partition instead of per loaded batch (#30508)</li>
+<li>Evaluate SQL subqueries correlated only by inequalities once per distinct outer value (#30511)</li>
+<li>Don't treat SQL decimal multiplication as fallible in the optimizer (#30510)</li>
+<li>Merge streaming min_by/max_by aggregations that share a key and store short keys inline (#30507)</li>
+<li>Store rows once in unordered streaming windows under memory pressure (#30496)</li>
+<li>Let SQL window functions reorder rows when only the result observes the order (#30494)</li>
+<li>Split streaming merge join windows in linear time (#30474)</li>
+<li>Share the item count between parallel KLL sketches (#30381)</li>
+<li>Fix count-only projection pushdown through <code>LazyFrameResolver</code> (#30445)</li>
+<li>Mark Expr.replace with literal as elementwise (#30430)</li>
+<li>Scan CSV fields once for the default line terminators (#30414)</li>
+<li>Start hot table even smaller with rapid growth (#30384)</li>
+<li>Copy short runs in filter instead of slicing the whole array (#30406)</li>
+<li>Count pre-aggregates in memory when choosing the number of streaming group-by partitions (#30405)</li>
+<li>Add fixed-size row encoding layouts (#30379)</li>
+<li>Lower <code>int_range(0, pl.len())</code> of any wide integer dtype to a row index in streaming (#30376)</li>
+<li>Build the left side of semi and anti joins when the right side references its unique keys (#30373)</li>
+<li>Make <code>cum_sum_horizontal</code> a native element-wise expression (#30341)</li>
+<li>Trim leading and trailing <code>.*</code> from <code>str.contains</code> regexes (#30261)</li>
+<li>Broadcast per-group scalars for small groups in <code>agg</code> and<code>over</code> (#30343)</li>
+<li>Don't expand a single-row Series literal per group (#30308)</li>
+<li>Make is_in row-group pruning exact for any haystack size (#29923)</li>
+<li>Reserve less memory in streaming sort (#30314)</li>
+<li>Improve DirtyHash for 128-bit integers (#30320)</li>
+<li>Compare integer columns to float literals and <code>dt.year()</code> to date bounds (#30311)</li>
+<li>Use row estimates for semi and anti joins when both sides exceed the sample (#30307)</li>
+<li>Calculate describe() quantiles without sort (#30244)</li>
+<li>Optimize <code>rolling_min</code> and <code>rolling_max</code> with a van Herk block scan (#29445)</li>
+</ul>
+<h5>✨ Enhancements</h5>
+<ul>
+<li>Support SQL window frames that end before the current row (#31022)</li>
+<li>List the options of SQL <code>COPY</code> when one is not known (#31015)</li>
+<li>Geoparquet bbox covering (#30737)</li>
+<li>Support SQL <code>UNNEST ... WITH ORDINALITY</code> (#31017)</li>
+<li>Support SQL <code>REGEXP_SUBSTR</code>, <code>JSON_EXTRACT_PATH</code> and <code>JSON_EXTRACT_PATH_TEXT</code> (#31003)</li>
+<li>Support SQL <code>SHOW FUNCTIONS</code> (#31002)</li>
+<li>Release free-threaded Python wheels using the stable ABI (#30861)</li>
+<li>Support SQL <code>COPY &lt;table&gt; FROM '&lt;file&gt;'</code> on registered tables (#30975)</li>
+<li>Support SQL <code>CALL add_files</code> on attached Iceberg catalog tables (#30974)</li>
+<li>Support <code>empty_string_is_null</code> in SQL <code>read_csv</code> (#30959)</li>
+<li>Support SQL <code>INSERT</code> and <code>UPDATE</code> on registered tables (#30958)</li>
+<li>Support a pattern per row in <code>str.replace</code> and <code>str.replace_all</code> (#30950)</li>
+<li>Support SQL tags and branches on attached Iceberg catalog tables (#30888)</li>
+<li>Support offsets in SQL RANGE window frames (#30849)</li>
+<li>Read a NULL literal as a string in SQL string functions (#30848)</li>
+<li>Add format specifications to <code>pl.format</code> and SQL <code>PRINTF</code> and <code>FORMAT</code> (#30835)</li>
+<li>Report cloud read stats in the in-flight concurrency log (#30900)</li>
+<li>Support expressions in SQL VALUES rows (#30846)</li>
+<li>Support SQL macros (#30852)</li>
+<li>Serializable Parquet encryption and decryption properties (#30816)</li>
+<li>Allow SQL lambdas to read the columns of the row (#30876)</li>
+<li>Allow reading columns in list.eval, arr.eval and cumulative_eval (#30875)</li>
+<li>Add <code>scan_database</code> (#30331)</li>
+<li>Support COPY ... TO '\&lt;file&gt;' in SQL (#30834)</li>
+<li>Support CALL rewrite_data_files (compaction) on Iceberg catalog tables in SQL (#30856)</li>
+<li>Support query parameters in SQL (#30840)</li>
+<li>Support CALL rewrite_manifests on Iceberg catalog tables in SQL (#30837)</li>
+<li>Support escape string literals in SQL (#30845)</li>
+<li>Support JSON operators after a JSON cast in SQL (#30844)</li>
+<li>Use purge-before-grow dirty page strategy in jemalloc for OOC (#30749)</li>
+<li>Support TRY_STRPTIME in SQL (#30829)</li>
+<li>Add <code>str.from_code_point</code> and SQL <code>CHR</code> (#30826)</li>
+<li>Support MAKE_DATE in SQL (#30828)</li>
+<li>Add option to turn off file reads in SQLContext (#30825)</li>
+<li>Quoted file paths in FROM and DESCRIBE (#30815)</li>
+<li>Support SELECT alias reuse, information_schema.columns and TO_TIMESTAMP on numbers in SQL (#30819)</li>
+<li>Support \&amp;[Column] as signature in expression plugins (#30720)</li>
+<li>Support TO_CHAR, TO_DATE, TO_TIMESTAMP, TYPEOF, REGEXP_MATCHES and JSON text access in SQL (#30809)</li>
+<li>Support struct and map literals in SQL (#30800)</li>
+<li>CAST to categorical, enum and named time zones (#30801)</li>
+<li>Support PIVOT, UNPIVOT and POSITIONAL JOIN in SQL (#30799)</li>
+<li>Support <code>Map</code> columns in Iceberg tables created by Polars (#30797)</li>
+<li>Support SQL sort order changes on attached Iceberg catalog tables (#30788)</li>
+<li>Support CREATE VIEW, DROP VIEW and DESCRIBE in SQL (#30778)</li>
+<li>Support struct fields as partition sources in SQL <code>PARTITION BY</code> and <code>SET PARTITIONED BY</code> (#30775)</li>
+<li>Support SQL partition evolution on attached Iceberg catalog tables (#30756)</li>
+<li>Support comma-separated LATERAL joins and aggregates without GROUP BY in SQL LATERAL derived tables (#30768)</li>
+<li>Support SQL time travel on attached Iceberg catalog tables (#30751)</li>
+<li>Support BOOL_AND, BOOL_OR, ANY_VALUE, COUNT_IF, MAX_BY, MIN_BY, APPROX_COUNT_DISTINCT and REGEXP_EXTRACT in SQL (#30763)</li>
+<li>Write Delta tables with the native Parquet sink (#30721)</li>
+<li>Enable specifying catalog by name (#30620)</li>
+<li>Geoparquet bbox metadata (#30736)</li>
+<li>Allow plugins to report higher FFI minor versions (#30709)</li>
+<li>Read Iceberg metadata tables in SQL (<code>lake.ns.t$snapshots</code>) (#30697)</li>
+<li>Answer min, max and counts over an Iceberg scan from manifest statistics (#30690)</li>
+<li>Prune unused struct fields in projection pushdown (#30598)</li>
+<li>Support SQL <code>MERGE INTO</code> on attached Iceberg catalog tables (#30633)</li>
+<li>Add <code>schema</code> parameter to <code>Expr.meta</code> properties (#30613)</li>
+<li>Add better Expr error messages DSL -&gt; IR conversion (#30592)</li>
+<li>Support SQL <code>UPDATE</code> on attached Iceberg catalog tables (#30603)</li>
+<li>Allow using a KMS for Parquet encryption (#30359)</li>
+<li>Support SQL DELETE on attached Iceberg catalog tables (#30530)</li>
+<li>Support SQL ANY/ALL comparisons with a correlated subquery in WHERE (#30490)</li>
+<li>Support SQL row values in IN (subquery) (#30489)</li>
+<li>Support constant SQL GROUP BY keys (#30487)</li>
+<li>Support SQL typed literals of numeric and string types (#30486)</li>
+<li>Support SQL <code>TRUNCATE</code> on attached Iceberg catalog tables (#30477)</li>
+<li>Support more SQL subqueries that read a query two levels out (#30484)</li>
+<li>Support SQL REPEAT, CARDINALITY and ARRAY_LENGTH with a dimension (#30480)</li>
+<li>Support SQL derived tables that read the relations joined before them (LATERAL) (#30467)</li>
+<li>Support SQL <code>INSERT INTO</code> and <code>INSERT OVERWRITE</code> on attached Iceberg catalog tables (#30463)</li>
+<li>Support correlated SQL EXISTS with HAVING or with outer-only subquery conditions (#30466)</li>
+<li>Support LIMIT and outer ORDER BY keys in correlated SQL subqueries (#30459)</li>
+<li>Support correlated SQL subqueries with GROUP BY (#30453)</li>
+<li>Support SQL RANDOM() (#30444)</li>
+<li>Expose <code>row_encode</code> in the IR visitor (#30446)</li>
+<li>Add small integer support to NDJSON (#30424)</li>
+<li>Support SQL <code>ALTER TABLE</code> on attached Iceberg catalog tables (#30436)</li>
+<li>Support SQL subqueries whose SELECT item reads only columns of the outer query (#30438)</li>
+<li>Support SQL PERCENTILE_CONT and PERCENTILE_DISC with WITHIN GROUP (#30442)</li>
+<li>Support SQL <code>CREATE SCHEMA</code> and <code>DROP SCHEMA</code> on attached Iceberg catalogs (#30418)</li>
+<li>Support SQL LIMIT, OFFSET and FETCH values given by expressions such as scalar subqueries (#30425)</li>
+<li>Support SQL JOIN ON equalities with an operand that reads both inputs (#30417)</li>
+<li>Support <code>PARTITION BY</code> in SQL <code>CREATE TABLE</code> for Iceberg catalog tables (#30403)</li>
+<li>Support SQL JOIN ON subqueries that read both inputs (#30411)</li>
+<li>Compare SQL join keys of different numeric types in a common type (#30401)</li>
+<li>Support subqueries over the inner relations in the WHERE of SQL correlated subqueries (#30382)</li>
+<li>Support any condition on outer columns in SQL correlated subqueries (#30378)</li>
+<li>Support SQL LIKE patterns that are not string literals (#30372)</li>
+<li>Support SQL LIKE patterns of the form '%' || expr || '%' (#30364)</li>
+<li>More accurate rolling co-moments (#30347)</li>
+<li>Support more dtypes in <code>approx_quantile</code> (#30318)</li>
+<li>Support SQL <code>CREATE TABLE ... AS SELECT</code> in attached Iceberg catalogs (#30267)</li>
+<li>Support SQL subqueries that read a query further out than the one around them (#30336)</li>
+</ul>
+<h5>🐞 Bug fixes</h5>
+<ul>
+<li>Allow a derived table in a correlated scalar SQL subquery to read the outer row (#31063)</li>
+<li>Compile polars-sql without the semi_anti_join feature (#31061)</li>
+<li>Properly assign <code>Timestamp</code> unit on ingest (#29699)</li>
+<li>Allow deeper nesting in SQL and report the parser's recursion limit instead of a syntax error (#31060)</li>
+<li>Numpy array index overflow (#31046)</li>
+<li>Streaming window over literal giving 0 rows (#31048)</li>
+<li>Cast SQL join keys of a date and a timestamp, or of different time units, to their common type (#31053)</li>
+<li>Allow a correlated SQL <code>IN</code> whose subquery selects a constant or repeats a key name (#31056)</li>
+<li>Build polars-sql without the <code>semi_anti_join</code> feature (#31055)</li>
+<li>Support INTERVAL expression steps in SQL <code>generate_series</code> and <code>range</code> (#31054)</li>
+<li>Allow SQL <code>GROUP BY</code> on several constant expressions (#31045)</li>
+<li>Raise on length mismatch between indices and values in <code>Series.scatter</code> (#30864)</li>
+<li>Allow a SQL join condition to compare a column with two constants (#31040)</li>
+<li>Leave the string unchanged for an empty pattern in SQL <code>REPLACE</code> (#31039)</li>
+<li>Return null for a null <code>quantile</code> fraction (#31027)</li>
+<li>Sum a negative constant expression in SQL <code>SUM</code> (#31031)</li>
+<li>Take the SQL <code>USING</code> key from either side of a <code>FULL</code> or <code>RIGHT</code> join (#31030)</li>
+<li>Refuse files in Iceberg <code>add_files</code> that a scan of the table cannot read (#31029)</li>
+<li>Add Expr.bin.find(_many), and return char offsets in Expr.str.find(_many) (#31026)</li>
+<li>Report the failing object path in object-store errors (#29450)</li>
+<li>Align all quantile input validation (#30770)</li>
+<li>Race condition in spill token waiters bit (#31021)</li>
+<li>Fix <code>scan_database</code> issues when scanning from BigQuery (#31009)</li>
+<li>Show unsupported SQL as written in errors, not as a parser structure (#31016)</li>
+<li>Invalid UTF-8 left unescaped after quote removal (#31018)</li>
+<li>Reject an aggregate in a SQL <code>WHERE</code> (#31004)</li>
+<li>Check Arrow temporal dictionary overflow on import (#31011)</li>
+<li>Support trino <code>ROW</code> values in <code>read_database</code> (#30659)</li>
+<li>Split parquet pages by byte size for variable-length columns (#30653)</li>
+<li>Use exact join column mapping in projection and predicate pushdown (#30330)</li>
+<li>Keep the value type of chunked Arrow dictionaries in <code>from_arrow</code> (#30917)</li>
+<li>Fix scan_database issues (#30910)</li>
+<li>Export Map columns with more than i32::MAX entries as several Arrow arrays (#30865)</li>
+<li>Return no rows from SQL <code>UNNEST</code> of an empty or NULL list (#30996)</li>
+<li>Cast values to the column dtype in <code>scatter</code> and <code>__setitem__</code> (#30908)</li>
+<li>Compute a SQL <code>INSERT</code> or <code>DELETE</code> that reads its own table when it runs (#30989)</li>
+<li>Convert nested <code>month_day_nano_interval</code> arrays on import (#30954)</li>
+<li>Partition scan_database sources only when proven to return the same rows twice (#30957)</li>
+<li>Normalize Windows paths in Iceberg add_files (#30990)</li>
+<li>Plan scan_database filters by what the database does and type columns by what they hold (#30956)</li>
+<li>Own the connections scan_database reads and check the relations it planned (#30955)</li>
+<li>Verify a sliced external scan's row count by reading to the end of the rows (#30961)</li>
+<li>Draw SQL <code>RANDOM()</code> once in <code>LIMIT</code> and <code>OFFSET</code> (#30944)</li>
+<li>Require scalar function arguments at plan time (#30914)</li>
+<li>Arm the stall timer only after a store's first time to headers (#30978)</li>
+<li>Keep Decimal values when transposing (#30979)</li>
+<li>Make <code>median</code>, <code>mean</code>, <code>quantile</code> and <code>sum</code> consistent across dtypes and contexts (#30942)</li>
+<li>Release pooled connections and use the Arrow cursor for Databricks in read_database (#30952)</li>
+<li>Bound the wait for DSL resolvers still running after an error (#30951)</li>
+<li>Return NULL for SQL LEFT and RIGHT with a zero count on NULL input (#30941)</li>
+<li>Fix <code>Column::Dictionary</code> issues (#30927)</li>
+<li>Keep the group key when a SQL output reuses its name (#30947)</li>
+<li>Don't panic on extreme counts in string, binary and list slicing (#30940)</li>
+<li>Handle NULL arguments in SQL string and date functions (#30943)</li>
+<li>Rename repeated SQL expressions instead of raising (#30949)</li>
+<li>Return NULL for a NULL length in SQL LEFT and SUBSTRING (#30934)</li>
+<li>Split into characters for an empty separator when broadcasting a single string (#30946)</li>
+<li>Compute unnamed SQL GROUP BY key expressions after the aggregation (#30939)</li>
+<li>Return the whole string for a SQL RIGHT count beyond its length (#30937)</li>
+<li>Return NULL for a NULL argument in SQL SPLIT_PART (#30936)</li>
+<li>Raise instead of panicking on SQL GREATEST, LEAST and COALESCE without arguments (#30933)</li>
+<li>Slice before filtering in <code>scan_arrow_c_stream</code> and <code>pl.defer</code> (#30919)</li>
+<li>Keep the storage's own categorical mapping in Map dtypes (#30891)</li>
+<li>Evaluate the quantile argument per group in <code>group_by</code> (#30902)</li>
+<li>Turn panics in Arrow C stream callbacks into stream errors (#30886)</li>
+<li>Merge a single nested descending key in the right order (#30896)</li>
+<li>Raise on an invalid date/time format in SQL STRPTIME and DATE (#30847)</li>
+<li>Don't keep stale nesting flags when appending nested columns (#30890)</li>
+<li>Merge <code>Enum</code> keys by category order in <code>merge_sorted</code> (#30882)</li>
+<li>Keep <code>bin_intervals</code> float breakpoints sorted, and add rank-binning kernels for parts of a column (#30867)</li>
+<li>Lower the cloud connect timeout to 10 seconds and add env vars (#30897)</li>
+<li>Use per-account ADLS SAS tokens vended by Iceberg catalogs (#30892)</li>
+<li>Make SQL <code>DELETE</code> change the registered table in a <code>SQLContext</code> (#30869)</li>
+<li>Read non-seekable and offset <code>io.FileIO</code> objects through Python (#30870)</li>
+<li>Keep nulls in <code>drop_nans</code> inside <code>group_by</code> and <code>over</code> (#30836)</li>
+<li>Lower the default OOC dirty page limit to 0.8 of total memory (#30838)</li>
+<li>Keep deleted rows deleted in <code>delete_iceberg</code> and <code>sink_iceberg</code> overwrites (#30817)</li>
+<li>Infer one struct field per repeated JSON object key (#30724)</li>
+<li>Make ordering aggregations on nested, Extension and Object dtypes consistent across contexts (#30745)</li>
+<li>Export dictionary columns in expression plugins (#30814)</li>
+<li>Stop consuming input after streaming sink failures (#30757)</li>
+<li>Export the Arrow form of logical dtypes in <code>Series._export_arrow_to_c</code> (#30779)</li>
+<li>Reject statements that are not queries in EXPLAIN (#30798)</li>
+<li>Leave <code>pl.element()</code> and <code>pl.len()</code> inside <code>eval</code> alone in pivot aggregations (#30781)</li>
+<li>Do not read Iceberg column names as regex in <code>sink_iceberg</code> and SQL CTAS (#30791)</li>
+<li>Use the supertype in the schema of arithmetic with a literal on the left (#30765)</li>
+<li>Expand a leading ~ in SQL file paths (#30774)</li>
+<li>Allow repeated indices in a group in debug aggregation checks (#30771)</li>
+<li>Return null instead of silent overflow for temporal total_ functions (#30743)</li>
+<li>Commit SQL <code>DELETE</code> on Iceberg catalog tables as one copy-on-write snapshot (#30764)</li>
+<li>Place nulls in nested <code>search_sorted</code> as for other dtypes (#30705)</li>
+<li>Return null/NaN for var/std of a single null/non-finite value in sorted group_by (#30747)</li>
+<li>Supertype of unknown ints (#30742)</li>
+<li>Apply calendar parts of offset_by in one step (#30744)</li>
+<li>GeoParquet default CRS, early errors, and user geo key pref (#30735)</li>
+<li>Sync <code>prepare_cloud_plan</code> return type (#30733)</li>
+<li>Support numpy 0.28 and builds without the cloud feature (#30722)</li>
+<li>Make <code>Expr.entropy</code> corner cases consistent across engines (#30699)</li>
+<li>Do not set <code><a target="_blank" rel="noopener nofollow ugc" href="http://schema.name" rel="nofollow">schema.name</a>-mapping.default</code> on Iceberg commits (#30711)</li>
+<li>Carry non-string Iceberg catalog properties and storage options through <code>sink_iceberg</code> (#30677)</li>
+<li>Fix column order of unnest in projection pushdown (#30702)</li>
+<li>Slice pushdown with list/struct eval (#30701)</li>
+<li>Don't create spurious nulls in when-then-otherwise (#30682)</li>
+<li>Raise in schema for numeric divided by temporal types (#30163)</li>
+<li>Update the Struct null count after a gather from several chunks (#30675)</li>
+<li>Fix <code>cumulative_eval</code> with <code>min_samples=0</code> dropping the last window (#30648)</li>
+<li>Flag on min max sort for ordering (#30580)</li>
+<li>Use the table's FileIO properties in <code>sink_iceberg</code> and PyIceberg-planned scans (#30641)</li>
+<li>Avoid segfault on environment changes after a cloud scan (#30665)</li>
+<li>Respect column heights in masked <code>when/then/otherwise</code> branches (#30635)</li>
+<li>Require a scalar <code>element</code> in <code>list.count_matches</code> and <code>arr.count_matches</code> (#30631)</li>
+<li>Keep an oversized fetch alone in the scan prefetch window (#30634)</li>
+<li>Support reading <code>Time</code> hive partition columns (#30100)</li>
+<li>Keep the scale of a Decimal fill value in <code>shift</code> (#30547)</li>
+<li>Don't treat <code>is_in</code> with a multi-row literal as elementwise (#30617)</li>
+<li>Correct the hint in the strict struct cast error (#30470)</li>
+<li>Read inner struct fields and report unknown qualifiers in SQL subqueries (#30348)</li>
+<li>Preserve fractional seconds in hive partition paths for <code>Time</code> keys (#30097)</li>
+<li>Implement exact round_sig_figs for integers (#30591)</li>
+<li>Resolve supertype to i128 for large literals (#30593)</li>
+<li>Support catalogs requiring PURGE in SQL DROP (#30537)</li>
+<li>Distinguish null structs from all-null structs in <code>is_unique</code> (#30600)</li>
+<li>Check the whole expression and its zips in <code>Expr.meta.is_row_separable</code> (#30560)</li>
+<li>Pyarrow predicate pushdown is_in semantics (#30536)</li>
+<li>Fix schema errors for <code>UInt128</code> cum ops and <code>Null</code> truediv (#30584)</li>
+<li>Correct broadcasting on scalar comparison (#30564)</li>
+<li>Sort with limit in in-memory group-by (#30563)</li>
+<li>Don't ignore dict fields after first in Series constructor (#30533)</li>
+<li>Read a constant once per row in SQL window aggregates (#30559)</li>
+<li>Add <code>UInt128</code> to <code>Product</code> type mapper (#30555)</li>
+<li>Asof join with Categorical key column (#30554)</li>
+<li>Correct conversion to bool in AnyValue constructor (#30548)</li>
+<li>Stale usage of <code>min_samples</code> instead of <code>min_periods</code> (#30306)</li>
+<li>Make strict struct casts in expressions match <code>Series.cast</code> (#30538)</li>
+<li>Panic in pl.format (#30534)</li>
+<li>Keep the time unit of NumPy datetime64/timedelta64 scalars (#30526)</li>
+<li>Do not coalesce join keys for inequality joins in projection pushdown (#30525)</li>
+<li>Return Int64 from SQL string length, position and date part functions (#30493)</li>
+<li>Ingest from sliced Arrow <code>FixedSizeListArray</code> (#30483)</li>
+<li>Give repeated unnamed SQL constants distinct names (#30488)</li>
+<li>Apply <code>ORDER BY</code> to a SQL <code>VALUES</code> list (#30468)</li>
+<li>Update SQL catalog <code>Decimal</code> error test (#30491)</li>
+<li>Raise an error instead of panicking for SQL decimal types with an invalid precision or scale (#30450)</li>
+<li>Allow TOP as a SQL table alias or column name (#30476)</li>
+<li>Clear the sorted flag of aggregated literals with empty groups (#30461)</li>
+<li>Fix segfaults and leaked references with Object values in group contexts (#30458)</li>
+<li>Correct <code>scalar // Series</code> and <code>DataFrame</code> floordiv (#30452)</li>
+<li>Keep the per-group loop for Object values next to a per-group scalar (#30451)</li>
+<li>Support Arrow extension types with dictionary storage over FFI (#30419)</li>
+<li>Coerce SQL temporal strings, set operation columns, and untyped join keys to a common type (#30464)</li>
+<li>Apply Delta deletion vectors to files in escaped partition paths (#30454)</li>
+<li>Read SQL column names like "*" or "^a$" as names and respect WHERE without FROM (#30440)</li>
+<li>Drop the sorted flag after a per-window <code>slice</code> in <code>rolling</code> (#30439)</li>
+<li>Missing cast in scatter (#30420)</li>
+<li>Arrow C stream Decimal32/64/256 import (#30435)</li>
+<li>Match sum_horizontal dtype to sum dtype (#30433)</li>
+<li>Drop the sorted flag when a gather puts nulls at both ends (#30431)</li>
+<li>Fix count-only projection pushdown through <code>LazyFrameResolver</code> (#30445)</li>
+<li>Use total order in in-memory sorted join (#30434)</li>
+<li>Clear the sorted flag when first/min/max leave groups empty (#30427)</li>
+<li>Quoted values with newlines in read_csv(use_pyarrow=True) (#30423)</li>
+<li>Honour <code>IF EXISTS</code> in SQL <code>DROP TABLE ... PURGE</code> on catalogs that refuse purges (#30422)</li>
+<li>Fix slice returning too many rows when Iceberg position delete is past end of file (#30412)</li>
+<li>Keep sorted flag when appending a unit-length array next to all-null data (#30377)</li>
+<li>Quote CSV fields that contain a custom line terminator (#30210)</li>
+<li>Incorrect state update in streaming gather node (#30415)</li>
+<li>Accept column name for <code>list.gather</code> indices (#30375)</li>
+<li>Materialize untyped key dtypes when row encoding sort and group keys (#30402)</li>
+<li>Compare SQL join keys of different numeric types in a common type (#30401)</li>
+<li>Ensure allocator drift is flushed at thread exit (#30383)</li>
+<li>Prevent <code>to_pandas()</code> deadlock with <code>map_elements</code> on another thread (#30361)</li>
+<li>Return null from <code>corr</code> when no pair is complete, and broadcast literals in streaming <code>cov</code>/<code>corr</code> (#30370)</li>
+<li>Fix <code>len()</code> regression caused read of parquet row groups (#30363)</li>
+<li>Allow expressions on the right input in outer join_where predicates (#30368)</li>
+<li>Update sqlparser to 0.63 so SQL IS DISTINCT FROM binds tighter than AND/OR (#30367)</li>
+<li>Compute quantile ranks among the non-null values (#30342)</li>
+<li>Don't panic when zipping an empty frame without columns with broadcasts (#30344)</li>
+<li>Pass default business-day holidays as a scalar literal (#30340)</li>
+<li>Correct nested <code>rolling</code> in <code>rolling</code>/<code>group_by_dynamic</code> contexts (#30333)</li>
+<li>Make <code>sort()</code> of a per-group scalar a no-op in <code>agg</code> and <code>over</code> (#30327)</li>
+<li>Fix panic in dt.base_utc_offset/dst_offset (#30335)</li>
+<li>Do not drop rows after an empty chunk in <code>write_json</code> (#30313)</li>
+<li>Don't finish a sink's output file when its query fails (#30279)</li>
+<li>Load Delta partition values from the log in <code>scan_delta</code> (#30052)</li>
+<li>Keep row order for <code>when/then/otherwise</code> with literal branches (#30315)</li>
+<li>Keep null rows for <code>is_null() &amp; ~is_in(..., nulls_equal=True)</code> filters (#30310)</li>
+<li>Raise on extra keys in from_dicts (#30243)</li>
+<li>Do not panic on null rows when list/array agg yields Struct or Null (#30302)</li>
+</ul>
+<h5>📖 Documentation</h5>
+<ul>
+<li>Add new IO plugins interface to Python user/reference guide (#30583)</li>
+<li>Point Polars Cloud links at Polars Nanook (#30606)</li>
+<li>Update distributed engine support labels (#30581)</li>
+</ul>
+<h5>📦 Build system</h5>
+<ul>
+<li>Revert sharing generic instantiations between crates in release builds (#30960) (#31032)</li>
+<li>Share generic instantiations between crates in release builds (#30960)</li>
+<li>Update <code>url</code> package version to <code>2.5.9</code> (#30999)</li>
+<li>Stronger runtime wheel compression (#30984)</li>
+<li>Instantiate the self-describing serde code once (#30355)</li>
+</ul>
+<h5>🛠️ Other improvements</h5>
+<ul>
+<li>Disable free-threaded Python 3.15t wheels and tests for now (#31064)</li>
+<li>Share SQL statement helpers and simplify recent SQL functions (#31051)</li>
+<li>Tag the released commit in the polars-database and polars-iceberg releases (#31036)</li>
+<li>Shorten long-running Python tests (#31008)</li>
+<li>Support deltalake 1.7 in the Delta sink tests (#31012)</li>
+<li>Update <code>url</code> package version to <code>2.5.9</code> (#30999)</li>
+<li>Run SQL reads of Iceberg catalog tables under both scan planners (#30889)</li>
+<li>Disable the stall timer in the connection refused test (#30987)</li>
+<li>Bump polars-iceberg to 0.1.1 (#30963)</li>
+<li>Fail the Python release on unreleased polars-iceberg changes (#30883)</li>
+<li>Simplify recent SQL functions (#30915)</li>
+<li>Represent slices with a single <code>Slice</code> type (#30887)</li>
+<li>Fail the Python release on unreleased polars-database changes (#30880)</li>
+<li>Pin to the last version that worked (#30878)</li>
+<li>Inline polars-iceberg (#30821)</li>
+<li>Make the expected error of <code>test_string_chr</code> deterministic (#30868)</li>
+<li>Ignore unmaintained advisories for chrono, chrono-tz and humantime (#30859)</li>
+<li>Expect SQL type names from TYPEOF in the alias reuse test (#30827)</li>
+<li>Bump pyrefly to 1.4.1 (#30783)</li>
+<li>Polars Nanook rebranding (#30732)</li>
+<li>Remove <code>is_fake_elementwise_function</code> (#30618)</li>
+<li>Shape-typed <code>DataFrame.to_numpy</code> and <code>DataFrame.__array__</code> return annotations (#30552)</li>
+<li>Install polars-nanook instead of deprecated polars-cloud (#30607)</li>
+<li>Keep capfd output when an xdist worker crashes (#30532)</li>
+<li>Remove typos over all of Polars (#30553)</li>
+<li>Update <code>.gitattributes</code> for Linguist (#30562)</li>
+<li>Don't serialize Python object for auto credential provider (#30521)</li>
+<li>Disallow trivial first-time contributor fixes (#30549)</li>
+<li>Memory tests run in fresh python process (#30535)</li>
+<li>Update README (#30545)</li>
+<li>Update SQL doctest dtypes to Int64 (#30506)</li>
+<li>Run the sort allocator decay test in a new process (#30469)</li>
+<li>Expose <code>extract_quantiles</code> and <code>FinalizedSketch::estimate_at_rank</code> (#30456)</li>
+<li>Automatically tag appropriate Issues and PRs with the <code>A-interop-arrow</code> label (#30455)</li>
+<li>Fix flaky encryption test (#30437)</li>
+<li>Fix OOC sort decay test (#30345)</li>
+<li>Type-erase <code>RAYON.install</code> (#30356)</li>
+<li>Make the approx_quantile failure probability an IR parameter (#30321)</li>
+<li>Replace approx_quantile merge reductions with union reduction (#30317)</li>
+<li>Bump zstd to 0.14.4, brotli to 9.1.1, remove apache-avro dep (#30316)</li>
+</ul>
+<p>Thank you to all our contributors for making this release possible!<br>
+@Aidavdw, @BitWeaverDev, @EndPositive, @Ferdinanddb, @FrankPortman, @Jesse-Bakker, @KaanSimsek, @Kevin-Patyk, @Liyixin95, @Matt711, @OmarMohamed256, @Yasas-Sri, @adamreeve, @alexander-beedie, @blackhat-hemsworth, @borchero, @carnarez, @damiandaniel, @dancsi, @dsprenkels, @gautamvarmadatla, @jorenham, @kdn36, @lun3x, @matthewbayer, @mikelui, @nameexhaustion, @ndaskalovic, @orlp, @raphaelauv, @ritchie46 and @sakshichitnis27</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/polars/py-2.1.0/">
+      <span>← Previous</span><strong>py-2.1.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Polars (Python)</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/polars/py-2.1.0/">py-2.1.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-25T18:24:39Z">25 Oct 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/polars/py-2.0.0/">py-2.0.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-06T11:52:15Z">06 Oct 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/polars/py-1.44.2/">py-1.44.2</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-09-09T07:42:33Z">09 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/polars/py-1.44.1/">py-1.44.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-08-26T07:09:34Z">26 Aug 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

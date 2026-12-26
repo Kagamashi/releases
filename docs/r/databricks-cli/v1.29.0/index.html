@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks CLI v1.29.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Databricks CLI v1.29.0">
+<meta property="og:description" content="Notable Changes · Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH session, by approving…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-cli--v1.29.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Databricks CLI</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
+
+    <h1>
+      Databricks CLI
+<span class="release-version">v1.29.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Databricks</strong>
+      · published <time datetime="2026-12-02T12:57:09Z">02 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/databricks/cli/releases/tag/v1.29.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/databricks/cli/compare/v1.28.0...v1.29.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.29.0** \u2014 02 Dec 2026\n\nNotable Changes \u00b7 Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.29.0)", "plain": "Databricks CLI v1.29.0 - 02 Dec 2026\n\nNotable Changes \u00b7 Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.29.0", "slack": "*Databricks CLI v1.29.0* \u2014 02 Dec 2026\nNotable Changes \u00b7 Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.29.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.29.0", "title": "Databricks CLI v1.29.0", "url": "https://kagamashi.github.io/release-freshener/r/databricks-cli/v1.29.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Notable Changes</h6>
+<ul>
+<li>Introduce device code login: <code>databricks auth login --use-device-code</code> logs in from a machine that cannot open a browser, such as a headless server or an SSH session, by approving the login in a browser on another device. See <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/blob/main/docs/device-code-login.md" rel="nofollow">docs/device-code-login.md</a>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8069" rel="nofollow">#8069</a>)</li>
+</ul>
+<h6>CLI</h6>
+<ul>
+<li>Automatic installation of Databricks AI tools no longer moves a Databricks skill that you put into a coding agent's skills directory (for example <code>~/.cursor/skills/databricks-sql</code>) to a temporary directory when no <code>databricks aitools install</code> has run yet. While that skill is there it installs no skills, though agents that use the Databricks plugin still get it; if you answered yes to the install question, it prints which skill it kept and the command that replaces it. A later CLI version finishes the install once you move the skill out. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8071" rel="nofollow">#8071</a>)</li>
+<li>Automatic installation of Databricks AI tools no longer runs a coding agent's CLI after a command you ran for something else, so a Databricks plugin install no longer runs out of time there: an agent without the Databricks plugin gets skill files, an agent that has the plugin keeps it and gets no skill files next to it, and <code>databricks aitools update</code> still updates the plugin. Only the install that follows a yes to the question of <code>databricks auth login</code> installs the plugins, as <code>databricks aitools install --scope=global</code> does. When that install is stopped, a later run gives the skill files to the agents that did not get them, keeping the skill files you edited since, and runs no agent's CLI: an agent that was to get the plugin is left for <code>databricks aitools install</code>. On Windows, where stopping an agent's CLI does not stop the processes it started, no automatic installation runs an agent's CLI. <code>databricks aitools update</code> no longer gives skill files to an agent that has the Databricks plugin and none of the CLI's skill files. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8224" rel="nofollow">#8224</a>)</li>
+<li><code>databricks aitools install --skills-only --scope project</code> now installs Codex skills into <code>&lt;project&gt;/.agents/skills</code> instead of skipping Codex. <code>databricks aitools update --scope project</code> refreshes those skills, and adds none for Codex to a project that does not have them. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7990" rel="nofollow">#7990</a>)</li>
+<li><code>databricks aitools auto-install enable</code> and <code>disable</code> now send usage telemetry when they change the setting, and the other places that ask for or change the consent to installing Databricks AI tools automatically record that too. <code>databricks auth login</code> sends that record, and the events of the automatic installation that runs after the answer, with the profile it saved, but only when it asked about installing the tools. When the configured workspace is slow or unreachable, <code>enable</code> and <code>disable</code> can take up to about 6 seconds longer. Such a login prepares the upload while it waits for the answer, so it takes up to about 3 seconds longer, or up to about 6 when the answer comes within 3 seconds. Set <code>DATABRICKS_CLI_DISABLE_TELEMETRY=1</code> to opt out. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8194" rel="nofollow">#8194</a>)</li>
+<li>When the automatic installation of Databricks AI tools is turned off (for example by <code>databricks aitools auto-install disable</code> or <code>DATABRICKS_AITOOLS_AUTO_INSTALL=false</code>), the CLI no longer prints its install hint for coding agents or Claude Code's plugin install line. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8194" rel="nofollow">#8194</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8211" rel="nofollow">#8211</a>)</li>
+<li><code>databricks aitools install</code> now reports a coding agent as failed, with a step to recover, when it cannot write the skill files into that agent's skills directory (for example one left owned by root by an earlier run with sudo). It used to report the agent as installed and exit with code 0; it now exits with code 1 when that agent was named with <code>--agents</code> or no other agent was set up. <code>databricks apps init</code> names such an agent with the same kind of step, and the automatic install retries when no agent got the skills. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7962" rel="nofollow">#7962</a>)</li>
+<li><code>databricks aitools install</code>, <code>databricks aitools update</code> and the automatic install now see a Databricks plugin for Codex or GitHub Copilot installed with the agent's own CLI. When the agent's CLI is not on PATH they keep the plugin and add or update no skill files next to it, and <code>install</code> and <code>update</code> remove the skill files an earlier run added, so the agent no longer loads every Databricks skill twice. <code>install --skills-only</code> skips such an agent and names the agent's own command that removes the plugin. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7917" rel="nofollow">#7917</a>)</li>
+<li><code>databricks auth login</code> now asks about installing Databricks AI tools with a short card that names the coding agents that get them and says how to turn automatic installs off. An empty reply asks only the card's last line again. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8242" rel="nofollow">#8242</a>)</li>
+<li><code>databricks aitools</code> commands no longer fail when the latest skills release cannot be looked up: they warn and use the newest release they know, and never downgrade installed skills unless the compatibility manifest entry sets <code>"allow_downgrade": true</code> to roll back a bad release. The lookup now reads the version file the skills repository publishes on the host that serves the skill files, instead of the rate-limited GitHub API, so <code>DATABRICKS_CLI_GITHUB_API_URL</code> no longer affects it and a <code>DATABRICKS_SKILLS_BASE_URL</code> mirror must serve <code>main/metaplugin/version.meta.json</code>, and answer <code>HEAD</code> for each release's <code>manifest.json</code>, for the lookup to succeed. A compatibility manifest entry can track the latest release with <code>"use_latest": true</code>, which older CLI versions ignore, and the entry for CLI 1.23.0 and newer now does, so <code>databricks aitools install</code> and <code>update</code> install the latest skills release instead of 0.2.47. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8202" rel="nofollow">#8202</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8203" rel="nofollow">#8203</a>)</li>
+<li><code>databricks aitools uninstall</code> now removes the skill directories it copied into a single agent's skills directory when they are unmodified; before, it reported them as uninstalled but left them in place. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7936" rel="nofollow">#7936</a>)</li>
+<li>A global <code>databricks aitools uninstall</code> run while the automatic installation of Databricks AI tools is installing now fails before it removes anything and asks to run it again, instead of reporting success and having the installation put the tools back seconds later. An opt-out stored while an automatic installation is deciding whether to install (<code>databricks aitools auto-install disable</code>, say) now stops it. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7924" rel="nofollow">#7924</a>)</li>
+<li>Fix <code>databricks fs rm</code> and <code>fs rm -r</code> on UC Volumes failing with "file does not exist" or "no such directory" after a delete was retried. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7926" rel="nofollow">#7926</a>)</li>
+<li>Use the public Sandbox SDK for <code>databricks sandbox</code> lifecycle commands, including native SDK JSON output that requires scripts using the previous field names to migrate; preserve short IDs, readiness and terminal text, with SSH through port forwarding. <code>--idle-timeout 0</code> now disables auto-stop; use <code>--no-autostop=false</code> to reset to the 10-minute default. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8040" rel="nofollow">#8040</a>)</li>
+<li>Remove <code>sandbox register</code> and <code>sandbox ssh-key</code>; use OAuth-backed <code>sandbox ssh</code> or <code>sandbox ssh-setup</code> instead, without changing existing SSH keys, configuration, or server registrations. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8098" rel="nofollow">#8098</a>)</li>
+<li>Show migration instructions when retired <code>sandbox register</code> or <code>sandbox ssh-key</code> commands are invoked, including with their legacy flags. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8180" rel="nofollow">#8180</a>)</li>
+<li><code>databricks ssh connect --accelerator</code> now accepts any serverless GPU type name, such as <code>GPU_1xRTX6000</code>, instead of only <code>GPU_1xA10</code> and <code>GPU_8xH100</code>; the workspace validates which GPU types and environment versions are available. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7833" rel="nofollow">#7833</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7957" rel="nofollow">#7957</a>)</li>
+<li><code>databricks ssh connect</code> now reuses an existing secret scope for its SSH keys only if the scope is Databricks-backed and its ACL grants MANAGE to the current user and no access to any other principal, and otherwise fails with an error that explains how to delete the scope and connect again. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8141" rel="nofollow">#8141</a>)</li>
+<li><code>databricks ssh connect</code>: the SSH server now writes the client public key from the session's secret scope to <code>authorized_keys</code> in canonical form, and fails with an actionable error if the stored key is not a single SSH public key without options. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7994" rel="nofollow">#7994</a>)</li>
+</ul>
+<h6>AI Runtime</h6>
+<ul>
+<li>Show workspace-specific supported GPU counts in <code>databricks air run -h config.compute.num_accelerators</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8215" rel="nofollow">#8215</a>)</li>
+<li><code>databricks air cancel --all</code> now lists the runs it matches even with <code>--yes</code>, and its help says that <code>--all</code> includes runs started from other terminals, scripts and agents, and that runs can be cancelled by ID instead. <code>air get</code> now shows a "Cancel reason" for cancelled runs, such as "Run cancelled by user". (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8233" rel="nofollow">#8233</a>)</li>
+<li>Clarify that the <code>air run</code> PyTorch warning checks direct dependencies and may appear when another dependency installs PyTorch. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8214" rel="nofollow">#8214</a>)</li>
+<li>Make <code>databricks air run --dry-run</code> say that only static and workspace validation ran, and that dependencies were not installed and code was not run. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8219" rel="nofollow">#8219</a>)</li>
+<li>Remove outdated Preview labels and the runtime warning from <code>databricks air images push</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8097" rel="nofollow">#8097</a>)</li>
+<li>Print the source image size in <code>databricks air images push</code>, and after the push the compressed size and layer count from the pushed manifest, with a link to the Databricks Artifact Registry image limits. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7868" rel="nofollow">#7868</a>)</li>
+<li>Warn in <code>databricks air images push</code> when the source image sets a <code>WORKDIR</code> other than <code>/</code>, suggest absolute paths in commands and scripts, and link the AI Runtime <code>command</code> docs. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7867" rel="nofollow">#7867</a>)</li>
+<li>Accept <code>experiment_name</code> as an alias for <code>experiment</code> in <code>databricks air list --filter</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8220" rel="nofollow">#8220</a>)</li>
+<li><code>databricks air logs</code> with no logs to show now reports <code>PENDING</code> for a run that is waiting for compute (matching <code>air get</code>), prints the <code>air logs --follow</code> command to run when not following an active run, and for <code>--retry N</code> on a finished retry reports how that retry ended. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8232" rel="nofollow">#8232</a>)</li>
+<li><code>databricks air run</code> now warns when code passes a run ID to <code>mlflow.start_run()</code> before training a Hugging Face Trainer that reports to MLflow, which fails the job with "Run ... is already active" when training begins. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8234" rel="nofollow">#8234</a>)</li>
+</ul>
+<h6>Bundles</h6>
+<ul>
+<li>Record deployment history by default for bundles deployed to a workspace that Databricks has enrolled. Set <code>experimental.deployment_history: false</code> to opt out. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7895" rel="nofollow">#7895</a>)</li>
+<li>Recover from a create request that failed after the backend applied it for more resources (Unity Catalog catalogs, schemas, volumes, external locations, registered models and secrets; Lakebase endpoints, databases, synced tables and snapshot schedules; secret scope permissions), in the direct deployment engine. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7910" rel="nofollow">#7910</a>)</li>
+<li>Fix the bundle auth error "the host in the profile doesn’t match the host configured in the bundle" when only one of the hosts includes the default port, such as <code>:443</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7948" rel="nofollow">#7948</a>)</li>
+<li>Do not warn about missing required fields under an optional block that is explicitly null, such as a job's <code>schedule: null</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7982" rel="nofollow">#7982</a>)</li>
+<li>Fix <code>bundle deploy</code> failing with "no such file or directory" when a <code>dynamic_version</code> wheel artifact has several wheels of the same package. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8027" rel="nofollow">#8027</a>)</li>
+<li><code>bundle deploy</code> and <code>bundle destroy</code> no longer warn when a delete fails but a read finds the resource missing or in terminal teardown, which is the usual outcome when a delete is retried after a transient error. The message is logged at debug level. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8046" rel="nofollow">#8046</a>)</li>
+<li>Fix <code>bundle deploy</code> and <code>bundle destroy</code> with the direct engine sometimes failing with "Cluster ... does not exist" when a cluster in the state was already deleted. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8068" rel="nofollow">#8068</a>)</li>
+<li>Fix notebooks with an upper-case extension (for example <code>notebook_path: ./etl.R</code>) being reported as not found when deploying a bundle from the workspace. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8093" rel="nofollow">#8093</a>)</li>
+<li>Fix <code>bundle init</code> ignoring the default of, and not prompting for, a template property with a JSON schema <code>format</code> other than <code>warehouse_path</code> (an integer one printed <code>Validation failed</code> forever). Without a TTY, such a property with no default and no value from <code>--config-file</code> now fails like any other property instead of rendering as an empty string. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8094" rel="nofollow">#8094</a>)</li>
+<li>Don't update the unchanged permissions of a vector search endpoint, model serving endpoint or model when the resource itself is updated in place (direct engine). (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8108" rel="nofollow">#8108</a>)</li>
+<li>Fix a crash in <code>bundle init</code> when the config file sets a <code>number</code> property, or an <code>integer</code> property declared only in <code>anyOf</code>, to null, or when a <code>number</code> property has null in its <code>enum</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8155" rel="nofollow">#8155</a>)</li>
+<li>Fix <code>bundle deploy --plan</code> uploading the wrong wheels for <code>dynamic_version</code> artifacts with a build command when the build output matches several wheels. It now also uploads every library file the plan references, and fails before uploading anything when one of them no longer exists locally. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8157" rel="nofollow">#8157</a>)</li>
+<li>Fix target overrides of <code>mode</code>, <code>cluster_id</code> and <code>git</code> failing with <code>expected a map to index ..., found nil</code> when the top-level <code>bundle</code> key is empty. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8166" rel="nofollow">#8166</a>)</li>
+<li>Fix a crash in <code>bundle init</code> when a template schema sets a property to null, for example <code>"properties": {"p": null}</code>. It now fails with an error naming the property. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8168" rel="nofollow">#8168</a>)</li>
+<li>Fix target variable overrides being dropped with a warning, so the root value was used: short-form and complex-value overrides under the deprecated <code>environments</code> key, and unquoted dates under <code>targets</code>. Short-form overrides under <code>environments</code> of a variable that is not defined now fail with <code>variable x is not defined but is assigned a value</code>, as they already did under <code>targets</code>. A target override no longer panics when the variable's <code>type</code> is not a string, and a scalar <code>targets</code> value (such as <code>targets: false</code>) is reported at its location instead of failing with <code>failed to rewrite</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8183" rel="nofollow">#8183</a>)</li>
+<li>Fix bundle commands failing with <code>can't find ".venv/bin/python3"</code> when run from a subdirectory of a bundle that sets a relative <code>python.venv_path</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8184" rel="nofollow">#8184</a>)</li>
+<li>Fix external location updates not clearing <code>read_only</code> or <code>fallback</code> in the direct deployment engine when they are removed from the bundle configuration; a value set outside the bundle is now reset to the configuration on deploy, as the plan already showed. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8230" rel="nofollow">#8230</a>)</li>
+<li>Fix <code>bundle generate app</code> for an app with no source code to download (never deployed, or an empty workspace source folder): it now creates the source directory, so the generated bundle loads. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8244" rel="nofollow">#8244</a>)</li>
+<li>Fix <code>bundle deploy</code> and <code>bundle destroy</code> without deployment history reporting success and dropping a resource from state when the backend rejects its delete; the resource stayed in the workspace untracked. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7931" rel="nofollow">#7931</a>)</li>
+<li>Add the <code>genie_agents</code> resource for managing AI/BI Genie agents on the direct deployment engine. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7617" rel="nofollow">#7617</a>)</li>
+<li>Apply a secret scope rename that was pending when a bundle migrates from terraform state to the direct engine: the scope is recreated under the new name, which deletes the secrets stored in the old scope, as a direct deploy of the same rename does. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7980" rel="nofollow">#7980</a>)</li>
+<li><code>bundle deploy --plan</code> now pulls the deployment state, so applying a saved plan from a fresh checkout deletes files removed from the bundle. Because <code>--plan</code> skips the build, synced build outputs missing from the apply checkout (for example files a <code>prebuild</code> script writes) are deleted from the workspace too. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7988" rel="nofollow">#7988</a>)</li>
+<li>Record deployment history for <code>bundle deployment bind</code> when deployment history is enabled. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7817" rel="nofollow">#7817</a>)</li>
+<li>Rename registered models in place; a model in a renamed catalog or schema keeps its versions. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7379" rel="nofollow">#7379</a>)</li>
+<li><code>bundle run</code> and <code>pipelines run</code>, <code>stop</code>, <code>dry-run</code> and <code>test</code> on a never-deployed bundle now report a KEY that is not defined in config, instead of suggesting <code>databricks bundle deploy</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7985" rel="nofollow">#7985</a>)</li>
+<li>UC secrets follow a renamed catalog or schema. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7381" rel="nofollow">#7381</a>)</li>
+<li>The warning shown when a bundle's root path is under <code>/Workspace/Shared</code> now links to the FAQ on moving a deployment off <code>/Workspace/Shared</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/6353" rel="nofollow">#6353</a>)</li>
+<li><code>bundle summary</code> (text and JSON output) now resolves <code>${resources.*}</code> references from the configuration and the deployed resource ids, for example a synced table named after its catalog, and builds resource URLs from them, so <code>bundle open</code> and <code>pipelines open</code> open the right page. References to values that are not set locally (ids of resources not deployed yet, fields only the workspace has) and to sensitive fields stay as they are. Synced database table URLs now point to the table in Catalog Explorer. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8111" rel="nofollow">#8111</a>)</li>
+<li>Fix <code>bundle deploy</code> and <code>sync</code> deleting the remote copy of a notebook or file when the local file is an <code>.ipynb</code> with invalid JSON or cannot be read. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8032" rel="nofollow">#8032</a>)</li>
+<li>Warn when a bundle's <code>run_as</code> identity may lack access to deployed files, with guidance for top-level permissions and source-linked files. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7313" rel="nofollow">#7313</a>)</li>
+</ul>
+<h6>Dependency Updates</h6>
+<ul>
+<li>Update the Go SDK to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/databricks-sdk-go/releases/tag/v0.204.0" rel="nofollow">v0.204.0</a>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7955" rel="nofollow">#7955</a>)</li>
+<li>Update <code><a target="_blank" rel="noopener nofollow ugc" href="http://go.yaml.in/yaml" rel="nofollow">go.yaml.in/yaml</a></code> from v3 to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/yaml/go-yaml/releases/tag/v4.0.0" rel="nofollow">v4.0.0</a>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7987" rel="nofollow">#7987</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/databricks-cli/v1.30.0/">
+      <span>Next →</span><strong>v1.30.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Databricks CLI</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/databricks-cli/v1.33.0/">v1.33.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-22T16:06:42Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.32.0/">v1.32.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-17T11:57:40Z">17 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.31.0/">v1.31.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-10T09:52:57Z">10 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.30.0/">v1.30.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-03T15:14:44Z">03 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

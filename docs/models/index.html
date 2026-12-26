@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model tracker · Release Freshener</title>
+<meta name="description" content="Model launches, GA promotions and shutdown dates across AI vendors.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/models/"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Model tracker · Release Freshener">
+<meta property="og:description" content="Model launches, GA promotions and shutdown dates across AI vendors.">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/models/"><meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../" class="nav-link">All</a>
+      <a href="../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+<span class="nav-count">67</span>      </a>
+      <a href="../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+<span class="nav-count">77</span>      </a>
+      <a href="../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+<span class="nav-count">28</span>      </a>
+      <a href="../c/k8s/"
+         class="nav-link">
+        Kubernetes
+<span class="nav-count">31</span>      </a>
+      <a href="../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+<span class="nav-count">5</span>      </a>
+      <a href="../models/" class="nav-link is-active">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Model tracker</h1>
+    <p class="hero-tagline">
+      Launches, GA promotions and shutdown dates picked out of the Anthropic, OpenAI and Google
+      changelogs. Dates are quoted from the vendor announcement — always confirm before you plan a migration.
+    </p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Vendor</th>
+          <th scope="col">Announcement</th>
+          <th scope="col">Status</th>
+          <th scope="col">Shutdown / removal</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><time datetime="2026-12-25T10:21:27Z">25 Dec 2026</time></td>
+          <td>vLLM</td>
+          <td>
+            <a href="../r/vllm/v0.36.0/">v0.36.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-22T19:20:00Z">22 Dec 2026</time></td>
+          <td>Google</td>
+          <td>
+            <a href="../r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/">How we got Gemini back to the frontier</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-22T17:09:39Z">22 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/">The experimental advisor in Claude Code turns off in January</a>
+          </td>
+          <td><span class="chip chip-status chip-status-preview">Preview</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T21:46:37Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/">You can now choose a model and effort level in Claude Duet</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/choose-claude-duet-model-on-more-plans" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T20:54:13Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/">Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/better-time-estimates" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T20:25:48Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/">Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/structured-outputs-v2" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T20:20:46Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/">Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/thinking-summaries-no-longer-stream" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T20:20:38Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/">Thinking is always on in Claude Sonnet 5.6</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T20:20:30Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/">Claude Opus 5.6 and data retention</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T18:29:11Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/">Introducing Claude 3D Builds, now in beta</a>
+          </td>
+          <td><span class="chip chip-status chip-status-preview">Preview</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/design-3d-parts-in-claude" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T18:27:51Z">21 Dec 2026</time></td>
+          <td>Anthropic</td>
+          <td>
+            <a href="../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/">Claude Opus 5.6 and Claude Sonnet 5.6</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-21T00:00:00Z">21 Dec 2026</time></td>
+          <td>OpenAI</td>
+          <td>
+            <a href="../r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">GPT-6.2 Cyber in the Responses API</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://openai.com/products/release-notes#CL-20261221-APIP-685" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-15T17:30:00Z">15 Dec 2026</time></td>
+          <td>Google</td>
+          <td>
+            <a href="../r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/">How Gemini 4 is helping scientists accelerate their research</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-15T00:01:25Z">15 Dec 2026</time></td>
+          <td>LangChain</td>
+          <td>
+            <a href="../r/langchain/langchain-1.7.0/">langchain==1.7.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-08T11:07:57Z">08 Dec 2026</time></td>
+          <td>vLLM</td>
+          <td>
+            <a href="../r/vllm/v0.35.0/">v0.35.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-01T18:05:19Z">01 Dec 2026</time></td>
+          <td>Hugging Face</td>
+          <td>
+            <a href="../r/transformers/v5.25.0/">Release v5.25.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/huggingface/transformers/releases/tag/v5.25.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-16T23:22:00Z">16 Nov 2026</time></td>
+          <td>vLLM</td>
+          <td>
+            <a href="../r/vllm/v0.34.0/">v0.34.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-02T10:10:05Z">02 Nov 2026</time></td>
+          <td>vLLM</td>
+          <td>
+            <a href="../r/vllm/v0.33.0rc3/">v0.33.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-10-18T06:50:48Z">18 Oct 2026</time></td>
+          <td>vLLM</td>
+          <td>
+            <a href="../r/vllm/v0.32.0/">v0.32.0</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://github.com/vllm-project/vllm/releases/tag/v0.32.0" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-05-26T07:00:00Z">26 May 2026</time></td>
+          <td>Google</td>
+          <td>
+            <a href="../r/gemini-vertex/2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert/">Deprecated Vertex AI Extensions deprecation Vertex AI Extensions is deprecated and will be shut down after... (May 26, 2026)</a>
+          </td>
+          <td><span class="chip chip-status chip-status-deprecated">Deprecated</span></td>
+          <td class="shutdown-cell">November 26, 2026</td>
+          <td><a class="button button-ghost button-small" href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#May_26_2026" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-04-14T07:00:00Z">14 Apr 2026</time></td>
+          <td>Google</td>
+          <td>
+            <a href="../r/gemini-vertex/2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus/">Feature Anthropic&#39;s Claude Opus 4.7 Claude Opus 4.7 is available in Model Garden. (April 14, 2026)</a>
+          </td>
+          <td><span class="chip chip-status chip-status-update">Update</span></td>
+          <td class="shutdown-cell">—</td>
+          <td><a class="button button-ghost button-small" href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_14_2026" target="_blank" rel="noopener">Source ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      Updated 26 Dec 2026 ·
+      208 releases from 37 sources ·
+      <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

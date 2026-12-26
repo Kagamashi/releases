@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airflow Helm Chart 1.20.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Airflow Helm Chart 1.20.0">
+<meta property="og:description" content="Significant Changes Support for old versions of Apache Airflow &lt;2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an old version of…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airflow-helm-chart--1.20.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Airflow Helm Chart</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">helm</span>    </div>
+
+    <h1>
+      Airflow Helm Chart
+<span class="release-version">1.20.0</span>    </h1>
+    <p class="release-subtitle">Apache Airflow Helm Chart 1.20.0</p>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-03-22T22:34:36Z">22 Mar 2026</time>
+      (9 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/releases/tag/helm-chart/1.20.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/compare/helm-chart/1.19.0...helm-chart/1.20.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Airflow Helm Chart 1.20.0** \u2014 22 Mar 2026\n\nSignificant Changes Support for old versions of Apache Airflow \u003c2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/helm-chart/1.20.0)", "plain": "Airflow Helm Chart 1.20.0 - 22 Mar 2026\n\nSignificant Changes Support for old versions of Apache Airflow \u003c2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/helm-chart/1.20.0", "slack": "*Airflow Helm Chart 1.20.0* \u2014 22 Mar 2026\nSignificant Changes Support for old versions of Apache Airflow \u003c2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/helm-chart/1.20.0|Original release notes\u003e", "subject": "[Releases] Airflow Helm Chart 1.20.0", "title": "Airflow Helm Chart 1.20.0", "url": "https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.20.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h4>Significant Changes</h4>
+<h5>Support for old versions of Apache Airflow &lt;2.11 has been dropped (#61018)</h5>
+<p>Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an<br>
+old version of Apache Airflow, please use the last released version of the chart 1.19.0.</p>
+<h5><code>workers</code> specific sections have been moved to <code>workers.celery</code> / <code>workers.kubernetes</code> sections</h5>
+<p>Please update your configuration accordingly:<br>
+* <code>workers.command</code> command is now deprecated in favor of <code>workers.celery.command</code>/<code>workers.kubernetes.command</code> (#60067).<br>
+* <code>workers.securityContexts</code> command is now deprecated in favor of <code>workers.celery.securityContexts</code>/<code>workers.kubernetes.securityContexts</code> (#60396).<br>
+* <code>workers.containerLifecycleHooks</code> command is now deprecated in favor of <code>workers.celery.containerLifecycleHooks</code>/<code>workers.kubernetes.containerLifecycleHooks</code> (#61369).<br>
+* <code>workers.kerberosSidecar</code> section is now deprecated in favor of <code>workers.celery.kerberosSidecar</code>/<code>workers.kubernetes.kerberosSidecar</code> (#61881).<br>
+* <code>workers.kerberosInitContainer</code> section is now deprecated in favor of <code>workers.celery.kerberosInitContainer</code>/<code>workers.kubernetes.kerberosInitContainer</code> (#60751).<br>
+* <code>workers.terminationGracePeriodSeconds</code> command is now deprecated in favor of <code>workers.celery.terminationGracePeriodSeconds</code>/<code>workers.kubernetes.terminationGracePeriodSeconds</code> (#61892).<br>
+* <code>workers.nodeSelector</code> command is now deprecated in favor of <code>workers.celery.nodeSelector</code>/<code>workers.kubernetes.nodeSelector</code> (#61957).<br>
+* <code>workers.podDisruptionBudget</code> section is now deprecated in favor of <code>workers.celery.podDisruptionBudget</code>. Please update your configuration accordingly. (#61414)<br>
+* <code>workers.keda</code> section is now deprecated in favor of <code>workers.celery.keda</code>. Please update your configuration accordingly. (#61820)<br>
+* <code>workers.resources</code> section is now deprecated in favor of <code>workers.celery.resources</code> and <code>workers.kubernetes.resources</code>. Please update your configuration accordingly. (#61890)</p>
+<p>The previous configuration options are still working, but are deprecated and will be removed in a future version.</p>
+<h5>As Git-Sync is not service-type object, the readiness probe will be removed. (#62334)</h5>
+<p>To enable feature behaviour set <code>dags.gitSync.recommendedProbeSetting</code> to <code>true</code>. Section itself will be removed in future release as to not break setups during upgrades.</p>
+<p>As Git-Sync has dedicated liveness service, the liveness probe behaviour will be changed. To enable feature behaviour set <code>dags.gitSync.recommendedProbeSetting</code> to <code>true</code>.</p>
+<p>Please update your configuration accordingly.</p>
+<h5>Automatic env variables removed from <code>container_extra_envs</code> and <code>custom_airflow_environment</code> (#60750)</h5>
+<p>The automatic prefix addition for Kubernetes Executor environment variables and secrets has been removed from both the <code>container_extra_envs</code> and <code>custom_airflow_environment</code> helper functions.</p>
+<p><strong>What changed:</strong></p>
+<p>Previously, when you added environment variables to component-specific configurations (e.g., <code>.Values.scheduler.env</code>), the chart automatically created an additional environment variable (to specified in the <code>env</code> section) with the <code>AIRFLOW__KUBERNETES_ENVIRONMENT_VARIABLES__</code> prefix for Kubernetes Executor worker pods. After this change, only the variable specified in <code>env</code> section will be created.<br>
+Furthermore, for values specified under <code>.Values.secret</code> section, the <code>AIRFLOW__KUBERNETES_SECRETS__</code> prefix is no longer automatically added. Secrets are now passed as-is via <code>secretKeyRef</code> without the prefixed copy for worker pods.</p>
+<p><strong>Why this change:</strong></p>
+<ul>
+<li>Prevent unintended exposure of sensitive data like <code>client_secret</code> information. Previously, due to prefix, it was recognized as internal Airflow configuration leading to unintended exposure in Airflow UI (under Admin -&gt; Configuration), even when <code>AIRFLOW__API__EXPOSE_CONFIG</code> is set to <code>non-sensitive-only</code>.</li>
+<li>Avoid unintended environment propagation to workers: component-specific env configurations are intended strictly for specific components. Previous behaviour caused these variables to be passed to worker pods, which could result in configuration conflicts and unexpected side effects.</li>
+</ul>
+<p><strong>Migration Required:</strong></p>
+<p>If you need to pass environment variables specifically to Kubernetes Executor worker pods, use one of the following approaches:</p>
+<p><strong>Option 1: Use <code>.Values.env</code></strong></p>
+<p>.. code-block:: yaml</p>
+<pre><code>env:
+  - name: my_var
+    value: "my_value"
+</code></pre>
+<p>Environment variables specified under <code>.Values.env</code> are now passed as-is without the automatic prefix (same behaviour as component-specific env).</p>
+<p><strong>Option 2: Use <code>.Values.config.kubernetes_environment_variables</code></strong></p>
+<p>.. code-block:: yaml</p>
+<pre><code>config:
+  kubernetes_environment_variables:
+    my_var: "my_value"
+</code></pre>
+<h5>Default Airflow image is updated to <code>3.1.8</code> (#63392)</h5>
+<p>The default Airflow image that is used with the Chart is now <code>3.1.8</code>, previously it was <code>3.1.7</code>.</p>
+<h4>Features</h4>
+<ul>
+<li>Support Helm template expressions in <code>podAnnotations</code> and <code>airflowPodAnnotations</code> values (#63019)</li>
+<li>Add minute-level log retention to clean-logs script (#61855)</li>
+<li>Add LOG_MAX_SIZE environment variables to log groomer (#61559)</li>
+</ul>
+<h4>Improvements</h4>
+<ul>
+<li>Remove automatic <code>KUBERNETES_ENVIRONMENT_VARIABLES</code> and <code>KUBERNETES_SECRETS</code> prefixes from chart helpers (#60750)</li>
+<li>Remove JWT secrets from triggerer, worker and dag-processor (#63204)</li>
+<li>Add <code>workers.celery.nodeSelector</code> &amp; <code>workers.kubernetes.nodeSelector</code> (#61957)</li>
+<li>Add <code>workers.celery.terminationGracePeriodSeconds</code> &amp; <code>workers.kubernetes.terminationGracePeriodSeconds</code> (#61892)</li>
+<li>Add <code>workers.celery.resources</code> &amp; <code>workers.kubernetes.resources</code> (#61890)</li>
+<li>Add <code>workers.celery.keda</code> section (#61820)</li>
+<li>Add <code>workers.celery.podDisruptionBudget</code> (#61414)</li>
+<li>Add <code>workers.celery.containerLifecycleHooks</code> &amp; <code>workers.kubernetes.containerLifecycleHooks</code> (#61369)</li>
+<li>Refactor Git-Sync <code>livenessProbe</code> &amp; deprecate <code>readinessProbe</code> &amp; add <code>startupProbe</code> (#62334)</li>
+<li>Warn on deprecated per-component <code>securityContext</code> values (#62729)</li>
+<li>Add ingress deprecation warnings for <code>apiServer</code>, <code>statsd</code>, and <code>pgbouncer</code> (#62490)</li>
+<li>Add missing support for: <code>securityContexts</code> and <code>containerLifecycleHook</code> (#60677)</li>
+</ul>
+<h4>Bug Fixes</h4>
+<ul>
+<li>More restrictive chart rendering logic (#63464)</li>
+<li>Omit api-server <code>spec.replicas</code> when HPA is enabled (#63187)</li>
+<li>Add <code>workers.celery.kerberosSidecar</code> &amp; <code>workers.kubernetes.kerberosSidecar</code> sections (#61881)</li>
+<li>Fix chart NOTES.txt showing deprecation warnings only without secret key (#62722)</li>
+<li>Fix <code>tpl</code> rendering for TLS hosts in ingress templates #62358 (#62548)</li>
+<li>Fix <code>webserver.defaultUser.enabled=false</code> not honored (#62143)</li>
+</ul>
+<h4>Doc only changes</h4>
+<ul>
+<li>Cleanup Helm Chart documentation (#62544)</li>
+<li>Add missing deprecation warnings for workers section (#63659)</li>
+</ul>
+<h4>Misc</h4>
+<ul>
+<li>Drop support for all Airflow versions below 2.11 in Helm Chart (#61018)</li>
+<li>Default airflow version to 3.1.8 (#63392)</li>
+<li>Add <code>*.iml</code> to .gitignore in all distributions (#63636)</li>
+<li>Upgrade important CI environment (#62792, #62610)</li>
+<li>Allow to use short SPDX license identifier for selected files (#62073)</li>
+<li>Fix all build-system/requires including transitive dependencies (#62570)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/airflow-helm-chart/1.21.0/">
+      <span>Next →</span><strong>1.21.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Airflow Helm Chart</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airflow-helm-chart/1.22.0/">1.22.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-06-13T23:37:21Z">13 Jun 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow-helm-chart/1.21.0/">1.21.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-04-24T20:54:43Z">24 Apr 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

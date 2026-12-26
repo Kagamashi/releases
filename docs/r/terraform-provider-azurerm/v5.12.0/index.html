@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Provider AzureRM v5.12.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Terraform Provider AzureRM v5.12.0">
+<meta property="og:description" content="5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/terraform-provider-azurerm--v5.12.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/cloud/">Cloud &amp; Azure</a>
+    <span aria-hidden="true">/</span>
+    <span>Terraform Provider AzureRM</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">Cloud &amp; Azure</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">terraform</span><span class="chip chip-tag">azure</span>    </div>
+
+    <h1>
+      Terraform Provider AzureRM
+<span class="release-version">v5.12.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>HashiCorp</strong>
+      · published <time datetime="2026-10-29T14:59:45Z">29 Oct 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/hashicorp/terraform-provider-azurerm/compare/v5.11.0...v5.12.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureRM v5.12.0** \u2014 29 Oct 2026\n\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0)", "plain": "Terraform Provider AzureRM v5.12.0 - 29 Oct 2026\n\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/\nRelease notes: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0", "slack": "*Terraform Provider AzureRM v5.12.0* \u2014 29 Oct 2026\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureRM v5.12.0", "title": "Terraform Provider AzureRM v5.12.0", "url": "https://kagamashi.github.io/release-freshener/r/terraform-provider-azurerm/v5.12.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>5.12.0 (October 29, 2026)</h5>
+<p>FEATURES:</p>
+<ul>
+<li><strong>New Data Source</strong>: <code>azurerm_relay_namespace</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33656" rel="nofollow">#33656</a>)</li>
+</ul>
+<p>ENHANCEMENTS:</p>
+<ul>
+<li>dependencies: <code>datadog</code> - update API version to <code>2025-06-11</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33098" rel="nofollow">#33098</a>)</li>
+<li>dependencies: <code>go-azure-sdk</code> - update to <code>v0.20261027.1151402</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33734" rel="nofollow">#33734</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/crypto" rel="nofollow">golang.org/x/crypto</a></code> - update to <code>0.58.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/net" rel="nofollow">golang.org/x/net</a></code> - update to <code>0.62.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/sync" rel="nofollow">golang.org/x/sync</a></code> - update to <code>0.24.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/sys" rel="nofollow">golang.org/x/sys</a></code> - update to <code>0.49.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a></code> - update to <code>0.43.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li>dependencies: <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/tools" rel="nofollow">golang.org/x/tools</a></code> - update to <code>0.51.0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33743" rel="nofollow">#33743</a>)</li>
+<li><code>azurerm_application_insights_standard_web_test</code> - add support for the <code>ignore_status_code</code> property (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/29357" rel="nofollow">#29357</a>)</li>
+<li><code>azurerm_container_app_job</code> - add <code>azure-durabletask-scheduler</code> as a valid value for the <code>event_trigger_config.scale.rules.custom_rule_type</code> property (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33722" rel="nofollow">#33722</a>)</li>
+<li><code>azurerm_container_app</code> - add <code>azure-durabletask-scheduler</code> as a valid value for the <code>template.custom_scale_rule.custom_rule_type</code> property (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33722" rel="nofollow">#33722</a>)</li>
+<li><code>azurerm_mssql_managed_database</code> - add support for cross-region / recovery restore via <code>recover_database_id</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33713" rel="nofollow">#33713</a>)</li>
+<li><code>azurerm_postgresql_flexible_server</code> - add support for the <code>ads_v6</code> SKUs and the missing <code>ds_v6</code> sizes in <code>sku_name</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33706" rel="nofollow">#33706</a>)</li>
+</ul>
+<p>BUG FIXES:</p>
+<ul>
+<li>List Resource: <code>azurerm_ip_group</code> - fix listing when Azure returns resource IDs with inconsistent casing (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33716" rel="nofollow">#33716</a>)</li>
+<li><code>azurerm_api_management_diagnostic</code> - correctly send <code>sampling_percentage</code> when set to <code>0</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33718" rel="nofollow">#33718</a>)</li>
+<li><code>azurerm_lb_backend_address_pool_address</code> - handle a missing parent backend address pool during refresh (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33719" rel="nofollow">#33719</a>)</li>
+<li><code>azurerm_logic_app_standard</code> - correctly remove all deleted <code>app_settings</code> in a single apply (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hashicorp/terraform-provider-azurerm/issues/33698" rel="nofollow">#33698</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/terraform-provider-azurerm/v5.13.0/">
+      <span>Next →</span><strong>v5.13.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Terraform Provider AzureRM</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/terraform-provider-azurerm/v5.16.0/">v5.16.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-03T17:09:09Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/terraform-provider-azurerm/v5.15.0/">v5.15.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-24T00:29:13Z">24 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/terraform-provider-azurerm/v5.14.0/">v5.14.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-13T16:47:27Z">13 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/terraform-provider-azurerm/v5.13.0/">v5.13.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-05T20:00:39Z">05 Nov 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/cloud/">Cloud &amp; Azure</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

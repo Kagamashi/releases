@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagster 1.13.35</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/dagster/1.13.35/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Dagster 1.13.35">
+<meta property="og:description" content="New · AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when partitions is…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/dagster/1.13.35/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/dagster--1.13.35.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Dagster</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Dagster
+<span class="release-version">1.13.35</span>    </h1>
+    <p class="release-subtitle">1.13.35 (core) / 0.29.35 (libraries)</p>
+
+    <p class="release-meta">
+      <strong>Dagster Labs</strong>
+      · published <time datetime="2026-12-18T23:05:01Z">18 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/dagster-io/dagster/releases/tag/1.13.35" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/dagster-io/dagster/compare/1.13.34...1.13.35" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Dagster 1.13.35** \u2014 18 Dec 2026\n\nNew \u00b7 AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/dagster/1.13.35/) \u00b7 [Original release notes](https://github.com/dagster-io/dagster/releases/tag/1.13.35)", "plain": "Dagster 1.13.35 - 18 Dec 2026\n\nNew \u00b7 AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/dagster/1.13.35/\nRelease notes: https://github.com/dagster-io/dagster/releases/tag/1.13.35", "slack": "*Dagster 1.13.35* \u2014 18 Dec 2026\nNew \u00b7 AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/dagster/1.13.35/|Details\u003e \u00b7 \u003chttps://github.com/dagster-io/dagster/releases/tag/1.13.35|Original release notes\u003e", "subject": "[Releases] Dagster 1.13.35", "title": "Dagster 1.13.35", "url": "https://kagamashi.github.io/release-freshener/r/dagster/1.13.35/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>New</h6>
+<ul>
+<li><code>AssetNode.latestMaterializationByPartition</code> in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when <code>partitions</code> is omitted. Pass <code>partitions</code> in batches across separate requests. Requests over this limit, or over the <code>assetNodesConnection</code> limit, now return HTTP 400 rather than 500. Self-hosted deployments can change the limit with <code>DAGSTER_LATEST_MATERIALIZATION_BY_PARTITION_MAX_PARTITIONS</code>.</li>
+<li>[dg] <code>dg api</code> requests now time out after 60 seconds instead of 5, so long-running calls such as <code>dg api asset list</code> no longer fail early.</li>
+<li>[ui] The tick details dialog for declarative automation sensors now groups requested assets by the run or backfill that includes them.</li>
+<li>[dagster-dbt] The <code>access:</code>, <code>version:</code>, and <code>test_type:</code> dbt selection methods now work in <code>select</code> and <code>exclude</code>. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/xplowdie" rel="nofollow">@xplowdie</a>!)</li>
+<li>[dagster-dbt] The dbt Cloud polling sensor now reports dbt test results as asset check evaluations.</li>
+<li>[dagster-dlt] When a dlt pipeline's destination is Snowflake and no <code>query_tag</code> is configured, <code>DagsterDltResource.run()</code> now tags its Snowflake sessions with the Dagster run, job, deployment, and asset via <code>QUERY_TAG</code>.</li>
+<li>[helm] The default Redis image used when <code>redis.internal: true</code> is now <code>bitnamilegacy/redis:7.4.3</code> (previously 6.0.16). Upgrading rewrites the internal Redis's saved data in Redis 7 format, so a <code>helm rollback</code> to an older chart can't load it; delete the Redis PVC before rolling back.</li>
+</ul>
+<h6>Bugfixes</h6>
+<ul>
+<li>Fixed an issue where asset checks with their own automation condition also ran every time declarative automation materialized their asset. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/officialpm" rel="nofollow">@officialpm</a>!)</li>
+<li>Fixed an issue where retries omitted dynamic steps that had not started, including when their mapping keys were inherited from an earlier run. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/EazyHood" rel="nofollow">@EazyHood</a>!)</li>
+<li>Fixed an issue where automation backfills targeting dynamically partitioned assets could fail with "Unable to determine root partitions for backfill".</li>
+<li>Fixed an issue where <code>owner:</code> asset selections only matched team owners when written with the <code>team:</code> prefix. They now match with or without it, which also fixes Dagster+ alert policies targeting <code>owner:"&lt;team name&gt;"</code> that never fired.</li>
+<li>Fixed an issue where a code server could stop responding after a run worker exited while its termination was being checked.</li>
+<li>Fixed an issue where asset backfill ticks logged <code>Exception writing to logger event stream</code> errors on every iteration.</li>
+<li>Fixed an issue where a tick's <code>update_timestamp</code> in storage was not updated when the tick changed. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/HynekBlaha" rel="nofollow">@HynekBlaha</a>!)</li>
+<li>[dagster-dbt] Fixed an issue where the dbt Cloud polling sensor permanently skipped runs that finished after a run with no materializations, and failed every tick on asset keys outside the code location. Events for those keys are now skipped with a warning.</li>
+<li>[dagster-dbt] Fixed an issue where overriding <code>get_asset_spec</code> on a <code>DbtCloudComponent</code> or <code>SnowflakeDbtProjectComponent</code> subclass to change asset keys did not update downstream dependencies, and where asset checks were dropped when a subclass overrode both <code>get_asset_spec</code> and <code>get_asset_check_spec</code>.</li>
+<li>[dagster-dbt] Fixed an issue where partitioned self-dependencies, <code>build_freshness_checks_from_dbt_assets</code>, and observations from indirectly selected dbt tests ignored asset keys changed by a <code>get_asset_spec</code> override or a component <code>translation</code>.</li>
+<li>[dagster-dlt] Fixed an issue where extracting table metadata removed column hints from the dlt pipeline's live schema. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/bartcode" rel="nofollow">@bartcode</a>!)</li>
+<li>[dagster-dlt] Fixed a crash in <code>extract_resource_metadata</code> and <code>fetch_row_count_metadata</code> when a dlt source yields no data. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vidiyala99" rel="nofollow">@vidiyala99</a>!)</li>
+<li>[dagster-fivetran] Fixed an issue where connectors in a <code>broken</code> state (for example, after one failed sync) could not be synced from Dagster and failed with "has not been setup".</li>
+<li>[dagster-fivetran] Fixed an issue where a sync on a manual-schedule connector that Fivetran rescheduled would poll forever when <code>retry_on_reschedule=False</code>. It now fails with a clear error.</li>
+<li>[dagster-fivetran] Fixed an issue where column metadata was silently dropped for tables whose schema or table name was renamed in Fivetran.</li>
+<li>[dagster-looker] <code>dagster-looker</code> now requires <code>python-liquid&lt;3</code>, which fixes an import error on installs that resolved python-liquid 3. <code>LookerComponent</code> now appears in <code>dg list components</code>.</li>
+<li>[helm] Fixed an issue where the Helm charts failed to render on Helm v3.22.2+ and v4.3.3+, which reject remote <code>$ref</code>s in <code>values.schema.json</code>. (Thanks, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/PCTEJA" rel="nofollow">@PCTEJA</a> and <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/joeinnyc" rel="nofollow">@joeinnyc</a>!)</li>
+</ul>
+<h6>Dagster Plus</h6>
+<ul>
+<li>Runs executed by a Hybrid agent in a Serverless deployment no longer count toward Serverless compute minutes.</li>
+<li>Custom roles assigned to service users through code-location overrides now grant their permissions.</li>
+<li>Microsoft Teams and webhook alert destinations no longer follow HTTP redirects; a redirect response is reported as a failed delivery.</li>
+<li>The <code>dagster-cloud-agent</code> Helm chart now installs on Helm v3.22.2+ and v4.3.3+ without <code>--skip-schema-validation</code>.</li>
+<li>[ui] Users invited to preview the redesigned Runs page see a banner offering to turn it on. The "Enable redesigned Runs page" switch is now available to everyone in User settings.</li>
+<li>[ui] The refresh button on the redesigned Runs page now shows the age of the data.</li>
+<li>[ui] The token tables now show when and by whom each token was created in a single <strong>Created</strong> column.</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/dagster/1.13.34/">
+      <span>← Previous</span><strong>1.13.34</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Dagster</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/dagster/1.13.34/">1.13.34</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-15T19:43:42Z">15 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.33/">1.13.33</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-10T17:41:41Z">10 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.32/">1.13.32</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-04T20:32:34Z">04 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dagster/1.13.31/">1.13.31</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-19T22:35:08Z">19 Nov 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

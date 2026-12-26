@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks Terraform Provider v1.148.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Databricks Terraform Provider v1.148.0">
+<meta property="og:description" content="Breaking Changes · databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-terraform--v1.148.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Databricks Terraform Provider</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">terraform</span><span class="chip chip-tag">iac</span>    </div>
+
+    <h1>
+      Databricks Terraform Provider
+<span class="release-version">v1.148.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Databricks</strong>
+      · published <time datetime="2026-12-18T07:12:18Z">18 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.148.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/databricks/terraform-provider-databricks/compare/v1.147.1...v1.148.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks Terraform Provider v1.148.0** \u2014 18 Dec 2026\n\nBreaking Changes \u00b7 databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go\u2026\n\n\n**Breaking changes**\n- databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the provider never sent it to the API, so setting it had no effect. Every plan after create tried to set it to null, and referencing it from another resource, such as databricks_service_principal_secret, failed at plan time with Missing required argument. Configurations that explicitly assigned principal_id must remove the assignment. The value is still available as databricks_custom_app_integration.\u003cname\u003e.principal_id after apply.\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/) \u00b7 [Original release notes](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.148.0)", "plain": "Databricks Terraform Provider v1.148.0 - 18 Dec 2026\n\nBreaking Changes \u00b7 databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/\nRelease notes: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.148.0", "slack": "*Databricks Terraform Provider v1.148.0* \u2014 18 Dec 2026\nBreaking Changes \u00b7 databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go\u2026\n:warning: Breaking: databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the provider never sent it to the API, so setting it had no effect. Every plan after create tried to set it to null, and referencing it from another resource, such as databricks_service_principal_secret, failed at plan time with Missing required argument. Configurations that explicitly assigned principal_id must remove the assignment. The value is still available as databricks_custom_app_integration.\u003cname\u003e.principal_id after apply.\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/terraform-provider-databricks/releases/tag/v1.148.0|Original release notes\u003e", "subject": "[Releases] Databricks Terraform Provider v1.148.0", "title": "Databricks Terraform Provider v1.148.0", "url": "https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.148.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the provider never sent it to the API, so setting it had no effect. Every plan after create tried to set it to null, and referencing it from another resource, such as databricks_service_principal_secret, failed at plan time with Missing required argument. Configurations that explicitly assigned principal_id must remove the assignment. The value is still available as databricks_custom_app_integration.&lt;name&gt;.principal_id after apply.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Breaking Changes</h6>
+<ul>
+<li><code>databricks_custom_app_integration</code>: <code>principal_id</code> is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the provider never sent it to the API, so setting it had no effect. Every plan after create tried to set it to <code>null</code>, and referencing it from another resource, such as <code>databricks_service_principal_secret</code>, failed at plan time with <code>Missing required argument</code>. Configurations that explicitly assigned <code>principal_id</code> must remove the assignment. The value is still available as <code>databricks_custom_app_integration.&lt;name&gt;.principal_id</code> after apply.</li>
+</ul>
+<p>```hcl<br>
+  # Before (v1.147.1)<br>
+  resource "databricks_custom_app_integration" "this" {<br>
+    name          = "my-app"<br>
+    confidential  = true<br>
+    redirect_urls = ["<a target="_blank" rel="noopener nofollow ugc" href="https://example.com" rel="nofollow">https://example.com</a>"]<br>
+    scopes        = ["all-apis"]<br>
+    principal_id  = 1234 # remove this line<br>
+  }</p>
+<p># After<br>
+  resource "databricks_custom_app_integration" "this" {<br>
+    name          = "my-app"<br>
+    confidential  = true<br>
+    redirect_urls = ["<a target="_blank" rel="noopener nofollow ugc" href="https://example.com" rel="nofollow">https://example.com</a>"]<br>
+    scopes        = ["all-apis"]<br>
+  }<br>
+  ```</p>
+<p>The resource also exports <code>client_secret_expire_time</code> for the secret generated on create. Use <code>principal_id</code> with <code>databricks_service_principal_secret</code> to issue client secrets with a bounded lifetime and rotate them.</p>
+<h6>New Features and Improvements</h6>
+<ul>
+<li>Support sharing by email in <code>databricks_recipient</code> with <code>authentication_type = "EMAIL"</code> and the <code>email</code>, <code>allowed_acceptance_types</code> and <code>allowed_data_recipient_global_metastore_ids</code> attributes. Creating an <code>EMAIL</code> recipient requires the account's OpenSharing By Email preview.</li>
+<li>Add resource and data sources for <code>databricks_zero_ops_agent</code>.</li>
+<li>Add resource and data source for <code>databricks_zero_ops_agent_notification_subscription</code>.</li>
+<li>Add data sources for <code>databricks_lakewatch_content_library_rule</code>.</li>
+</ul>
+<h6>Bug Fixes</h6>
+<ul>
+<li>Fix <code>databricks_alert</code> dropping a <code>condition.threshold.value</code> of <code>double_value = 0</code> or <code>bool_value = false</code> on create and update, which left the alert without a threshold (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/4483" rel="nofollow">#4483</a>).</li>
+<li>Fix <code>databricks_cluster</code> uninstalling libraries that failed to install on a running cluster whenever the provider read the cluster, for example during <code>terraform plan</code> or when running the exporter. The cluster then removed those libraries at its next restart. The plan now shows a failed library as missing, and <code>terraform apply</code> uninstalls the library and installs it again. The apply fails if the library fails to install again. A running cluster doesn't retry every library type this way, for example wheels, so restart the cluster to retry those.</li>
+<li>Fix a recurring plan to update an unchanged Real-Time SQL warehouse when the API omits<br>
+<code>enable_photon</code>, <code>enable_serverless_compute</code>, <code>min_num_clusters</code>, <code>max_num_clusters</code>, or <code>spot_instance_policy</code>.</li>
+<li>Fix <code>databricks_alert</code> dropping <code>notify_on_ok = false</code> on create, which created the alert with <code>notify_on_ok = true</code> and left a diff until the next apply.</li>
+<li>Allow <code>workspace_consume</code> to be set together with <code>workspace_access</code> and <code>databricks_sql_access</code> in <code>databricks_entitlements</code>, <code>databricks_user</code>, <code>databricks_group</code> and <code>databricks_service_principal</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/6352" rel="nofollow">#6352</a>).</li>
+<li>Fixed <code>databricks_external_location</code> ignoring an explicit <code>enable_file_events = false</code> when the workspace enabled file events by default. The change now plans an in-place update and sends the disable request, including after refresh or import (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/5967" rel="nofollow">#5967</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/5745" rel="nofollow">#5745</a>). Omitting <code>enable_file_events</code> still respects the server default.</li>
+</ul>
+<h6>Exporter</h6>
+<ul>
+<li>Fix the exporter dropping <code>databricks_postgres_database</code> resources when reading their CDF configurations or Data API fails, for example with HTTP 400 "Lakebase CDF APIs are not enabled". The database is now exported, and the skipped resources are logged with the actual error and listed in <code>ignored_resources.txt</code>. Errors that the exporter retries are still retried.</li>
+<li>Fix the exporter dropping <code>databricks_postgres_role</code> resources that were created without an identity type, which are regular Postgres roles not backed by a Databricks identity. The API returns <code>IDENTITY_TYPE_UNSPECIFIED</code> for them. Such roles are now exported without <code>identity_type</code>, which creates the same role.</li>
+<li>Export the <code>databricks_secret_uc</code> resources referenced by <code>databricks_connection</code> options, <code>databricks_sql_global_config</code> data access configuration (as <code>{{secrets/catalog.schema.secret}}</code>) and <code>databricks_lakewatch_alert_config</code> export destinations, and refer to them in the generated code.</li>
+<li>Export the <code>databricks_connection</code> named in <code>secret_storage.connection_name</code> of a <code>databricks_schema</code> with external secret storage, and refer to it from the generated schema.</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/databricks-terraform/v1.147.1/">
+      <span>← Previous</span><strong>v1.147.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/databricks-terraform/v1.149.0/">
+      <span>Next →</span><strong>v1.149.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Databricks Terraform Provider</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/databricks-terraform/v1.149.0/">v1.149.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T13:00:19Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.147.1/">v1.147.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T10:11:51Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.147.0/">v1.147.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T08:08:22Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.146.0/">v1.146.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-02T15:52:40Z">02 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

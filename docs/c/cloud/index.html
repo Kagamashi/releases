@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud &amp; Azure · Release Freshener</title>
+<meta name="description" content="Azure services, CLIs and Terraform providers.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/c/cloud/"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Cloud &amp; Azure · Release Freshener">
+<meta property="og:description" content="Azure services, CLIs and Terraform providers.">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/c/cloud/"><meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../" class="nav-link">All</a>
+      <a href="../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+<span class="nav-count">67</span>      </a>
+      <a href="../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+<span class="nav-count">77</span>      </a>
+      <a href="../../c/cloud/"
+         class="nav-link is-active">
+        Cloud &amp; Azure
+<span class="nav-count">28</span>      </a>
+      <a href="../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+<span class="nav-count">31</span>      </a>
+      <a href="../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+<span class="nav-count">5</span>      </a>
+      <a href="../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Cloud &amp; Azure</h1>
+    <p class="hero-tagline">
+Azure services, CLIs and Terraform providers.    </p>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Releases (30 days)</dt>
+        <dd>8</dd>
+      </div>
+      <div class="stat stat-breaking">
+        <dt>Breaking changes</dt>
+        <dd>0</dd>
+      </div>
+      <div class="stat stat-security">
+        <dt>Security fixes</dt>
+        <dd>0</dd>
+      </div>
+      <div class="stat">
+        <dt>Sources tracked</dt>
+        <dd>4</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="controls-bar">
+  <div class="wrap controls">
+    <div class="search-wrap">
+      <input type="search" id="search" class="search-input" placeholder="Search releases, vendors, versions…"
+             autocomplete="off" aria-label="Search releases">
+      <kbd class="search-hint">/</kbd>
+    </div>
+
+    <div class="filter-chips" role="group" aria-label="Filters">
+      <button type="button" class="toggle-chip" data-filter="breaking">Breaking</button>
+      <button type="button" class="toggle-chip" data-filter="security">Security</button>
+      <button type="button" class="toggle-chip" data-filter="major">Major</button>
+      <button type="button" class="toggle-chip" data-filter="recent">Last 7 days</button>
+      <button type="button" class="toggle-chip" data-filter="starred">My stack</button>
+    </div>
+
+    <div class="control-group">
+      <label class="visually-hidden" for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="date">Newest first</option>
+        <option value="risk">Highest risk</option>
+        <option value="vendor">Vendor A–Z</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button type="button" class="view-button is-active" data-view="cards" title="Cards">▦</button>
+        <button type="button" class="view-button" data-view="table" title="Compact table">☰</button>
+        <button type="button" class="view-button" data-view="timeline" title="Timeline">⏱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
+  <div class="release-list view-cards" id="release-list">
+        <div class="timeline-separator" data-month="2026-12">18 Dec 2026</div>
+<article class="card"
+         data-id="azure-updates--2026-12-18-launched-generally-available-azure-databricks-pr"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-12-18T18:22:05Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [launched] generally available: azure databricks private network gateway azure platform launched ai + machine learning analytics azure databricks feature">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[Launched] Generally Available: Azure Databricks Private network gateway</p>
+
+  <p class="card-excerpt">Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer&#39;s virtual network (VNet), and to networks connected to it, through a…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T18:22:05Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-12-14-launched-generally-available-azure-database-for"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-12-14T18:39:50Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [launched] generally available: azure database for postgresql storage autogrow for premium ssd v2 azure platform launched databases hybrid + multicloud azure database for postgresql feature">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[Launched] Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2</p>
+
+  <p class="card-excerpt">Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-14T18:39:50Z" title="14 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-cli--azure-cli-2.94.1"
+         data-source="azure-cli"
+         data-source-name="Azure CLI"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-12-07T22:59:46Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure cli microsoft azure-cli-2.94.1 azure cli 2.94.1 cli azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-cli"
+            aria-label="Pin Azure CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-cli/azure-cli-2.94.1/">
+      <span class="card-product">Azure CLI</span>
+<span class="card-version">azure-cli-2.94.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Azure CLI 2.94.1</p>
+
+  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-07T22:59:46Z" title="07 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-cli/azure-cli-2.94.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-12-07-in-preview-public-preview-submit-databricks-supp"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-12-07T17:34:29Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: submit databricks support cases directly from azure databricks workspaces azure platform in preview ai + machine learning analytics azure databricks feature">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces</p>
+
+  <p class="card-excerpt">Customers who meet the prerequisites can now open a support case with Databricks directly from their Azure Databricks workspace, using the Get support form. The feature is in Public Preview and is currently available…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-07T17:34:29Z" title="07 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="terraform-provider-azurerm--v5.16.0"
+         data-source="terraform-provider-azurerm"
+         data-source-name="Terraform Provider AzureRM"
+         data-category="cloud"
+         data-vendor="HashiCorp"
+         data-risk="low"
+         data-date="2026-12-03T17:09:09Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azurerm hashicorp v5.16.0 v5.16.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azurerm"
+            aria-label="Pin Terraform Provider AzureRM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azurerm/v5.16.0/">
+      <span class="card-product">Terraform Provider AzureRM</span>
+<span class="card-version">v5.16.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">5.16.0 (December 3, 2026) FEATURES: · New Data Source: azurerm_machine_learning_registry (#32613) · New List Resource: azurerm_machine_learning_registry (#32613) · New Resource: azurerm_machine_learning_registry…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-03T17:09:09Z" title="03 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">HashiCorp</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azurerm/v5.16.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-11">30 Nov 2026</div>
+<article class="card"
+         data-id="azure-cli--azure-cli-2.94.0"
+         data-source="azure-cli"
+         data-source-name="Azure CLI"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-30T23:33:41Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure cli microsoft azure-cli-2.94.0 azure cli 2.94.0 cli azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-cli"
+            aria-label="Pin Azure CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-cli/azure-cli-2.94.0/">
+      <span class="card-product">Azure CLI</span>
+<span class="card-version">azure-cli-2.94.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Azure CLI 2.94.0</p>
+
+  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-30T23:33:41Z" title="30 Nov 2026">3 weeks ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-cli/azure-cli-2.94.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-30-in-preview-public-preview-ipv6-support-for-azure"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-30T19:57:41Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: ipv6 support for azure storage azure platform in preview storage azure blob storage azure files features">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: IPv6 support for Azure Storage</p>
+
+  <p class="card-excerpt">Azure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications and devices can connect natively without…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-30T19:57:41Z" title="30 Nov 2026">3 weeks ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-30-announcing-azure-file-sync-in-australia-central"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-30T17:41:29Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft announcing: azure file sync in australia central, australia central 2, austria east, chile central, denmark east and mexico central azure platform storage azure files announcement">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central</p>
+
+  <p class="card-excerpt">Azure File Sync enables seamless tiering of data from on-premises Windows Servers to Azure Files for hybrid use cases and simplified migration. It also enables you to leverage the performance, flexibility and…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-30T17:41:29Z" title="30 Nov 2026">3 weeks ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-in-preview-public-preview-optimize-agents-from-i"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:52:07Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: optimize agents from insights in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Optimize agents from insights in Foundry Agent Service</p>
+
+  <p class="card-excerpt">Optimization from insights is in public preview in Foundry Agent Service. In the Foundry portal, start from an eligible insight in a prompt-agent trace to generate and evaluate candidate changes to the agent&#39;s…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:52:07Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-in-preview-public-preview-govern-mcp-tools-with"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:50:47Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: govern mcp tools with your own gateway in microsoft foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Govern MCP tools with your own gateway in Microsoft Foundry Agent Service</p>
+
+  <p class="card-excerpt">In public preview, Microsoft Foundry Agent Service lets you route MCP tool traffic through existing AI Gateway or Azure API Management endpoints that your organization manages. Configure the MCP route in the gateway…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:50:47Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-launched-generally-available-use-azure-storage-p"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:49:39Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [launched] generally available: use azure storage permissions in azure ai search and foundry iq azure platform launched ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ</p>
+
+  <p class="card-excerpt">Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI agents return content based on each user&#39;s…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:49:39Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-in-preview-public-preview-azure-developer-cli-ex"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:45:59Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: azure developer cli extension for azure document intelligence and content understanding in foundry tools azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools</p>
+
+  <p class="card-excerpt">Within Microsoft Foundry, use azd ai cu commands to analyze documents with Azure Document Intelligence and Content Understanding in Foundry Tools. The extension for Azure Developer CLI (azd) can save analysis results…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:45:59Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-in-preview-public-preview-cost-controls-for-mode"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:43:40Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: cost controls for model and agent spending in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Cost controls for model and agent spending in Microsoft Foundry</p>
+
+  <p class="card-excerpt">Within Microsoft Foundry, cost controls set a spending or token budget for a Foundry resource or project. When usage reaches a threshold that you set, a cost control sends an alert through Azure Event Grid or blocks…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:43:40Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-24-in-preview-public-preview-central-governance-of"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-24T16:42:20Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: central governance of hosted-agent outbound domains in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service</p>
+
+  <p class="card-excerpt">Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy before creating an agent version. The egress…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T16:42:20Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="terraform-provider-azurerm--v5.15.0"
+         data-source="terraform-provider-azurerm"
+         data-source-name="Terraform Provider AzureRM"
+         data-category="cloud"
+         data-vendor="HashiCorp"
+         data-risk="low"
+         data-date="2026-11-24T00:29:13Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azurerm hashicorp v5.15.0 v5.15.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azurerm"
+            aria-label="Pin Terraform Provider AzureRM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azurerm/v5.15.0/">
+      <span class="card-product">Terraform Provider AzureRM</span>
+<span class="card-version">v5.15.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">5.15.0 (November 23, 2026) FEATURES: · New List Resource: azurerm_cdn_frontdoor_edge_action (#33825) · New List Resource: azurerm_data_protection_backup_vault_resource_guard_association (#32416) · New List Resource:…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T00:29:13Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">HashiCorp</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azurerm/v5.15.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-23-in-preview-public-preview-enterprise-knowledge-g"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-23T21:16:32Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: enterprise knowledge graph in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Enterprise Knowledge Graph in Foundry IQ</p>
+
+  <p class="card-excerpt">Foundry IQ adds Enterprise Knowledge Graph as a knowledge source for questions that depend on relationships across your content.During indexing, it extracts entities and relationships from unstructured content, guided…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-23T21:16:32Z" title="23 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-23-in-preview-public-preview-updated-guardrails-exp"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-23T21:15:04Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: updated guardrails experience in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: Updated Guardrails experience in Microsoft Foundry</p>
+
+  <p class="card-excerpt">In Microsoft Foundry, Guardrails helps developers configure runtime safety controls for agents, including classifiers, deterministic rules, and LLM-based judges.When an administrator policy requires controls for a…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-23T21:15:04Z" title="23 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-23T21:13:44Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [in preview] public preview: iq retriever zero in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[In preview] Public Preview: IQ Retriever Zero in Foundry IQ</p>
+
+  <p class="card-excerpt">Foundry IQ can use an iterative retrieval model to break complex questions into focused searches. The model reviews search results and searches again when needed, within a configured budget, then passes the retrieved…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-23T21:13:44Z" title="23 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-updates--2026-11-23-launched-public-preview-style-and-instruction-co"
+         data-source="azure-updates"
+         data-source-name="Azure Service Updates"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-23T21:12:25Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure service updates microsoft [launched] public preview: style and instruction control for hd v3 voices in azure speech in foundry tools azure platform launched ai + machine learning microsoft foundry features microsoft ignite">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-updates"
+            aria-label="Pin Azure Service Updates to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/">
+      <span class="card-product">Azure Service Updates</span>
+    </a>
+  </h3>
+
+  <p class="card-title">[Launched] Public Preview: Style and instruction control for HD V3 voices in Azure Speech in Foundry Tools</p>
+
+  <p class="card-excerpt">Azure Speech in Foundry Tools provides HD V3 voices with style and instruction control in public preview.Use supported controls to shape voice delivery for voice agents, narration, and other speech experiences.Learn…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-23T21:12:25Z" title="23 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-cli--azure-cli-2.93.0"
+         data-source="azure-cli"
+         data-source-name="Azure CLI"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-15T23:14:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure cli microsoft azure-cli-2.93.0 azure cli 2.93.0 cli azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-cli"
+            aria-label="Pin Azure CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-cli/azure-cli-2.93.0/">
+      <span class="card-product">Azure CLI</span>
+<span class="card-version">azure-cli-2.93.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Azure CLI 2.93.0</p>
+
+  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-15T23:14:00Z" title="15 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-cli/azure-cli-2.93.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="terraform-provider-azurerm--v5.14.0"
+         data-source="terraform-provider-azurerm"
+         data-source-name="Terraform Provider AzureRM"
+         data-category="cloud"
+         data-vendor="HashiCorp"
+         data-risk="low"
+         data-date="2026-11-13T16:47:27Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azurerm hashicorp v5.14.0 v5.14.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azurerm"
+            aria-label="Pin Terraform Provider AzureRM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azurerm/v5.14.0/">
+      <span class="card-product">Terraform Provider AzureRM</span>
+<span class="card-version">v5.14.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">5.14.0 (November 13, 2026) FEATURES: · New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) · New Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) ENHANCEMENTS: ·…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-13T16:47:27Z" title="13 Nov 2026">1 month ago</time>
+    <span class="card-vendor">HashiCorp</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azurerm/v5.14.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="terraform-provider-azurerm--v5.13.0"
+         data-source="terraform-provider-azurerm"
+         data-source-name="Terraform Provider AzureRM"
+         data-category="cloud"
+         data-vendor="HashiCorp"
+         data-risk="low"
+         data-date="2026-11-05T20:00:39Z"
+         data-first-seen="2026-11-05T00:00:00Z"
+         data-flags=""
+         data-search="terraform provider azurerm hashicorp v5.13.0 v5.13.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azurerm"
+            aria-label="Pin Terraform Provider AzureRM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azurerm/v5.13.0/">
+      <span class="card-product">Terraform Provider AzureRM</span>
+<span class="card-version">v5.13.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">5.13.0 (November 5, 2026) FEATURES: · New List Resource: azurerm_automation_runtime_environment_package (#33742) · New List Resource: azurerm_data_protection_backup_instance_cosmosdb_account (#33535) · New Resource:…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-05T20:00:39Z" title="05 Nov 2026">1 month ago</time>
+    <span class="card-vendor">HashiCorp</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azurerm/v5.13.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-cli--azure-cli-2.92.0"
+         data-source="azure-cli"
+         data-source-name="Azure CLI"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-11-03T00:37:22Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure cli microsoft azure-cli-2.92.0 azure cli 2.92.0 cli azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-cli"
+            aria-label="Pin Azure CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-cli/azure-cli-2.92.0/">
+      <span class="card-product">Azure CLI</span>
+<span class="card-version">azure-cli-2.92.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Azure CLI 2.92.0</p>
+
+  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-03T00:37:22Z" title="03 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-cli/azure-cli-2.92.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-10">29 Oct 2026</div>
+<article class="card"
+         data-id="terraform-provider-azurerm--v5.12.0"
+         data-source="terraform-provider-azurerm"
+         data-source-name="Terraform Provider AzureRM"
+         data-category="cloud"
+         data-vendor="HashiCorp"
+         data-risk="low"
+         data-date="2026-10-29T14:59:45Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azurerm hashicorp v5.12.0 v5.12.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azurerm"
+            aria-label="Pin Terraform Provider AzureRM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azurerm/v5.12.0/">
+      <span class="card-product">Terraform Provider AzureRM</span>
+<span class="card-version">v5.12.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk - update to…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-29T14:59:45Z" title="29 Oct 2026">1 month ago</time>
+    <span class="card-vendor">HashiCorp</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azurerm/v5.12.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="azure-cli--azure-cli-2.91.0"
+         data-source="azure-cli"
+         data-source-name="Azure CLI"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-10-05T23:39:45Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure cli microsoft azure-cli-2.91.0 azure cli 2.91.0 cli azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="azure-cli"
+            aria-label="Pin Azure CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/azure-cli/azure-cli-2.91.0/">
+      <span class="card-product">Azure CLI</span>
+<span class="card-version">azure-cli-2.91.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Azure CLI 2.91.0</p>
+
+  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-05T23:39:45Z" title="05 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/azure-cli/azure-cli-2.91.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-07">17 Jul 2026</div>
+<article class="card"
+         data-id="terraform-provider-azuredevops--v1.16.0"
+         data-source="terraform-provider-azuredevops"
+         data-source-name="Terraform Provider AzureDevOps"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-07-17T03:43:25Z"
+         data-first-seen="2026-07-17T00:00:00Z"
+         data-flags=""
+         data-search="terraform provider azuredevops microsoft v1.16.0 v1.16.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azuredevops"
+            aria-label="Pin Terraform Provider AzureDevOps to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azuredevops/v1.16.0/">
+      <span class="card-product">Terraform Provider AzureDevOps</span>
+<span class="card-version">v1.16.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">ENHANCEMENTS · New resource: azuredevops_area (#1568) · New data source: azuredevops_serviceendpoint_type (#1543) · New data source: azuredevops_serviceendpoint_types (#1543) · azuredevops_serviceendpoint_bitbucket -…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-07-17T03:43:25Z" title="17 Jul 2026">5 months ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azuredevops/v1.16.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-04">28 Apr 2026</div>
+<article class="card"
+         data-id="terraform-provider-azuredevops--v1.15.1"
+         data-source="terraform-provider-azuredevops"
+         data-source-name="Terraform Provider AzureDevOps"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-04-28T04:25:50Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azuredevops microsoft v1.15.1 v1.15.1 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azuredevops"
+            aria-label="Pin Terraform Provider AzureDevOps to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azuredevops/v1.15.1/">
+      <span class="card-product">Terraform Provider AzureDevOps</span>
+<span class="card-version">v1.15.1</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">BUG FIXES · azurredevops_elastic_pool - supress casing diff for azure_resource_id (#1546)</p>
+
+  <div class="card-meta">
+    <time datetime="2026-04-28T04:25:50Z" title="28 Apr 2026">8 months ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azuredevops/v1.15.1/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-03">24 Mar 2026</div>
+<article class="card"
+         data-id="terraform-provider-azuredevops--v1.15.0"
+         data-source="terraform-provider-azuredevops"
+         data-source-name="Terraform Provider AzureDevOps"
+         data-category="cloud"
+         data-vendor="Microsoft"
+         data-risk="low"
+         data-date="2026-03-24T02:46:45Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="terraform provider azuredevops microsoft v1.15.0 v1.15.0 terraform azure">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #2563eb">
+        Cloud &amp; Azure
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="terraform-provider-azuredevops"
+            aria-label="Pin Terraform Provider AzureDevOps to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/terraform-provider-azuredevops/v1.15.0/">
+      <span class="card-product">Terraform Provider AzureDevOps</span>
+<span class="card-version">v1.15.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">ENHANCEMENTS · azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES · azuredevops_group(s): Added filter to filter out project-scoped groups when project_id is specified (#1523)…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-03-24T02:46:45Z" title="24 Mar 2026">9 months ago</time>
+    <span class="card-vendor">Microsoft</span>
+    <a class="card-permalink" href="../../r/terraform-provider-azuredevops/v1.15.0/">Details &rarr;</a>
+  </div>
+</article>  </div>
+
+  <p class="empty-state" id="no-results" hidden>Nothing matches those filters.</p>
+</div>
+
+<section class="wrap sources-section">
+  <h2>Tracked sources</h2>
+  <p class="section-note">Click the star on any release to pin that tool to <strong>My stack</strong>.</p>
+  <ul class="source-grid">
+    <li class="source-pill">
+      <a href="https://claude.com/changelog" target="_blank" rel="noopener">Claude (apps, Code, Platform)</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://openai.com/products/release-notes/" target="_blank" rel="noopener">OpenAI Release Notes</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes" target="_blank" rel="noopener">Gemini &amp; Generative AI on Vertex</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://blog.google/technology/google-deepmind/" target="_blank" rel="noopener">Google DeepMind</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">OpenAI Python SDK</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener">LangChain</a>
+      <span class="source-vendor">LangChain</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a>
+      <span class="source-vendor">vLLM</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a>
+      <span class="source-vendor">Ollama</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Transformers</a>
+      <span class="source-vendor">Hugging Face</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/" target="_blank" rel="noopener">Azure Databricks</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/cli" target="_blank" rel="noopener">Databricks CLI</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/terraform-provider-databricks" target="_blank" rel="noopener">Databricks Terraform Provider</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airflow.apache.org" target="_blank" rel="noopener">Apache Airflow</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/airflow" target="_blank" rel="noopener">Airflow Helm Chart</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airbyte.com" target="_blank" rel="noopener">Airbyte</a>
+      <span class="source-vendor">Airbyte</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dbt-labs/dbt-core" target="_blank" rel="noopener">dbt Core</a>
+      <span class="source-vendor">dbt Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/spark" target="_blank" rel="noopener">Apache Spark</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/delta-io/delta" target="_blank" rel="noopener">Delta Lake</a>
+      <span class="source-vendor">Delta</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/iceberg" target="_blank" rel="noopener">Apache Iceberg</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/trinodb/trino" target="_blank" rel="noopener">Trino</a>
+      <span class="source-vendor">Trino</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener">DuckDB</a>
+      <span class="source-vendor">DuckDB</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/pola-rs/polars" target="_blank" rel="noopener">Polars (Python)</a>
+      <span class="source-vendor">Polars</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dagster-io/dagster" target="_blank" rel="noopener">Dagster</a>
+      <span class="source-vendor">Dagster Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">Elasticsearch</a>
+      <span class="source-vendor">Elastic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/Azure/azure-cli" target="_blank" rel="noopener">Azure CLI</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/hashicorp/terraform-provider-azurerm" target="_blank" rel="noopener">Terraform Provider AzureRM</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/microsoft/terraform-provider-azuredevops" target="_blank" rel="noopener">Terraform Provider AzureDevOps</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://azure.microsoft.com/updates" target="_blank" rel="noopener">Azure Service Updates</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://kubernetes.io" target="_blank" rel="noopener">Kubernetes</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kedacore/keda" target="_blank" rel="noopener">KEDA</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/istio/istio" target="_blank" rel="noopener">Istio</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/argoproj/argo-cd" target="_blank" rel="noopener">Argo CD</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kubebuilder" target="_blank" rel="noopener">Kubebuilder</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kustomize" target="_blank" rel="noopener">Kustomize</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/8gears/n8n-helm-chart" target="_blank" rel="noopener">n8n Helm Chart</a>
+      <span class="source-vendor">8gears</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://developer.hashicorp.com/terraform" target="_blank" rel="noopener">Terraform</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      Updated 26 Dec 2026 ·
+      28 releases from 4 sources ·
+      <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

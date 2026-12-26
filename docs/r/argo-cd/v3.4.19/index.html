@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argo CD v3.4.19</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Argo CD v3.4.19">
+<meta property="og:description" content="Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/argo-cd--v3.4.19.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Argo CD</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
+
+    <h1>
+      Argo CD
+<span class="release-version">v3.4.19</span>    </h1>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-12-15T18:00:04Z">15 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/argoproj/argo-cd/releases/tag/v3.4.19" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/argoproj/argo-cd/compare/v3.6.7...v3.4.19" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.4.19** \u2014 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.4.19)", "plain": "Argo CD v3.4.19 - 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.4.19", "slack": "*Argo CD v3.4.19* \u2014 15 Dec 2026\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.4.19|Original release notes\u003e", "subject": "[Releases] Argo CD v3.4.19", "title": "Argo CD v3.4.19", "url": "https://kagamashi.github.io/release-freshener/r/argo-cd/v3.4.19/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>Quick Start</h5>
+<h6>Non-HA:</h6>
+<pre><code>kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f <a target="_blank" rel="noopener nofollow ugc" href="https://raw.githubusercontent.com/argoproj/argo-cd/v3.4.19/manifests/install.yaml" rel="nofollow">https://raw.githubusercontent.com/argoproj/argo-cd/v3.4.19/manifests/install.yaml</a>
+</code></pre>
+<h6>HA:</h6>
+<pre><code>kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f <a target="_blank" rel="noopener nofollow ugc" href="https://raw.githubusercontent.com/argoproj/argo-cd/v3.4.19/manifests/ha/install.yaml" rel="nofollow">https://raw.githubusercontent.com/argoproj/argo-cd/v3.4.19/manifests/ha/install.yaml</a>
+</code></pre>
+<h5>Release Signatures and Provenance</h5>
+<p>All Argo CD container images are signed by cosign.  A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the <a target="_blank" rel="noopener nofollow ugc" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/signed-release-assets" rel="nofollow">documentation</a> on how to verify.</p>
+<h5>Release Notes Blog Post</h5>
+<p>For a detailed breakdown of the key changes and improvements in this release, check out the <a target="_blank" rel="noopener nofollow ugc" href="https://blog.argoproj.io/argo-cd-v3-0-release-candidate-a0b933f4e58f" rel="nofollow">official blog post</a></p>
+<h5>Upgrading</h5>
+<p>If upgrading from a different minor version, be sure to read the <a target="_blank" rel="noopener nofollow ugc" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/" rel="nofollow">upgrading</a> documentation.</p>
+<h5>Changelog</h5>
+<h6>Bug fixes</h6>
+<ul>
+<li>2ad32dc05f804e1135ff74fba5b9f38ef60ad2b0: fix(appset): enforce maxUpdate admission on the Synced shortcut in progressive sync (#30947) (cherry-pick #30988 for 3.4) (#31556) (@ppapapetrou76)</li>
+<li>9d899e812454df39e5a34af65f67077f756e69fb: fix(badge): escape text inserted into the status badge SVG (@crenshaw-dev)</li>
+<li>71ba8616ce93f236d8bacf8a3c1d186a13ec8ec7: fix(extension): don't forward client-supplied Argo CD headers to backends (@crenshaw-dev)</li>
+<li>e1c955210823611342300227049e9c950ca2039a: fix(git): refuse implicit bare repositories (@crenshaw-dev)</li>
+<li>0a504fa5ff16c0de39a060b2ebd9729c4080e139: fix(ui): hide the Azure Workload Identity option for OCI repositories (#24432) (cherry-pick #31345 for 3.4) (#31621) (@atiasadir)</li>
+<li>3e81729a8086bf91fb2c18077c548955ccdb910e: fix: apply negated namespaces to project destinations selected by name (#31523) (cherry-pick #31524 for 3.4) (#31559) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>d8da2bc07bb438435c37654f1dceaea979a4c4ad: fix: refuse helm post-renderer in kustomize helm wrapper (@leoluz)</li>
+</ul>
+<h6>Other work</h6>
+<ul>
+<li>4896c51b90fcefa10970463efc0c5e9d544d20c4: Merge pull request #31765 from leoluz/ghsa-patches-dec-15-2026-release-3.4 (@leoluz)</li>
+<li>d530ef2a22d0f080675e00c37deeb75f635db4ff: Merge pull request #31771 from argoproj/update-version-jq0xzsi (@leoluz)</li>
+<li>f4635ad257ccbd5f098e6e7537de0cbf3558c5c4: chore(ci): use curl instead of wget for renovate (cherry-pick #28459 for 3.4) (#31723) (@argo-cd-cherry-pick-bot[bot])</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/argoproj/argo-cd/compare/v3.4.18...v3.4.19" rel="nofollow">https://github.com/argoproj/argo-cd/compare/v3.4.18...v3.4.19</a></p>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://argoproj.github.io/cd/" rel="nofollow"><img src="https://raw.githubusercontent.com/argoproj/argo-site/master/content/pages/cd/gitops-cd.png" width="25%"></a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/argo-cd/v3.6.7/">
+      <span>← Previous</span><strong>v3.6.7</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/argo-cd/v3.5.13/">
+      <span>Next →</span><strong>v3.5.13</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Argo CD</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/argo-cd/v3.5.13/">v3.5.13</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-15T18:09:44Z">15 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/argo-cd/v3.6.7/">v3.6.7</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-15T17:59:32Z">15 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/argo-cd/v3.6.6/">v3.6.6</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-10T00:04:47Z">10 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/argo-cd/v3.4.18/">v3.4.18</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T23:50:14Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/argo-cd/v3.6.1/">v3.6.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-04T00:00:00Z">04 Nov 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

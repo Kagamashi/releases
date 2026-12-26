@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Iceberg apache-iceberg-1.12.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Apache Iceberg apache-iceberg-1.12.0">
+<meta property="og:description" content="Build: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 · Core: Fix ByteBufferInputStream.read() to return -1 at EOF by…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/iceberg--apache-iceberg-1.12.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Apache Iceberg</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
+
+    <h1>
+      Apache Iceberg
+<span class="release-version">apache-iceberg-1.12.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-09-30T01:52:18Z">30 Sep 2026</time>
+      (2 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/iceberg/compare/apache-iceberg-1.11.0...apache-iceberg-1.12.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.12.0** \u2014 30 Sep 2026\n\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0)", "plain": "Apache Iceberg apache-iceberg-1.12.0 - 30 Sep 2026\n\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0", "slack": "*Apache Iceberg apache-iceberg-1.12.0* \u2014 30 Sep 2026\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.12.0", "title": "Apache Iceberg apache-iceberg-1.12.0", "url": "https://kagamashi.github.io/release-freshener/r/iceberg/apache-iceberg-1.12.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>What's Changed</h5>
+<ul>
+<li>Build: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16356" rel="nofollow">https://github.com/apache/iceberg/pull/16356</a></li>
+<li>Core: Fix ByteBufferInputStream.read() to return -1 at EOF by @sachinnn99 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16167" rel="nofollow">https://github.com/apache/iceberg/pull/16167</a></li>
+<li>Website: remove duplicated entries from search by @MaxNevermind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16368" rel="nofollow">https://github.com/apache/iceberg/pull/16368</a></li>
+<li>Build: Bump pymarkdownlnt from 0.9.36 to 0.9.37 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16372" rel="nofollow">https://github.com/apache/iceberg/pull/16372</a></li>
+<li>Build: Bump datamodel-code-generator from 0.56.1 to 0.57.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16373" rel="nofollow">https://github.com/apache/iceberg/pull/16373</a></li>
+<li>Build: Bump jetty from 12.1.8 to 12.1.9 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16374" rel="nofollow">https://github.com/apache/iceberg/pull/16374</a></li>
+<li>Build: Bump org.xerial:sqlite-jdbc from 3.53.0.0 to 3.53.1.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16379" rel="nofollow">https://github.com/apache/iceberg/pull/16379</a></li>
+<li>Build: Bump github/codeql-action from 4.35.1 to 4.35.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16375" rel="nofollow">https://github.com/apache/iceberg/pull/16375</a></li>
+<li>Build: Bump actions/labeler from 6.0.1 to 6.1.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16378" rel="nofollow">https://github.com/apache/iceberg/pull/16378</a></li>
+<li>Core, Flink: Add UUID to DataTestBase SUPPORTED_PRIMITIVES by @joyhaldar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16364" rel="nofollow">https://github.com/apache/iceberg/pull/16364</a></li>
+<li>Spark: Fix NPE in RemoveOrphanFiles with prefix_listing for root table location(#16350) by @liuliquan-marshal in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16351" rel="nofollow">https://github.com/apache/iceberg/pull/16351</a></li>
+<li>Core: Use ArrayList for manifest list materialization by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15640" rel="nofollow">https://github.com/apache/iceberg/pull/15640</a></li>
+<li>Spec: Clarify non-default CRS conventions by @milastdbx in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15834" rel="nofollow">https://github.com/apache/iceberg/pull/15834</a></li>
+<li>Flink: Add decimal write/read roundtrip test for FlinkParquetReaders by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16346" rel="nofollow">https://github.com/apache/iceberg/pull/16346</a></li>
+<li>Build: Bump gradle-wrapper from 8.14.4 to 8.14.5 by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16381" rel="nofollow">https://github.com/apache/iceberg/pull/16381</a></li>
+<li>Spark: Add compaction only benchmark - rewrite data files by @varun-lakhyani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16219" rel="nofollow">https://github.com/apache/iceberg/pull/16219</a></li>
+<li>Build: Speed up Spark CI with parallel test execution by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16357" rel="nofollow">https://github.com/apache/iceberg/pull/16357</a></li>
+<li>OpenAPI: Add CatalogObjectIdentifier schema by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16144" rel="nofollow">https://github.com/apache/iceberg/pull/16144</a></li>
+<li>Docs: switch default docs version from nightly to latest by @MaxNevermind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16398" rel="nofollow">https://github.com/apache/iceberg/pull/16398</a></li>
+<li>Kafka Connect: Surface commit failures instead of silently swallowing them by @yadavay-amzn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16237" rel="nofollow">https://github.com/apache/iceberg/pull/16237</a></li>
+<li>infra: add 1.10.2 to issue template by @amogh-jahagirdar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16404" rel="nofollow">https://github.com/apache/iceberg/pull/16404</a></li>
+<li>Doap: Update Doap to reference 1.10.2 by @amogh-jahagirdar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16405" rel="nofollow">https://github.com/apache/iceberg/pull/16405</a></li>
+<li>Docs: Add release notes for 1.10.2 by @amogh-jahagirdar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16406" rel="nofollow">https://github.com/apache/iceberg/pull/16406</a></li>
+<li>Docs: Fix duplicate search results by moving versioned docs out of docs_dir by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16371" rel="nofollow">https://github.com/apache/iceberg/pull/16371</a></li>
+<li>Build: Bump com.google.cloud:libraries-bom from 26.80.0 to 26.81.0 by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16382" rel="nofollow">https://github.com/apache/iceberg/pull/16382</a></li>
+<li>Docs: add more to 1.10.2 release notes by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16410" rel="nofollow">https://github.com/apache/iceberg/pull/16410</a></li>
+<li>Core: Remove redundant string concatenation by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16409" rel="nofollow">https://github.com/apache/iceberg/pull/16409</a></li>
+<li>Build: Let revapi compare against 1.11.0 by @aihuaxu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16412" rel="nofollow">https://github.com/apache/iceberg/pull/16412</a></li>
+<li>infra: add 1.11.0 to issue template by @aihuaxu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16413" rel="nofollow">https://github.com/apache/iceberg/pull/16413</a></li>
+<li>Doap: Update DOAP to reference 1.11.0 by @aihuaxu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16415" rel="nofollow">https://github.com/apache/iceberg/pull/16415</a></li>
+<li>Flink: Allow setting slot sharing group for fine-grained resource management in DynamicSink  by @sqd in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16065" rel="nofollow">https://github.com/apache/iceberg/pull/16065</a></li>
+<li>Build: Use major.minor versions in runtime-deps baselines by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16233" rel="nofollow">https://github.com/apache/iceberg/pull/16233</a></li>
+<li>CI: Make CVE scan blocking on PRs, informational on main by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16287" rel="nofollow">https://github.com/apache/iceberg/pull/16287</a></li>
+<li>Spec: Add content stats to spec by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/14234" rel="nofollow">https://github.com/apache/iceberg/pull/14234</a></li>
+<li>Spark: Remove Spark 3.4 support by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/14122" rel="nofollow">https://github.com/apache/iceberg/pull/14122</a></li>
+<li>Flink: Fix ALTER TABLE to add column to specific position by @SteveStevenpoor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16419" rel="nofollow">https://github.com/apache/iceberg/pull/16419</a></li>
+<li>Flink: Backport #16065 to Flink v2.0 and v1.20 by @sqd in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16429" rel="nofollow">https://github.com/apache/iceberg/pull/16429</a></li>
+<li>Docs: Add release notes for 1.11.0 by @aihuaxu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16431" rel="nofollow">https://github.com/apache/iceberg/pull/16431</a></li>
+<li>Arrow: Fix ClassCastException in vectorized reader on int-to-long pro… by @xndai in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16343" rel="nofollow">https://github.com/apache/iceberg/pull/16343</a></li>
+<li>Flink: Backport #16419 to Flink v2.0 and v1.20 by @SteveStevenpoor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16447" rel="nofollow">https://github.com/apache/iceberg/pull/16447</a></li>
+<li>Site: Add version URL alias hook for docs by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16496" rel="nofollow">https://github.com/apache/iceberg/pull/16496</a></li>
+<li>Encrypting IO as a <code>DelegateFileIO</code> by @smaheshwar-pltr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/14876" rel="nofollow">https://github.com/apache/iceberg/pull/14876</a></li>
+<li>Flink: Handle table comments in FlinkSQL by @SteveStevenpoor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16423" rel="nofollow">https://github.com/apache/iceberg/pull/16423</a></li>
+<li>Docs: Update information about metrics mode by @psvri in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16391" rel="nofollow">https://github.com/apache/iceberg/pull/16391</a></li>
+<li>Build: Ban Preconditions.checkState with %d placeholder by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16407" rel="nofollow">https://github.com/apache/iceberg/pull/16407</a></li>
+<li>Flink: Backport table comments fix to flink v1.20, v2.0 by @SteveStevenpoor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16503" rel="nofollow">https://github.com/apache/iceberg/pull/16503</a></li>
+<li>Build: Skip spotlessCheck in core-tests by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16505" rel="nofollow">https://github.com/apache/iceberg/pull/16505</a></li>
+<li>Revapi: Fix order in the revapi file by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16511" rel="nofollow">https://github.com/apache/iceberg/pull/16511</a></li>
+<li>Docs: Drop manual deploy step from release instructions by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16495" rel="nofollow">https://github.com/apache/iceberg/pull/16495</a></li>
+<li>Flink: Support writing shredded variant in Flink by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15596" rel="nofollow">https://github.com/apache/iceberg/pull/15596</a></li>
+<li>Core, Orc: Remove deprecated partition stats read functionality by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/14998" rel="nofollow">https://github.com/apache/iceberg/pull/14998</a></li>
+<li>Kafka Connect: Fix CME in IcebergSinkConfig causing flaky multi-table tests by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16438" rel="nofollow">https://github.com/apache/iceberg/pull/16438</a></li>
+<li>Infra: Add <code>.claude/</code> to .gitignore by @xndai in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16533" rel="nofollow">https://github.com/apache/iceberg/pull/16533</a></li>
+<li>ci: only run site-ci deploy job for apache/iceberg by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16535" rel="nofollow">https://github.com/apache/iceberg/pull/16535</a></li>
+<li>Spark: Backport Add _row_id and _last_updated_sequence_number reader in Orc to support lineage by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16534" rel="nofollow">https://github.com/apache/iceberg/pull/16534</a></li>
+<li>Core, Parquet: Allow for Writing Parquet/Avro Manifests in V4 by @RussellSpitzer in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15634" rel="nofollow">https://github.com/apache/iceberg/pull/15634</a></li>
+<li>Kafka Connect: Add end-to-end test for commit failure propagation by @yadavay-amzn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16432" rel="nofollow">https://github.com/apache/iceberg/pull/16432</a></li>
+<li>Core: Skip testAddManyFilesWithConsistentOrdering if WORKER_THREAD_POOL_SIZE &lt; 3 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16506" rel="nofollow">https://github.com/apache/iceberg/pull/16506</a></li>
+<li>[SPEC] Add relative paths to v4 spec by @danielcweeks in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15630" rel="nofollow">https://github.com/apache/iceberg/pull/15630</a></li>
+<li>Core: Add V4 location relativization utilities by @anoopj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16174" rel="nofollow">https://github.com/apache/iceberg/pull/16174</a></li>
+<li>Core: Fix SerializableTable.sortOrders() throwing on historical sort orders with dropped fields (#16519) by @MonkeyCanCode in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16521" rel="nofollow">https://github.com/apache/iceberg/pull/16521</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.44.4 to 2.44.7 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16555" rel="nofollow">https://github.com/apache/iceberg/pull/16555</a></li>
+<li>Build: Bump github/codeql-action from 4.35.4 to 4.35.5 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16554" rel="nofollow">https://github.com/apache/iceberg/pull/16554</a></li>
+<li>Build: Bump com.diffplug.spotless:spotless-plugin-gradle from 8.4.0 to 8.5.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16552" rel="nofollow">https://github.com/apache/iceberg/pull/16552</a></li>
+<li>Build: Bump slf4j from 2.0.17 to 2.0.18 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16553" rel="nofollow">https://github.com/apache/iceberg/pull/16553</a></li>
+<li>Build: Bump zizmorcore/zizmor-action from 0.5.3 to 0.5.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16550" rel="nofollow">https://github.com/apache/iceberg/pull/16550</a></li>
+<li>Build: Bump com.google.cloud:libraries-bom from 26.81.0 to 26.83.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16551" rel="nofollow">https://github.com/apache/iceberg/pull/16551</a></li>
+<li>Arrow: Fix int96 timestamp offset in arrow dictionary decode by @sungwy in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16435" rel="nofollow">https://github.com/apache/iceberg/pull/16435</a></li>
+<li>Core: Replace deprecated CloseableHttpClient.execute by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16149" rel="nofollow">https://github.com/apache/iceberg/pull/16149</a></li>
+<li>Data: Remove Flag FEATURE_META_ROW_LINEAGE in BaseFormatModelTests by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16529" rel="nofollow">https://github.com/apache/iceberg/pull/16529</a></li>
+<li>REST Spec: Add unregister table endpoint by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16400" rel="nofollow">https://github.com/apache/iceberg/pull/16400</a></li>
+<li>Flink: Fix flaky TestMonitorSource.testStateRestore by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16548" rel="nofollow">https://github.com/apache/iceberg/pull/16548</a></li>
+<li>Spark: Trim row-level test parameter rows from 6 to 3 by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16549" rel="nofollow">https://github.com/apache/iceberg/pull/16549</a></li>
+<li>Spark: Trim TestStructuredStreamingRead3 parameter rows from 8 to 2 by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16559" rel="nofollow">https://github.com/apache/iceberg/pull/16559</a></li>
+<li>Docs: Document adaptive split sizing configurations by @pratham76 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16557" rel="nofollow">https://github.com/apache/iceberg/pull/16557</a></li>
+<li>Core: Fix flaky test by ensuring generateContentLength returns positive value by @lilei1128 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16539" rel="nofollow">https://github.com/apache/iceberg/pull/16539</a></li>
+<li>Flink: Honor schema identifier fields in dynamic-sink record routing by @jordepic in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16243" rel="nofollow">https://github.com/apache/iceberg/pull/16243</a></li>
+<li>Core: Cache PartitionData template in PartitionsTable to avoid rebuilding Avro schema per partition by @Wenjun7J in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16208" rel="nofollow">https://github.com/apache/iceberg/pull/16208</a></li>
+<li>Flink: Honor schema identifier fields in dynamic-sink record routing (backport) by @jordepic in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16597" rel="nofollow">https://github.com/apache/iceberg/pull/16597</a></li>
+<li>Docs: Publish Iceberg security model by @sungwy in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16538" rel="nofollow">https://github.com/apache/iceberg/pull/16538</a></li>
+<li>API, Core, Orc: Implement project() for partition statistics scan API by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16569" rel="nofollow">https://github.com/apache/iceberg/pull/16569</a></li>
+<li>Spark: Compact IcebergSortCompactionBenchmark to use base compaction class by @varun-lakhyani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16593" rel="nofollow">https://github.com/apache/iceberg/pull/16593</a></li>
+<li>Core: Fix optionalOAuthParams dropped during non-exchange token refresh by @bharos in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16023" rel="nofollow">https://github.com/apache/iceberg/pull/16023</a></li>
+<li>Core: Validate non-string elements in JsonUtil.getStringArray by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16586" rel="nofollow">https://github.com/apache/iceberg/pull/16586</a></li>
+<li>Spark: Deprecate SparkFilters in favor of SparkV2Filters by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16616" rel="nofollow">https://github.com/apache/iceberg/pull/16616</a></li>
+<li>Build: Bump io.netty:netty-buffer from 4.2.13.Final to 4.2.14.Final by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16628" rel="nofollow">https://github.com/apache/iceberg/pull/16628</a></li>
+<li>Build: Bump org.immutables:value from 2.12.1 to 2.12.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16636" rel="nofollow">https://github.com/apache/iceberg/pull/16636</a></li>
+<li>Build: Bump github/codeql-action from 4.35.5 to 4.36.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16635" rel="nofollow">https://github.com/apache/iceberg/pull/16635</a></li>
+<li>Build: Bump openapi-spec-validator from 0.8.5 to 0.9.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16629" rel="nofollow">https://github.com/apache/iceberg/pull/16629</a></li>
+<li>Build: Bump actions/stale from 10.2.0 to 10.3.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16630" rel="nofollow">https://github.com/apache/iceberg/pull/16630</a></li>
+<li>Build: Bump docker/build-push-action from 7.1.0 to 7.2.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16631" rel="nofollow">https://github.com/apache/iceberg/pull/16631</a></li>
+<li>Build: Bump docker/setup-buildx-action from 4.0.0 to 4.1.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16632" rel="nofollow">https://github.com/apache/iceberg/pull/16632</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.44.7 to 2.44.12 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16634" rel="nofollow">https://github.com/apache/iceberg/pull/16634</a></li>
+<li>Build: Bump com.azure:azure-sdk-bom from 1.3.6 to 1.3.7 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16637" rel="nofollow">https://github.com/apache/iceberg/pull/16637</a></li>
+<li>Flink: Fix duplicate commits in DynamicCommitter when Flink jobId changes on restart by @lrsb in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16011" rel="nofollow">https://github.com/apache/iceberg/pull/16011</a></li>
+<li>Arrow: Fix truncation of decimals with precision larger than 18 by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16627" rel="nofollow">https://github.com/apache/iceberg/pull/16627</a></li>
+<li>Flink: Backport DynamicCommitter jobId fix to v1.20 and v2.0 by @lrsb in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16648" rel="nofollow">https://github.com/apache/iceberg/pull/16648</a></li>
+<li>Spark 4.1: Upgrade to Spark 4.1.2 by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16365" rel="nofollow">https://github.com/apache/iceberg/pull/16365</a></li>
+<li>Core: v4 table metadata location should be optional by @rambleraptor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16572" rel="nofollow">https://github.com/apache/iceberg/pull/16572</a></li>
+<li>Core: implement writeManifestsWith executor on SnapshotUpdate by @dramaticlly in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16108" rel="nofollow">https://github.com/apache/iceberg/pull/16108</a></li>
+<li>Parquet: Fix timestamp_ns and timestamptz_ns predicate pushdown by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16619" rel="nofollow">https://github.com/apache/iceberg/pull/16619</a></li>
+<li>Arrow: Fix vectorized reads of decimal columns with default values by @harperjiang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16501" rel="nofollow">https://github.com/apache/iceberg/pull/16501</a></li>
+<li>Site: Add Iceberg-Go 0.6.0 release blog post by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16649" rel="nofollow">https://github.com/apache/iceberg/pull/16649</a></li>
+<li>Core: Refactor v4 struct builders to improve validation by @anoopj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16408" rel="nofollow">https://github.com/apache/iceberg/pull/16408</a></li>
+<li>ORC: Remove ORC tests for partition statistics by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16676" rel="nofollow">https://github.com/apache/iceberg/pull/16676</a></li>
+<li>Infra: Update collaborators list by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16678" rel="nofollow">https://github.com/apache/iceberg/pull/16678</a></li>
+<li>Site: Add 1.11.0 release blog post by @aihuaxu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16516" rel="nofollow">https://github.com/apache/iceberg/pull/16516</a></li>
+<li>API, Core: Add CatalogObjectIdentifier by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16160" rel="nofollow">https://github.com/apache/iceberg/pull/16160</a></li>
+<li>API, Spark 4.1: Add ignore_missing_files to migrate procedure by @drexler-sky in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16643" rel="nofollow">https://github.com/apache/iceberg/pull/16643</a></li>
+<li>Data: Add TCK for Writer builder in FileFormat API by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16575" rel="nofollow">https://github.com/apache/iceberg/pull/16575</a></li>
+<li>Spark 3.5, 4.0: Add ignore_missing_files to migrate procedure by @drexler-sky in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16684" rel="nofollow">https://github.com/apache/iceberg/pull/16684</a></li>
+<li>GCS, S3, ADLS: Handle EOF in inputStreams by @vladislav-sidorovich in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16055" rel="nofollow">https://github.com/apache/iceberg/pull/16055</a></li>
+<li>Spark 4.1: Bind parameters in IcebergSparkSqlExtensionsParser by @j1wonpark in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16626" rel="nofollow">https://github.com/apache/iceberg/pull/16626</a></li>
+<li>Spark: Fix time-travel filter on renamed columns in distributed planning mode by @lilei1128 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16523" rel="nofollow">https://github.com/apache/iceberg/pull/16523</a></li>
+<li>REST spec: add list/load function endpoints to OpenAPI spec by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15180" rel="nofollow">https://github.com/apache/iceberg/pull/15180</a></li>
+<li>Core: Skip unnecessary manifest scans during expire snapshots metadata cleanup by @zhongyujiang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16691" rel="nofollow">https://github.com/apache/iceberg/pull/16691</a></li>
+<li>Parquet: Add opt-in uncompressed row group size tracking by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16327" rel="nofollow">https://github.com/apache/iceberg/pull/16327</a></li>
+<li>Build: Bump jackson-bom from 2.21.3 to 2.21.4 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16702" rel="nofollow">https://github.com/apache/iceberg/pull/16702</a></li>
+<li>Build: Bump nessie from 0.107.5 to 0.107.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16703" rel="nofollow">https://github.com/apache/iceberg/pull/16703</a></li>
+<li>Build: Bump docker/setup-qemu-action from 4.0.0 to 4.1.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16704" rel="nofollow">https://github.com/apache/iceberg/pull/16704</a></li>
+<li>Build: Bump com.gradleup.shadow:shadow-gradle-plugin from 8.3.10 to 8.3.11 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16705" rel="nofollow">https://github.com/apache/iceberg/pull/16705</a></li>
+<li>Build: Bump com.diffplug.spotless:spotless-plugin-gradle from 8.5.1 to 8.6.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16706" rel="nofollow">https://github.com/apache/iceberg/pull/16706</a></li>
+<li>API, Core: Implement filter() for partition statistics scan API by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16582" rel="nofollow">https://github.com/apache/iceberg/pull/16582</a></li>
+<li>Docs: adding Dataddo to the vendor list by @cenotee in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16443" rel="nofollow">https://github.com/apache/iceberg/pull/16443</a></li>
+<li>Data: Add comprehensive data type tests to Format Model TCK by @rambleraptor in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15795" rel="nofollow">https://github.com/apache/iceberg/pull/15795</a></li>
+<li>Parquet: Pre-size row-group filter maps to the column count by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16723" rel="nofollow">https://github.com/apache/iceberg/pull/16723</a></li>
+<li>Docs: Add Apache Iceberg Summit 2026 Playlist by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16712" rel="nofollow">https://github.com/apache/iceberg/pull/16712</a></li>
+<li>Core: Align content stats fields with latest Spec changes by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16439" rel="nofollow">https://github.com/apache/iceberg/pull/16439</a></li>
+<li>Spark: Fix first row ID carry over for manifest rewrite by @amogh-jahagirdar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16699" rel="nofollow">https://github.com/apache/iceberg/pull/16699</a></li>
+<li>Core: Preserve DV encryption metadata in merges by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15911" rel="nofollow">https://github.com/apache/iceberg/pull/15911</a></li>
+<li>Core: Adjust calculations for reserved field IDs by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16441" rel="nofollow">https://github.com/apache/iceberg/pull/16441</a></li>
+<li>Flink: implement wakeup method to fix thread/memory leak by @shanzi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16545" rel="nofollow">https://github.com/apache/iceberg/pull/16545</a></li>
+<li>API, Spark 4.1: Add ignore_missing_files to snapshot procedure by @drexler-sky in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16710" rel="nofollow">https://github.com/apache/iceberg/pull/16710</a></li>
+<li>Parquet: Avoid intermediate BigInteger in int and long decimal readers by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16722" rel="nofollow">https://github.com/apache/iceberg/pull/16722</a></li>
+<li>Mumbling: Add draft Mumbling Bitmap spec by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16518" rel="nofollow">https://github.com/apache/iceberg/pull/16518</a></li>
+<li>Build: Bump Netty pin to 4.2.15.Final for Trivy fixes by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16749" rel="nofollow">https://github.com/apache/iceberg/pull/16749</a></li>
+<li>Data: Add TCK coverage for reader default values by @joyhaldar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16638" rel="nofollow">https://github.com/apache/iceberg/pull/16638</a></li>
+<li>Flink: Backport source fetcher thread leak fix to v1.20 and v2.0 (#16545) by @shanzi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16745" rel="nofollow">https://github.com/apache/iceberg/pull/16745</a></li>
+<li>Docs: Add Javadoc guidance to <a target="_blank" rel="noopener nofollow ugc" href="http://AGENTS.md" rel="nofollow">AGENTS.md</a> by @stevenzwu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16764" rel="nofollow">https://github.com/apache/iceberg/pull/16764</a></li>
+<li>Core: Fix RESTMetricsReporter.report() blocking the calling thread by @turboFei in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16695" rel="nofollow">https://github.com/apache/iceberg/pull/16695</a></li>
+<li>Flink: Validate missing watermark column in column stats watermark extractor by @jackylee-ch in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16774" rel="nofollow">https://github.com/apache/iceberg/pull/16774</a></li>
+<li>Spark 3.5, 4.0: Add ignore_missing_files to snapshot procedure by @drexler-sky in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16754" rel="nofollow">https://github.com/apache/iceberg/pull/16754</a></li>
+<li>Docs: Clarify Spark <code>spark.sql.adaptive.advisoryPartitionSizeInBytes</code> by @pan3793 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16721" rel="nofollow">https://github.com/apache/iceberg/pull/16721</a></li>
+<li>API, Core: Reuse VariantUtil methods through ByteBuffers by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16748" rel="nofollow">https://github.com/apache/iceberg/pull/16748</a></li>
+<li>Core: Add EntryStatus.MODIFIED and TrackingBuilder status derivation by @anoopj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16689" rel="nofollow">https://github.com/apache/iceberg/pull/16689</a></li>
+<li>Core: Add v4 TrackedFileAdapters to bridge Data/Delete Files by @anoopj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16100" rel="nofollow">https://github.com/apache/iceberg/pull/16100</a></li>
+<li>API: Single-value binary serialization for geometry and geography by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16607" rel="nofollow">https://github.com/apache/iceberg/pull/16607</a></li>
+<li>Spark 4.0: Upgrade to Spark 4.0.3 by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16717" rel="nofollow">https://github.com/apache/iceberg/pull/16717</a></li>
+<li>CI: Retry Trivy scanner image pull to absorb transient Docker Hub timeouts by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16660" rel="nofollow">https://github.com/apache/iceberg/pull/16660</a></li>
+<li>Spark: add rest.catalog-purge property to delegate DROP TABLE PURGE to REST catalogs by @felixschneider99 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15614" rel="nofollow">https://github.com/apache/iceberg/pull/15614</a></li>
+<li>Build: Bump datamodel-code-generator from 0.57.0 to 0.59.0 by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16708" rel="nofollow">https://github.com/apache/iceberg/pull/16708</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.44.12 to 2.45.1 by @huaxingao in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16709" rel="nofollow">https://github.com/apache/iceberg/pull/16709</a></li>
+<li>Spec: clarify Avro encoding for day partition transform in manifests by @laskoviymishka in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16446" rel="nofollow">https://github.com/apache/iceberg/pull/16446</a></li>
+<li>Core: Disallow setting main branch ref to a tag by @rahulsmahadev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16753" rel="nofollow">https://github.com/apache/iceberg/pull/16753</a></li>
+<li>Build: Bump astral-sh/setup-uv from 8.1.0 to 8.2.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16803" rel="nofollow">https://github.com/apache/iceberg/pull/16803</a></li>
+<li>Data: Skip equality-delete filter when there are no equality deletes by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16742" rel="nofollow">https://github.com/apache/iceberg/pull/16742</a></li>
+<li>Build: Bump jetty from 12.1.9 to 12.1.10 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16813" rel="nofollow">https://github.com/apache/iceberg/pull/16813</a></li>
+<li>Build: Bump github/codeql-action from 4.36.0 to 4.36.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16812" rel="nofollow">https://github.com/apache/iceberg/pull/16812</a></li>
+<li>Build: Bump org.xerial:sqlite-jdbc from 3.53.1.0 to 3.53.2.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16811" rel="nofollow">https://github.com/apache/iceberg/pull/16811</a></li>
+<li>Build: Bump calcite from 1.41.0 to 1.42.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16809" rel="nofollow">https://github.com/apache/iceberg/pull/16809</a></li>
+<li>Build: Bump nessie from 0.107.6 to 0.107.9 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16807" rel="nofollow">https://github.com/apache/iceberg/pull/16807</a></li>
+<li>Build: Bump actions/checkout from 6.0.2 to 6.0.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16806" rel="nofollow">https://github.com/apache/iceberg/pull/16806</a></li>
+<li>Build: Bump datamodel-code-generator from 0.59.0 to 0.60.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16805" rel="nofollow">https://github.com/apache/iceberg/pull/16805</a></li>
+<li>Build: Bump com.fasterxml.jackson.core:jackson-annotations from 2.21 to 2.22 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16804" rel="nofollow">https://github.com/apache/iceberg/pull/16804</a></li>
+<li>Build: Bump com.aliyun:tea from 1.4.1 to 1.4.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16802" rel="nofollow">https://github.com/apache/iceberg/pull/16802</a></li>
+<li>Build: Bump com.google.cloud.gcs.analytics:gcs-analytics-core by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16814" rel="nofollow">https://github.com/apache/iceberg/pull/16814</a></li>
+<li>Build: Bump jackson-bom from 2.21.4 to 2.22.0 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16815" rel="nofollow">https://github.com/apache/iceberg/pull/16815</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.45.1 to 2.46.5 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16816" rel="nofollow">https://github.com/apache/iceberg/pull/16816</a></li>
+<li>Docs: add blog post for C++ 0.3.0 release by @zhjwpku in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16817" rel="nofollow">https://github.com/apache/iceberg/pull/16817</a></li>
+<li>Docs: Add guidelines for tests by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16784" rel="nofollow">https://github.com/apache/iceberg/pull/16784</a></li>
+<li>Spark: Cap RandomData collection size to speed up nested tests by @Baunsgaard in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16696" rel="nofollow">https://github.com/apache/iceberg/pull/16696</a></li>
+<li>Core: extract parallel manifest write logic out of SnapshotProducer by @dramaticlly in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16730" rel="nofollow">https://github.com/apache/iceberg/pull/16730</a></li>
+<li>Spark: Reduce TestSparkDataFile row count to speed up partitioned cases by @Baunsgaard in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16821" rel="nofollow">https://github.com/apache/iceberg/pull/16821</a></li>
+<li>Parquet: Variant shredding follow-ups from PR #14297 by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16818" rel="nofollow">https://github.com/apache/iceberg/pull/16818</a></li>
+<li>Flink: Add data model and key serialization for equality delete conversion by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16831" rel="nofollow">https://github.com/apache/iceberg/pull/16831</a></li>
+<li>Spark: Return session catalog views by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16845" rel="nofollow">https://github.com/apache/iceberg/pull/16845</a></li>
+<li>Spark: Spark tests cache rewrite input by @Baunsgaard in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16740" rel="nofollow">https://github.com/apache/iceberg/pull/16740</a></li>
+<li>Flink: Backport: Add data model and key serialization for equality delete conversion (#16831) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16842" rel="nofollow">https://github.com/apache/iceberg/pull/16842</a></li>
+<li>CI: Limit CVE scan runs to relevant changes by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16513" rel="nofollow">https://github.com/apache/iceberg/pull/16513</a></li>
+<li>Data: Improve format model test coverage and diagnostics by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16832" rel="nofollow">https://github.com/apache/iceberg/pull/16832</a></li>
+<li>Kafka Connect: Add metric for partial commit failures by @yadavay-amzn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16433" rel="nofollow">https://github.com/apache/iceberg/pull/16433</a></li>
+<li>Kafka Connect: Make CommitState.isCommitReady() O(1) by @HenryCaiHaiying in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16453" rel="nofollow">https://github.com/apache/iceberg/pull/16453</a></li>
+<li>Flink: Add equality delete conversion operators by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16844" rel="nofollow">https://github.com/apache/iceberg/pull/16844</a></li>
+<li>Core: Cache manifest list files in manifest content cache by @rahulsmahadev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16762" rel="nofollow">https://github.com/apache/iceberg/pull/16762</a></li>
+<li>docs: add a "AI-Generated PR Disclosure" section to <a target="_blank" rel="noopener nofollow ugc" href="http://AGENTS.md" rel="nofollow">AGENTS.md</a> by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15758" rel="nofollow">https://github.com/apache/iceberg/pull/15758</a></li>
+<li>Core: Add writer_format_version field to TrackedFile by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16688" rel="nofollow">https://github.com/apache/iceberg/pull/16688</a></li>
+<li>Kafka Connect: Pre-size collections in RecordConverter list/map conversion by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16657" rel="nofollow">https://github.com/apache/iceberg/pull/16657</a></li>
+<li>Flink: Backport: Add equality delete conversion operators (#16844) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16857" rel="nofollow">https://github.com/apache/iceberg/pull/16857</a></li>
+<li>Flink: Add equality delete conversion DV resolution and writing by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16858" rel="nofollow">https://github.com/apache/iceberg/pull/16858</a></li>
+<li>Core, AWS, GCP, Dell, Hive: Fix FileIO leaks and standardize close() across Catalog implementations by @mateusaubin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16862" rel="nofollow">https://github.com/apache/iceberg/pull/16862</a></li>
+<li>Core: Parquet per column dictionary encoding by @Gerrrr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16713" rel="nofollow">https://github.com/apache/iceberg/pull/16713</a></li>
+<li>Build: Remove duplicate jackson.databind declaration by @Fezinvirtual in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16879" rel="nofollow">https://github.com/apache/iceberg/pull/16879</a></li>
+<li>Flink: Backport: Add equality delete conversion DV resolution and writing (#16858) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16869" rel="nofollow">https://github.com/apache/iceberg/pull/16869</a></li>
+<li>Spec: Clarify geography type serialization by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16799" rel="nofollow">https://github.com/apache/iceberg/pull/16799</a></li>
+<li>Flink: Add equality delete conversion committer by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16874" rel="nofollow">https://github.com/apache/iceberg/pull/16874</a></li>
+<li>Flink: Backport: Add equality delete conversion committer (#16874) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16888" rel="nofollow">https://github.com/apache/iceberg/pull/16888</a></li>
+<li>Aliyun: Pass known file length through OSSFileIO.newInputFile by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16870" rel="nofollow">https://github.com/apache/iceberg/pull/16870</a></li>
+<li>Parquet: Fix variant metrics crash when value column has no stats by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16585" rel="nofollow">https://github.com/apache/iceberg/pull/16585</a></li>
+<li>Build: Bump com.google.cloud.gcs.analytics:gcs-analytics-core from 1.3.0 to 1.3.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16904" rel="nofollow">https://github.com/apache/iceberg/pull/16904</a></li>
+<li>Build: Bump org.openapitools:openapi-generator-gradle-plugin from 7.22.0 to 7.23.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16903" rel="nofollow">https://github.com/apache/iceberg/pull/16903</a></li>
+<li>Build: Bump io.grpc:grpc-netty-shaded from 1.81.0 to 1.82.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16902" rel="nofollow">https://github.com/apache/iceberg/pull/16902</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.46.5 to 2.46.10 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16901" rel="nofollow">https://github.com/apache/iceberg/pull/16901</a></li>
+<li>Build: Bump com.google.errorprone:error_prone_annotations from 2.49.0 to 2.50.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16900" rel="nofollow">https://github.com/apache/iceberg/pull/16900</a></li>
+<li>Build: Bump gradle/actions from 5.0.2 to 6.2.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16899" rel="nofollow">https://github.com/apache/iceberg/pull/16899</a></li>
+<li>Build: Bump nessie from 0.107.9 to 0.108.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16897" rel="nofollow">https://github.com/apache/iceberg/pull/16897</a></li>
+<li>Build: Bump pymarkdownlnt from 0.9.37 to 0.9.38 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16895" rel="nofollow">https://github.com/apache/iceberg/pull/16895</a></li>
+<li>Build: Bump datamodel-code-generator from 0.60.0 to 0.63.0 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16907" rel="nofollow">https://github.com/apache/iceberg/pull/16907</a></li>
+<li>Docs: Clarify test method naming guidance by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16866" rel="nofollow">https://github.com/apache/iceberg/pull/16866</a></li>
+<li>Spark 4.1: Throw on unsupported complex types in SparkValueConverter by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16924" rel="nofollow">https://github.com/apache/iceberg/pull/16924</a></li>
+<li>Spark 3.5, 4.0: Throw on unsupported complex types in SparkValueConverter by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16925" rel="nofollow">https://github.com/apache/iceberg/pull/16925</a></li>
+<li>Revert "Spark: Spark tests cache rewrite input" by @laskoviymishka in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16912" rel="nofollow">https://github.com/apache/iceberg/pull/16912</a></li>
+<li>CI: Check ASF action allowlist on every PR by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16926" rel="nofollow">https://github.com/apache/iceberg/pull/16926</a></li>
+<li>Kafka Connect: evolve table schema when record schema is updated but value is null by @twthorn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16826" rel="nofollow">https://github.com/apache/iceberg/pull/16826</a></li>
+<li>Core: Introduce builder for TrackedFile by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16769" rel="nofollow">https://github.com/apache/iceberg/pull/16769</a></li>
+<li>ORC: Fix lower/upper bounds for timestamp_ns columns in OrcMetrics by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16922" rel="nofollow">https://github.com/apache/iceberg/pull/16922</a></li>
+<li>Data: Add TCK for Encrypt in FileFormat API by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16724" rel="nofollow">https://github.com/apache/iceberg/pull/16724</a></li>
+<li>Data: Add metrics reporter to generic scan builder by @alexandrefimov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16664" rel="nofollow">https://github.com/apache/iceberg/pull/16664</a></li>
+<li>Parquet: Skip geo footer bounds by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16850" rel="nofollow">https://github.com/apache/iceberg/pull/16850</a></li>
+<li>AWS: Handle duplicate column names in IcebergToGlueConverter comment map by @Wyatt-Hawes in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16853" rel="nofollow">https://github.com/apache/iceberg/pull/16853</a></li>
+<li>Flink: Add equality delete conversion planner by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16889" rel="nofollow">https://github.com/apache/iceberg/pull/16889</a></li>
+<li>Build: Bump com.google.cloud:libraries-bom from 26.83.0 to 26.84.0 by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16906" rel="nofollow">https://github.com/apache/iceberg/pull/16906</a></li>
+<li>Core: Migrate switch statements to switch expressions by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16881" rel="nofollow">https://github.com/apache/iceberg/pull/16881</a></li>
+<li>Flink 2.1: Fix file offset mismatch in DataIterator.seek() when files are skipped by @zhongyujiang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16929" rel="nofollow">https://github.com/apache/iceberg/pull/16929</a></li>
+<li>ORC: Remove unused conf field from OrcFileAppender by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16345" rel="nofollow">https://github.com/apache/iceberg/pull/16345</a></li>
+<li>Flink: Backport: Add equality delete conversion planner (#16889) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16944" rel="nofollow">https://github.com/apache/iceberg/pull/16944</a></li>
+<li>Revert "Core: Migrate switch statements to switch expressions (#16881)" by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16953" rel="nofollow">https://github.com/apache/iceberg/pull/16953</a></li>
+<li>Core: Remove encryption key from keysById first to avoid removeIf by @tom-s-powell in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16860" rel="nofollow">https://github.com/apache/iceberg/pull/16860</a></li>
+<li>Build: Align Jackson versions to fix CVE by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16954" rel="nofollow">https://github.com/apache/iceberg/pull/16954</a></li>
+<li>Core: Rename TrackedFile's writer_format_version to format_version by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16952" rel="nofollow">https://github.com/apache/iceberg/pull/16952</a></li>
+<li>Flink: SQL: Pass only white-listed Catalog properties for Table LIKE  by @swapna267 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16728" rel="nofollow">https://github.com/apache/iceberg/pull/16728</a></li>
+<li>Kafka Connect: Fix avro schema conversion for UUID by @twthorn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16828" rel="nofollow">https://github.com/apache/iceberg/pull/16828</a></li>
+<li>Flink: Throw UnsupportedOperationException for materialized tables by @rmoff in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16079" rel="nofollow">https://github.com/apache/iceberg/pull/16079</a></li>
+<li>Flink 1.20, 2.0: Fix file offset mismatch in DataIterator.seek() when files are skipped by @zhongyujiang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16950" rel="nofollow">https://github.com/apache/iceberg/pull/16950</a></li>
+<li>Core: Set scan planning mode when initializing client by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15903" rel="nofollow">https://github.com/apache/iceberg/pull/15903</a></li>
+<li>Flink: Add equality delete conversion API and integration tests by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16948" rel="nofollow">https://github.com/apache/iceberg/pull/16948</a></li>
+<li>Flink: Backport improved createTable error message to 1.20 and 2.0 by @rmoff in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16959" rel="nofollow">https://github.com/apache/iceberg/pull/16959</a></li>
+<li>Flink: Backport Pass only white-listed Catalog properties to 1.20,2.0 by @swapna267 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16966" rel="nofollow">https://github.com/apache/iceberg/pull/16966</a></li>
+<li>Flink: Backport: Add equality delete conversion API and integration tests (#16948) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16969" rel="nofollow">https://github.com/apache/iceberg/pull/16969</a></li>
+<li>Build: Support toggling log levels in iceberg-rest-fixture Docker image by @sejal-gupta-ksolves in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16725" rel="nofollow">https://github.com/apache/iceberg/pull/16725</a></li>
+<li>API, Parquet: Map geometry and geography to Parquet logical types by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16765" rel="nofollow">https://github.com/apache/iceberg/pull/16765</a></li>
+<li>Core: update manifest delete file size after rewrite table action by @mbutrovich in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15470" rel="nofollow">https://github.com/apache/iceberg/pull/15470</a></li>
+<li>Flink: Fix monitor source rate limit for sub-second intervals by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16979" rel="nofollow">https://github.com/apache/iceberg/pull/16979</a></li>
+<li>Build: Bump org.codehaus.jettison:jettison from 1.5.5 to 1.5.6 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16988" rel="nofollow">https://github.com/apache/iceberg/pull/16988</a></li>
+<li>Build: Bump actions/checkout from 6.0.3 to 7.0.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16986" rel="nofollow">https://github.com/apache/iceberg/pull/16986</a></li>
+<li>Build: Bump actions/setup-java from 5.2.0 to 5.3.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16991" rel="nofollow">https://github.com/apache/iceberg/pull/16991</a></li>
+<li>Build: Bump com.diffplug.spotless:spotless-plugin-gradle from 8.6.0 to 8.7.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16990" rel="nofollow">https://github.com/apache/iceberg/pull/16990</a></li>
+<li>Flink: Backport: Fix monitor source rate limit for sub-second intervals (#16979) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16992" rel="nofollow">https://github.com/apache/iceberg/pull/16992</a></li>
+<li>Build: Bump datamodel-code-generator from 0.63.0 to 0.64.1 by @drexler-sky in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16993" rel="nofollow">https://github.com/apache/iceberg/pull/16993</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.46.10 to 2.46.15 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16989" rel="nofollow">https://github.com/apache/iceberg/pull/16989</a></li>
+<li>Spec: Add spec for expressions by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16652" rel="nofollow">https://github.com/apache/iceberg/pull/16652</a></li>
+<li>Core, Spark: Migrate Spark table properties to Spark module by @szehon-ho in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/15875" rel="nofollow">https://github.com/apache/iceberg/pull/15875</a></li>
+<li>OpenAPI: Fix schema of data-access object in REST spec by @adutra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16594" rel="nofollow">https://github.com/apache/iceberg/pull/16594</a></li>
+<li>CVE Scan: Test PR failure reporting UI by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16962" rel="nofollow">https://github.com/apache/iceberg/pull/16962</a></li>
+<li>Core: Include row lineage and key-id in snapshot value methods by @manuzhang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17015" rel="nofollow">https://github.com/apache/iceberg/pull/17015</a></li>
+<li>API: Add indexStatsNames to create field names for content stats by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17010" rel="nofollow">https://github.com/apache/iceberg/pull/17010</a></li>
+<li>Core: Remove unused TestTrackedFileStruct.CONTENT_STATS_ORDINAL by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17031" rel="nofollow">https://github.com/apache/iceberg/pull/17031</a></li>
+<li>Spec: Add optional specific-name to UDF definition model by @szehon-ho in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16727" rel="nofollow">https://github.com/apache/iceberg/pull/16727</a></li>
+<li>Docs: Document nightly snapshots by @wombatu-kun in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16544" rel="nofollow">https://github.com/apache/iceberg/pull/16544</a></li>
+<li>Parquet: Read and write geometry and geography WKB values by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16982" rel="nofollow">https://github.com/apache/iceberg/pull/16982</a></li>
+<li>Spark 4.1: Map geo Spark types by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16851" rel="nofollow">https://github.com/apache/iceberg/pull/16851</a></li>
+<li>Flink: Hold back equality delete converter watermark until completion by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17038" rel="nofollow">https://github.com/apache/iceberg/pull/17038</a></li>
+<li>Flink: Backport: Hold back equality delete converter watermark until completion (#17038) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17067" rel="nofollow">https://github.com/apache/iceberg/pull/17067</a></li>
+<li>Core: Fix thread conflict when deleting duplicate files in manifest by @HuaHuaY in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16686" rel="nofollow">https://github.com/apache/iceberg/pull/16686</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.46.15 to 2.46.17 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17099" rel="nofollow">https://github.com/apache/iceberg/pull/17099</a></li>
+<li>Build: Bump io.grpc:grpc-netty-shaded from 1.82.0 to 1.82.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17103" rel="nofollow">https://github.com/apache/iceberg/pull/17103</a></li>
+<li>Build: Bump nessie from 0.108.0 to 0.108.1 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17101" rel="nofollow">https://github.com/apache/iceberg/pull/17101</a></li>
+<li>Core: Extend org.apache.iceberg.hadoop.Configurable in HadoopConfigurable by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16736" rel="nofollow">https://github.com/apache/iceberg/pull/16736</a></li>
+<li>Build: Bump actions/setup-java from 5.3.0 to 5.4.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17104" rel="nofollow">https://github.com/apache/iceberg/pull/17104</a></li>
+<li>Build: Bump actions/setup-python from 6.2.0 to 6.3.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17105" rel="nofollow">https://github.com/apache/iceberg/pull/17105</a></li>
+<li>Build: Bump datamodel-code-generator from 0.64.1 to 0.66.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17100" rel="nofollow">https://github.com/apache/iceberg/pull/17100</a></li>
+<li>Core: Handle ExceptionInInitializerError &amp; NoClassDefFoundError invoke-time failures in DynMethods callers by @nastra in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16611" rel="nofollow">https://github.com/apache/iceberg/pull/16611</a></li>
+<li>Build: Bump com.google.cloud.gcs.analytics:gcs-analytics-core by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17108" rel="nofollow">https://github.com/apache/iceberg/pull/17108</a></li>
+<li>Docs: Fix reversed Flink binary/varbinary to Iceberg type mapping by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17090" rel="nofollow">https://github.com/apache/iceberg/pull/17090</a></li>
+<li>ORC: Fix garbled exception message for invalid timestamp unit attribute by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17098" rel="nofollow">https://github.com/apache/iceberg/pull/17098</a></li>
+<li>Flink: Resolve unpartitioned equality deletes across all partitions by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17018" rel="nofollow">https://github.com/apache/iceberg/pull/17018</a></li>
+<li>Core: Add id tracking to MetricsConfig by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17022" rel="nofollow">https://github.com/apache/iceberg/pull/17022</a></li>
+<li>Core: Cleanup some of the TrackedFile tests by @amogh-jahagirdar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17035" rel="nofollow">https://github.com/apache/iceberg/pull/17035</a></li>
+<li>Flink: Backport: Resolve unpartitioned equality deletes across all partitions (#17018) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17129" rel="nofollow">https://github.com/apache/iceberg/pull/17129</a></li>
+<li>Parquet: Fix variant shredding of large decimals (precision &gt; 18) by @xiaoxuandev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17002" rel="nofollow">https://github.com/apache/iceberg/pull/17002</a></li>
+<li>Parquet: Refactor ParquetMetrics to produce field stats by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17116" rel="nofollow">https://github.com/apache/iceberg/pull/17116</a></li>
+<li>Docs: Improve inline comment guidance by @kevinjqliu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16998" rel="nofollow">https://github.com/apache/iceberg/pull/16998</a></li>
+<li>Core: Make partition field in TrackedFile optional by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17000" rel="nofollow">https://github.com/apache/iceberg/pull/17000</a></li>
+<li>CI: Use one Java version for PR checks by @ajantha-bhat in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16945" rel="nofollow">https://github.com/apache/iceberg/pull/16945</a></li>
+<li>Core: Cleanup of TrackingStruct tests by @gaborkaszab in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17041" rel="nofollow">https://github.com/apache/iceberg/pull/17041</a></li>
+<li>Spark 4.1: Read and write geometry and geography values in Parquet by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17073" rel="nofollow">https://github.com/apache/iceberg/pull/17073</a></li>
+<li>Core: Test geometry and geography metrics keep counts without bounds by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17131" rel="nofollow">https://github.com/apache/iceberg/pull/17131</a></li>
+<li>Docs: Add doc for flink table maintenance ConvertEqualityDeletes by @Guosmilesmile in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17113" rel="nofollow">https://github.com/apache/iceberg/pull/17113</a></li>
+<li>Revert "Core: Test geometry and geography metrics keep counts without bounds (#17131)" by @pvary in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17141" rel="nofollow">https://github.com/apache/iceberg/pull/17141</a></li>
+<li>Core: Fix row lineage last updated sequence inheritance by @wgtmac in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17039" rel="nofollow">https://github.com/apache/iceberg/pull/17039</a></li>
+<li>AWS: Use assumed-role credentials for REST SigV4 signing by @GabrielBBaldez in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16794" rel="nofollow">https://github.com/apache/iceberg/pull/16794</a></li>
+<li>Flink: Integrate ConvertEqualityDeletes with IcebergSink by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17142" rel="nofollow">https://github.com/apache/iceberg/pull/17142</a></li>
+<li>Docs: Fix catalog properties links after docs refactor of #15848 by @szlta in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17153" rel="nofollow">https://github.com/apache/iceberg/pull/17153</a></li>
+<li>Flink: Backport: Integrate ConvertEqualityDeletes with IcebergSink (#17142) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17156" rel="nofollow">https://github.com/apache/iceberg/pull/17156</a></li>
+<li>Core: Reland test for geometry and geography metrics keeping counts without bounds by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17147" rel="nofollow">https://github.com/apache/iceberg/pull/17147</a></li>
+<li>Core: Fix OAuthTokenResponse.addScope error to show the invalid scope by @anxkhn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17126" rel="nofollow">https://github.com/apache/iceberg/pull/17126</a></li>
+<li>Parquet: Cache adjacent identical metadata in variant reader by @nssalian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16852" rel="nofollow">https://github.com/apache/iceberg/pull/16852</a></li>
+<li>Build: Bump github/codeql-action/upload-sarif from 4.36.2 to 4.36.3 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17172" rel="nofollow">https://github.com/apache/iceberg/pull/17172</a></li>
+<li>Build: Bump org.apache.httpcomponents.client5:httpclient5 from 5.6.1 to 5.6.2 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17170" rel="nofollow">https://github.com/apache/iceberg/pull/17170</a></li>
+<li>Build: Bump software.amazon.awssdk:bom from 2.46.17 to 2.46.21 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17168" rel="nofollow">https://github.com/apache/iceberg/pull/17168</a></li>
+<li>Build: Bump com.diffplug.spotless:spotless-plugin-gradle from 8.7.0 to 8.8.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17167" rel="nofollow">https://github.com/apache/iceberg/pull/17167</a></li>
+<li>Build: Bump datamodel-code-generator from 0.66.0 to 0.67.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17166" rel="nofollow">https://github.com/apache/iceberg/pull/17166</a></li>
+<li>Build: Bump docker/setup-qemu-action from 4.1.0 to 4.2.0 by @dependabot[bot] in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17165" rel="nofollow">https://github.com/apache/iceberg/pull/17165</a></li>
+<li>API: Guard against null in IN/NOT_IN predicates to avoid NPE by @ebyhr in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17014" rel="nofollow">https://github.com/apache/iceberg/pull/17014</a></li>
+<li>Arrow: Fix dict-encoded VARCHAR/VARBINARY read for direct ByteBuffers by @thswlsqls in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17055" rel="nofollow">https://github.com/apache/iceberg/pull/17055</a></li>
+<li>Flink: handle simultaneous schema evolution and data conversion by @sqd in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17024" rel="nofollow">https://github.com/apache/iceberg/pull/17024</a></li>
+<li>Parquet: add adaptive bloom filter sizing (PARQUET-2254) by @raghav-reglobe in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16363" rel="nofollow">https://github.com/apache/iceberg/pull/16363</a></li>
+<li>Core: Add EagerInputFile and EagerInputStream to buffer files below a size threshold  by @varun-lakhyani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16729" rel="nofollow">https://github.com/apache/iceberg/pull/16729</a></li>
+<li>Flink: Remove converted equality deletes for same-branch conversion by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17189" rel="nofollow">https://github.com/apache/iceberg/pull/17189</a></li>
+<li>Core: Use mocks in TrackedFile tests by @rdblue in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17133" rel="nofollow">https://github.com/apache/iceberg/pull/17133</a></li>
+<li>Flink: Backport: Remove converted equality deletes for same-branch conversion (#17189) by @mxm in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17190" rel="nofollow">https://github.com/apache/iceberg/pull/17190</a></li>
+<li>Flink: Backport: handle simultaneous schema evolution and data conversion (#17024) by @sqd in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17191" rel="nofollow">https://github.com/apache/iceberg/pull/17191</a></li>
+<li>Docs: add Collate to <a target="_blank" rel="noopener nofollow ugc" href="http://vendors.md" rel="nofollow">vendors.md</a> by @Schlitzohr101 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17123" rel="nofollow">https://github.com/apache/iceberg/pull/17123</a></li>
+<li>Spark 4.0: Add Spark REST_CATALOG_PURGE property to delegate DROP TABLE PURGE to REST catalogs by @jackylee-ch in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17185" rel="nofollow">https://github.com/apache/iceberg/pull/17185</a></li>
+<li>Spark 4.1: Add Spark REST_CATALOG_PURGE property to delegate DROP TABLE PURGE to REST catalogs by @jackylee-ch in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17186" rel="nofollow">https://github.com/apache/iceberg/pull/17186</a></li>
+<li>Spark: Add session-level split size override by @gerashegalov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/16154" rel="nofollow">https://github.com/apache/iceberg/pull/16154</a></li>
+<li>Spark 4.1: Test geometry and geography DML and fall back from vectorized reads by @huan233usc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17149" rel="nofollow">https://github.com/apache/iceberg/pull/17149</a></li>
+<li>Spark: Backport split-size session conf to 3.5 and 4.0 by @gerashegalov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17199" rel="nofollow">https://github.com/apache/iceberg/pull/17199</a></li>
+<li>Flink: Fix timestamp-micros conversion in AvroToRowDataConverters by @kinolaev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17194" rel="nofollow">https://github.com/apache/iceberg/pull/17194</a></li>
+<li>Flink: Fix watermark extractor error message showing field id instead of file by @anxkhn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/iceberg/pull/17124" rel="nofollow">https://github.com/apache/iceberg/pull/17124</a></li>
+<li>Flink: Backport timestamp-</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/iceberg/apache-iceberg-1.11.0/">
+      <span>← Previous</span><strong>apache-iceberg-1.11.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Apache Iceberg</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/iceberg/apache-iceberg-1.11.0/">apache-iceberg-1.11.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-05-20T08:47:57Z">20 May 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/iceberg/apache-iceberg-1.10.2/">apache-iceberg-1.10.2</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-05-18T21:58:12Z">18 May 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbyte v2.0.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Airbyte v2.0.0">
+<meta property="og:description" content="We&#39;re back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte&#39;s platform architecture. We&#39;re excited to share new…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airbyte--v2.0.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Airbyte</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
+
+    <h1>
+      Airbyte
+<span class="release-version">v2.0.0</span>    </h1>
+    <p class="release-subtitle">Airbyte 2.0</p>
+
+    <p class="release-meta">
+      <strong>Airbyte</strong>
+      · published <time datetime="2025-10-15T21:21:41Z">15 Oct 2025</time>
+      (15 Oct 2025)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/airbytehq/airbyte/releases/tag/v2.0.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/airbytehq/airbyte/compare/v1.8.0...v2.0.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v2.0.0** \u2014 15 Oct 2025\n\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v2.0.0)", "plain": "Airbyte v2.0.0 - 15 Oct 2025\n\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v2.0.0", "slack": "*Airbyte v2.0.0* \u2014 15 Oct 2025\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] Airbyte v2.0.0", "title": "Airbyte v2.0.0", "url": "https://kagamashi.github.io/release-freshener/r/airbyte/v2.0.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>We're back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte's platform architecture. We're excited to share new improvements and changes to the Airbyte platform.</p>
+
+
+<h5>Faster sync speed</h5>
+<p>Faster sync speed is now generally available. When using faster sync speed, Airbyte syncs data 4-6 times faster, on average, while consuming resources more economically. <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/integrations/speed-improvements" rel="nofollow"><strong>Learn more about faster sync speed &gt;</strong></a></p>
+<h5>Data activation</h5>
+<p>Data activation is now generally available. It enables you to move data out of your data warehouse and into the operational tools where work happens, like CRMs, marketing platforms, and support systems. With this capability, you can deliver modeled data directly to points of action and systems people already use, helping your organization respond faster and more effectively.</p>
+<p>Instead of limiting insights to dashboards and reports, data activation powers workflows and decisions in real time and in the places people need data. <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/next/move-data/elt-data-activation" rel="nofollow"><strong>Learn more about data activation &gt;</strong></a></p>
+<h5>Airbyte Enterprise Flex</h5>
+<p>Airbyte Enterprise Flex is a hybrid solution that consists of a fully managed Cloud control plane that supports separate data planes that run in your own infrastructure. It's ideal for organizations with data sovereignty and compliance requirements who need to carefully manage data movement while also minimizing the time and effort needed to self-manage Airbyte.</p>
+<p>Managing operational and compliance requirements with more infrastructure often means increased maintenance commitments, higher spend, and greater complexity. Airbyte built Enterprise Flex to ensure you don't have to choose between data sovereignty and ease of deployment.</p>
+<p>If you're an Airbyte Cloud customer, any Cloud organization can upgrade to an Enterprise Flex organization. <a target="_blank" rel="noopener nofollow ugc" href="https://airbyte.com/company/talk-to-sales" rel="nofollow">Talk to Sales</a> to get started. <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/next/enterprise-flex/" rel="nofollow"><strong>Learn more about Enterprise Flex &gt;</strong></a></p>
+<h5>Better Connector Builder interface</h5>
+<p>Airbyte has aligned the Connector Builder's user interface with the YAML specification it represents. You should find it more intuitive to switch between UI and YAML modes. These changes also ensure that virtually all the capabilities of YAML mode are available in the UI. Future new features can be available in the UI at release time, and you no longer need to write YAML to handle <em>most</em> complex APIs.</p>
+<p><strong>Your custom connectors still work normally and migrate seamlessly to the new user interface</strong>. You don't need to take any action. If you need help with any of the fields, see <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/next/connector-development/connector-builder-ui/overview" rel="nofollow">the documentation</a>.</p>
+<p>Here's what's changed.</p>
+<h6>Global configuration</h6>
+<ul>
+<li>
+<p>The <strong>API base URL</strong> and <strong>Authentication method</strong> fields have been removed from this form. You now define URLs and authentication on each stream.</p>
+</li>
+<li>
+<p>Use the <strong>Global Configuration</strong> page to control which streams are included in check operations, set concurrency, and adjust request frequency with HTTP budgets.</p>
+</li>
+</ul>
+<h6>Streams</h6>
+<ul>
+<li>
+<p><strong>URL path</strong> is removed. The new <strong>API Endpoint URL</strong> field replaces both the <strong>URL path</strong> and the <strong>API base URL</strong> from the Global Configuration. Each stream can now use a different base URL if needed.</p>
+</li>
+<li>
+<p>The <strong>Authenticator</strong> panel handles authentication for each stream. Each stream can use a different authentication method if needed. <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/using-airbyte/oauth" rel="nofollow">OAuth 2.0</a> flows are now fully supported in the Connector Builder, including in asynchronous streams.</p>
+</li>
+<li>
+<p>The <strong>Parent Streams</strong> and <strong>Parameterized Requests</strong> panels are now merged into the <strong>Partition Router</strong> panel.</p>
+</li>
+<li>
+<p>Added a new <strong>Advanced</strong> panel at the bottom of the page, introducing new capabilities, like file transfers, that were previously only available in YAML mode.</p>
+</li>
+<li>
+<p>Renamed or combined some fields to make their purpose more obvious.</p>
+</li>
+</ul>
+<h5>Better organizations and workspaces interface</h5>
+<p>Airbyte's UI for viewing and managing organizations and workspaces is reorganized.</p>
+<ul>
+<li>
+<p>The navigation bar is now split into "Organization" and "Workspace" sections.</p>
+</li>
+<li>
+<p>The general settings page is now split into Organization settings and Workspace settings.</p>
+</li>
+<li>
+<p>Your user settings and applications/tokens are now under your name &gt; User settings.</p>
+</li>
+<li>
+<p>Organizations now have a meaningful home page that shows all workspaces in that organization, plus any in-progress, successful, and failed syncs. This gives you a birds-eye view of all the activity across all workspaces you have access to.</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/next/organizations-workspaces/" rel="nofollow"><strong>Learn more about organizatons and workspaces &gt;</strong></a></p>
+<p><img alt="A screenshot of Airbyte's home page" src="https://docs.airbyte.com/assets/images/2.0-org-0ffceab69719faaee074084fe0db818d.png"></p>
+<h5>abctl 0.30.2 required</h5>
+<p>If you deploy Airbyte with abctl, <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/operator-guides/upgrading-airbyte#upgrade-abctl" rel="nofollow">upgrade to abctl version 0.30.2</a> before upgrading to Airbyte version 2.0.</p>
+<h5>Final version with Helm chart V1 support</h5>
+<p>Version 2.0 is the final version of Airbyte that supports Helm chart V1. In versions 2.1 and later, Airbyte will only support Helm Chart V2.</p>
+<ul>
+<li>
+<p><strong>New deployments</strong> should use Helm chart V2 from the start to avoid a future upgrade. The <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/deploying-airbyte/" rel="nofollow">Deployment documentation</a> includes examples for this Helm chart.</p>
+</li>
+<li>
+<p><strong>Existing deployments</strong> can migrate at the time of your choosing. Airbyte strongly encourages you to migrate as soon as practical to avoid blocking future upgrades. For help and to learn more, see the migration guides for <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/deploying-airbyte/chart-v2-community" rel="nofollow">Core</a> or <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/enterprise-setup/chart-v2-enterprise" rel="nofollow">Self-Managed Enterprise</a>.</p>
+</li>
+</ul>
+<h5>Other improvements</h5>
+<p>Version 2.0 also contains these improvements.</p>
+<ul>
+<li>
+<p><strong>Ingress</strong>: Airbyte now ships ingress with the Helm chart. If you've already set up ingress, you can continue using your existing configuration. For new deployments, you might find it easier to enable ingress through values.yaml. <a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/deploying-airbyte/integrations/ingress" rel="nofollow"><strong>Learn&nbsp;more&nbsp;&gt;</strong></a></p>
+</li>
+<li>
+<p><strong>Data activation</strong>: validation improvements to help prevent failed syncs due to improperly configuring connectors through the API.</p>
+</li>
+<li>
+<p><strong>Data activation</strong>: the Mappings page now warns you if you attempt to navigate away with unsaved changes.</p>
+</li>
+<li>
+<p><strong>Data activation</strong>: The Mappings page renders more swiftly when dealing with large-scale data sets with dozens and hundreds of mapped fields.</p>
+</li>
+<li>
+<p><strong>Workspaces members</strong>: this version turns off email validation when adding new users to a workspace. If you're a Self-Managed Enterprise customer using SSO, you can now add users who have user IDs that aren't email addresses.</p>
+</li>
+</ul>
+<h5>Fixes</h5>
+<p>This version fixes the following issues that you reported, or which might have affected you.</p>
+<ul>
+<li>
+<p>Fixed an issue in which Airbyte didn't show your client IDs and client secrets. This issue was first <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/airbytehq/airbyte/issues/66675" rel="nofollow">reported</a> with version 1.8.2. Airbyte fixed it for 1.8.3, but the issue <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/airbytehq/airbyte/issues/67581" rel="nofollow">recurred</a> in version 1.8.5.</p>
+</li>
+<li>
+<p>Fixed an issue that could make data activation connections fail to display rejected records.</p>
+</li>
+<li>
+<p>Fixed alignment issues for timestamps in the Connection Timeline.</p>
+</li>
+<li>
+<p>Fixed an issue where the on/off toggles didn't work on the Connections home page.</p>
+</li>
+<li>
+<p>Fixed a rare issue where turning a connection off and then on again could cause a reset.</p>
+</li>
+<li>
+<p>Fixed an issue where opening a drop down menu on the source and destination configuration page caused the form to shift to the left.</p>
+</li>
+<li>
+<p>Fixed an issue where an empty table flashed on the screen if you didn't have any Connections yet.</p>
+</li>
+<li>
+<p>Fixed an issue where workspace admins could see 403 errors if they only had access to some workspaces in the organization.</p>
+</li>
+<li>
+<p>Updated base images to address security vulnerabilities.</p>
+</li>
+</ul>
+<h5>A look back at version 1</h5>
+
+
+<p>Airbyte is an open source product. We win together. Here are some of the main enhancements that landed in 2025. Thank you for being on this journey with us. We're just getting started, and the best is yet to come.</p>
+
+
+<p><strong>Sovereignty, privacy, and security</strong>:</p>
+<ul>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/enterprise-setup/multi-region" rel="nofollow">Self-managed data planes</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/deploying-airbyte/integrations/custom-image-registries" rel="nofollow">Custom image registries</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/using-airbyte/mappings" rel="nofollow">Mappings</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/enterprise-setup/audit-logging" rel="nofollow">Audit logging</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/deploying-airbyte/chart-v2-community" rel="nofollow">New helm chart</a></p>
+</li>
+</ul>
+<p><strong>Better connector and connection management</strong>:</p>
+<ul>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/using-airbyte/oauth" rel="nofollow">Simplified OAuth flows for connectors</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/using-airbyte/tagging" rel="nofollow">Connection tags</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/operator-guides/configuring-connector-resources" rel="nofollow">Resource allocation in the UI</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/cloud/managing-airbyte-cloud/review-connection-status" rel="nofollow">A connection page dashboard</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/cloud/managing-airbyte-cloud/review-connection-timeline" rel="nofollow">Schema configuration updates show in the connection timeline</a></p>
+</li>
+<li>
+<p>Pagination for better UI performance</p>
+</li>
+</ul>
+<p><strong>More support for AI use cases</strong>:</p>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/using-airbyte/sync-files-and-records" rel="nofollow">Move files and records together</a></li>
+</ul>
+<p><strong>Connector Builder improvements</strong>:</p>
+<ul>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/connector-builder-ui/authentication#oauth" rel="nofollow">Declarative OAuth 2.0 support</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/connector-builder-ui/async-streams" rel="nofollow">Asynchronous streams</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/config-based/understanding-the-yaml-file/request-options#graphql-request-injection" rel="nofollow">GraphQL support</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/connector-builder-ui/record-processing" rel="nofollow">CSV, gzip, and ZIP support</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/connector-builder-ui/stream-templates" rel="nofollow">Stream templates</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/config-based/understanding-the-yaml-file/file-syncing" rel="nofollow">File syncing</a></p>
+</li>
+<li>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://docs.airbyte.com/platform/connector-development/config-based/understanding-the-yaml-file/property-chunking" rel="nofollow">Property chunking</a></p>
+</li>
+<li>
+<p>Configuration normalization rules, including transformations and validations</p>
+</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/airbyte/v1.8.0/">
+      <span>← Previous</span><strong>v1.8.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Airbyte</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airbyte/v1.8.0/">v1.8.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2025-08-14T17:41:49Z">14 Aug 2025</time>
+      </li>
+      <li>
+        <a href="../../../r/airbyte/v1.7.0/">v1.7.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2025-06-17T22:23:06Z">17 Jun 2025</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

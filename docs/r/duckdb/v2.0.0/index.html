@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuckDB v2.0.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="DuckDB v2.0.0">
+<meta property="og:description" content="This release of DuckDB is named &#34;Cyanoptera&#34; after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog post: What&#39;s Changed ·…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/duckdb--v2.0.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>DuckDB</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">olap</span><span class="chip chip-tag">embedded</span>    </div>
+
+    <h1>
+      DuckDB
+<span class="release-version">v2.0.0</span>    </h1>
+    <p class="release-subtitle">DuckDB v2.0.0 &#34;Cyanoptera&#34;</p>
+
+    <p class="release-meta">
+      <strong>DuckDB</strong>
+      · published <time datetime="2026-10-21T12:49:12Z">21 Oct 2026</time>
+      (2 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/duckdb/duckdb/releases/tag/v2.0.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/duckdb/duckdb/compare/v1.5.6...v2.0.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.0** \u2014 21 Oct 2026\n\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.0)", "plain": "DuckDB v2.0.0 - 21 Oct 2026\n\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.0", "slack": "*DuckDB v2.0.0* \u2014 21 Oct 2026\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.0", "title": "DuckDB v2.0.0", "url": "https://kagamashi.github.io/release-freshener/r/duckdb/v2.0.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>This release of DuckDB is named "Cyanoptera" after Spatula Cyanoptera, a species of duck found in western North and South America.</p>
+<p>Please also refer to the announcement blog post: <a target="_blank" rel="noopener nofollow ugc" href="https://duckdb.org/2026/10/21/announcing-duckdb-200.html" rel="nofollow">https://duckdb.org/2026/10/21/announcing-duckdb-200.html</a></p>
+<h5>What's Changed</h5>
+<ul>
+<li>Make <code>Identifier</code> a class instead of using string everywhere by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23161" rel="nofollow">https://github.com/duckdb/duckdb/pull/23161</a></li>
+<li>Move to tidy-check diff again by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23196" rel="nofollow">https://github.com/duckdb/duckdb/pull/23196</a></li>
+<li>Step 3: Make duplicate eliminator optimizer logic work for CTE rewrite by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23187" rel="nofollow">https://github.com/duckdb/duckdb/pull/23187</a></li>
+<li>Allow <code>MERGE INTO</code> in triggers by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23179" rel="nofollow">https://github.com/duckdb/duckdb/pull/23179</a></li>
+<li>RETURNING support for tables with triggers by @krleonid in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23153" rel="nofollow">https://github.com/duckdb/duckdb/pull/23153</a></li>
+<li>Remove special formatting code for main CMakeLists.txt by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23211" rel="nofollow">https://github.com/duckdb/duckdb/pull/23211</a></li>
+<li>Expand aggregate state export to work with lists (<code>StateListType</code>) and sort keys (<code>StateSortKey</code>), and add aggregate state export to <code>list</code>, <code>any_value/first/last</code>, <code>arg_min/arg_max</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23199" rel="nofollow">https://github.com/duckdb/duckdb/pull/23199</a></li>
+<li>Initial implementation of <code>variant_array_length</code> processing function by @sebastiaan-dev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23167" rel="nofollow">https://github.com/duckdb/duckdb/pull/23167</a></li>
+<li>Add row group count to parquet RETURN_STATS by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23218" rel="nofollow">https://github.com/duckdb/duckdb/pull/23218</a></li>
+<li>Unify <code>ProfilerPrintFormat</code> and <code>ExplainFormat</code> , remove special casing and move towards pluggable tree renderers by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23222" rel="nofollow">https://github.com/duckdb/duckdb/pull/23222</a></li>
+<li>Rework <code>quantile</code> to use <code>list</code> infrastructure by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23228" rel="nofollow">https://github.com/duckdb/duckdb/pull/23228</a></li>
+<li>Add <code>decimal_average</code> aggregate function by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23097" rel="nofollow">https://github.com/duckdb/duckdb/pull/23097</a></li>
+<li>Step 4: Make unnest rewriter recognize CTE-based plans by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23240" rel="nofollow">https://github.com/duckdb/duckdb/pull/23240</a></li>
+<li>Rework ordered aggregates to use the <code>list</code> infrastructure by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23231" rel="nofollow">https://github.com/duckdb/duckdb/pull/23231</a></li>
+<li>Pluggable combine types rules by @yan-alex in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23173" rel="nofollow">https://github.com/duckdb/duckdb/pull/23173</a></li>
+<li>Auto generate <code>select.gram</code> by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23236" rel="nofollow">https://github.com/duckdb/duckdb/pull/23236</a></li>
+<li>Unify quantile <code>update/combine</code> callbacks with the list aggregate by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23247" rel="nofollow">https://github.com/duckdb/duckdb/pull/23247</a></li>
+<li>Add <code>JSONBench</code> to the benchmark suite by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23265" rel="nofollow">https://github.com/duckdb/duckdb/pull/23265</a></li>
+<li>Add support for static linking C-API extensions by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22251" rel="nofollow">https://github.com/duckdb/duckdb/pull/22251</a></li>
+<li>Add <code>vertex_extract</code> function to get coordinates out of point-geometries by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23252" rel="nofollow">https://github.com/duckdb/duckdb/pull/23252</a></li>
+<li>[Dev] Resolve <code>DEFAULT</code>s for INSERT/UPDATE/MERGE_INTO at bind-time rather than plan-time by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23033" rel="nofollow">https://github.com/duckdb/duckdb/pull/23033</a></li>
+<li>Consistent ordering for gen files in package_build by @staticlibs in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23267" rel="nofollow">https://github.com/duckdb/duckdb/pull/23267</a></li>
+<li>Transform type literals into unbound logical types by @d-justen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23237" rel="nofollow">https://github.com/duckdb/duckdb/pull/23237</a></li>
+<li>Remove UnaryAggregateDestructor, and instead fold it into UnaryAggregate by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23268" rel="nofollow">https://github.com/duckdb/duckdb/pull/23268</a></li>
+<li>Add comment policy for bots by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23272" rel="nofollow">https://github.com/duckdb/duckdb/pull/23272</a></li>
+<li>Fix null sentinel for keys in dict vector (Arrow) by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22648" rel="nofollow">https://github.com/duckdb/duckdb/pull/22648</a></li>
+<li>Parquet: add expression stats pruning for arithmetic filters by @Damon07 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23264" rel="nofollow">https://github.com/duckdb/duckdb/pull/23264</a></li>
+<li>Add <code>init_local_state_finalize</code> callback to aggregate functions which allows them to create a <code>FunctionLocalState</code> that is persisted across <code>Finalize</code> calls, and use this to speed up ordered aggregates by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23270" rel="nofollow">https://github.com/duckdb/duckdb/pull/23270</a></li>
+<li>fix out-of-bounds read in strict time parsing by @jmestwa-coder in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23266" rel="nofollow">https://github.com/duckdb/duckdb/pull/23266</a></li>
+<li>Add support for <code>string_agg</code> to export its state by making separators part of the signature by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23271" rel="nofollow">https://github.com/duckdb/duckdb/pull/23271</a></li>
+<li>Remove redundancies in join filter creation by @d-justen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23250" rel="nofollow">https://github.com/duckdb/duckdb/pull/23250</a></li>
+<li>Add setting <code>force_update_to_del_and_insert</code> which forces updates to always be converted to delete and inserts by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23281" rel="nofollow">https://github.com/duckdb/duckdb/pull/23281</a></li>
+<li>[Variant] Implement <code>SetVectorType</code> for <code>ShreddedVectorBuffer</code> by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23280" rel="nofollow">https://github.com/duckdb/duckdb/pull/23280</a></li>
+<li>Commits on top of PR #20859 by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23282" rel="nofollow">https://github.com/duckdb/duckdb/pull/23282</a></li>
+<li>Dead node counting fixes by @artjomPlaunov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23289" rel="nofollow">https://github.com/duckdb/duckdb/pull/23289</a></li>
+<li>Add support for <code>quantile</code>, <code>median</code>, <code>mad</code> to aggregate state export by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23285" rel="nofollow">https://github.com/duckdb/duckdb/pull/23285</a></li>
+<li>Optimize rollup / cube / grouping sets queries by folding them into CTEs to allow for cascading aggregation by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23287" rel="nofollow">https://github.com/duckdb/duckdb/pull/23287</a></li>
+<li>Async Parquet Writes by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23283" rel="nofollow">https://github.com/duckdb/duckdb/pull/23283</a></li>
+<li>Step 5: Make Mark to Semi join conversion more stable by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23296" rel="nofollow">https://github.com/duckdb/duckdb/pull/23296</a></li>
+<li>Add setting: SET dialect_compatibility_mode='spark'  by @yan-alex in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23251" rel="nofollow">https://github.com/duckdb/duckdb/pull/23251</a></li>
+<li>Remove stale PR workflow by @DinosL in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23301" rel="nofollow">https://github.com/duckdb/duckdb/pull/23301</a></li>
+<li>Fix flaky <code>AsyncFileWriter</code> test by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23300" rel="nofollow">https://github.com/duckdb/duckdb/pull/23300</a></li>
+<li>[Variant] Fix crash for variant_extract on non-object shredded column by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23303" rel="nofollow">https://github.com/duckdb/duckdb/pull/23303</a></li>
+<li>Add Parquet ASYNC I/O for local files by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23290" rel="nofollow">https://github.com/duckdb/duckdb/pull/23290</a></li>
+<li>Fix flaky <code>AsyncFileWriter</code> test by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23309" rel="nofollow">https://github.com/duckdb/duckdb/pull/23309</a></li>
+<li>Simplify subquery planning for provably single-row subqueries by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23306" rel="nofollow">https://github.com/duckdb/duckdb/pull/23306</a></li>
+<li>Add <code>variant_comparator</code> which ensures variants are ordered / compared in the same manner as native DuckDB values by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23307" rel="nofollow">https://github.com/duckdb/duckdb/pull/23307</a></li>
+<li>Add missing import / fix non-unity builds by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23308" rel="nofollow">https://github.com/duckdb/duckdb/pull/23308</a></li>
+<li>Pass <code>ParserOptions</code> in default macro generation by @nicholasjng in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23288" rel="nofollow">https://github.com/duckdb/duckdb/pull/23288</a></li>
+<li>[Dev] Refactor <code>MultiFileReader::GetVirtualColumnExpression</code> and <code>BaseFileReader::expression_map</code> by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22928" rel="nofollow">https://github.com/duckdb/duckdb/pull/22928</a></li>
+<li>Allow slicing of shredded vectors, and fix issue with shredded vectors being fed into <code>StructVector::GetEntries</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23312" rel="nofollow">https://github.com/duckdb/duckdb/pull/23312</a></li>
+<li>Auto generate transform <code>expression.gram</code> (Part 8) by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23310" rel="nofollow">https://github.com/duckdb/duckdb/pull/23310</a></li>
+<li>Add <code>VariantIterator</code> which allows traversal of variant values without unshredding by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23317" rel="nofollow">https://github.com/duckdb/duckdb/pull/23317</a></li>
+<li>Remove specialized variant comparison code by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23319" rel="nofollow">https://github.com/duckdb/duckdb/pull/23319</a></li>
+<li>Internal #9655: Test Vector DOUBLE[3] by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23320" rel="nofollow">https://github.com/duckdb/duckdb/pull/23320</a></li>
+<li>Add export/import callbacks for aggregates with non-standard state, and support <code>approx_top_k</code> / <code>approx_quantile</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23304" rel="nofollow">https://github.com/duckdb/duckdb/pull/23304</a></li>
+<li>Avoid unnecessary call to ToUnifiedFormat in ColumnSegment filter by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23324" rel="nofollow">https://github.com/duckdb/duckdb/pull/23324</a></li>
+<li>CMake: Set the extension base directory to the duckdb module dir by @nicholasjng in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23328" rel="nofollow">https://github.com/duckdb/duckdb/pull/23328</a></li>
+<li>Handle exceptions thrown while recovering from a failed commit by @Huey97 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23298" rel="nofollow">https://github.com/duckdb/duckdb/pull/23298</a></li>
+<li>Use optional semantic values for generated transformer rules by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23332" rel="nofollow">https://github.com/duckdb/duckdb/pull/23332</a></li>
+<li>[Parquet] Fix corrupted file invalidating the database by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23331" rel="nofollow">https://github.com/duckdb/duckdb/pull/23331</a></li>
+<li>Report &lt;eof&gt; in check_peg_parser parse errors by @fallintoplace in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22975" rel="nofollow">https://github.com/duckdb/duckdb/pull/22975</a></li>
+<li>Step 6: Flip the switch and have delim join as CTEs by default by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23333" rel="nofollow">https://github.com/duckdb/duckdb/pull/23333</a></li>
+<li>Add invoke scalar function by @feichai0017 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23185" rel="nofollow">https://github.com/duckdb/duckdb/pull/23185</a></li>
+<li>Allow empty STRUCT types by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23273" rel="nofollow">https://github.com/duckdb/duckdb/pull/23273</a></li>
+<li>Fix uninitialized TransactionContext::invalidation_policy and auto_rollback members by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23321" rel="nofollow">https://github.com/duckdb/duckdb/pull/23321</a></li>
+<li>Propagate shredded stats through <code>variant_comparator</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23336" rel="nofollow">https://github.com/duckdb/duckdb/pull/23336</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="http://AGENTS.md" rel="nofollow">AGENTS.md</a>: Drop in-process by @szarnyasg in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23345" rel="nofollow">https://github.com/duckdb/duckdb/pull/23345</a></li>
+<li>Clean-up VariantIterator API and unify it with vector iterator infrastructure by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23346" rel="nofollow">https://github.com/duckdb/duckdb/pull/23346</a></li>
+<li>Support AFTER INSERT FOR EACH ROW triggers by @EtgarDev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23284" rel="nofollow">https://github.com/duckdb/duckdb/pull/23284</a></li>
+<li>Add <code>shredded_vector</code> option to <code>debug_verify_vector</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23343" rel="nofollow">https://github.com/duckdb/duckdb/pull/23343</a></li>
+<li>Fix state export finalize with non-zero offset, and update list of skipped tests by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23349" rel="nofollow">https://github.com/duckdb/duckdb/pull/23349</a></li>
+<li>Propagate stats in <code>structured type -&gt; variant</code> casts by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23347" rel="nofollow">https://github.com/duckdb/duckdb/pull/23347</a></li>
+<li>Deprecate Implicit Table-Function Identifier String Conversion by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23350" rel="nofollow">https://github.com/duckdb/duckdb/pull/23350</a></li>
+<li>Support submodules in extensions patching process by @staticlibs in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23191" rel="nofollow">https://github.com/duckdb/duckdb/pull/23191</a></li>
+<li>Nicer variable syntax by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/21194" rel="nofollow">https://github.com/duckdb/duckdb/pull/21194</a></li>
+<li>Remove <code>TransformEnum</code> by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23355" rel="nofollow">https://github.com/duckdb/duckdb/pull/23355</a></li>
+<li>Quote special object keys in json_each/json_tree fullkey and path by @truffle-dev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23206" rel="nofollow">https://github.com/duckdb/duckdb/pull/23206</a></li>
+<li>New <code>debug_local_file_system_delay_ms</code> setting and asynchronous file initialization/finalization by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23353" rel="nofollow">https://github.com/duckdb/duckdb/pull/23353</a></li>
+<li>Fix leak on pending query close by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23344" rel="nofollow">https://github.com/duckdb/duckdb/pull/23344</a></li>
+<li>Allow table functions to propagate the query return type by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23358" rel="nofollow">https://github.com/duckdb/duckdb/pull/23358</a></li>
+<li><code>CompressedMaterialization</code> and <code>JoinFilterPushdown</code> for <code>VARIANT</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23356" rel="nofollow">https://github.com/duckdb/duckdb/pull/23356</a></li>
+<li>Use the new <code>VariantIterator</code> to unshred instead of first decomposing into <code>VariantValue</code> followed by re-constructing the variant by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23359" rel="nofollow">https://github.com/duckdb/duckdb/pull/23359</a></li>
+<li>In variant_extract correctly traverse child stats during stats propagation by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23361" rel="nofollow">https://github.com/duckdb/duckdb/pull/23361</a></li>
+<li>Make list aggregate append work on batches of rows instead of per rows and implement cluster update function by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23380" rel="nofollow">https://github.com/duckdb/duckdb/pull/23380</a></li>
+<li>[SqllogicTester] Add <code>--stdin</code> option to read statements from stdin by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23381" rel="nofollow">https://github.com/duckdb/duckdb/pull/23381</a></li>
+<li>Add support for state export to ordered aggregates by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23376" rel="nofollow">https://github.com/duckdb/duckdb/pull/23376</a></li>
+<li>Clean up examples folder by @d-justen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23378" rel="nofollow">https://github.com/duckdb/duckdb/pull/23378</a></li>
+<li>Allow triggering internal join types by @hannes in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23339" rel="nofollow">https://github.com/duckdb/duckdb/pull/23339</a></li>
+<li>CLI: mode .trash should not force result materialization  by @Teggy in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23377" rel="nofollow">https://github.com/duckdb/duckdb/pull/23377</a></li>
+<li>Fix sleep overflow by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23395" rel="nofollow">https://github.com/duckdb/duckdb/pull/23395</a></li>
+<li>Add Parquet variant of JSONBench by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23397" rel="nofollow">https://github.com/duckdb/duckdb/pull/23397</a></li>
+<li>Fix metadata reader offset advancement by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23392" rel="nofollow">https://github.com/duckdb/duckdb/pull/23392</a></li>
+<li>Add support for compressed materialization for geometry points by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23393" rel="nofollow">https://github.com/duckdb/duckdb/pull/23393</a></li>
+<li>Enable parser tools (bison) for musl main extensions by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23401" rel="nofollow">https://github.com/duckdb/duckdb/pull/23401</a></li>
+<li>Replace slow 'dd bs=1' calls and verify extensions concurrently by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23402" rel="nofollow">https://github.com/duckdb/duckdb/pull/23402</a></li>
+<li>Add support for pushing collations into lists using <code>lambda_transform</code>, and add support for collations to <code>list_contains / list_position</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23400" rel="nofollow">https://github.com/duckdb/duckdb/pull/23400</a></li>
+<li>Merge <code>v1.5-variegata</code> into main by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23403" rel="nofollow">https://github.com/duckdb/duckdb/pull/23403</a></li>
+<li>Rework parquet variant reading to use <code>ParquetVariantIterator</code> and remove <code>VariantValue</code> class by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23399" rel="nofollow">https://github.com/duckdb/duckdb/pull/23399</a></li>
+<li>Add dictionary surviving hash join by @ahmetkarapinar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23360" rel="nofollow">https://github.com/duckdb/duckdb/pull/23360</a></li>
+<li>Infer geometry type based on WKB string stats by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23394" rel="nofollow">https://github.com/duckdb/duckdb/pull/23394</a></li>
+<li>Feature/ilike constant pattern fastpath by @krleonid in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23406" rel="nofollow">https://github.com/duckdb/duckdb/pull/23406</a></li>
+<li><code>PhysicalCopyToFile</code> async fixes and improvements by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23418" rel="nofollow">https://github.com/duckdb/duckdb/pull/23418</a></li>
+<li>Fix connection_id regression in EndQueryInternal logging by @rustyconover in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/21884" rel="nofollow">https://github.com/duckdb/duckdb/pull/21884</a></li>
+<li>Use github script to add member label and move PR to draft by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23417" rel="nofollow">https://github.com/duckdb/duckdb/pull/23417</a></li>
+<li>Fix client ctx ref cycle by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23372" rel="nofollow">https://github.com/duckdb/duckdb/pull/23372</a></li>
+<li>Add managed async task queue  by @guillesd in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23404" rel="nofollow">https://github.com/duckdb/duckdb/pull/23404</a></li>
+<li>check for interrupt state in ExecuteTaskInternal by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23379" rel="nofollow">https://github.com/duckdb/duckdb/pull/23379</a></li>
+<li>Fix stale projection maps in ProjectionPullup by @DinosL in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23424" rel="nofollow">https://github.com/duckdb/duckdb/pull/23424</a></li>
+<li>Skip caching when no version metadata available by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23427" rel="nofollow">https://github.com/duckdb/duckdb/pull/23427</a></li>
+<li>Clean async tasks after schedule by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23410" rel="nofollow">https://github.com/duckdb/duckdb/pull/23410</a></li>
+<li>fix: skip deduplication for volatile aggregates and window expressions by @Pratzz1202 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23413" rel="nofollow">https://github.com/duckdb/duckdb/pull/23413</a></li>
+<li>Test and fix single-thread async draining by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23436" rel="nofollow">https://github.com/duckdb/duckdb/pull/23436</a></li>
+<li>Fix type inconsistency for thread count variables by @c-herrewijn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23438" rel="nofollow">https://github.com/duckdb/duckdb/pull/23438</a></li>
+<li>fix out-of-bounds read in substring with negative offset by @jmestwa-coder in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23429" rel="nofollow">https://github.com/duckdb/duckdb/pull/23429</a></li>
+<li>Internal #9375: TIME_BUCKET For TIME by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23411" rel="nofollow">https://github.com/duckdb/duckdb/pull/23411</a></li>
+<li>Add dictionary-aware cache operator by @ahmetkarapinar in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23447" rel="nofollow">https://github.com/duckdb/duckdb/pull/23447</a></li>
+<li>Support AFTER DELETE FOR EACH ROW triggers with OLD.col references by @krleonid in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23452" rel="nofollow">https://github.com/duckdb/duckdb/pull/23452</a></li>
+<li>Bump postgres_scanner, remove patches by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23451" rel="nofollow">https://github.com/duckdb/duckdb/pull/23451</a></li>
+<li>Sort unordered delete return IDs to stabilize test by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23450" rel="nofollow">https://github.com/duckdb/duckdb/pull/23450</a></li>
+<li>Add support for partial shredded stats emission for parquet variants by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23439" rel="nofollow">https://github.com/duckdb/duckdb/pull/23439</a></li>
+<li>Clear stale projection maps after CTE rewrite pass by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23456" rel="nofollow">https://github.com/duckdb/duckdb/pull/23456</a></li>
+<li>Add <code>QualifiedName</code> usage to Function/Type/Window expression, and add hash / equality by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23455" rel="nofollow">https://github.com/duckdb/duckdb/pull/23455</a></li>
+<li>Preserve original chunk cardinality in TryProbeConstant by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23431" rel="nofollow">https://github.com/duckdb/duckdb/pull/23431</a></li>
+<li>Emit shredded vectors from Parquet when reading variant columns by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23454" rel="nofollow">https://github.com/duckdb/duckdb/pull/23454</a></li>
+<li>Make regex operators match PostgreSQL behaviour by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23432" rel="nofollow">https://github.com/duckdb/duckdb/pull/23432</a></li>
+<li>Implement cryptographic hash functions in <code>EncryptionUtil</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23461" rel="nofollow">https://github.com/duckdb/duckdb/pull/23461</a></li>
+<li>Add <code>QualifiedName</code> usage to <code>DropInfo</code> / <code>AlterInfo</code> / <code>CopyInfo</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23460" rel="nofollow">https://github.com/duckdb/duckdb/pull/23460</a></li>
+<li>Add a fast path for reading all-NULL columns in Parquet by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23464" rel="nofollow">https://github.com/duckdb/duckdb/pull/23464</a></li>
+<li>Refactor Multi-File Scan for ASYNC I/O by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23419" rel="nofollow">https://github.com/duckdb/duckdb/pull/23419</a></li>
+<li>fix: raise error on invalid <code>regexp_replace</code> replacement strings by @Vallabh-1504 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23422" rel="nofollow">https://github.com/duckdb/duckdb/pull/23422</a></li>
+<li>Add <code>QualifiedName</code> usage to CreateInfo by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23467" rel="nofollow">https://github.com/duckdb/duckdb/pull/23467</a></li>
+<li>Make profiling printers pluggable through a <code>ProfilerExtension</code>, and use this in the CLI to add syntax highlighting to <code>EXPLAIN (ANALYZE)</code> output by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23470" rel="nofollow">https://github.com/duckdb/duckdb/pull/23470</a></li>
+<li>Issue #23441: Distinct Self Join by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23446" rel="nofollow">https://github.com/duckdb/duckdb/pull/23446</a></li>
+<li>Optimize single-key hash group partitioning performance by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23449" rel="nofollow">https://github.com/duckdb/duckdb/pull/23449</a></li>
+<li>Move <code>BaseTableRef</code> to <code>QualifiedName</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23471" rel="nofollow">https://github.com/duckdb/duckdb/pull/23471</a></li>
+<li>Add a JSON API and use that instead of calling <code>yyjson</code> directly by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23466" rel="nofollow">https://github.com/duckdb/duckdb/pull/23466</a></li>
+<li>Copy table_filters to LHS scan in late materialization by @baolinhuang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23453" rel="nofollow">https://github.com/duckdb/duckdb/pull/23453</a></li>
+<li>fix integer overflow when sizing the DELTA_BYTE_ARRAY length buffer by @jmestwa-coder in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23420" rel="nofollow">https://github.com/duckdb/duckdb/pull/23420</a></li>
+<li>More <code>QualifiedName</code>, and preserve qualified names as much as possible instead of going back to catalog/schema/name by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23474" rel="nofollow">https://github.com/duckdb/duckdb/pull/23474</a></li>
+<li>Fix eviction node memleak when external file cache disabled by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23444" rel="nofollow">https://github.com/duckdb/duckdb/pull/23444</a></li>
+<li>Add I/O metrics test harness, and fix many places where the <code>QueryContext</code> was not passed in correctly by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23477" rel="nofollow">https://github.com/duckdb/duckdb/pull/23477</a></li>
+<li>[ASYNC I/O] Refactor Multifile Scan for Read Ahead by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23472" rel="nofollow">https://github.com/duckdb/duckdb/pull/23472</a></li>
+<li>Push down type casts to file readers by @myrrc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22788" rel="nofollow">https://github.com/duckdb/duckdb/pull/22788</a></li>
+<li>Finalize hash groups early in <code>PartitionedCopy</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23481" rel="nofollow">https://github.com/duckdb/duckdb/pull/23481</a></li>
+<li>Optimize flat contiguous string appends to <code>ColumnDataCollection</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23485" rel="nofollow">https://github.com/duckdb/duckdb/pull/23485</a></li>
+<li>Push <code>QualifiedName</code> into <code>EntryLookupInfo</code> in Catalog look-ups, and use QualifiedName directly in more places by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23478" rel="nofollow">https://github.com/duckdb/duckdb/pull/23478</a></li>
+<li>Fix partial join filter pushdown through projections by @ted-wq-x in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23484" rel="nofollow">https://github.com/duckdb/duckdb/pull/23484</a></li>
+<li>Transformer trampoline skeleton by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23414" rel="nofollow">https://github.com/duckdb/duckdb/pull/23414</a></li>
+<li>More <code>QualifiedName</code> clean-up, preserve <code>QualifiedName</code> as much as possible by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23487" rel="nofollow">https://github.com/duckdb/duckdb/pull/23487</a></li>
+<li>Avoid using <code>INVALID_CATALOG</code> / <code>DEFAULT_SCHEMA</code> in identifiers in <code>QualifiedName</code> by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23488" rel="nofollow">https://github.com/duckdb/duckdb/pull/23488</a></li>
+<li>Attached database invalidation scope  by @artjomPlaunov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23468" rel="nofollow">https://github.com/duckdb/duckdb/pull/23468</a></li>
+<li>Rework <code>query_tree</code> profiler renderer - and add syntax highlighting to it in the CLI by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23475" rel="nofollow">https://github.com/duckdb/duckdb/pull/23475</a></li>
+<li>Make <code>QualifiedName</code> immutable and instead override the entire qualified name when modified by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23490" rel="nofollow">https://github.com/duckdb/duckdb/pull/23490</a></li>
+<li>[WIP] Add support for creating nested schemas by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23492" rel="nofollow">https://github.com/duckdb/duckdb/pull/23492</a></li>
+<li>Generate WAL serialization code, instead of manually writing it  by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23495" rel="nofollow">https://github.com/duckdb/duckdb/pull/23495</a></li>
+<li>Fix time duration calculation by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23293" rel="nofollow">https://github.com/duckdb/duckdb/pull/23293</a></li>
+<li>[WIP] Add support for dropping nested schemas by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23497" rel="nofollow">https://github.com/duckdb/duckdb/pull/23497</a></li>
+<li>Query Profiler: Rework <code>FORMAT HTML</code> to an interactive display, and add <code>.web</code> and <code>FORMAT WEB</code> to automatically open in a web browser by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23494" rel="nofollow">https://github.com/duckdb/duckdb/pull/23494</a></li>
+<li>Make LogicalGet SupportSerialization check more robust by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23476" rel="nofollow">https://github.com/duckdb/duckdb/pull/23476</a></li>
+<li>Fix JSON COPY date/time formatting for nested values by @OlexG in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23329" rel="nofollow">https://github.com/duckdb/duckdb/pull/23329</a></li>
+<li>Internal #9813: dtime_t Type Safety by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23493" rel="nofollow">https://github.com/duckdb/duckdb/pull/23493</a></li>
+<li>Improve cache memory estimation on filepath cache object by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23482" rel="nofollow">https://github.com/duckdb/duckdb/pull/23482</a></li>
+<li>Allow non-"list" LIST child name in remap_struct by @regadas in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23437" rel="nofollow">https://github.com/duckdb/duckdb/pull/23437</a></li>
+<li>Fix DISTINCT window aggregate ordering by @mohsinsurani in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23491" rel="nofollow">https://github.com/duckdb/duckdb/pull/23491</a></li>
+<li>Make sure chunks are tightly packed when bypassing the sort by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23502" rel="nofollow">https://github.com/duckdb/duckdb/pull/23502</a></li>
+<li>Fix test runner encoding problem and format julia code on main by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23505" rel="nofollow">https://github.com/duckdb/duckdb/pull/23505</a></li>
+<li>Httplib backport security issues by @ProjectMutilation in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23440" rel="nofollow">https://github.com/duckdb/duckdb/pull/23440</a></li>
+<li>Add <code>LogicalType::TUPLE</code> by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23465" rel="nofollow">https://github.com/duckdb/duckdb/pull/23465</a></li>
+<li>Collect source-based code coverage for fast tests by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23486" rel="nofollow">https://github.com/duckdb/duckdb/pull/23486</a></li>
+<li>Add error handling around <code>export</code> option by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23508" rel="nofollow">https://github.com/duckdb/duckdb/pull/23508</a></li>
+<li>autocheckpoint error propagation by @artjomPlaunov in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23510" rel="nofollow">https://github.com/duckdb/duckdb/pull/23510</a></li>
+<li>bound multi-byte reads in UTF8ToCodepoint by @jmestwa-coder in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23459" rel="nofollow">https://github.com/duckdb/duckdb/pull/23459</a></li>
+<li>Upload codecov as github artifacts by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23509" rel="nofollow">https://github.com/duckdb/duckdb/pull/23509</a></li>
+<li>Add eager aggregation to PartialAggregatePushdown by @ywelsch in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23506" rel="nofollow">https://github.com/duckdb/duckdb/pull/23506</a></li>
+<li>Bump aws extension, remove deprecated function by @yan-alex in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23503" rel="nofollow">https://github.com/duckdb/duckdb/pull/23503</a></li>
+<li>Fuzzer pivot issue with <code>ConstructConstantFromExpression</code> by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23511" rel="nofollow">https://github.com/duckdb/duckdb/pull/23511</a></li>
+<li>Allow more expressions in PositionExpression by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23523" rel="nofollow">https://github.com/duckdb/duckdb/pull/23523</a></li>
+<li>make unittest cli/config parsing lenient with lists by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23525" rel="nofollow">https://github.com/duckdb/duckdb/pull/23525</a></li>
+<li>Fix FORCE INSTALL being ignored by new PEG parser by @mlafeldt in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23524" rel="nofollow">https://github.com/duckdb/duckdb/pull/23524</a></li>
+<li>Add ICU date_diff support for TIMESTAMPTZ_NS by @jingdaws in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23302" rel="nofollow">https://github.com/duckdb/duckdb/pull/23302</a></li>
+<li>Don't push down CAST if there's a TRY_CAST by @myrrc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23535" rel="nofollow">https://github.com/duckdb/duckdb/pull/23535</a></li>
+<li>Address test warning by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23546" rel="nofollow">https://github.com/duckdb/duckdb/pull/23546</a></li>
+<li>Add helper iterators around SQLStatements (either from the parser or post pre-processing) by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23291" rel="nofollow">https://github.com/duckdb/duckdb/pull/23291</a></li>
+<li>Rename columns to original names before passing to reader if they were aliased by @myrrc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23548" rel="nofollow">https://github.com/duckdb/duckdb/pull/23548</a></li>
+<li>Add windows_undefs to a multi-file reader header by @staticlibs in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23541" rel="nofollow">https://github.com/duckdb/duckdb/pull/23541</a></li>
+<li>Add <code>FETCH FIRST/NEXT</code> syntax by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23533" rel="nofollow">https://github.com/duckdb/duckdb/pull/23533</a></li>
+<li>Rewrite <code>LEFT</code> to <code>ANTI</code> if there is a <code>IS NULL</code> filter on the null-extended side  by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23550" rel="nofollow">https://github.com/duckdb/duckdb/pull/23550</a></li>
+<li>Dont special-case geometry stats pruning, pass child stats to filter callback by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23540" rel="nofollow">https://github.com/duckdb/duckdb/pull/23540</a></li>
+<li>Issue #18039: Nested Comparison Semantics  by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23539" rel="nofollow">https://github.com/duckdb/duckdb/pull/23539</a></li>
+<li>Fold empty list contains filters to EMPTY_RESULT by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23543" rel="nofollow">https://github.com/duckdb/duckdb/pull/23543</a></li>
+<li>Polish, no reference&lt;ClientContext&gt; but ClientContext&amp; by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23554" rel="nofollow">https://github.com/duckdb/duckdb/pull/23554</a></li>
+<li>Bump aws to cloudformation_create_stack by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23558" rel="nofollow">https://github.com/duckdb/duckdb/pull/23558</a></li>
+<li>Don't allow empty identifiers by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23553" rel="nofollow">https://github.com/duckdb/duckdb/pull/23553</a></li>
+<li>Fix typo in UNNEST error message (#23532) "at lease" → "at least" by @tempewda in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23538" rel="nofollow">https://github.com/duckdb/duckdb/pull/23538</a></li>
+<li>Codename 'Cyanoptera' by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23056" rel="nofollow">https://github.com/duckdb/duckdb/pull/23056</a></li>
+<li>Add ClientContext::BindStatement by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23526" rel="nofollow">https://github.com/duckdb/duckdb/pull/23526</a></li>
+<li>[MultiFileReader] Add virtual <code>GetMetadata</code> function by @Tishj in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23571" rel="nofollow">https://github.com/duckdb/duckdb/pull/23571</a></li>
+<li>Implement <code>CONNECT '&lt;uri&gt;' [(OPTS...)]</code> as ephemeral attach by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23555" rel="nofollow">https://github.com/duckdb/duckdb/pull/23555</a></li>
+<li>Optimizer: use UTF-8 successor for LIKE prefix pushdown by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23559" rel="nofollow">https://github.com/duckdb/duckdb/pull/23559</a></li>
+<li>Improve connect integration by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23576" rel="nofollow">https://github.com/duckdb/duckdb/pull/23576</a></li>
+<li>Propagate client context for stats fetch by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23582" rel="nofollow">https://github.com/duckdb/duckdb/pull/23582</a></li>
+<li>Fix ART iterator crash on empty table close range scan (#23064) by @preksha-kamalesh in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23573" rel="nofollow">https://github.com/duckdb/duckdb/pull/23573</a></li>
+<li>Make <code>chains_longer_than_one</code> in <code>JoinHashTable</code> an <code>atomic</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23597" rel="nofollow">https://github.com/duckdb/duckdb/pull/23597</a></li>
+<li>Add regression test for foreign key violation message by @kalyanamdewri in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23584" rel="nofollow">https://github.com/duckdb/duckdb/pull/23584</a></li>
+<li>Configurable approximate join order threshold by @jonaskr8 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23530" rel="nofollow">https://github.com/duckdb/duckdb/pull/23530</a></li>
+<li>Add parquet as ducklake dep by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23598" rel="nofollow">https://github.com/duckdb/duckdb/pull/23598</a></li>
+<li>Disable function coverage in report to remove 5k HTML pages by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23600" rel="nofollow">https://github.com/duckdb/duckdb/pull/23600</a></li>
+<li>bump sqlsmith by @c-herrewijn in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23632" rel="nofollow">https://github.com/duckdb/duckdb/pull/23632</a></li>
+<li>Fix stats collection for dictionary encoding by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23634" rel="nofollow">https://github.com/duckdb/duckdb/pull/23634</a></li>
+<li>unittest: emit event w/ stats for harnesses (pytest) by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23572" rel="nofollow">https://github.com/duckdb/duckdb/pull/23572</a></li>
+<li>Fix row group pruning based on rowid filters by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23628" rel="nofollow">https://github.com/duckdb/duckdb/pull/23628</a></li>
+<li>Bump Postgres, MySQL and SQLite by @staticlibs in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23621" rel="nofollow">https://github.com/duckdb/duckdb/pull/23621</a></li>
+<li>Address test warning by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23620" rel="nofollow">https://github.com/duckdb/duckdb/pull/23620</a></li>
+<li>Detect regressions in PRs using larger TPC-H and TPC-DS benchmarks by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23638" rel="nofollow">https://github.com/duckdb/duckdb/pull/23638</a></li>
+<li>Allow <code>UNNEST</code> in <code>GROUP BY</code> by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23644" rel="nofollow">https://github.com/duckdb/duckdb/pull/23644</a></li>
+<li>Fix TRY_CAST to BIGNUM for invalid strings by @Schwarf in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/22450" rel="nofollow">https://github.com/duckdb/duckdb/pull/22450</a></li>
+<li>Fix regressions caused by Expression Table Filter Rework by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23642" rel="nofollow">https://github.com/duckdb/duckdb/pull/23642</a></li>
+<li>Heap-based transformer (Trampoline) script by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23578" rel="nofollow">https://github.com/duckdb/duckdb/pull/23578</a></li>
+<li>Fix check in clustered aggregation by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23647" rel="nofollow">https://github.com/duckdb/duckdb/pull/23647</a></li>
+<li>Use all hardware threads during benchmarks by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23643" rel="nofollow">https://github.com/duckdb/duckdb/pull/23643</a></li>
+<li>Create alpha releases on main CI run by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23649" rel="nofollow">https://github.com/duckdb/duckdb/pull/23649</a></li>
+<li>Revive #23561 by @lnkuiper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23657" rel="nofollow">https://github.com/duckdb/duckdb/pull/23657</a></li>
+<li>Issue #23640: Window Value EXCLUDE by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23650" rel="nofollow">https://github.com/duckdb/duckdb/pull/23650</a></li>
+<li>Packrat parsing by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23646" rel="nofollow">https://github.com/duckdb/duckdb/pull/23646</a></li>
+<li>Fix missing traversal for (correlated) subqueries in non-inner join conditions by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23599" rel="nofollow">https://github.com/duckdb/duckdb/pull/23599</a></li>
+<li>Introduce debug filesystem by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23473" rel="nofollow">https://github.com/duckdb/duckdb/pull/23473</a></li>
+<li>fix negative count over reversed window frames by @DinosL in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23637" rel="nofollow">https://github.com/duckdb/duckdb/pull/23637</a></li>
+<li>Fix string length stats propagation by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23615" rel="nofollow">https://github.com/duckdb/duckdb/pull/23615</a></li>
+<li>Pushdown prefix query by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23604" rel="nofollow">https://github.com/duckdb/duckdb/pull/23604</a></li>
+<li>Fix named window inheriting from an earlier window in the same WINDOW clause by @vismaytiwari in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23569" rel="nofollow">https://github.com/duckdb/duckdb/pull/23569</a></li>
+<li>Convert left function to prefix comparison by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23624" rel="nofollow">https://github.com/duckdb/duckdb/pull/23624</a></li>
+<li>Propagate stats for least/greatest by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23618" rel="nofollow">https://github.com/duckdb/duckdb/pull/23618</a></li>
+<li>Monotone stats pruning by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23609" rel="nofollow">https://github.com/duckdb/duckdb/pull/23609</a></li>
+<li>Implement unary minus rule by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23608" rel="nofollow">https://github.com/duckdb/duckdb/pull/23608</a></li>
+<li>Monotone preimage by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23610" rel="nofollow">https://github.com/duckdb/duckdb/pull/23610</a></li>
+<li>Prefetch DuckDB header on attach to cut redundant reads by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23613" rel="nofollow">https://github.com/duckdb/duckdb/pull/23613</a></li>
+<li>Improve TPC-H dbgen progress reporting, ETA stability, and generation performance by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23665" rel="nofollow">https://github.com/duckdb/duckdb/pull/23665</a></li>
+<li>unittest: support harnessed (unit)test: add controls for TEMP_DIR (and related) by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23574" rel="nofollow">https://github.com/duckdb/duckdb/pull/23574</a></li>
+<li>Fix ROW_NUMBER() OVER () over read_duckdb returning file-local row numbers by @vismaytiwari in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23667" rel="nofollow">https://github.com/duckdb/duckdb/pull/23667</a></li>
+<li>fix hanging test runner by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23673" rel="nofollow">https://github.com/duckdb/duckdb/pull/23673</a></li>
+<li>Add <code>make parser-grammar</code> and check for diff in CI by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23666" rel="nofollow">https://github.com/duckdb/duckdb/pull/23666</a></li>
+<li>Fix TRY_CAST throw exception for interval type by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23682" rel="nofollow">https://github.com/duckdb/duckdb/pull/23682</a></li>
+<li>Fix TRY_CAST throw exception for floating point by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23684" rel="nofollow">https://github.com/duckdb/duckdb/pull/23684</a></li>
+<li>Check staged extensions in CI by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23671" rel="nofollow">https://github.com/duckdb/duckdb/pull/23671</a></li>
+<li>Task executor use notification to block wait completion by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23690" rel="nofollow">https://github.com/duckdb/duckdb/pull/23690</a></li>
+<li>Skip compression detection when specified by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23612" rel="nofollow">https://github.com/duckdb/duckdb/pull/23612</a></li>
+<li>Add <code>.manual</code> to shell by @Maxxen in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23636" rel="nofollow">https://github.com/duckdb/duckdb/pull/23636</a></li>
+<li>Fix duplicate MAP entries by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23695" rel="nofollow">https://github.com/duckdb/duckdb/pull/23695</a></li>
+<li>Storage: reject invalid DICT_FSST symbol tables by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23627" rel="nofollow">https://github.com/duckdb/duckdb/pull/23627</a></li>
+<li>Cleanup include graph by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23579" rel="nofollow">https://github.com/duckdb/duckdb/pull/23579</a></li>
+<li>Improve TPC-DS dsdgen progress reporting and generation performance by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23696" rel="nofollow">https://github.com/duckdb/duckdb/pull/23696</a></li>
+<li>Round decimal strings consistently when casting VARCHAR to BIGNUM by @EshwarCVS in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23689" rel="nofollow">https://github.com/duckdb/duckdb/pull/23689</a></li>
+<li>APPLY_PATCHES back in mysql_scanner, postgres_scanner, sqlite_scanner and sqlsmith by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23717" rel="nofollow">https://github.com/duckdb/duckdb/pull/23717</a></li>
+<li>make extension-patch-check by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23718" rel="nofollow">https://github.com/duckdb/duckdb/pull/23718</a></li>
+<li>[Async I/O] Read Ahead Interface + Parquet by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23662" rel="nofollow">https://github.com/duckdb/duckdb/pull/23662</a></li>
+<li>Collect exact rowgroup stats when possible by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23557" rel="nofollow">https://github.com/duckdb/duckdb/pull/23557</a></li>
+<li>Move type pushdown after filter pushdown, don't push it filter is present by @myrrc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23734" rel="nofollow">https://github.com/duckdb/duckdb/pull/23734</a></li>
+<li>Fix BETWEEN by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23699" rel="nofollow">https://github.com/duckdb/duckdb/pull/23699</a></li>
+<li>Make DataChunk::size() and optional_idx accessors inlineable by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23738" rel="nofollow">https://github.com/duckdb/duckdb/pull/23738</a></li>
+<li>Internal #9890: ENUM::VARCHAR Compare Constant by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23751" rel="nofollow">https://github.com/duckdb/duckdb/pull/23751</a></li>
+<li>Implement stats propagation callback for <code>prefix</code> by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23749" rel="nofollow">https://github.com/duckdb/duckdb/pull/23749</a></li>
+<li>Push down scalar functions to file readers by @myrrc in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23528" rel="nofollow">https://github.com/duckdb/duckdb/pull/23528</a></li>
+<li>delta/uc ext: update ref, remove patches by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23711" rel="nofollow">https://github.com/duckdb/duckdb/pull/23711</a></li>
+<li>Bump Iceberg by @Tmonster in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23754" rel="nofollow">https://github.com/duckdb/duckdb/pull/23754</a></li>
+<li>Partial revert of #23649, this can still be triggered explicitly by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23755" rel="nofollow">https://github.com/duckdb/duckdb/pull/23755</a></li>
+<li>Preserve verbatim ATTACH path via AttachedDatabase::GetOriginalPath() by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23759" rel="nofollow">https://github.com/duckdb/duckdb/pull/23759</a></li>
+<li>Split up <code>LogicalSimple</code> into separate classes by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23756" rel="nofollow">https://github.com/duckdb/duckdb/pull/23756</a></li>
+<li>Convert TIMETZ to UTC on parquet write by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23767" rel="nofollow">https://github.com/duckdb/duckdb/pull/23767</a></li>
+<li>Propagate architecture flags to C dependencies when compiling with NATIVE_ARCH=1 by @krenzland in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23784" rel="nofollow">https://github.com/duckdb/duckdb/pull/23784</a></li>
+<li>Avoid CI failing randomly depending on CI machine config by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23783" rel="nofollow">https://github.com/duckdb/duckdb/pull/23783</a></li>
+<li>Remove patches, bump postgres to include CONNECT fixes (redshift + DDL fixing return) by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23777" rel="nofollow">https://github.com/duckdb/duckdb/pull/23777</a></li>
+<li>Fixup some bugs in recent dsdgen parallelization work by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23761" rel="nofollow">https://github.com/duckdb/duckdb/pull/23761</a></li>
+<li>Fix INTERNAL error casting pre-epoch TIMESTAMP_NS to TIME_NS by @apoorva-01 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23781" rel="nofollow">https://github.com/duckdb/duckdb/pull/23781</a></li>
+<li>Fix CLI JSON rendering for nested VARIANT by @souvikDevloper in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23765" rel="nofollow">https://github.com/duckdb/duckdb/pull/23765</a></li>
+<li>Fix external file cache crash on insertion by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23779" rel="nofollow">https://github.com/duckdb/duckdb/pull/23779</a></li>
+<li>Fix/lambda interrupt check by @krleonid in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23706" rel="nofollow">https://github.com/duckdb/duckdb/pull/23706</a></li>
+<li>Propagate stats for floating points for <code>abs</code> function by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23747" rel="nofollow">https://github.com/duckdb/duckdb/pull/23747</a></li>
+<li>fix: VARCHAR to DECIMAL scientific-notation rounding truncation by @Functionhx in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23773" rel="nofollow">https://github.com/duckdb/duckdb/pull/23773</a></li>
+<li>Bump azure, delta, unity_catalog extensions to main/HEAD by @benfleis in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23799" rel="nofollow">https://github.com/duckdb/duckdb/pull/23799</a></li>
+<li>Accumulate probe match count thread-locally by @gropaul in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23771" rel="nofollow">https://github.com/duckdb/duckdb/pull/23771</a></li>
+<li>Validity fixes for reading arrow into a dictionary vector by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23797" rel="nofollow">https://github.com/duckdb/duckdb/pull/23797</a></li>
+<li>Fix IsComplete for Decimal by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23802" rel="nofollow">https://github.com/duckdb/duckdb/pull/23802</a></li>
+<li>Storage: validate dictionary string indexes by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23630" rel="nofollow">https://github.com/duckdb/duckdb/pull/23630</a></li>
+<li>Bugfix: ALTER TYPE rewrite could materialize stale values when another transaction pinned an older snapshot by @Liuzw1998 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23791" rel="nofollow">https://github.com/duckdb/duckdb/pull/23791</a></li>
+<li>Add binom function by @hacoobamatata in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23764" rel="nofollow">https://github.com/duckdb/duckdb/pull/23764</a></li>
+<li>SQLLogic Tester: Add support for <code>init_sqllogic</code> / <code>cleanup_sqllogic</code> which allows for running sqllogictest statements before and after a test in test configs by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23807" rel="nofollow">https://github.com/duckdb/duckdb/pull/23807</a></li>
+<li>Add external resource type registry + SQL level (and C++ level) <code>create_external_resource</code> by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23731" rel="nofollow">https://github.com/duckdb/duckdb/pull/23731</a></li>
+<li>Build fix by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23814" rel="nofollow">https://github.com/duckdb/duckdb/pull/23814</a></li>
+<li>Fix DICT_FSST filter by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23815" rel="nofollow">https://github.com/duckdb/duckdb/pull/23815</a></li>
+<li>Handle infinite timestamp for parquet timestamp by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23822" rel="nofollow">https://github.com/duckdb/duckdb/pull/23822</a></li>
+<li>Fix timestamp_tz_ns_t -&gt; timestamp_ns_t conversion deadloop by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23817" rel="nofollow">https://github.com/duckdb/duckdb/pull/23817</a></li>
+<li>Add missing include by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23812" rel="nofollow">https://github.com/duckdb/duckdb/pull/23812</a></li>
+<li>Fix: reset empty_range in the TIMESTAMP range() table function by @wmTJc9IK0Q in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23811" rel="nofollow">https://github.com/duckdb/duckdb/pull/23811</a></li>
+<li>Fix quoting rules in QualifiedName::ParseComponents by @JelteF in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23798" rel="nofollow">https://github.com/duckdb/duckdb/pull/23798</a></li>
+<li>Bump aws, adding cloudformation listing and  resource type by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23830" rel="nofollow">https://github.com/duckdb/duckdb/pull/23830</a></li>
+<li>Expression filter handle NOT IN NULL by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23825" rel="nofollow">https://github.com/duckdb/duckdb/pull/23825</a></li>
+<li>Parquet: validate bloom filter payload length by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23826" rel="nofollow">https://github.com/duckdb/duckdb/pull/23826</a></li>
+<li>Fix canonical bindings for nested common subplans by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23839" rel="nofollow">https://github.com/duckdb/duckdb/pull/23839</a></li>
+<li>More missing includes breaking non-unity builds by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23837" rel="nofollow">https://github.com/duckdb/duckdb/pull/23837</a></li>
+<li>Enable DICT_FSST by default by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23733" rel="nofollow">https://github.com/duckdb/duckdb/pull/23733</a></li>
+<li>Implement TIMESTAMP_NS -&gt; TIMESTAMPTZ_NS by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23832" rel="nofollow">https://github.com/duckdb/duckdb/pull/23832</a></li>
+<li>Fix epoch_ns for infinity timestamp by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23834" rel="nofollow">https://github.com/duckdb/duckdb/pull/23834</a></li>
+<li>Validate catalog entry read by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23836" rel="nofollow">https://github.com/duckdb/duckdb/pull/23836</a></li>
+<li>Fix Parquet bloom filter pruning for blobs by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23829" rel="nofollow">https://github.com/duckdb/duckdb/pull/23829</a></li>
+<li>Add guard to prevent exception in <code>test_vector_types</code> by @sebastiaan-dev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23831" rel="nofollow">https://github.com/duckdb/duckdb/pull/23831</a></li>
+<li>Support <code>ANALYSE</code> where we support <code>ANALYZE</code> by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23843" rel="nofollow">https://github.com/duckdb/duckdb/pull/23843</a></li>
+<li>Row-group pruning on boolean columns via NumericStats zonemap by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23726" rel="nofollow">https://github.com/duckdb/duckdb/pull/23726</a></li>
+<li>Improve pruning via string stats by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23728" rel="nofollow">https://github.com/duckdb/duckdb/pull/23728</a></li>
+<li>Add json_set(), json_insert(), json_replace() and json_remove() scalar functions by @mustafahasankhan in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23786" rel="nofollow">https://github.com/duckdb/duckdb/pull/23786</a></li>
+<li>Fix for new extension build when used from within extensions by @Mytherin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23862" rel="nofollow">https://github.com/duckdb/duckdb/pull/23862</a></li>
+<li>Inline Value::IsNan by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23852" rel="nofollow">https://github.com/duckdb/duckdb/pull/23852</a></li>
+<li>Preserve NULL semantics in CTE deliminator by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23753" rel="nofollow">https://github.com/duckdb/duckdb/pull/23753</a></li>
+<li>Defer setting cardinality set for appender by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23850" rel="nofollow">https://github.com/duckdb/duckdb/pull/23850</a></li>
+<li>Storage: validate dictionary bitpacking width by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23827" rel="nofollow">https://github.com/duckdb/duckdb/pull/23827</a></li>
+<li>Add regression test to ensure default DICT_FSST by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23847" rel="nofollow">https://github.com/duckdb/duckdb/pull/23847</a></li>
+<li>Fix <code>median</code> for INTERVAL type by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23701" rel="nofollow">https://github.com/duckdb/duckdb/pull/23701</a></li>
+<li>Implement TRY_CAST for time-related types by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23708" rel="nofollow">https://github.com/duckdb/duckdb/pull/23708</a></li>
+<li>Cache Vector::size by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23851" rel="nofollow">https://github.com/duckdb/duckdb/pull/23851</a></li>
+<li>Optimize stats writer for DICT_FSST by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23846" rel="nofollow">https://github.com/duckdb/duckdb/pull/23846</a></li>
+<li>Prune row group for <code>contains</code> via string stats by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23876" rel="nofollow">https://github.com/duckdb/duckdb/pull/23876</a></li>
+<li>Prune row group for suffix function with string stats by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23878" rel="nofollow">https://github.com/duckdb/duckdb/pull/23878</a></li>
+<li>Fix file handle lifecycle for external file cache with async IO by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23881" rel="nofollow">https://github.com/duckdb/duckdb/pull/23881</a></li>
+<li>Rewrite <code>substring</code>, <code>substr</code>, <code>array_slice</code>, <code>list_slice</code>, <code>s[:]</code> for <code>VARCHAR</code> to prefix by @sebastiaan-dev in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23869" rel="nofollow">https://github.com/duckdb/duckdb/pull/23869</a></li>
+<li>Use output column name in EXPLAIN for ORDER BY and TOP N by @Hespian in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23801" rel="nofollow">https://github.com/duckdb/duckdb/pull/23801</a></li>
+<li><code>SHOW ALL</code> make <code>TABLES</code> optional by @Dtenwolde in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23845" rel="nofollow">https://github.com/duckdb/duckdb/pull/23845</a></li>
+<li>[ASYNC IO] CSV Reader Refactor by @pdet in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23868" rel="nofollow">https://github.com/duckdb/duckdb/pull/23868</a></li>
+<li>Add missing row group prune via pruned string min by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23871" rel="nofollow">https://github.com/duckdb/duckdb/pull/23871</a></li>
+<li>Prune row group for <code>strlen</code> function via string length stats by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23873" rel="nofollow">https://github.com/duckdb/duckdb/pull/23873</a></li>
+<li>Handle row group pruning with NULL by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23902" rel="nofollow">https://github.com/duckdb/duckdb/pull/23902</a></li>
+<li>Add missing AOC benchmark queries and fix LEFT JOIN issue by @kryonix in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23895" rel="nofollow">https://github.com/duckdb/duckdb/pull/23895</a></li>
+<li>Expose destructors, so they are callable module boundaries by @carlopi in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23954" rel="nofollow">https://github.com/duckdb/duckdb/pull/23954</a></li>
+<li>Rewrite <code>instr</code> function to prefix if possible by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23931" rel="nofollow">https://github.com/duckdb/duckdb/pull/23931</a></li>
+<li>Fix staged install check and alpha release versioning by @smvv in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23897" rel="nofollow">https://github.com/duckdb/duckdb/pull/23897</a></li>
+<li>Support CTAs for GetTableNames API by @mengdilin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23760" rel="nofollow">https://github.com/duckdb/duckdb/pull/23760</a></li>
+<li>Internal #9925: TimeZone 2026c Update by @hawkfish in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23928" rel="nofollow">https://github.com/duckdb/duckdb/pull/23928</a></li>
+<li>storage: validate metadata block indexes by @wufengwind in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23950" rel="nofollow">https://github.com/duckdb/duckdb/pull/23950</a></li>
+<li>Add NOT conjunction simplification rule by @Andrewtangtang in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23886" rel="nofollow">https://github.com/duckdb/duckdb/pull/23886</a></li>
+<li>Fix recursive file read in shell by @dentiny in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23942" rel="nofollow">https://github.com/duckdb/duckdb/pull/23942</a></li>
+<li>Add more missing includes by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23893" rel="nofollow">https://github.com/duckdb/duckdb/pull/23893</a></li>
+<li>In TableDescription, resolve catalog, schema, and table names through the catalog by @evertlammerts in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/duckdb/duckdb/pull/23866" rel="nofollow">https://github.com/duckdb/duckdb/pull/23866</a></li>
+<li>Optimizer: restrict equal-or-null rewrite to predicates by @wufengwind in https://git</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/duckdb/v1.5.6/">
+      <span>← Previous</span><strong>v1.5.6</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/duckdb/v2.0.1/">
+      <span>Next →</span><strong>v2.0.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from DuckDB</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/duckdb/v2.0.1/">v2.0.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-20T13:34:16Z">20 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/duckdb/v1.5.6/">v1.5.6</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-09-28T13:35:11Z">28 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/duckdb/v1.5.5/">v1.5.5</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-07-22T10:51:50Z">22 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

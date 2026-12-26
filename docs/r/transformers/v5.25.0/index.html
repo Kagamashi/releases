@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers v5.25.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Transformers v5.25.0">
+<meta property="og:description" content="Release v5.25.0 New Model additions Ergo &lt;img width=&#34;1436&#34; height=&#34;772&#34; alt=&#34;image&#34; src=&#34; /&gt; Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/transformers--v5.25.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Transformers</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">library</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Transformers
+<span class="release-version">v5.25.0</span>    </h1>
+    <p class="release-subtitle">Release v5.25.0</p>
+
+    <p class="release-meta">
+      <strong>Hugging Face</strong>
+      · published <time datetime="2026-12-01T18:05:19Z">01 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/releases/tag/v5.25.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/compare/v5.24.1...v5.25.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.25.0** \u2014 01 Dec 2026\n\nRelease v5.25.0 New Model additions Ergo \u003cimg width=\"1436\" height=\"772\" alt=\"image\" src=\" /\u003e Amazon Ergo is a frontier open-weights model for software engineering and agentic\u2026\n\n\n**Breaking changes**\n- \ud83d\udea8 Molmo2: sample video frames like the Hub processor\u0027s sample_frames (#51325) by @lucamotz\n- \ud83d\udea8 Molmo2: per-image and per-video pooling indices (#51309) by @lucamotz\n- :rotating_light: Kernels=True ?! (#47773) by @vasqu\n\n[Details](https://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.25.0)", "plain": "Transformers v5.25.0 - 01 Dec 2026\n\nRelease v5.25.0 New Model additions Ergo \u003cimg width=\"1436\" height=\"772\" alt=\"image\" src=\" /\u003e Amazon Ergo is a frontier open-weights model for software engineering and agentic\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.25.0", "slack": "*Transformers v5.25.0* \u2014 01 Dec 2026\nRelease v5.25.0 New Model additions Ergo \u003cimg width=\"1436\" height=\"772\" alt=\"image\" src=\" /\u003e Amazon Ergo is a frontier open-weights model for software engineering and agentic\u2026\n:warning: Breaking: \ud83d\udea8 Molmo2: sample video frames like the Hub processor\u0027s sample_frames (#51325) by @lucamotz\n:warning: Breaking: \ud83d\udea8 Molmo2: per-image and per-video pooling indices (#51309) by @lucamotz\n\u003chttps://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.25.0|Original release notes\u003e", "subject": "[Releases] Transformers v5.25.0", "title": "Transformers v5.25.0", "url": "https://kagamashi.github.io/release-freshener/r/transformers/v5.25.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>🚨 Molmo2: sample video frames like the Hub processor&#39;s sample_frames (#51325) by @lucamotz</li><li>🚨 Molmo2: per-image and per-video pooling indices (#51309) by @lucamotz</li><li>:rotating_light: Kernels=True ?! (#47773) by @vasqu</li><li>🚨 Rework slightly subprocessor loading (#50428) by @zucchini-nlp</li><li>🚨 Make the causal conv1d, Mamba scan and Mamba2 SSD of linear attention layers kernelizable (#49186) by @hmellor</li><li>🚨 [modular fix] remove failing freeze_encoder (#51252) by @ebezzam</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h4>Release v5.25.0</h4>
+<h5>New Model additions</h5>
+<h6>Ergo</h6>
+<p><img width="1436" height="772" alt="image" src="https://github.com/user-attachments/assets/54729412-44ef-48f6-8ea1-4b8d3d5c88bc"></p>
+<p>Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/ergo" rel="nofollow">Documentation</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/Amazon-FMR/Ergo" rel="nofollow">Model weights</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://www.aboutamazon.com/amazon-ergo" rel="nofollow">Official Post</a><br>
+* Add new model Ergo (#51575) by @jfc4050 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51575" rel="nofollow">#51575</a></p>
+<h6>Kolibri1_1</h6>
+<p><img width="894" height="907" alt="image" src="https://github.com/user-attachments/assets/31bf5fc0-4c89-4af3-84a4-e38508fcbd78"></p>
+<p>Kolibri 1.1 is Aleph Alpha's successor to Kolibri 1. It is a causal language model that keeps the mixture-of-experts layers and sliding-window attention layers of Kolibri 1, and uses dense MLPs in its first two layers. Every fifth layer is an "indexed_attention" layer that sparsely attends to the whole context. Each query sees the first 8 tokens, the 128 most recent tokens, and the 2048 highest-scoring other keys. Keys and values are rounded to NVFP4. The Transformers version is a reference implementation that supports only the eager and SDPA attention implementations.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/kolibri1_1" rel="nofollow">Documentation</a><br>
+* Add kolibri 1.1 (#51176) by @Cyrilvallez in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51176" rel="nofollow">#51176</a></p>
+<h6>MiniCPM5-15B-A2.5B</h6>
+<p>MiniCPM5-15B-A2.5B is a decoder-only mixture-of-experts language model with 15 billion total parameters and 2.5 billion active parameters per token. It uses gated grouped-query attention. The first decoder layer has a dense feed-forward network, and each later layer combines a shared expert with 16 routed experts selected from 160 per token.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/minicpm5_moe" rel="nofollow">Documentation</a><br>
+* Add MiniCPM5-15B-A2.5B support (#51218) by @cyxu0401 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51218" rel="nofollow">#51218</a></p>
+<h6>PI0.5</h6>
+<p>PI0.5 is a vision-language-action model for robot manipulation from Physical Intelligence. It keeps the PI0 layout: a PaliGemma backbone reads the camera images and the prompt, and a smaller Gemma action expert predicts a chunk of actions with flow matching. Compared to PI0, the robot state is discretized into 256 bins and written into the text prompt rather than projected into the action expert, and the action expert receives the denoising timestep through adaptive RMS norms.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/pi05" rel="nofollow">Documentation</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://arxiv.org/abs/2504.16054" rel="nofollow">Paper</a><br>
+* Add pi05 (#50161) by @molbap in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/50161" rel="nofollow">#50161</a></p>
+<h6>Param2Moe</h6>
+<p>Param2Moe is the architecture behind Param-2-17B-MoE-A2.4B, a Mixture of Experts language model from BharatGen AI. It has 17B total parameters, with 2.4B active per token, and supports English, Hindi, and 21 Indian languages. It uses grouped-query attention with QK normalization and full rotary position embeddings. Its hybrid MoE design has a dense first layer, then routes each token to 6 of 64 experts plus 2 always-active shared experts, using sigmoid routing with expert bias correction. The architecture is the same as GLM-4-MoE, so the auto classes load it with the GLM-4-MoE implementation and only the config is specific to Param2Moe.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/param2moe" rel="nofollow">Documentation</a><br>
+* Add support for BharatGen's Param2MoE model architecture (#46395) by @bhargav-patel-29 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/46395" rel="nofollow">#46395</a></p>
+<h6>LLaVA-OneVision-1.5</h6>
+<p>LLaVA-OneVision-1.5 is a vision-language model that pairs a native-resolution vision encoder with a Qwen3 language backbone. The vision encoder adds a learned class token to each image, applies full attention, removes the class token, and merges spatial patches into visual features for the language model, which uses standard one-dimensional rotary positions over the combined image and text sequence. The accompanying paper presents an open framework for training vision-language models from scratch at reduced cost. It reports that the 8B model exceeds Qwen2.5-VL-7B on 18 of 27 benchmarks and the 4B model exceeds Qwen2.5-VL-3B on all 27. Transformers supports the 4B and 8B Instruct checkpoints.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/llava_onevision1_5" rel="nofollow">Documentation</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://arxiv.org/abs/2509.23661" rel="nofollow">Paper</a><br>
+* Add LLaVA-OneVision-1.5 model and related configurations (#41095) by @g1050 in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/41095" rel="nofollow">#41095</a></p>
+<h6>Ovis2.5</h6>
+<p>Ovis2.5, from AIDC-AI, is a multimodal model for image, video, and text understanding. It combines a native-resolution vision encoder, which keeps variable-resolution visual inputs as a sequence of patches rather than fixed-resolution tiles, with a visual tokenizer and a Qwen3 language backbone. It also offers an optional thinking prompt format for tasks that benefit from a longer reasoning response.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/ovis2_5" rel="nofollow">Documentation</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://arxiv.org/abs/2508.11737" rel="nofollow">Paper</a><br>
+* Add Ovis2.5 model support (#47659) by @sushmanthreddy in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/47659" rel="nofollow">#47659</a></p>
+<h5>Kernels becomes a default dependency</h5>
+<p>Starting with this release, <code>kernels</code> is a base dependency of Transformers and is automatically installed with <code>pip install transformers</code>. Kernels are now enabled by default when loading models with <code>from_pretrained</code>, bringing out-of-the-box performance improvements to operations such as RMSNorm and RoPE, with particularly noticeable benefits for models using linear attention, such as Qwen3.5.</p>
+<p>Another benefit is that Flash Attention is now available out of the box on supported hardware. Simply pass <code>attn_implementation="flash_attention_2"</code> when loading a model, and Transformers will automatically fall back to the corresponding Hub kernel if the Flash Attention package is not installed.</p>
+<pre><code>from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained(
+    &quot;Qwen/Qwen3.5-4B&quot;,
+    device_map=&quot;auto&quot;,
+    attn_implementation=&quot;flash_attention_2&quot;,
+)
+</code></pre>
+<p>No separate installation of <code>flash-attn</code> or <code>kernels</code> is required.</p>
+<p>To restore the previous behavior, pass <code>use_kernels=False</code> to <code>from_pretrained</code>.</p>
+<ul>
+<li>🚨 Kernels=True ?! (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/47773" rel="nofollow">#47773</a>) by @vasqu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/47773" rel="nofollow">#47773</a></li>
+</ul>
+<h5>Breaking changes</h5>
+<p>Molmo2VideoProcessor now samples frames the same way as the Hub processor's <code>sample_frames</code> (e.g. 21 instead of 19 frames for a 9.72 s video at 25 fps), so video inputs and outputs may differ from earlier releases; no code changes are required, but cached results should be regenerated.<br>
+* 🚨 Molmo2: sample video frames like the Hub processor's <code>sample_frames</code> (#51325) by @lucamotz</p>
+<p>Molmo2's image and video processors now compute <code>image_token_pooling</code> and <code>video_token_pooling</code> indices per item, with no offset from earlier items in the same call, so items can be cached, split, or concatenated safely. Code that relied on batch-global offsets must be updated, because the model now applies them.<br>
+* 🚨 Molmo2: per-image and per-video pooling indices (#51309) by @lucamotz</p>
+<p>Kernels are now enabled by default (<code>use_kernels</code> defaults to <code>True</code> in <code>from_pretrained</code>), so supported layers such as RoPE, RMSNorm, activations, and Mamba/FLA may load Hub kernels automatically; this requires a compatible <code>kernels</code> release, and you should pass <code>use_kernels=False</code> to keep the previous behavior.<br>
+* :rotating_light: Kernels=True ?! (#47773) by @vasqu</p>
+<p>Sub-processor loading was reworked to resolve from the nested processor dict, which adds a public <code>ProcessorMixin.from_dict</code> classmethod and deprecates the old non-keyword argument passing; custom processors or remote code that relied on the old arguments should migrate to the new keyword-based flow.<br>
+* 🚨 Rework slightly subprocessor loading (#50428) by @zucchini-nlp</p>
+<p>The causal conv1d, Mamba scan, and Mamba2 SSD steps in linear attention layers are now exposed as three kernelizable seams, so runtimes such as vLLM can replace them with <code>kernelize</code>;<br>
+* 🚨 Make the causal conv1d, Mamba scan and Mamba2 SSD of linear attention layers kernelizable (#49186) by @hmellor</p>
+<ul>
+<li>🚨 [modular fix] remove failing freeze_encoder (#51252) by @ebezzam</li>
+<li>🚨 [PR2] [Modular Cleanup] *Norm canonicals and renaming (#50523) by @itazap</li>
+<li>:rotating_light: [<code>EP/TP</code>] Deprecate TP on MoE (#50897) by @vasqu</li>
+</ul>
+<h5>Kernels</h5>
+<p>This release updates the kernels integration: it removes the legacy megablocksmoe kernel and the incorrect FalconMamba <code>mamba_inner_fn</code> kernel, bumps the minimum <code>kernels</code> version, and moves the <code>fla</code> hub kernel to v3. It also adds ROCm support for the deformable attention kernel, loads Hub kernels set on sub-configs in <code>set_attn_implementation</code>, and keeps the tensor-parallel gradient all-</p>
+<ul>
+<li>[<code>Kernels</code>] Remove last remains of megablocksmoe (#51541) by @vasqu in [#51541]</li>
+<li>Load Hub kernels set on a sub-config in set_attn_implementation (#51504) by @albertvillanova in [#51504]</li>
+<li>Fix a kernel registration leak between tests in tests/kernels (#51415) by @ydshieh in [#51415]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 5: flash attention with float32 (idefics2, diffllama) (#51455) by @ydshieh in [#51455]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 2: flash attention equivalence / padding-free tests (#51442) by @ydshieh in [#51442]</li>
+<li>[kernels] Use version 3 of the fla hub kernel (#51502) by @kashif in [#51502]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 7: perceiver, ministral, x_clip, t5gemma, continuous batching, glm4v_moe, exaone4 (#51457) by @ydshieh in [#51457]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 1: <code>test_model_parallelism</code> (#51439) by @ydshieh in [#51439]</li>
+<li>[kernels] Use the deformable attention hub kernel on ROCm (#51488) by @kashif in [#51488]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 4: flash attention integration tests (mistral, glm_ocr, qwen3_omni) (#51447) by @ydshieh in [#51447]</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 3: test_flash_attn_2_fp32_ln (#51445) by @ydshieh in [#51445]</li>
+<li>[TP] Keep the gradient all-reduce of replicated norms when kernels replace forward (#51339) by @SunMarc in [#51339]</li>
+<li>[<code>Kernels</code>] Fix logger location after version bump (#51344) by @vasqu in [#51344]</li>
+<li>[<code>Kernels</code>] Bump min version (#51258) by @vasqu in [#51258]</li>
+<li>Remove falcon mamba kernel (#51184) by @SunMarc in [#51184]</li>
+<li>feat: add rocm entries to hub kernels mapping (#50980) by @drbh in [#50980]</li>
+</ul>
+<h5>Vision</h5>
+<p>This release fixes a range of vision and multimodal bugs. The fixes cover multi-GPU <code>device_map="auto"</code> splits for nine vision models, <code>AutoProcessor</code> and dynamic processor lookup with remote-code or per-backend image processors, Qwen3-VL video token expansion, Glm5Next tool-result image placeholders, Inkling vision tower dtype casting, and batch-dependent output in image-text-to-text and any-to-any pip</p>
+<ul>
+<li>Fix the image address in the Sapiens2 examples (#51553) by @JuanFKurucz in [#51553]</li>
+<li>ci: add the TPU CI docker image and scheduled caller 🅃🄿🅄 (#51569) by @tengomucho in [#51569]</li>
+<li>Fix multi-GPU splits inside blocks for 9 vision models (#51376) by @molbap in [#51376]</li>
+<li>Fix dynamic processor lookup for per-backend image processors (#50940) by @happysmaran in [#50940]</li>
+<li>Fix Qwen3-VL video expansion keeping the chat template's outer vision… (#51229) by @Abhijeet-Saich in [#51229]</li>
+<li>Add <code>_merge_and_standardize_kwargs</code> to image and video processors (#50706) by @hmellor in [#50706]</li>
+<li>Pair tool-result images with the right placeholders in <code>Glm5NextProcessor.apply_chat_template</code> (#50749) by @HuayuSha in [#50749]</li>
+<li>Fix <code>AutoProcessor</code> with a remote-code image processor (#51323) by @lucamotz in [#51323]</li>
+<li>[docs] Fix the <code>images=</code> and <code>audio=</code> pipeline calls in the pipeline tutorial (#51192) by @AlexxRussell in [#51192]</li>
+<li>Add <code>_get_num_multimodal_tokens</code> to more image/video processors (#50671) by @hmellor in [#50671]</li>
+<li>Cast the Inkling vision tower input to its weight dtype (#51048) by @albertvillanova in [#51048]</li>
+<li>Fix batch-dependent text output in image-text-to-text and any-to-any pipelines (#51073) by @Enricoftw in [#51073]</li>
+<li>Fix flaky image processor backend equivalence tests: configurable mean tolerance (#51110) by @ydshieh in [#51110]</li>
+</ul>
+<h5>Attention</h5>
+<p>This release improves attention across several models and backends. Linear-attention-only models can now restart generation from an existing cache, Falcon no longer adds the ALiBi bias twice in eager attention, and the SDPA position bias mask no longer overflows under autocast. Continuous batching now auto-switches to flash attention only for half-precision models. SigLIP2 gains Flash Attention support, DeepSeek-V3 attention is sharded under tensor parallelism, and</p>
+<ul>
+<li>Linear-attention only models can now restart from existing Cache (#51518) by @Cyrilvallez in [#51518]</li>
+<li>Falcon: don't add the ALiBi bias twice in eager attention (#51359) by @Thisish3 in [#51359]</li>
+<li>[CB] Only auto-switch to flash attention for half-precision models (#51475) by @XiaoyuanWang111 in [#51475]</li>
+<li>Fix the SDPA position bias mask overflowing under autocast (#51481) by @albertvillanova in [#51481]</li>
+<li>Shard DeepSeek-V3 attention under tensor parallelism (#50954) by @qgallouedec in [#50954]</li>
+<li>Support Flash Attention in SigLIP2 (#51022) by @albertvillanova in [#51022]</li>
+<li>Fix test_flash_attn_2_can_dispatch_composite_models for models that disable Flash Attention (#50953) by @Abdennacer-Badaoui in [#50953]</li>
+<li>Fix flaky VideoLlama3 padding-free tests: flip <code>input_ids</code> together with the attention mask (#51107) by @ydshieh in [#51107]</li>
+</ul>
+<h5>Generation</h5>
+<p>Assisted decoding is more robust: caches with recurrent states can now be rolled back, which enables assisted generation for linear-attention models such as recent Qwen variants. Cropping in older assisted decoding methods is fixed, as are a crash when <code>output_attentions=True</code> is used with a model that returns no attentions and a speculative-sampling bug that could accept zero-probability draft tokens. <code>generate()</code> now auto-compiles on MPS, the mask generation guide</p>
+<ul>
+<li>[docs] Fix the SAM <code>post_process_masks</code> calls in the mask generation guide (#51256) by @AlexxRussell in [#51256]</li>
+<li>Enable auto-compilation in generate() on MPS (#51499) by @Isalia20 in [#51499]</li>
+<li>Fix cropping in older assisted decoding methods (#51384) by @Cyrilvallez in [#51384]</li>
+<li>[cache][generate] Allow rollback on recurrent states caches! (#51180) by @Cyrilvallez in [#51180]</li>
+<li>Fix assisted decoding crash when the model returns no attentions (#51244) by @ranmori in [#51244]</li>
+<li>[vLLM CI] Add more language / multimodal pooling models vs transformers, keep only HF comparisons in beam search (#51163) by @ydshieh in [#51163]</li>
+<li>[vLLM CI] Add engine output processing, beam search and more language models vs transformers (#51141) by @ydshieh in [#51141]</li>
+<li>[vLLM CI] Test more of vLLM's use of transformers: tokenizers / configs, outputs vs transformers, Transformers-backend multimodal generation (#51113) by @ydshieh in [#51113]</li>
+<li>Never accept zero-probability draft tokens in speculative sampling (#51112) by @ydshieh in [#51112]</li>
+</ul>
+<h5>Cache</h5>
+<p>Cache handling was extended so that recurrent-state (linear-attention) caches now support rollback and can restart generation from an existing cache, enabling assisted decoding such as MTP for models like recent Qwens. Cache layers also gained an <code>update(..., write=False)</code> option that returns the would-be states without modifying the cache (now used by Dory's <code>last_loop</code>). Backward compatibility of the <code>cache</code> rename was fixed for remote code, and the read-only HF cache</p>
+<ul>
+<li>Install the read-only HF cache fallback in run_distributed workers too (#51414) by @ydshieh in [#51414]</li>
+<li>[vLLM CI] Fix the KV cache memory check failures (page cache eviction), one vLLM commit for all jobs, shared setup action (#51240) by @ydshieh in [#51240]</li>
+<li>Cache layers: add <code>update(..., write=False)</code>, use it for Dory <code>last_loop</code> (#50993) by @ArthurZucker in [#50993]</li>
+<li>Fix backward compatibility of the <code>cache</code> rename for remote code (#51085) by @hmellor in [#51085]</li>
+</ul>
+<h5>Parallelization</h5>
+<p>This release improves tensor parallelism: a new "unit sharding" plan handles layers (such as q/k/v projections) whose output dimension must split into whole units, and a fix keeps the gradient all-reduce for replicated norms like Qwen3's q_norm/k_norm correct when <code>use_kernels=True</code> replaces <code>forward</code>. It also adds page geometry prediction (orientation, shear, perspective) to PP-DocLayoutV4 and removes the de</p>
+<ul>
+<li>[PP-DocLayoutV4] Add page geometry prediction (#49551) by @maxiaolong03 in [#49551]</li>
+<li>[<code>distributed</code>] Add a new parallel plan for unit sharding (#48848) by @ArthurZucker in [#48848]</li>
+<li>[<code>Kolibri 1.1</code>] Rm moe tp (#51185) by @vasqu in [#51185]</li>
+</ul>
+<h5>Quantization</h5>
+<p>Quantization docs were updated: the torchao examples across 19 model pages now use <code>Int4WeightOnlyConfig(group_size=128)</code> instead of the deprecated <code>"int4_weight_only"</code> string that raised a <code>ValueError</code>, and the broken HQQ blog link now points to its new location. In addition, <code>Step3p7Experts</code> now uses the shared experts backends (<code>grouped_mm</code>, <code>batched_mm</code>) via <code>@use_experts_implementation</code></p>
+<ul>
+<li>docs: use Int4WeightOnlyConfig in torchao quantization examples (#51096) (#51425) by @smmahiabdullah6 in [#51425]</li>
+<li>step3p7 to use experts implementation, drop fp8 flag (#51238) by @itazap in [#51238]</li>
+<li>Fix moved HQQ blog link in quantization docs (#51146) by @JuanFKurucz in [#51146]</li>
+</ul>
+<h5>Serve</h5>
+<p>The <code>transformers serve</code> architecture was refactored so the API server is no longer a bottleneck. It keeps the familiar design, and multiple API servers are supported only in single-model (force-model) mode. The nightly vLLM CI also gained more vLLM-vs-transformers comparison tests, covering basic correctness, prompt embeds, tensorizer, compressed-tensors, language and hybrid models, the pooling API, logprobs, and per-model multimodal</p>
+<ul>
+<li>[serve] Refactor server and engine architecture (#50927) by @SunMarc in [#50927]</li>
+<li>[vLLM CI] Compare vLLM with transformers in more areas: basic correctness, prompt embeds API, tensorizer, compressed-tensors (#51196) by @ydshieh in [#51196]</li>
+<li>[vLLM CI] More vLLM vs transformers tests: language / hybrid models, pooling API, logprobs, per-model multimodal files (#51194) by @ydshieh in [#51194]</li>
+</ul>
+<h5>Bugfixes and improvements</h5>
+<ul>
+<li>Fix GemmaQuantizer loading for multi-scale embedding_scale (#51577) by @RyanMullins in [#51577]</li>
+<li>[docs] Remove older translations (#51533) by @stevhliu in [#51533]</li>
+<li>Fix flaky hy_v4_vl backend equivalence test with Pillow 13 (#51585) by @ydshieh in [#51585]</li>
+<li>[docs] Fix the custom loss function and eval examples in the Trainer features guide (#51289) by @AlexxRussell in [#51289]</li>
+<li>Fix Gemma4 KV-shared input slicing when per_layer_inputs is None (#51578) by @RyanMullins in [#51578]</li>
+<li>Use the namespaced <code>Salesforce/wikitext</code> dataset in Ministral sliding-window test (#51581) by @ydshieh in [#51581]</li>
+<li>fix fusion_config random patch embeddings and leak into later loads (#51329) by @molbap in [#51329]</li>
+<li>SmolVLM: count video tokens in <code>_get_num_multimodal_tokens</code> (#51545) by @zhengqiuyang in [#51545]</li>
+<li>Report MPS accelerator in transformers env on Apple silicon (#51548) (#51549) by @newcloud123 in [#51549]</li>
+<li>Parse chat responses from token ids (#51197) by @yonigozlan in [#51197]</li>
+<li>Fix: keep the model class of a custom 'decision' pipeline in 'pipeline()' (#51556) by @dboyker in [#51556]</li>
+<li>[AMD CI] Update the gpt-oss-120b ROCm fixtures (#51557) by @Abdennacer-Badaoui in [#51557]</li>
+<li>[CB] Test rework (#50881) by @remi-or in [#50881]</li>
+<li>fix small paths tests errors in CI (#51554) by @tarekziade in [#51554]</li>
+<li>Fix DeBERTa q_bias/v_bias staying float32 when loaded in another dtype (#50201) by @tarekziade in [#50201]</li>
+<li>Honor per-call video token caps in Qwen processors (#51393) by @LE0-Lin in [#51393]</li>
+<li>[docs] Fix the trainer code in the knowledge distillation guide (#51525) by @AlexxRussell in [#51525]</li>
+<li>[docs] Fix 11 model-doc code examples that fail to parse (#51519) by @daluan217 in [#51519]</li>
+<li>Wait for the current stream before the async continuous batching H2D transfer (#51115) by @albertvillanova in [#51115]</li>
+<li>Fix tool schemas for bound methods with annotated receivers (#51463) by @gagan-baghel in [#51463]</li>
+<li>Fix gradient scaling under DeepSpeed sequence parallelism (#51321) by @qgallouedec in [#51321]</li>
+<li>Fix mamba &amp; mamba2 updating in-place its recurrent state (#51493) by @Cyrilvallez in [#51493]</li>
+<li>Make whole word masking linear in sequence length (#51394) by @fruitstash in [#51394]</li>
+<li>Fix per-layer SwiGLU clipping in BailingHybrid (#50574) by @icavan in [#50574]</li>
+<li>[tests] skip on TPU the tests that crash a single-chip process (#51511) by @tengomucho in [#51511]</li>
+<li>[MPS] Keep grouped_mm for MoE decode on MPS with torch&gt;=2.15 (#51486) by @Isalia20 in [#51486]</li>
+<li>fix(hy_v4): use interleaved RoPE to match checkpoint layout (#50589) by @Mmy666666 in [#50589]</li>
+<li>Support batched reports in the Slack report (#51367) by @tengomucho in [#51367]</li>
+<li>Fix cropping when everything is rejected (#51489) by @Cyrilvallez in [#51489]</li>
+<li>Skip it (#51479) by @zucchini-nlp in [#51479]</li>
+<li>Molmo2: count video tokens in <code>_get_num_multimodal_tokens</code> (#51310) by @lucamotz in [#51310]</li>
+<li>[CB] Support MLA (#50801) by @remi-or in [#50801]</li>
+<li>Make SSH runner "Install utilities" step resilient to apt mirror failures (#51436) by @ydshieh in [#51436]</li>
+<li>Merge kwargs with <code>_merge_kwargs</code> in HY-V4-VL's <code>_get_num_multimodal_tokens</code> (#51389) by @hmellor in [#51389]</li>
+<li>Merge kwargs in <code>_get_num_multimodal_tokens</code> of Ovis2.5, Fuyu, MUSE and Granite-Docling (#51379) by @lucamotz in [#51379]</li>
+<li>Fix autodocstring returns parsing (#51381) by @guarin in [#51381]</li>
+<li>Add native loss support for JEV decision models (#50586) by @kashif in [#50586]</li>
+<li>add or update xpu expectations for 4 models tests (#51363) by @kaixuanliu in [#51363]</li>
+<li>fix some numeric issue for CB on XPU test cases (#51168) by @kaixuanliu in [#51168]</li>
+<li>fix failed test cases for apertus1p5 (#51285) by @kaixuanliu in [#51285]</li>
+<li>Accept remote-code sub-processors that ignore <code>return_unused_kwargs</code> (#51365) by @ydshieh in [#51365]</li>
+<li>Fix Gemma 4 dropping <code>audio_outputs</code>, which made <code>audio_hidden_states</code> raise (#51301) by @XiaoyuanWang111 in [#51301]</li>
+<li>Post the model integration contracts gate on the PR (#51311) by @tarekziade in [#51311]</li>
+<li>Fix SmolVLM video prompt frame counts (#51223) by @stefanielizeth73-art in [#51223]</li>
+<li>Fix PaliGemma labels for unpadded batches (#51222) by @stefanielizeth73-art in [#51222]</li>
+<li>Revert it back (#51307) by @zucchini-nlp in [#51307]</li>
+<li>[<code>GPT Oss</code>] Fix test (#51343) by @vasqu in [#51343]</li>
+<li>Fix PEFT load report listing tied adapter weights as missing (#51265) by @lucamotz in [#51265]</li>
+<li>Reject shard filenames that leave the model directory (#51138) by @Rocketknight1 in [#51138]</li>
+<li>Add MTP support to Ernie 4.5 MoE (#51126) by @hmellor in [#51126]</li>
+<li>AMD Strix Halo CI: report to production channel + dataset (#51331) by @Abdennacer-Badaoui in [#51331]</li>
+<li>Make <code><a target="_blank" rel="noopener nofollow ugc" href="http://add_dates.py" rel="nofollow">add_dates.py</a> --check-only</code> fail instead of silently passing in CI (#51334) by @tarekziade in [#51334]</li>
+<li>Let <code>xml-inline</code> pick each value's parser from the tag (#50978) by @Rocketknight1 in [#50978]</li>
+<li>Rename remove_from_pkv for clarity (#51333) by @Cyrilvallez in [#51333]</li>
+<li>Remove the _is_stateful flag completely (#51330) by @Cyrilvallez in [#51330]</li>
+<li>Fix reloading a <code>SynthIDTextWatermarkingConfig</code> from <code>generation_config.json</code> (#51208) by @SeanPeppers in [#51208]</li>
+<li>Make root <a target="_blank" rel="noopener nofollow ugc" href="http://AGENTS.md" rel="nofollow">AGENTS.md</a> a real file (#51324) by @Rocketknight1 in [#51324]</li>
+<li>Fix hybrid_sliding mapping in LAYER_PATTERN_TO_MASK_FUNCTION_MAPPING (#51231) by @Nikhilodeon1 in [#51231]</li>
+<li>fix multi GPU tests for pi05 (#51226) by @molbap in [#51226]</li>
+<li>Use the correct forward method in the chunk batching example (#51296) by @ViktorBystrov72 in [#51296]</li>
+<li>Fix Unigram tokenizers built from a bare <code>spiece.model</code> splitting text at user-defined pieces (#51084) by @XiaoyuanWang111 in [#51084]</li>
+<li>Count only embedding tokens in the remaining <code>_get_num_multimodal_tokens</code> tests (#51236) by @hmellor in [#51236]</li>
+<li>Let an explicit <code>attn_implementation</code> override a serialized <code>_attn_implementation</code> (#51251) by @lucamotz in [#51251]</li>
+<li>[tests] Update TPU test expectations and skips for CI (#51121) by @tengomucho in [#51121]</li>
+<li>[AMD CI] Pin the ROCm 10.1 flash-attn wheel (#51293) by @Abdennacer-Badaoui in [#51293]</li>
+<li>AMD CI: Strix Halo (gfx1151) scheduled CI on the MI300 pattern (#51228) by @Abdennacer-Badaoui in [#51228]</li>
+<li>[Qwen4-Exp] Pass the forward's kwargs to the n-gram shift, PLE short conv and QSA token selection (#51273) by @3outeille in [#51273]</li>
+<li>Restore <code>sys.modules</code> after the auto_docstring import-time test (#51281) by @ydshieh in [#51281]</li>
+<li>record-mic: re-record MIC expected values for a PR (#51119) by @tarekziade in [#51119]</li>
+<li>Fix ColPali and ColQwen2 processors splitting a single string query into characters (#51002) by @AlexxRussell in [#51002]</li>
+<li>Fix <code>Llama4ForConditionalGeneration</code> forward reading <code>image_outputs</code> from the text model (#51092) by @XiaoyuanWang111 in [#51092]</li>
+<li>make a WA to avoid torch.compile crash for clvp model (#51207) by @kaixuanliu in [#51207]</li>
+<li>Fix axk1 / dots3_note integration tests after fp32 router gate change (#51067) by @ydshieh in [#51067]</li>
+<li>Add _spm_precompiled_charsmap support to Udop/MBart/LayoutXLM/Barthez/SeamlessM4T tokenizers (#50895) by @tritsystem in [#50895]</li>
+<li>PR CI: cancel superseded merge-queue runs of the same PR (#51247) by @ydshieh in [#51247]</li>
+<li>Revert 42461 (#51253) by @Rocketknight1 in [#51253]</li>
+<li>Packing for bidirectional models (#51243) by @vasqu in [#51243]</li>
+<li>Use F.rms_norm in LlamaRMSNorm and the norms derived from it (#42461) by @mstojkovicTT in [#42461]</li>
+<li>[tests] Fix SpeechT5 coverage and TPU device selection (#51171) by @tengomucho in [#51171]</li>
+<li>Key the doc build concurrency group on the pull request number (#48707) by @albertvillanova in [#48707]</li>
+<li>The shared test resets the seed before eager and compiled runs, then … (#49808) by @sywangyi in [#49808]</li>
+<li>Fix line breaks in the Megatron-BERT download commands (#51209) by @JuanFKurucz in [#51209]</li>
+<li>Pre-fetch the <code>hf-internal-testing/test-videos</code> assets for CI (#51150) by @ydshieh in [#51150]</li>
+<li>Update dev version (#51225) by @albertvillanova in [#51225]</li>
+<li>Fix PEFT load report listing other adapters' weights as missing (#51199) by @lucamotz in [#51199]</li>
+<li>Fix speecht5 name in IMPORTANT_MODELS (#51230) by @ydshieh in [#51230]</li>
+<li>Fix <code>Phi3Config</code> loading legacy <code>"su"</code> rope type (#51200) by @lucamotz in [#51200]</li>
+<li>Apply Cohere logit_scale in AyaVisionForConditionalGeneration (#50723) by @ziywang50 in [#50723]</li>
+<li>[DiffusionGemma] Assign prefill multimodal mask in DiffusionGemmaEncoderModel.forward (#50684) by @bumblebeers in [#50684]</li>
+<li>Fix flaky OWL-ViT / OWLv2 <code>test_eager_matches_sdpa_inference</code> (bf16) (#51148) by @ydshieh in [#51148]</li>
+<li>Use Liger RMSNorm v4 to preserve residual gradients (#50869) by @kashif in [#50869]</li>
+<li>Reject ROCm in the SonicMoE loader (#51187) by @kashif in [#51187]</li>
+<li>[docs] Update index (#50541) by @stevhliu in [#50541]</li>
+<li>add HF Jobs tag in Trainer  (#51182) by @SunMarc in [#51182]</li>
+<li>[vLLM CI] Compare more multimodal models with transformers (#51186) by @ydshieh in [#51186]</li>
+<li>Use current Hub name for Llama 3.1 model card links (#51147) by @JuanFKurucz in [#51147]</li>
+<li>Fix dead links to onnxruntime issues in exporters doc (#51057) by @Dani-Google in [#51057]</li>
+<li>[docs] Fix the output recorder registration in the MoE routing replay recipe (#51071) by @AlexxRussell in [#51071]</li>
+<li>Fix strided checkpoint reads on PyTorch 2.9 (#51042) by @satsuki2486441738 in [#51042]</li>
+<li>Fix Llama4 forward crash on missing image_outputs (#51144) by @kylesayrs in [#51144]</li>
+<li>Fix TIPSv2 bfloat16 forward: text pooling returned float32 (#50175) by @tarekziade in [#50175]</li>
+<li>Expose <code>past_key_values</code> in <code>MBartDecoderLayer.forward</code> signature for remote code (#51177) by @hmellor in [#51177]</li>
+<li>Move YaRN <code>mscale</code> helpers into <code>modeling_rope_utils</code> (#51175) by @ArthurZucker in [#51175]</li>
+<li>[PR1] [Modular Clean-Up] Remove No-op Overrides (#50317) by @itazap in [#50317]</li>
+<li>Fix EfficientLoFTR batching for match indices and refinement offsets (#50746) by @uvcode01-max in [#50746]</li>
+<li>Fix loading DETR-family configs that store backbone_kwargs=None (#51027) by @sibisrinivasb in [#51027]</li>
+<li>Fix CPU forwards when causal-conv1d, mamba-ssm or fla is installed (#50930) by @kamran-nvidia in [#50930]</li>
+<li>Import torchaudio lazily in <code>audio_utils</code> so a broken torchaudio doesn't break model imports (#51099) by @devt-code in [#51099]</li>
+<li>Keep accelerate's hooks when kernelizing a model (#51136) by @SunMarc in [#51136]</li>
+<li>Skip <code>test_generate_from_multimodal_encoder_outputs</code> for models without <code>mm_encoder_outputs</code> support (#51111) by @ydshieh in [#51111]</li>
+<li>[vLLM CI] Test vLLM features built on transformers tokenizers / processors, and multimodal models vs transformers (#51130) by @ydshieh in [#51130]</li>
+<li>[Chat Parsing] Preserve explicit string arguments in typed json and python-call-list tool calls (#51069) by @xgbtxy in [#51069]</li>
+<li>[docs] Replace deprecated torch_dtype with dtype in doc examples (#51051) by @abhitorch81 in [#51051]</li>
+<li>Add overridable Trainer.get_resumed_dataloader (#50248) by @bruno-hays in [#50248]</li>
+<li>:red-circle: fix(nemotron_h): honor configured Mamba time-step limits (#48989) by @yuhezhang-ai in [#48989]</li>
+<li>Restore <code>modeling_attn_mask_utils</code> for remote code (one-off to unblock vLLM) (#51124) by @hmellor in [#51124]</li>
+<li>Refactor output tracing for <code>depth_anything</code> (#49947) by @omkar-334 in [#49947]</li>
+<li>Fix flaky <code>test_load_img_url_timeout</code>: accept any timeout exception (#51108) by @ydshieh in [#51108]</li>
+<li>Remove benchmark_v2 (moved to huggingface/transformers-perf) (#51117) by @tarekziade in [#51117]</li>
+<li>Fix order-dependent <code>test_advisory_warnings</code>: pin transformers' <code>warning_advice</code> (#51109) by @ydshieh in [#51109]</li>
+<li>Allow expert parallelism alone with <code>tp_plan={}</code> (#50996) by @3outeille in [#50996]</li>
+<li>[SGLang CI] Show the transformers/SGLang commits and their dates in the Slack report (#51095) by @ydshieh in [#51095]</li>
+<li>[vLLM CI] Show transformers/vLLM commits in the Slack report, pip freeze before pytest (#51091) by @ydshieh in [#51091]</li>
+<li>[vLLM CI] Test transformers main instead of the latest release (#51090) by @tarekziade in [#51090]</li>
+<li>Restore CUDA expectation for DeepseekV2 test_batch_fa2 (#51068) by @ydshieh in [#51068]</li>
+</ul>
+<h5>Significant community contributions</h5>
+<p>The following contributors have made significant changes to the library over the last release:</p>
+<ul>
+<li>@ydshieh<ul>
+<li>Fix flaky hy_v4_vl backend equivalence test with Pillow 13 (#51585)</li>
+<li>Use the namespaced <code>Salesforce/wikitext</code> dataset in Ministral sliding-window test (#51581)</li>
+<li>Fix a kernel registration leak between tests in tests/kernels (#51415)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 5: flash attention with float32 (idefics2, diffllama) (#51455)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 2: flash attention equivalence / padding-free tests (#51442)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 7: perceiver, ministral, x_clip, t5gemma, continuous batching, glm4v_moe, exaone4 (#51457)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 1: <code>test_model_parallelism</code> (#51439)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 4: flash attention integration tests (mistral, glm_ocr, qwen3_omni) (#51447)</li>
+<li>[CI] Fix tests after default kernels (#47773) - part 3: test_flash_attn_2_fp32_ln (#51445)</li>
+<li>Make SSH runner "Install utilities" step resilient to apt mirror failures (#51436)</li>
+<li>Install the read-only HF cache fallback in run_distributed workers too (#51414)</li>
+<li>Accept remote-code sub-processors that ignore <code>return_unused_kwargs</code> (#51365)</li>
+<li>Restore <code>sys.modules</code> after the auto_docstring import-time test (#51281)</li>
+<li>Fix axk1 / dots3_note integration tests after fp32 router gate change (#51067)</li>
+<li>PR CI: cancel superseded merge-queue runs of the same PR (#51247)</li>
+<li>[vLLM CI] Fix the KV cache memory check failures (page cache eviction), one vLLM commit for all jobs, shared setup action (#51240)</li>
+<li>Pre-fetch the <code>hf-internal-testing/test-videos</code> assets for CI (#51150)</li>
+<li>Fix speecht5 name in IMPORTANT_MODELS (#51230)</li>
+<li>Fix flaky OWL-ViT / OWLv2 <code>test_eager_matches_sdpa_inference</code> (bf16) (#51148)</li>
+<li>[vLLM CI] Compare vLLM with transformers in more areas: basic correctness, prompt embeds API, tensorizer, compressed-tensors (#51196)</li>
+<li>[vLLM CI] More vLLM vs transformers tests: language / hybrid models, pooling API, logprobs, per-model multimodal files (#51194)</li>
+<li>[vLLM CI] Compare more multimodal models with transformers (#51186)</li>
+<li>[vLLM CI] Add more language / multimodal pooling models vs transformers, keep only HF comparisons in beam search (#51163)</li>
+<li>[vLLM CI] Add engine output processing, beam search and more language models vs transformers (#51141)</li>
+<li>Skip <code>test_generate_from_multimodal_encoder_outputs</code> for models without <code>mm_encoder_outputs</code> support (#51111)</li>
+<li>[vLLM CI] Test vLLM features built on transformers tokenizers / processors, and multimodal models vs transformers (#51130)</li>
+<li>Fix flaky image processor backend equivalence tests: configurable mean tolerance (#51110)</li>
+<li>Fix flaky <code>test_load_img_url_timeout</code>: accept any timeout exception (#51108)</li>
+<li>[vLLM CI] Test more of vLLM's use of transformers: tokenizers / configs, outputs vs transformers, Transformers-backend multimodal generation (#51113)</li>
+<li>Never accept zero-probability draft tokens in speculative sampling (#51112)</li>
+<li>Fix order-dependent <code>test_advisory_warnings</code>: pin transformers' <code>warning_advice</code> (#51109)</li>
+<li>Fix flaky VideoLlama3 padding-free tests: flip <code>input_ids</code> together with the attention mask (#51107)</li>
+<li>[SGLang CI] Show the transformers/SGLang commits and their dates in the Slack report (#51095)</li>
+<li>[vLLM CI] Show transformers/vLLM commits in the Slack report, pip freeze before pytest (#51091)</li>
+<li>Restore CUDA expectation for DeepseekV2 test_batch_fa2 (#51068)</li>
+</ul>
+</li>
+<li>@molbap<ul>
+<li>fix fusion_config random patch embeddings and leak into later loads (#51329)</li>
+<li>Fix multi-GPU splits inside blocks for 9 vision models (#51376)</li>
+<li>fix multi GPU tests for pi05 (#51226)</li>
+<li>Add pi05 (#50161)</li>
+</ul>
+</li>
+<li>@vasqu<ul>
+<li>[<code>Kernels</code>] Remove last remains of megablocksmoe (#51541)</li>
+<li>:rotating_light: Kernels=True ?! (#47773)</li>
+<li>[<code>Kernels</code>] Fix logger location after version bump (#51344)</li>
+<li>[<code>GPT Oss</code>] Fix test (#51343)</li>
+<li>[<code>Kernels</code>] Bump min version (#51258)</li>
+<li>Packing for bidirectional models (#51243)</li>
+<li>[<code>Kolibri 1.1</code>] Rm moe tp (#51185)</li>
+<li>:rotating_light: [<code>EP/TP</code>] Deprecate TP on MoE (#50897)</li>
+</ul>
+</li>
+<li>@lucamotz<ul>
+<li>🚨 Molmo2: sample video frames like the Hub processor's <code>sample_frames</code> (#51325)</li>
+<li>🚨 Molmo2: per-image and per-video pooling indices (#51309)</li>
+<li>Molmo2: count video tokens in <code>_get_num_multimodal_tokens</code> (#51310)</li>
+<li>Merge kwargs in <code>_get_num_multimodal_tokens</code> of Ovis2.5, Fuyu, MUSE and Granite-Docling (#51379)</li>
+<li>Fix PEFT load report listing tied adapter weights as missing (#51265)</li>
+<li>Fix <code>AutoProcessor</code> with a remote-code image processor (#51323)</li>
+<li>Let an explicit <code>attn_implementation</code> override a serialized <code>_attn_implementation</code> (#51251)</li>
+<li>Fix PEFT load report listing other adapters' weights as missing (#51199)</li>
+<li>Fix <code>Phi3Config</code> loading legacy <code>"su"</code> rope type (#51200)</li>
+</ul>
+</li>
+<li>@tarekziade<ul>
+<li>fix small paths tests errors in CI (#51554)</li>
+<li>Fix DeBERTa q_bias/v_bias staying float32 when loaded in another dtype (#50201)</li>
+<li>Post the model integration contracts gate on the PR (#51311)</li>
+<li>Make <code><a target="_blank" rel="noopener nofollow ugc" href="http://add_dates.py" rel="nofollow">add_dates.py</a> --check-only</code> fail instead of silently passing in CI (#51334)</li>
+<li>record-mic: re-record MIC expected values for a PR (#51119)</li>
+<li>Fix TIPSv2 bfloat16 forward: text pooling returned float32 (#50175)</li>
+<li>Remove benchmark_v2 (moved to huggingface/transformers-perf) (#51117)</li>
+<li>[vLLM CI] Test transformers main instead of the latest release (#51090)</li>
+</ul>
+</li>
+<li>@cyxu0401<ul>
+<li>Add MiniCPM5-15B-A2.5B support (#51218)</li>
+</ul>
+</li>
+<li>@maxiaolong03<ul>
+<li>[PP-DocLayoutV4] Add page geometry prediction (#49551)</li>
+</ul>
+</li>
+<li>@g1050<ul>
+<li>Add LLaVA-OneVision-1.5 model and related configurations (#41095)</li>
+</ul>
+</li>
+<li>@ArthurZucker<ul>
+<li>[<code>distributed</code>] Add a new parallel plan for unit sharding (#48848)</li>
+<li>Move YaRN <code>mscale</code> helpers into <code>modeling_rope_utils</code> (#51175)</li>
+<li>Cache layers: add <code>update(..., write=False)</code>, use it for Dory <code>last_loop</code> (#50993)</li>
+</ul>
+</li>
+<li>@itazap<ul>
+<li>step3p7 to use experts implementation, drop fp8 flag (#51238)</li>
+<li>🚨 [PR2] [Modular Cleanup] *Norm canonicals and renaming (#50523)</li>
+<li>[PR1] [Modular Clean-Up] Remove No-op Overrides (#50317)</li>
+</ul>
+</li>
+<li>@mstojkovicTT<ul>
+<li>Use F.rms_norm in LlamaRMSNorm and the norms derived from it (#42461)</li>
+</ul>
+</li>
+<li>@sushmanthreddy<ul>
+<li>Add Ovis2.5 model support (#47659)</li>
+</ul>
+</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/transformers/v5.25.1/">
+      <span>Next →</span><strong>v5.25.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Transformers</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/transformers/v5.27.1/">v5.27.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-11T15:38:15Z">11 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.27.0/">v5.27.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-07T17:05:26Z">07 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.26.0/">v5.26.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-04T02:09:29Z">04 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.25.1/">v5.25.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-02T17:30:34Z">02 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

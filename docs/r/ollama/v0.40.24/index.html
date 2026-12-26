@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollama v0.40.24</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Ollama v0.40.24">
+<meta property="og:description" content="MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note:…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/ollama--v0.40.24.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Ollama</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">inference</span><span class="chip chip-tag">local</span>    </div>
+
+    <h1>
+      Ollama
+<span class="release-version">v0.40.24</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Ollama</strong>
+      · published <time datetime="2026-12-17T22:05:01Z">17 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/ollama/ollama/releases/tag/v0.40.24" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.24** \u2014 17 Dec 2026\n\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.24)", "plain": "Ollama v0.40.24 - 17 Dec 2026\n\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.24", "slack": "*Ollama v0.40.24* \u2014 17 Dec 2026\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.24|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.24", "title": "Ollama v0.40.24", "url": "https://kagamashi.github.io/release-freshener/r/ollama/v0.40.24/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>MolmoWeb2</h5>
+<p>Ai2's <a target="_blank" rel="noopener nofollow ugc" href="https://ollama.com/library/molmoweb2" rel="nofollow">molmoweb2</a> is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots.</p>
+<pre><code>ollama pull molmoweb2:9b
+</code></pre>
+<p>Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page.</p>
+<h5>What's Changed</h5>
+<ul>
+<li>Clef 2 now runs on Windows and Linux by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dhiltgen" rel="nofollow">@dhiltgen</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20602" rel="nofollow">#20602</a></li>
+<li><code>ollama launch pi</code> now sets up Pi through the Ollama plugin by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hoyyeva" rel="nofollow">@hoyyeva</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/19798" rel="nofollow">#19798</a></li>
+<li>More reliable tool calling through the OpenAI-compatible API by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Sampsonyu" rel="nofollow">@Sampsonyu</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20564" rel="nofollow">#20564</a> and <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/milennalim" rel="nofollow">@milennalim</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20587" rel="nofollow">#20587</a></li>
+<li>Qwen models no longer return an error when a reply contains a malformed tool call and no tools were requested by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/jaingaurav" rel="nofollow">@jaingaurav</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20597" rel="nofollow">#20597</a></li>
+<li>Fixed a crash when loading Qwen4 with a draft model on Apple silicon by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/jaingaurav" rel="nofollow">@jaingaurav</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20592" rel="nofollow">#20592</a></li>
+<li>Better memory tracking on macOS by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Lanqiao-Luca" rel="nofollow">@Lanqiao-Luca</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/19897" rel="nofollow">#19897</a></li>
+<li>Updated dependencies by <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/pdevine" rel="nofollow">@pdevine</a> in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20635" rel="nofollow">#20635</a></li>
+</ul>
+<h5>New Contributors</h5>
+<ul>
+<li>@Sampsonyu made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20564" rel="nofollow">https://github.com/ollama/ollama/pull/20564</a></li>
+<li>@Lanqiao-Luca made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/19897" rel="nofollow">https://github.com/ollama/ollama/pull/19897</a></li>
+<li>@jayd609 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/pull/20606" rel="nofollow">https://github.com/ollama/ollama/pull/20606</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24-rc0" rel="nofollow">https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24-rc0</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/ollama/v0.40.23/">
+      <span>← Previous</span><strong>v0.40.23</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/ollama/v0.40.25/">
+      <span>Next →</span><strong>v0.40.25</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Ollama</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/ollama/v0.40.26/">v0.40.26</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-24T04:43:37Z">24 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.25/">v0.40.25</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-19T09:09:59Z">19 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.23/">v0.40.23</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-14T20:48:44Z">14 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.22/">v0.40.22</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-05T16:41:42Z">05 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

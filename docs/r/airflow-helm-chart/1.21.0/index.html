@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airflow Helm Chart 1.21.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Airflow Helm Chart 1.21.0">
+<meta property="og:description" content="Significant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: · workers.safeToEvict is now deprecated in…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airflow-helm-chart--1.21.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Airflow Helm Chart</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">helm</span>    </div>
+
+    <h1>
+      Airflow Helm Chart
+<span class="release-version">1.21.0</span>    </h1>
+    <p class="release-subtitle">Apache Airflow Helm Chart 1.21.0</p>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-04-24T20:54:43Z">24 Apr 2026</time>
+      (8 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/releases/tag/helm-chart/1.21.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/compare/helm-chart/1.20.0...helm-chart/1.21.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Airflow Helm Chart 1.21.0** \u2014 24 Apr 2026\n\nSignificant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: \u00b7 workers.safeToEvict is\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/helm-chart/1.21.0)", "plain": "Airflow Helm Chart 1.21.0 - 24 Apr 2026\n\nSignificant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: \u00b7 workers.safeToEvict is\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/helm-chart/1.21.0", "slack": "*Airflow Helm Chart 1.21.0* \u2014 24 Apr 2026\nSignificant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: \u00b7 workers.safeToEvict is\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/helm-chart/1.21.0|Original release notes\u003e", "subject": "[Releases] Airflow Helm Chart 1.21.0", "title": "Airflow Helm Chart 1.21.0", "url": "https://kagamashi.github.io/release-freshener/r/airflow-helm-chart/1.21.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Significant Changes                                                                                                                                                                                                                                                                                               </p>
+<p>Workers config options have been moved under workers.celery.* and workers.kubernetes.*                                                                                                                                                                                                                            </p>
+<p>Please update your configuration accordingly:                                                                                                                                                                                                                                                                   </p>
+<ul>
+<li>workers.safeToEvict is now deprecated in favor of workers.celery.safeToEvict/workers.kubernetes.safeToEvict (#61915).                                                                                                                                                                                           </li>
+<li>workers.hostAliases is now deprecated in favor of workers.celery.hostAliases/workers.kubernetes.hostAliases (#61960).</li>
+<li>workers.priorityClassName is now deprecated in favor of workers.celery.priorityClassName/workers.kubernetes.priorityClassName (#61961).                                                                                                                                                                         </li>
+<li>workers.runtimeClassName is now deprecated in favor of workers.celery.runtimeClassName/workers.kubernetes.runtimeClassName (#61962).                                                                                                                                                                          </li>
+<li>workers.schedulerName is now deprecated in favor of workers.celery.schedulerName/workers.kubernetes.schedulerName (#62030).                                                                                                                                                                                     </li>
+<li>workers.serviceAccount is now deprecated in favor of workers.celery.serviceAccount/workers.kubernetes.serviceAccount (#64730).                                                                                                                                                                                  </li>
+<li>workers.extraContainers is now deprecated in favor of workers.celery.extraContainers/workers.kubernetes.extraContainers (#64739).                                                                                                                                                                               </li>
+<li>workers.extraInitContainers is now deprecated in favor of workers.celery.extraInitContainers/workers.kubernetes.extraInitContainers (#64741).                                                                                                                                                                   </li>
+<li>workers.extraVolumes is now deprecated in favor of workers.celery.extraVolumes/workers.kubernetes.extraVolumes (#64746).                                                                                                                                                                                        </li>
+<li>workers.affinity is now deprecated in favor of workers.celery.affinity/workers.kubernetes.affinity (#64860).                                                                                                                                                                                                    </li>
+<li>workers.tolerations is now deprecated in favor of workers.celery.tolerations/workers.kubernetes.tolerations (#64976).                                                                                                                                                                                           </li>
+<li>workers.topologySpreadConstraints is now deprecated in favor of workers.celery.topologySpreadConstraints/workers.kubernetes.topologySpreadConstraints (#64980).                                                                                                                                                 </li>
+<li>workers.podAnnotations is now deprecated in favor of workers.celery.podAnnotations/workers.kubernetes.podAnnotations (#65027).                                                                                                                                                                                  </li>
+<li>workers.labels is now deprecated in favor of workers.celery.labels/workers.kubernetes.labels (#65030).                                                                                                                                                                                                          </li>
+<li>workers.env is now deprecated in favor of workers.celery.env/workers.kubernetes.env (#65056).                                                                                                                                                                                                                   </li>
+<li>workers.extraVolumeMounts is now deprecated in favor of workers.celery.extraVolumeMounts/workers.kubernetes.extraVolumeMounts (#65059).                                                                                                                                                                         </li>
+<li>workers.extraPorts is now deprecated in favor of workers.celery.extraPorts (#61919).                                                                                                                                                                                                                            </li>
+<li>workers.volumeClaimTemplates is now deprecated in favor of workers.celery.volumeClaimTemplates (#62048).                                                                                                                                                                                                        </li>
+<li>workers.waitForMigrations is now deprecated in favor of workers.celery.waitForMigrations (#62054).                                                                                                                                                                                                              </li>
+<li>workers.hpa is now deprecated in favor of workers.celery.hpa (#64734).                                                                                                                                                                                                                                          </li>
+<li>workers.annotations is now deprecated in favor of workers.celery.annotations (#64982).                                                                                                                                                                                                                          </li>
+<li>workers.logGroomerSidecar is now deprecated in favor of workers.celery.logGroomerSidecar (#65033).                                                                                                                                                                                                              </li>
+</ul>
+<p>The previous configuration options are still working but are deprecated and will be removed in a future version.                                                                                                                                                                                                  </p>
+<p>Default Airflow image is updated to 3.2.0 (#64841)                                                                                                                                                                                                                                                                </p>
+<p>The default Airflow image that is used with the Chart is now 3.2.0, previously it was 3.1.8.                                                                                                                                                                                                                      </p>
+<p>New Features                                                                                                                                                                                                                                                                                                      </p>
+<ul>
+<li>Add ttlSecondsAfterFinished to database cleanup job (#64164)                                                                                                                                                                                                                                                    </li>
+<li>Support tpl rendering in ServiceAccount annotations, metadataConnection, and config ConfigMap names (#64763)                                                                                                                                                                                                  </li>
+</ul>
+<p>Improvements                                                                                                                                                                                                                                                                                                    </p>
+<ul>
+<li>Generate JWT Secret of recommended length (#65082)                                                                                                                                                                                                                                                              </li>
+</ul>
+<p>Bug Fixes                                                                                                                                                                                                                                                                                                         </p>
+<ul>
+<li>Fix wrong broker URL secret ref (#65006)                                                                                                                                                                                                                                                                        </li>
+<li>Fix Helm chart image volume schema validation (#65409)</li>
+<li>Remove duplicate fallback branch in airflowPodSecurityContextsIds helper (#65558)                                                                                                                                                                                                                               </li>
+<li>Render cleanup RBAC only for KubernetesExecutor (#65539)                                                                                                                                                                                                                                                        </li>
+<li>Fix default args/command for database cleanup (#63821)                                                                                                                                                                                                                                                          </li>
+<li>Fix invalid deprecation warning in NOTES.txt (#64296)                                                                                                                                                                                                                                                           </li>
+<li>Add missing fields in schema file (#64339)                                                                                                                                                                                                                                                                      </li>
+</ul>
+<p>Doc only changes                                                                                                                                                                                                                                                                                                  </p>
+<ul>
+<li>Document secret key names for Helm chart secretName options (#64136)                                                                                                                                                                                                                                            </li>
+<li>Update customizing-labels documentation (#64170)</li>
+<li>Fix documentation link (#64355)                                                                                                                                                                                                                                                                                 </li>
+</ul>
+<p>Misc                                                                                                                                                                                                                                                                                                              </p>
+<ul>
+<li>Simplify Helm Chart Logic &amp; Misc (#63957)                                                                                                                                                                                                                                                                       </li>
+<li>Improve consistency of values.yaml &amp; misc (#64559)</li>
+<li>Align log_id_template with current default in Elasticsearch provider (#64332)                                                                                                                                                                                                                                   </li>
+<li>Update alpine version in pgbouncer and pgbouncer-exporter (#65413)                                                                                                                                                                                                                                              </li>
+<li>Add default GO_VERSION for pgbouncer-exporter Dockerfile (#65446)  </li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/airflow-helm-chart/1.20.0/">
+      <span>← Previous</span><strong>1.20.0</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/airflow-helm-chart/1.22.0/">
+      <span>Next →</span><strong>1.22.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Airflow Helm Chart</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airflow-helm-chart/1.22.0/">1.22.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-06-13T23:37:21Z">13 Jun 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow-helm-chart/1.20.0/">1.20.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-03-22T22:34:36Z">22 Mar 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

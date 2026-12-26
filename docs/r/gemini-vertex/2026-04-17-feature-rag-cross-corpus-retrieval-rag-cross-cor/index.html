@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini &amp; Generative AI on Vertex</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Gemini &amp; Generative AI on Vertex ">
+<meta property="og:description" content="Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from multiple RAG corpora…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/gemini-vertex--2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Gemini &amp; Generative AI on Vertex</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">gemini</span><span class="chip chip-tag">google-cloud</span><span class="chip chip-tag">llm</span>    </div>
+
+    <h1>
+      Gemini &amp; Generative AI on Vertex
+    </h1>
+    <p class="release-subtitle">Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . (April 17, 2026)</p>
+
+    <p class="release-meta">
+      <strong>Google</strong>
+      · published <time datetime="2026-04-17T07:00:00Z">17 Apr 2026</time>
+      (8 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_17_2026" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Gemini \u0026 Generative AI on Vertex** \u2014 17 Apr 2026\n\nFeature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/) \u00b7 [Original release notes](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_17_2026)", "plain": "Gemini \u0026 Generative AI on Vertex - 17 Apr 2026\n\nFeature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/\nRelease notes: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_17_2026", "slack": "*Gemini \u0026 Generative AI on Vertex* \u2014 17 Apr 2026\nFeature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/|Details\u003e \u00b7 \u003chttps://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_17_2026|Original release notes\u003e", "subject": "[Releases] Gemini \u0026 Generative AI on Vertex", "title": "Gemini \u0026 Generative AI on Vertex", "url": "https://kagamashi.github.io/release-freshener/r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Feature</h6>
+<p><strong>RAG Cross Corpus Retrieval</strong></p>
+<p>RAG Cross Corpus Retrieval is available in <a target="_blank" rel="noopener nofollow ugc" href="https://cloud.google.com/products#product-launch-stages">public preview</a>. This feature allows you to retrieve relevant contexts or generate answers from multiple RAG corpora simultaneously using the <code>AsyncRetrieveContexts</code> and <code>AskContexts</code> APIs.</p>
+<p>For more information, see <a target="_blank" rel="noopener nofollow ugc" href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/cross-corpus-retrieval">RAG Cross Corpus Retrieval</a>.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/gemini-vertex/2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus/">
+      <span>← Previous</span><strong>Feature Anthropic&#39;s Claude Opus 4.7...</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/gemini-vertex/2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert/">
+      <span>Next →</span><strong>Deprecated Vertex AI Extensions...</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Gemini &amp; Generative AI on Vertex</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/gemini-vertex/2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert/">Deprecated Vertex AI Extensions deprecation Vertex AI Extensions is deprecated and will be shut down after... (May 26, 2026)</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-05-26T07:00:00Z">26 May 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/gemini-vertex/2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus/">Feature Anthropic&#39;s Claude Opus 4.7 Claude Opus 4.7 is available in Model Garden. (April 14, 2026)</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-04-14T07:00:00Z">14 Apr 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

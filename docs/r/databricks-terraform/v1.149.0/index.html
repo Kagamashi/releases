@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks Terraform Provider v1.149.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Databricks Terraform Provider v1.149.0">
+<meta property="og:description" content="Breaking Changes · Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. · Remove revision attribute from data source databricks_lakewatch_content_library_rule.…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/databricks-terraform--v1.149.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Databricks Terraform Provider</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">terraform</span><span class="chip chip-tag">iac</span>    </div>
+
+    <h1>
+      Databricks Terraform Provider
+<span class="release-version">v1.149.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Databricks</strong>
+      · published <time datetime="2026-12-22T13:00:19Z">22 Dec 2026</time>
+      (4 days ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/databricks/terraform-provider-databricks/compare/v1.148.0...v1.149.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks Terraform Provider v1.149.0** \u2014 22 Dec 2026\n\nBreaking Changes \u00b7 Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. \u00b7 Remove revision attribute from data source\u2026\n\n\n**Breaking changes**\n- Remove release_notes attribute from data source databricks_lakewatch_content_library_rule.\n- Remove revision attribute from data source databricks_lakewatch_content_library_rule.\n- Remove content_library_rules.release_notes attribute from data source databricks_lakewatch_content_library_rules.\n\n[Details](https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/) \u00b7 [Original release notes](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0)", "plain": "Databricks Terraform Provider v1.149.0 - 22 Dec 2026\n\nBreaking Changes \u00b7 Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. \u00b7 Remove revision attribute from data source\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/\nRelease notes: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0", "slack": "*Databricks Terraform Provider v1.149.0* \u2014 22 Dec 2026\nBreaking Changes \u00b7 Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. \u00b7 Remove revision attribute from data source\u2026\n:warning: Breaking: Remove release_notes attribute from data source databricks_lakewatch_content_library_rule.\n:warning: Breaking: Remove revision attribute from data source databricks_lakewatch_content_library_rule.\n\u003chttps://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0|Original release notes\u003e", "subject": "[Releases] Databricks Terraform Provider v1.149.0", "title": "Databricks Terraform Provider v1.149.0", "url": "https://kagamashi.github.io/release-freshener/r/databricks-terraform/v1.149.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>Remove release_notes attribute from data source databricks_lakewatch_content_library_rule.</li><li>Remove revision attribute from data source databricks_lakewatch_content_library_rule.</li><li>Remove content_library_rules.release_notes attribute from data source databricks_lakewatch_content_library_rules.</li><li>Remove content_library_rules.revision attribute from data source databricks_lakewatch_content_library_rules.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Breaking Changes</h6>
+<ul>
+<li>Remove <code>release_notes</code> attribute from data source <code>databricks_lakewatch_content_library_rule</code>.</li>
+<li>Remove <code>revision</code> attribute from data source <code>databricks_lakewatch_content_library_rule</code>.</li>
+<li>Remove <code>content_library_rules.release_notes</code> attribute from data source <code>databricks_lakewatch_content_library_rules</code>.</li>
+<li>Remove <code>content_library_rules.revision</code> attribute from data source <code>databricks_lakewatch_content_library_rules</code>.</li>
+</ul>
+<h6>New Features and Improvements</h6>
+<ul>
+<li>Configure per-trigger job parameter values with <code>triggers.overrides.job_parameters</code> in <code>databricks_job</code>.</li>
+<li>Add <code>items.ingress.public_access.allow_rules.origin.managed_client_application</code>, <code>items.ingress.public_access.deny_rules.origin.managed_client_application</code>, <code>items.ingress_dry_run.public_access.allow_rules.origin.managed_client_application</code>, and <code>items.ingress_dry_run.public_access.deny_rules.origin.managed_client_application</code> attributes to data source <code>databricks_account_network_policies</code>.</li>
+<li>Add <code>ingress.public_access.allow_rules.origin.managed_client_application</code>, <code>ingress.public_access.deny_rules.origin.managed_client_application</code>, <code>ingress_dry_run.public_access.allow_rules.origin.managed_client_application</code>, and <code>ingress_dry_run.public_access.deny_rules.origin.managed_client_application</code> attributes to resource and data source <code>databricks_account_network_policy</code>.</li>
+<li>Add <code>effective_restrict_workspace_admins.disable_domain_creation</code> and <code>restrict_workspace_admins.disable_domain_creation</code> attributes to resource and data source <code>databricks_account_setting_v2</code>.</li>
+<li>Add <code>guidance.target_qps_increase</code> and <code>guidance.target_qps_recommendation</code> attributes to resource and data source <code>databricks_ai_search_endpoint</code>.</li>
+<li>Add <code>endpoints.guidance.target_qps_increase</code> and <code>endpoints.guidance.target_qps_recommendation</code> attributes to data source <code>databricks_ai_search_endpoints</code>.</li>
+<li>Add <code>active_deployment.scan_integrity_protected</code>, <code>active_deployment.scan_suppressed_findings_count</code>, <code>active_deployment.scan_vulnerability_db_update_time</code>, <code>compute_type</code>, <code>effective_compute_type</code>, <code>pending_deployment.scan_integrity_protected</code>, <code>pending_deployment.scan_suppressed_findings_count</code>, and <code>pending_deployment.scan_vulnerability_db_update_time</code> attributes to resource <code>databricks_app</code>.</li>
+<li>Add <code>app.active_deployment.scan_integrity_protected</code>, <code>app.active_deployment.scan_suppressed_findings_count</code>, <code>app.active_deployment.scan_vulnerability_db_update_time</code>, <code>app.compute_type</code>, <code>app.effective_compute_type</code>, <code>app.pending_deployment.scan_integrity_protected</code>, <code>app.pending_deployment.scan_suppressed_findings_count</code>, and <code>app.pending_deployment.scan_vulnerability_db_update_time</code> attributes to data source <code>databricks_app</code>.</li>
+<li>Add <code>app.active_deployment.scan_integrity_protected</code>, <code>app.active_deployment.scan_suppressed_findings_count</code>, <code>app.active_deployment.scan_vulnerability_db_update_time</code>, <code>app.compute_type</code>, <code>app.effective_compute_type</code>, <code>app.pending_deployment.scan_integrity_protected</code>, <code>app.pending_deployment.scan_suppressed_findings_count</code>, and <code>app.pending_deployment.scan_vulnerability_db_update_time</code> attributes to data source <code>databricks_apps</code>.</li>
+<li>Add <code>job_settings.settings.task.for_each_task.task.power_bi_task.tables.detect_data_changes_column</code>, <code>job_settings.settings.task.for_each_task.task.power_bi_task.tables.incremental_refresh_datetime_column</code>, <code>job_settings.settings.task.power_bi_task.tables.detect_data_changes_column</code>, and <code>job_settings.settings.task.power_bi_task.tables.incremental_refresh_datetime_column</code> attributes and <code>job_settings.settings.task.for_each_task.task.power_bi_task.incremental_refresh_config</code> and <code>job_settings.settings.task.power_bi_task.incremental_refresh_config</code> blocks to data source <code>databricks_job</code>.</li>
+<li>Add <code>task.for_each_task.task.power_bi_task.tables.detect_data_changes_column</code>, <code>task.for_each_task.task.power_bi_task.tables.incremental_refresh_datetime_column</code>, <code>task.power_bi_task.tables.detect_data_changes_column</code>, and <code>task.power_bi_task.tables.incremental_refresh_datetime_column</code> attributes and <code>task.for_each_task.task.power_bi_task.incremental_refresh_config</code>, <code>task.power_bi_task.incremental_refresh_config</code>, and <code>triggers.overrides</code> blocks to resource <code>databricks_job</code>.</li>
+<li>Add resource and data source for <code>databricks_knowledge_page</code>.</li>
+<li>Add data source <code>databricks_knowledge_pages</code>.</li>
+<li>Add <code>effective_event_recovery_queue</code>, <code>effective_health_checks</code>, <code>event_recovery_queue</code>, and <code>health_checks</code> attributes to resource and data source <code>databricks_lakewatch_datasource</code>.</li>
+<li>Add <code>datasources.effective_event_recovery_queue</code>, <code>datasources.effective_health_checks</code>, <code>datasources.event_recovery_queue</code>, and <code>datasources.health_checks</code> attributes to data source <code>databricks_lakewatch_datasources</code>.</li>
+<li>Add <code>restrict_workspace_admins.disable_domain_creation</code> attribute to resource <code>databricks_restrict_workspace_admins_setting</code>.</li>
+<li>Add <code>effective_restrict_workspace_admins.disable_domain_creation</code> and <code>restrict_workspace_admins.disable_domain_creation</code> attributes to resource and data source <code>databricks_workspace_setting_v2</code>.</li>
+<li>Make <code>run_as</code> attribute optional in resource <code>databricks_zero_ops_agent</code>.</li>
+</ul>
+<h6>Bug Fixes</h6>
+<ul>
+<li>Keep the privileges a principal already had when <code>databricks_grants</code> or <code>databricks_grant</code> removes <code>ALL_PRIVILEGES</code>, whether <code>ALL_PRIVILEGES</code> was removed from the configuration or granted outside Terraform. Unity Catalog revokes the privileges that <code>ALL_PRIVILEGES</code> implies along with it, so such privileges, for example <code>USE_CATALOG</code> when changing <code>["ALL_PRIVILEGES", "USE_CATALOG"]</code> to <code>["SELECT", "USE_CATALOG"]</code>, were lost and the apply timed out. They are now granted again in the same update. <code>MANAGE</code>, <code>MANAGE_ACCESS_CONTROL</code>, <code>EXTERNAL_USE_SCHEMA</code>, <code>EXTERNAL_USE_LOCATION</code> and <code>READ_METADATA</code>, which the revoke doesn't affect, aren't granted again (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/6197" rel="nofollow">#6197</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/terraform-provider-databricks/issues/4268" rel="nofollow">#4268</a>).</li>
+<li>Fix <code>databricks_global_init_script</code> ignoring <code>position = 0</code> when creating a script, which added the script last instead of first.</li>
+<li>Fixed <code>databricks_app</code> returning from delete while the app was still being deleted, so destroying an app together with the <code>databricks_app_space</code> that contains it failed with <code>Cannot delete space ... because it contains apps</code> until a second run. Delete now waits up to 20 minutes until the app is gone and fails with an error if the app reaches the <code>ERROR</code> state.</li>
+<li>Fix recurring plan diffs for empty trigger overrides in <code>databricks_job</code>.</li>
+</ul>
+<h6>Documentation</h6>
+<ul>
+<li>Quote the <code>region</code> value in the GCP example of <code>databricks_metastore</code>, so the example is valid HCL.</li>
+<li>Fix the <code>databricks_dashboards</code> data source example: pass <code>for_each</code> a set of dashboard IDs with <code>toset()</code> and drop the unsupported <code>depends</code> argument from <code>databricks_permissions</code>.</li>
+</ul>
+<h6>Exporter</h6>
+<ul>
+<li>Fix the exporter crashing with a nil pointer dereference when the <code>-directory</code> path can't be accessed for a reason other than not existing, for example when a parent of it is a regular file or isn't readable. The exporter now fails with "can't access directory" and the underlying error.</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/databricks-terraform/v1.148.0/">
+      <span>← Previous</span><strong>v1.148.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Databricks Terraform Provider</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/databricks-terraform/v1.148.0/">v1.148.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-18T07:12:18Z">18 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.147.1/">v1.147.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T10:11:51Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.147.0/">v1.147.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T08:08:22Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-terraform/v1.146.0/">v1.146.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-02T15:52:40Z">02 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

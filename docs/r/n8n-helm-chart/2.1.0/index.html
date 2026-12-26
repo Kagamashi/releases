@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n Helm Chart 2.1.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="n8n Helm Chart 2.1.0">
+<meta property="og:description" content="n8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n&#39;s latest and stable Docker tags currently point to. If you do not set image.tag in…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/n8n-helm-chart--2.1.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>n8n Helm Chart</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">helm</span><span class="chip chip-tag">automation</span>    </div>
+
+    <h1>
+      n8n Helm Chart
+<span class="release-version">2.1.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>8gears</strong>
+      · published <time datetime="2026-08-21T11:32:06Z">21 Aug 2026</time>
+      (4 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/8gears/n8n-helm-chart/compare/2.0.1...2.1.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.1.0** \u2014 21 Aug 2026\n\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0)", "plain": "n8n Helm Chart 2.1.0 - 21 Aug 2026\n\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0", "slack": "*n8n Helm Chart 2.1.0* \u2014 21 Aug 2026\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.1.0", "title": "n8n Helm Chart 2.1.0", "url": "https://kagamashi.github.io/release-freshener/r/n8n-helm-chart/2.1.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>n8n 2.x</h5>
+<blockquote>
+<p>[!IMPORTANT]<br>
+This release updates the bundled n8n app version from <strong>1.122.4</strong> to <strong>2.35.7</strong>, which is what n8n's <code>latest</code> and <code>stable</code> Docker tags currently point to.</p>
+<p>If you do <strong>not</strong> set <code>image.tag</code> in your values, your next <code>helm upgrade</code> moves you from the n8n 1.x line to 2.x. Pin <code>image.tag: "1.123.75"</code> if you want to stay on 1.x for now.</p>
+<p>n8n's only documented 2.0.0 breaking change is the removal of <code>npm</code> from the <code>n8nio/runners</code> image (use <code>pnpm</code> instead). It affects you only if you build your own runners image; it does not affect this chart.</p>
+</blockquote>
+<h5>pathType is optional again</h5>
+<blockquote>
+<p>[!NOTE]<br>
+The 2.0.1 note saying you now have to set <code>pathType: Prefix</code> no longer applies. Omitting <code>pathType</code> falls back to <code>Prefix</code> again, while an explicit per-path value is still honoured. 🎉</p>
+</blockquote>
+<h5>What's Changed</h5>
+<ul>
+<li>Fix typo in <a target="_blank" rel="noopener nofollow ugc" href="http://CHANGELOG.md" rel="nofollow">CHANGELOG.md</a> summary by @mbaitelman in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/8gears/n8n-helm-chart/pull/287" rel="nofollow">https://github.com/8gears/n8n-helm-chart/pull/287</a></li>
+<li>fix: default ingress pathType to Prefix and fix ClusterIP_ service type typo by @Vad1mo in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/8gears/n8n-helm-chart/pull/305" rel="nofollow">https://github.com/8gears/n8n-helm-chart/pull/305</a></li>
+</ul>
+<h5>New Contributors</h5>
+<ul>
+<li>@mbaitelman made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/8gears/n8n-helm-chart/pull/287" rel="nofollow">https://github.com/8gears/n8n-helm-chart/pull/287</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/8gears/n8n-helm-chart/compare/2.0.1...2.1.0" rel="nofollow">https://github.com/8gears/n8n-helm-chart/compare/2.0.1...2.1.0</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/n8n-helm-chart/2.0.1/">
+      <span>← Previous</span><strong>2.0.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/n8n-helm-chart/2.1.1/">
+      <span>Next →</span><strong>2.1.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from n8n Helm Chart</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/n8n-helm-chart/2.1.1/">2.1.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-08-29T15:57:45Z">29 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/n8n-helm-chart/2.0.1/">2.0.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2025-12-02T23:47:52Z">02 Dec 2025</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

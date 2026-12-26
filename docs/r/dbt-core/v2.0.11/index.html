@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dbt Core v2.0.11</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="dbt Core v2.0.11">
+<meta property="og:description" content="2.0.11 Released November 03, 2026 Features · Add support for BigQuery query reservation configuration at model and connection levels (#15486) · Report whether each node ran remotely, locally, or on…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/dbt-core--v2.0.11.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>dbt Core</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">transformation</span><span class="chip chip-tag">sql</span>    </div>
+
+    <h1>
+      dbt Core
+<span class="release-version">v2.0.11</span>    </h1>
+
+    <p class="release-meta">
+      <strong>dbt Labs</strong>
+      · published <time datetime="2026-11-03T09:23:42Z">03 Nov 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/dbt-labs/dbt/releases/tag/v2.0.11" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/dbt-labs/dbt-core/compare/v1.12.6...v2.0.11" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v2.0.11** \u2014 03 Nov 2026\n\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n\n\n**Security**\n- Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)\n- Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs\n- Upgrade gix to 0.84.0 to address security advisories in the gix dependency family.\n\n[Details](https://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v2.0.11)", "plain": "dbt Core v2.0.11 - 03 Nov 2026\n\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v2.0.11", "slack": "*dbt Core v2.0.11* \u2014 03 Nov 2026\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n:lock: Security: Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)\n:lock: Security: Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs\n\u003chttps://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v2.0.11|Original release notes\u003e", "subject": "[Releases] dbt Core v2.0.11", "title": "dbt Core v2.0.11", "url": "https://kagamashi.github.io/release-freshener/r/dbt-core/v2.0.11/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)</li><li>Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs</li><li>Upgrade gix to 0.84.0 to address security advisories in the gix dependency family.</li><li>Update BigQuery and Spark ADBC driver builds to Go 1.26.10.</li><li>Update rustls-webpki to 0.103.16 and webpki-root-certs to 1.0.10 to reject distrusted certificate chains.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>2.0.11</h5>
+<p>Released November 03, 2026</p>
+<h6>Features</h6>
+<ul>
+<li>Add support for BigQuery query reservation configuration at model and connection levels (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15486" rel="nofollow">#15486</a>)</li>
+<li>Report whether each node ran remotely, locally, or on Lake Compute in anonymous usage telemetry.</li>
+<li>Show a determinate progress bar for the parse phase in interactive terminals, matching the render/analyze/run experience, and name the stage in progress (building model nodes, resolving data tests, typechecking macros) during the stretches where no assets are being parsed, plus a progress indicator while the semantic manifest is validated, so the console no longer looks idle</li>
+<li>Rename the --run-cache-mode CLI flag to --state-mode to match the dbt State terminology it configures. --run-cache-mode is kept as a deprecated alias and will keep working, with a warning, until it is removed in a future release.</li>
+<li>Add state configuration to ignore external modifications on model target tables/views (only implemented for views to begin with)</li>
+<li>Support the <code>allow_jinja_file_extensions</code> project flag, so resource files may carry a trailing Jinja suffix (<code>model.sql.j2</code>, <code>doc.md.j2</code>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16296" rel="nofollow">#16296</a>)</li>
+<li>Add telemetry for state selector operations to track performance and usage of modified/new/unmodified node selection</li>
+<li>Support authenticated private S3 downloads for dbt update manifests and binaries.</li>
+<li>Add DBT_CLOUD_LOGIN_HOST (and optional DBT_CLOUD_LOGIN_ACCOUNT_ID) so dbt login can authenticate through an account host's /oauth/authorize instead of the registration page, for SSO accounts the registration page cannot route.</li>
+<li>[docs v2] Add resource filter to lineage view to select what resource types are displayed in the DAG</li>
+<li>Add a feature flag registry with <code>--feature NAME[=VALUE]</code> and <code>DBT_ENGINE_FEATURES</code> for setting unstable features; behavior flags and the git deps fast path now resolve through it with unchanged defaults</li>
+<li>Add the ThreadPoolWait telemetry span for runtime pool queue waits, superseding ConnectionLimitWait</li>
+<li>Report individual microbatch executions as MicrobatchEvaluated spans in telemetry, file logs, and Core-compatible JSON logs, and list them under their model in interactive output</li>
+<li>Thread pool wait spans now record the unique_id and batch_id of the node or microbatch they belong to</li>
+<li>Read and publish AWS Databricks Unity Catalog tables through Lake Compute using profile PAT or OAuth M2M credentials. Use canonical lower-case relation names and full-refresh existing models when adopting propagation with mixed-case database or schema names.</li>
+</ul>
+<h6>Fixes</h6>
+<ul>
+<li>Fix <a target="_blank" rel="noopener nofollow ugc" href="http://modules.re" rel="nofollow">modules.re</a> functions silently dropping keyword arguments (flags=, maxsplit=, count=) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15508" rel="nofollow">#15508</a>)</li>
+<li>Emit only changed columns in Databricks column-tag alter diffs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16246" rel="nofollow">#16246</a>)</li>
+<li>Emit only changed keys in Databricks relation-tag SET TAGS diffs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16248" rel="nofollow">#16248</a>)</li>
+<li>Emit only changed Databricks column-tag keys in ALTER COLUMN SET TAGS diffs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16272" rel="nofollow">#16272</a>)</li>
+<li>Implement TableRepr methods index_of_value_in_column and count_occurrences_of_value_in_column to fix Fusion panic in dbt_utils.get_query_results_as_dict()</li>
+<li>Copy config.group onto the top-level group for source and singular tests, matching dbt-core (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15930" rel="nofollow">#15930</a>)</li>
+<li>Snowflake interactive_table: correct the dbt1005 message for an invalid cluster_by — every entry must be non-blank, not just one</li>
+<li>Make insert_gateway_label idempotent so gateway host resolution no-ops when the label is already present, instead of relying on a caller-side guard</li>
+<li>Set tags on operation nodes so on-run-start/on-run-end hooks are discoverable when running dbt-core with --use-v2-parser (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16310" rel="nofollow">#16310</a>)</li>
+<li>Allow integer <code>attribute</code> in the <code>sort</code>, <code>join</code>, <code>unique</code>, and <code>groupby</code> Jinja filters (e.g. <code>sort(attribute=0)</code>), matching Jinja2 behavior</li>
+<li>Match BigQuery snapshot check columns without regard to case to avoid false row changes.</li>
+<li>Keep the existing Databricks table when a view model that replaces it fails to build without use_materialization_v2 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16476" rel="nofollow">#16476</a>)</li>
+<li>A unit test that overrides one package macro (my_package.my_macro in overrides.macros) no longer makes the package's other macros undefined, matching dbt-core (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16477" rel="nofollow">#16477</a>)</li>
+<li>Support <code>exposure</code> in the list command's <code>--resource-type</code> option (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16224" rel="nofollow">#16224</a>)</li>
+<li>Require matching existing and target relation types for Databricks view_update_via_alter updates (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16538" rel="nofollow">#16538</a>)</li>
+<li>Fix a panic when the project directory is on a Windows network share (UNC path or mapped network drive) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16428" rel="nofollow">#16428</a>)</li>
+<li>Unit tests with <code>overrides.vars</code> no longer drop project vars; overrides layer over <code>--vars</code> like dbt Core</li>
+<li><code>var.has_var</code> now also reports vars passed with <code>--vars</code>, matching dbt Core</li>
+<li>Sidecar: Fixed interpolated values for getting relation info</li>
+<li>docs-v2 source detail page showed the first table's description instead of the source's own</li>
+<li>Refresh an account-scoped OAuth session when a server rejects an access token before its cached expiry.</li>
+<li>Validate refreshed OAuth credentials against the cached account and host before persisting.</li>
+<li>Preserve Snowflake nested JSON fixture escapes and heterogeneous array values during local execution.</li>
+<li>Commit a rebuilt metadata index only once every table has been written, so a write that fails partway through leaves the previous index in place instead of a mix of new and stale files.</li>
+<li>Add copy_grants support to Snowflake dynamic tables</li>
+<li>Find user-installed dbt executables and Windows virtual environments reliably.</li>
+<li>Fix the <code>Downloading relations</code> progress bar rendering as a stuck 0/N bar. Adapters with no per-item progress reporting now render a spinner instead; Snowflake now reports real per-schema progress so its bar fills as expected</li>
+<li>Replace <code>DBT_AI_PROVIDER</code> with <code>DBT_ENGINE_AI_PROVIDER</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16312" rel="nofollow">#16312</a>)</li>
+<li>The environment variables behind <code>--generate-info-schema</code> and <code>--info-schema-dir</code> are now <code>DBT_ENGINE_GENERATE_INFO_SCHEMA</code> and <code>DBT_ENGINE_INFO_SCHEMA_DIR</code>. They were named <code>DBT_GENERATE_INFO_SCHEMA</code> and <code>DBT_INFO_SCHEMA_DIR</code>, outside the reserved <code>DBT_ENGINE_</code> prefix that the engine's other variables use. The flags themselves are unchanged.</li>
+<li>Setting <code>DBT_ENGINE_AI_PROVIDER</code> no longer aborts the invocation. The variable was moved onto the reserved <code>DBT_ENGINE_</code> prefix without being registered as a known engine variable, so <code>validate_engine_env_vars</code> rejected it as user-authored and every command that reached setup exited 1 with dbt1005.</li>
+<li>Support credential-independent profile metadata and scoped environment values while preserving secret access rules.</li>
+<li>Match BigQuery partition fields case-insensitively when inspecting existing tables (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/14646" rel="nofollow">#14646</a>)</li>
+<li>Accept compute_region and legacy dataproc_region together in BigQuery profiles.</li>
+<li>Populate complete query tags for Databricks seeds; fix materialization type for seeds to be <code>seed</code> rather than <code>table</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15931" rel="nofollow">#15931</a>)</li>
+<li>BigQuery unit tests no longer leak partition pseudocolumns into expected results (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15357" rel="nofollow">#15357</a>)</li>
+<li>Fix broken image links in documentation (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16288" rel="nofollow">#16288</a>)</li>
+<li>Protect Windows process environment variables from project .env overrides.</li>
+<li>Replace deprecated DuckDB single-arrow lambdas with Python-style lambda syntax.</li>
+<li>Reuse cached relation metadata when checking stale views during development cloning.</li>
+<li>Honor valid dbt Core-generated package lock checksums for common package declarations with best-effort compatibility.</li>
+<li>Correct how dbt State classifies model materializations: materialized views submit as VIEW, adapter-specific materializations such as dynamic tables and metric views submit as DBT_CUSTOM (and are therefore no longer eligible as clone candidates), semantic views are no longer submitted, and full-refreshed snapshots submit as FULL</li>
+<li>Databricks: include all models in catalog.json for schemas with more than 50 relations (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15795" rel="nofollow">#15795</a>)</li>
+<li>Report the effective dbt State defer-to target, honoring a target's <code>defer_to_target</code>, instead of always reporting the default.</li>
+<li>Order a unit test's render after the seed that materializes an overlapping source, so dbt build no longer reads the relation before the seed has created it. This ordering now also holds when the tested model is not selected, for example when only the seed and the unit test are selected</li>
+<li>Preserve BigQuery GEOGRAPHY, TIMESTAMP, and JSON types in dbt OSS unit test fixtures (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16410" rel="nofollow">#16410</a>)</li>
+<li>Exempt ad-hoc inline (preview) nodes from the model access check, so <code>dbt show --inline</code> and <code>dbt compile --inline</code> can <code>ref()</code> a private or protected model</li>
+<li>Fix Redshift OAuth authentication failures with an updated ADBC driver.</li>
+<li>Add new STRUCT and ARRAY columns to BigQuery snapshot tables with their SQL types instead of <code>RECORD</code> or the array's element type (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16350" rel="nofollow">#16350</a>)</li>
+<li>Keep the microbatch event-time filter on relations derived from a ref with include(), quote(), replace_path(), incorporate() or without_identifier() (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16383" rel="nofollow">#16383</a>)</li>
+<li>Refresh persisted unit-test given fixture schemas so warehouse DDL changes are reflected.</li>
+<li>Send Redshift's case-sensitive sqlglot dialect setting to the server when enable_case_sensitive_identifier is enabled</li>
+<li>Fix DuckDB seeds defined in packages failing to load because the CSV path duplicated the package directory.</li>
+<li>Add duckdb__date dispatch macro so dbt.date() / dbt.date_spine() work on DuckDB targets</li>
+<li>Retry transient Redshift query-execution errors (catalog races, serialization conflicts) on the same connection</li>
+<li>Warn on missing persist_docs columns for Databricks table, incremental, materialized view, and streaming table; fix V2 column comments being gated on the wrong persist_docs config key</li>
+<li>Snowflake incremental models on catalog-linked databases (e.g. Glue) no longer fail on <code>DROP TABLE ... CASCADE</code> of the <code>__dbt_tmp</code> relation</li>
+<li>Time Machine replay: rebuild the relations of a recorded <code>list_relations_in_parallel</code> result instead of replaying every listed schema as empty, so <code>--defer</code> no longer treats nodes present in the dev schema as absent and re-points their refs at the deferred relation</li>
+<li>Time Machine replay now preserves Snowflake column precision/scale (e.g. NUMBER(38,6), TIMESTAMP_LTZ(6)) so unit-test fixture SQL matches the recording</li>
+<li>Finalize invocation telemetry when execution ends even if background workers retain descendant spans.</li>
+<li>Fix DuckDB and Databricks incremental/snapshot builds panicking with an unhandled Arrow BinaryView type on BLOB/binary columns (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16364" rel="nofollow">#16364</a>)</li>
+<li>Include the underlying cause in package hub and tarball request errors, and stop reporting a 500 status when no response was received</li>
+<li>Auto-exposures discovered from BI tools now carry the target's adapter instead of defaulting to Snowflake, so non-Snowflake projects no longer fail selection with dbt1005 'selected nodes need adapters the target does not declare'</li>
+<li>Stop emitting the <code>with connection</code> clause for BigQuery Iceberg tables using <code>lakehouse_catalog</code> (LRC) when <code>use_catalogs_v2</code> is left at its default.</li>
+<li>Inline SQL and CSV unit-test fixture file contents into the parsed manifest and resolve fixtures in dependency packages. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16354" rel="nofollow">#16354</a>)</li>
+<li>Respect project-level overrides of create_schema and other adapter macros invoked from Rust. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16346" rel="nofollow">#16346</a>)</li>
+<li>Avoid unsafe CREATE OR REPLACE TABLE operations in BigQuery incremental and snapshot materializations. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15953" rel="nofollow">#15953</a>)</li>
+<li>Fix BigQuery incremental models being recreated instead of merged when a concurrent table drop makes a dataset listing fail</li>
+<li>Skip per-table metadata when hydrating the BigQuery relation cache through ADBC GetObjects. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16425" rel="nofollow">#16425</a>)</li>
+<li>BigQuery freshness checks are now faster and safer. Freshness scans for different schemas now run at the same time. Freshness checks for the same schema and different nodes now share one request.</li>
+<li>Strip CR and BOM from PEM-headered Snowflake private keys so keys saved with Windows line endings decode correctly (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15107" rel="nofollow">#15107</a>)</li>
+<li>Snowflake seeds now honor the <code>transient</code> config instead of silently creating a permanent table</li>
+<li>Fetch the tested model's schema for incremental unit tests with static analysis enabled instead of failing with dbt9002</li>
+<li>Process explainer GetExplainMessage requests in batches.</li>
+<li>Preserve BigQuery decimal and nested types in unit test fixtures (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16440" rel="nofollow">#16440</a>)</li>
+<li>Correct the <code>dbt show --info</code> help text, which still said a prior <code>--generate-info-schema</code> run was required</li>
+<li>DuckDB unit test fixtures for TIMESTAMP WITH TIME ZONE columns are no longer cast to a naive timestamp, which previously dropped the offset and shifted the value by the session timezone (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16470" rel="nofollow">#16470</a>)</li>
+<li>Fix dbt-dist recursion on version manager shims (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16537" rel="nofollow">#16537</a>)</li>
+<li>Fix <code>--write-index</code> and <code>--dirty</code> runs missing files added since the last parse: new models, seeds, macros and other resources are now loaded, <code>--dirty</code> selects newly added SQL models and analyses, and <code>--no-partial-load</code> now turns off the cached-state shortcut.</li>
+<li>Honor OS-assigned loopback ports in OAuth authorization and token-exchange callback URLs.</li>
+<li>Recognize <code>$$...$$</code> dollar-quoted strings in the Databricks SQL lexer so a <code>;</code> inside a metric view's YAML body (e.g. in a <code>comment:</code> block) no longer truncates the compiled <code>create or replace view</code> DDL. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16385" rel="nofollow">#16385</a>)</li>
+<li>Return an empty column list when Databricks get_columns_in_relation targets a missing hive_metastore relation (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16472" rel="nofollow">#16472</a>)</li>
+<li>Clarify the warning for a package-lock.yml written by an older dbt version and point to <code>dbt deps</code></li>
+<li>Removed lingering 'dbt' naming from parse-failure and warn_error_options log output, and pointed the parse-failure suggestion at the dbt v2 upgrade guide.</li>
+<li>Bring Databricks macros in line with dbt-databricks v1.12.4</li>
+<li>Fix nil pointer dereference panic in BigQuery foundry driver</li>
+<li>Add ability to record seeds as transient table types for Snowflake</li>
+<li>Convert Arrow FixedSizeList values to Jinja so Snowflake VECTOR columns do not panic when read into an agate table.</li>
+<li>Databricks Python models: wait for the all-purpose cluster to be running before creating the execution context, surface Command API error messages, and stop warning on an unset timeout</li>
+<li>Bump lake compute driver to enable jwt authentication users to no longer need a background pat to be generated.</li>
+<li>Repeating a single-value flag such as <code>--target</code> or <code>--debug</code> keeps the last value instead of failing with a usage error, matching dbt Core.</li>
+<li>Send allow_clones, is_defer_to_profile, and defer_enabled on dbt State submit requests for explainer parity</li>
+<li>[Redshift] Fix issues with external OAuth breaking for multi-threaded execution (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15555" rel="nofollow">#15555</a>)</li>
+<li>Write <code>warn_error_options</code> to <code>run_results.json</code> args, matching dbt Core.</li>
+<li>Databricks: views and metric views under an iceberg catalog no longer fail with 'materialized must be incremental, table, or seed' when catalogs.yml v2 is enabled. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16474" rel="nofollow">#16474</a>)</li>
+<li>Stop panicking on Jinja AgateTable comparisons; compare tables by identity like dbt 1.x (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15920" rel="nofollow">#15920</a>)</li>
+<li>Fix <code>model.resource_type</code> returning model for all resource types during parse (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16637" rel="nofollow">#16637</a>)</li>
+<li>Build source relations the same way as <code>source()</code>, so they skip the adapter's max identifier length check (matching dbt Core) and use <code>catalog_name</code> as the database</li>
+<li>Fix BigQuery table models being dropped before every rebuild when a cluster_by entry is backtick-quoted or differs in letter case from the stored column</li>
+<li>Restore connection wait telemetry for runtime pool contention on task operations.</li>
+<li>Include semantic_manifest.json in the artifact ingest upload when the run writes it</li>
+<li>A microbatch model's idle time and duration no longer overcount waits of its concurrent batches; the model is idle only while none of its batches runs</li>
+<li>After a concurrent microbatch batch fails, batches not yet started are canceled instead of running after their model has failed</li>
+<li>Verify TLS certificates against the operating system's certificate store instead of a bundled CA list, so HTTPS connections work behind TLS-inspecting proxies whose CA is only installed in the OS store.</li>
+<li>Always mark reused passing dbt State tests as reused in run results.</li>
+</ul>
+<h6>Under the Hood</h6>
+<ul>
+<li>Refresh README with a dbt v2.0 DAG screenshot stored in <code>assets/</code> and point the CI badge at the current <code>dbt-labs/dbt</code> workflow.</li>
+<li>Allow metadata freshness checks to use an explicit artifact directory.</li>
+<li>Allow base Jinja context builders to reuse a caller-provided ResultStore.</li>
+<li>Log a warning naming the relation when no schema is returned for a dangling source during static analysis hydration, instead of skipping it silently.</li>
+<li>Reuse the parsed Jinja AST when extracting unrendered config() arguments.</li>
+<li>Extend package metadata with cross-project environment routing fields.</li>
+<li>dbt-parser: avoid a second, redundant Jinja parse when statically recovering source() calls hidden in a conditional branch during model, function, and singular data test rendering</li>
+<li>Add a per-resource-type applicability table for adapter-specific config keys, replacing the shared WarehouseSpecificNodeConfig field list with per-(resource type, key) status. A key set on a resource type that does not support it now emits a DeprecatedConfigKey warning. On schema.yml and inline config() the key is still applied, so behavior is unchanged; in dbt_project.yml, where the key has no field to deserialize into and already warned, it is dropped.</li>
+<li>Time Machine replay pins the Jinja wall clock to the recording start, so wall-clock-derived SQL (e.g. a <code>utcnow()</code>-based var) matches the recorded text</li>
+<li>Add force closing of span subtrees to dbt-tracing, ending a span's structured telemetry even while other handles to it or its descendants are alive.</li>
+<li>docs-v2: document the <strong>overview</strong> landing-page customization block in the README</li>
+<li>Ignore <code>flags:</code> in installed packages' <code>dbt_project.yml</code>: project flags, including behavior change and adapter behavior flags, only apply from the root project</li>
+</ul>
+<h6>Dependencies</h6>
+<ul>
+<li>Update ADBC drivers to Snowflake 0.21.21, BigQuery 0.21.23, BigQuery Foundry 0.1.11, Databricks 0.21.15, Redshift 0.18.11, Spark 0.1.4, DuckDB Extended 0.0.32, Lake Compute 0.1.13, and MSSQL 1.7.1 (dbt build suffixes).</li>
+</ul>
+<h6>Security</h6>
+<ul>
+<li>Harden Databricks logged-SQL credential redaction: match <code>credential</code> and <code>encryption</code> clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16053" rel="nofollow">#16053</a>)</li>
+<li>Checks and <code>dbt show --info</code>/<code>--inline</code> now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs</li>
+<li>Upgrade gix to 0.84.0 to address security advisories in the gix dependency family.</li>
+<li>Update BigQuery and Spark ADBC driver builds to Go 1.26.10.</li>
+<li>Update rustls-webpki to 0.103.16 and webpki-root-certs to 1.0.10 to reject distrusted certificate chains.</li>
+</ul>
+<h6>Contributors</h6>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/HannanNaeem" rel="nofollow">@HannanNaeem</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16296" rel="nofollow">#16296</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16428" rel="nofollow">#16428</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Jules-G1" rel="nofollow">@Jules-G1</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Oliver-Weng-Sorcerer" rel="nofollow">@Oliver-Weng-Sorcerer</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ShaneMcGovern" rel="nofollow">@ShaneMcGovern</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16224" rel="nofollow">#16224</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/TIHan" rel="nofollow">@TIHan</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/VaggelisD" rel="nofollow">@VaggelisD</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/aahel" rel="nofollow">@aahel</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/aiguofer" rel="nofollow">@aiguofer</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16310" rel="nofollow">#16310</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ajhlee-dbt" rel="nofollow">@ajhlee-dbt</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16288" rel="nofollow">#16288</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15555" rel="nofollow">#15555</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16637" rel="nofollow">#16637</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/akbog" rel="nofollow">@akbog</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/alex-mirkin" rel="nofollow">@alex-mirkin</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16383" rel="nofollow">#16383</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ayshukla" rel="nofollow">@ayshukla</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/b-per" rel="nofollow">@b-per</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16364" rel="nofollow">#16364</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/chayac" rel="nofollow">@chayac</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/claude" rel="nofollow">@claude</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dataders" rel="nofollow">@dataders</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbeatty10" rel="nofollow">@dbeatty10</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16312" rel="nofollow">#16312</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/debrin-og" rel="nofollow">@debrin-og</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15931" rel="nofollow">#15931</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15795" rel="nofollow">#15795</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15920" rel="nofollow">#15920</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/eakmanrq" rel="nofollow">@eakmanrq</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/eliasdefaria" rel="nofollow">@eliasdefaria</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ernestoongaro" rel="nofollow">@ernestoongaro</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/felipecrv" rel="nofollow">@felipecrv</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/fivetran-bradbeggs" rel="nofollow">@fivetran-bradbeggs</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/fivetran-chadboyd" rel="nofollow">@fivetran-chadboyd</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/fivetran-vladimircvetanovic" rel="nofollow">@fivetran-vladimircvetanovic</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/itsannbat" rel="nofollow">@itsannbat</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/itsnamangoyal" rel="nofollow">@itsnamangoyal</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/izeigerman" rel="nofollow">@izeigerman</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/j-clemons" rel="nofollow">@j-clemons</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16537" rel="nofollow">#16537</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/j19s84" rel="nofollow">@j19s84</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/jasonlin45" rel="nofollow">@jasonlin45</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/jeremyyeo" rel="nofollow">@jeremyyeo</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/jess-scott" rel="nofollow">@jess-scott</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/joaodaher" rel="nofollow">@joaodaher</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kczimm" rel="nofollow">@kczimm</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/larspettermadsstuen" rel="nofollow">@larspettermadsstuen</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15930" rel="nofollow">#15930</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/lottaquestions" rel="nofollow">@lottaquestions</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16354" rel="nofollow">#16354</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16346" rel="nofollow">#16346</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16470" rel="nofollow">#16470</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/luc-pimentel" rel="nofollow">@luc-pimentel</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16477" rel="nofollow">#16477</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/mach-kernel" rel="nofollow">@mach-kernel</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16410" rel="nofollow">#16410</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16440" rel="nofollow">#16440</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/max-ostapenko" rel="nofollow">@max-ostapenko</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15486" rel="nofollow">#15486</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/mishamsk" rel="nofollow">@mishamsk</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/r-jais" rel="nofollow">@r-jais</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15107" rel="nofollow">#15107</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16385" rel="nofollow">#16385</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ragesh-g" rel="nofollow">@ragesh-g</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/14646" rel="nofollow">#14646</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16350" rel="nofollow">#16350</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16472" rel="nofollow">#16472</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/sadboy" rel="nofollow">@sadboy</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/sd-db" rel="nofollow">@sd-db</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16246" rel="nofollow">#16246</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16248" rel="nofollow">#16248</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16272" rel="nofollow">#16272</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16476" rel="nofollow">#16476</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16538" rel="nofollow">#16538</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/serramatutu" rel="nofollow">@serramatutu</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15357" rel="nofollow">#15357</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/srchilukoori" rel="nofollow">@srchilukoori</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15508" rel="nofollow">#15508</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/toriwei" rel="nofollow">@toriwei</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vchan" rel="nofollow">@vchan</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/versusfacit" rel="nofollow">@versusfacit</a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vrongmeal" rel="nofollow">@vrongmeal</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16053" rel="nofollow">#16053</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/will-sargent-dbtlabs" rel="nofollow">@will-sargent-dbtlabs</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16474" rel="nofollow">#16474</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/xuliangs" rel="nofollow">@xuliangs</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/15953" rel="nofollow">#15953</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/dbt-labs/dbt-core/issues/16425" rel="nofollow">#16425</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/dbt-core/v1.11.17/">
+      <span>Next →</span><strong>v1.11.17</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from dbt Core</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/dbt-core/v2.0.15/">v2.0.15</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-03T09:55:57Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dbt-core/v1.12.8/">v1.12.8</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-02T09:30:41Z">02 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dbt-core/v1.12.7/">v1.12.7</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-11-12T09:53:01Z">12 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/dbt-core/v1.11.17/">v1.11.17</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-06T07:07:47Z">06 Nov 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

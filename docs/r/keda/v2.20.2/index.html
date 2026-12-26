@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEDA v2.20.2</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="KEDA v2.20.2">
+<meta property="og:description" content="Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/keda--v2.20.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>KEDA</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">autoscaling</span>    </div>
+
+    <h1>
+      KEDA
+<span class="release-version">v2.20.2</span>    </h1>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-07-31T08:14:38Z">31 Jul 2026</time>
+      (4 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/kedacore/keda/releases/tag/v2.20.2" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/kedacore/keda/compare/v2.20.1...v2.20.2" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.20.2** \u2014 31 Jul 2026\n\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.20.2)", "plain": "KEDA v2.20.2 - 31 Jul 2026\n\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.20.2", "slack": "*KEDA v2.20.2* \u2014 31 Jul 2026\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/keda/v2.20.2/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.20.2|Original release notes\u003e", "subject": "[Releases] KEDA v2.20.2", "title": "KEDA v2.20.2", "url": "https://kagamashi.github.io/release-freshener/r/keda/v2.20.2/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h4>Release KEDA v2.20.2 :rocket:</h4>
+<p>⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/releases/tag/v2.20.0" rel="nofollow">https://github.com/kedacore/keda/releases/tag/v2.20.0</a> ⚠️⚠️⚠️⚠️⚠️</p>
+<h6>Improvements</h6>
+<ul>
+<li><strong>General</strong>: Introduce a dedicated <code>HPAActive</code> condition on <code>ScaledObject</code> mirroring the HPA's own <code>ScalingActive</code> status, so transient HPA metric gaps no longer flip the <code>Ready</code> condition to <code>False</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7914" rel="nofollow">#7914</a>)</li>
+</ul>
+<h6>Fixes</h6>
+<ul>
+<li><strong>General</strong>: Fix concurrent map writes panic in the shared root CA <code>CertPool</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7910" rel="nofollow">#7910</a>)</li>
+<li><strong>General</strong>: Fix nil pointer dereference in AWS Secret Manager <code>TriggerAuthentication</code> when <code>awsSecretManager.credentials</code> is omitted and no <code>awsSecretManager.podIdentity</code> is set (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7927" rel="nofollow">#7927</a>)</li>
+<li><strong>General</strong>: Fix nil pointer dereference in <code>customScalingStrategy.GetEffectiveMaxScale</code> when <code>customScalingQueueLengthDeduction</code> is omitted; the optional field is now treated as zero deduction instead of panicking (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7798" rel="nofollow">#7798</a>)</li>
+<li><strong>General</strong>: Fix nil pointer dereference in <code>GetCurrentReplicas</code> when a Deployment/StatefulSet/ReplicaSet is returned from the informer cache with an undefaulted <code>spec.replicas</code>; a nil value is now treated as the Kubernetes default of 1 instead of panicking (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7863" rel="nofollow">#7863</a>)</li>
+<li><strong>General</strong>: Fix <code>ScaledJob</code> CRD validation to include "default" as a valid value for <code>scalingStrategy.strategy</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7855" rel="nofollow">#7855</a>)</li>
+<li><strong>General</strong>: Guard <code>GetCurrentReplicas</code> against nil <code>Status.ScaleTargetGVKR</code> to prevent operator panics under the cache race documented in (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/4389" rel="nofollow">#4389</a>) / (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/4955" rel="nofollow">#4955</a>)</li>
+<li><strong>General</strong>: Restore core <code>""</code> API group in events RBAC so that client-go's event broadcaster can write legacy events (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7922" rel="nofollow">#7922</a>)</li>
+<li><strong>General</strong>: Restore gRPC reconnect backoff in the metrics service client; an unset <code>Backoff</code> in <code>WithConnectParams</code> disabled backoff and caused a zero-delay reconnect loop that flooded logs when keda-operator was unreachable (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7856" rel="nofollow">#7856</a>)</li>
+<li><strong>General</strong>: Share HTTP transports across scalers to reuse connection pools and avoid re-dial storms at high ScaledObject counts (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7789" rel="nofollow">#7789</a>)</li>
+<li><strong>General</strong>: Treat negative external metric values as zero to prevent incorrect HPA scaling (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/7880" rel="nofollow">#7880</a>)</li>
+<li><strong>Azure Blob Storage Scaler</strong>: Fix <code>globPattern</code> never matching when written in path-style with a leading <code>/</code>, since blob names never have one (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/6492" rel="nofollow">#6492</a>)</li>
+<li><strong>MongoDB Scaler</strong>: Disconnect the client when the initial <code>Ping</code> fails so the background topology-monitoring connections opened by <code>mongo.Connect</code> are not leaked (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/5612" rel="nofollow">#5612</a>)</li>
+</ul>
+<h5>New Contributors</h5>
+<ul>
+<li>@Goutham-Annem made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7858" rel="nofollow">https://github.com/kedacore/keda/pull/7858</a></li>
+<li>@simplyaduck made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7857" rel="nofollow">https://github.com/kedacore/keda/pull/7857</a></li>
+<li>@itxaiohanglover made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7871" rel="nofollow">https://github.com/kedacore/keda/pull/7871</a></li>
+<li>@orfeldman-evolinq made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7904" rel="nofollow">https://github.com/kedacore/keda/pull/7904</a></li>
+<li>@vishnu97770 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7928" rel="nofollow">https://github.com/kedacore/keda/pull/7928</a></li>
+<li>@sobol-sudo made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7932" rel="nofollow">https://github.com/kedacore/keda/pull/7932</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/compare/v2.20.1...v2.20.2" rel="nofollow">https://github.com/kedacore/keda/compare/v2.20.1...v2.20.2</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/keda/v2.21.0/">
+      <span>Next →</span><strong>v2.21.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from KEDA</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/keda/v2.21.2/">v2.21.2</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-16T10:14:37Z">16 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/keda/v2.21.1/">v2.21.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-15T23:50:50Z">15 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/keda/v2.21.0/">v2.21.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-09-23T16:20:41Z">23 Sep 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Airflow 3.4.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airflow/3.4.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Apache Airflow 3.4.0">
+<meta property="og:description" content="📦 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.0&#34; 🚏 Constraints: Significant Changes Task Loops (#73005, #74222,…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airflow/3.4.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airflow--3.4.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Apache Airflow</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Apache Airflow
+<span class="release-version">3.4.0</span>    </h1>
+    <p class="release-subtitle">Apache Airflow 3.4.0</p>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-11-06T13:08:22Z">06 Nov 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/releases/tag/3.4.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/compare/3.3.2...3.4.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Airflow 3.4.0** \u2014 06 Nov 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.0\" \ud83d\ude8f Constraints: Significant Changes Task Loops\u2026\n\n\n**Breaking changes**\n- The SMTP Connection is looked up with BaseHook.get_connection. A script that runs outside Airflow\u0027s\n- Settings are read through the Task SDK configuration, so values changed at runtime with\n- Tests that patch airflow.utils.email.send_mime_email no longer intercept the call made by\n\n[Details](https://kagamashi.github.io/release-freshener/r/airflow/3.4.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/3.4.0)", "plain": "Apache Airflow 3.4.0 - 06 Nov 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.0\" \ud83d\ude8f Constraints: Significant Changes Task Loops\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airflow/3.4.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/3.4.0", "slack": "*Apache Airflow 3.4.0* \u2014 06 Nov 2026\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.0\" \ud83d\ude8f Constraints: Significant Changes Task Loops\u2026\n:warning: Breaking: The SMTP Connection is looked up with BaseHook.get_connection. A script that runs outside Airflow\u0027s\n:warning: Breaking: Settings are read through the Task SDK configuration, so values changed at runtime with\n\u003chttps://kagamashi.github.io/release-freshener/r/airflow/3.4.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/3.4.0|Original release notes\u003e", "subject": "[Releases] Apache Airflow 3.4.0", "title": "Apache Airflow 3.4.0", "url": "https://kagamashi.github.io/release-freshener/r/airflow/3.4.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>The SMTP Connection is looked up with BaseHook.get_connection. A script that runs outside Airflow&#39;s</li><li>Settings are read through the Task SDK configuration, so values changed at runtime with</li><li>Tests that patch airflow.utils.email.send_mime_email no longer intercept the call made by</li><li>The API server uses a second database connection pool</li><li>execution: task heartbeats and several Execution API reads.</li><li>core: the audit log entry recorded for each write request through the REST API or the UI.</li></ul>
+      </div>
+      <div class="panel panel-deprecation">
+        <h2>Deprecations</h2>
+        <ul><li>Move tasks between TaskGroups, or out of them, so that each group depends on the others in one</li><li>To catch these Dags in CI, run your Dag tests with -W</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>📦 PyPI: <a target="_blank" rel="noopener nofollow ugc" href="https://pypi.org/project/apache-airflow/3.4.0/" rel="nofollow">https://pypi.org/project/apache-airflow/3.4.0/</a><br>
+📚 Docs: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.4.0/</a><br>
+🛠 Release Notes: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/release_notes.html" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.4.0/release_notes.html</a><br>
+🐳 Docker Image: "docker pull apache/airflow:3.4.0"<br>
+🚏 Constraints: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/airflow/tree/constraints-3.4.0" rel="nofollow">https://github.com/apache/airflow/tree/constraints-3.4.0</a></p>
+<h5>Significant Changes</h5>
+<h6>Task Loops (#73005, #74222, #74275, #74345)</h6>
+<p>Airflow 3.4.0 introduces Task Loops (AIP-111): a decorated task group can be repeated a number of<br>
+times decided at runtime using <code>.loop()</code>. A conditional loop works like a <code>do ... while</code> loop -<br>
+the body runs at least once and an <code>until</code> condition decides when to stop, bounded by<br>
+<code>max_iterations</code>. Each iteration can use the previous iteration's result and iterations run one<br>
+after another (tasks within an iteration can still run in parallel). Retried attempts are kept<br>
+under a per-attempt UUID so each iteration's data is preserved and can be cleared selectively.</p>
+<p>For detailed usage instructions, see :doc:<code>/authoring-and-scheduling/loops</code>.</p>
+<p>.. note::<br>
+  Downgrading to any version earlier than 3.4.0 can be slow, depending on the number of<br>
+  XCom rows that have been written after upgrading. Upgrading was tested on a<br>
+  300m row XCom table, so please don't worry about upgrade time (we made sure<br>
+  that the XCom <em>data</em> didn't get touched or read during migration to keep it<br>
+  fast).</p>
+<p>This is because this release contains a migration that starts storing new XCom<br>
+  rows in an xcom_v2 table, and in order to downgrade we have to move those over<br>
+  to the old table, and there is no way of doing this without copying the<br>
+  written xcom values.</p>
+<p>The downgrade refuses to continue when it finds data it cannot map back<br>
+  safely. Each migration commits separately, so the later 3.4.0 migrations<br>
+  have already been reversed at that point: fix the data and re-run the<br>
+  downgrade, or run <code>airflow db migrate</code> to return to 3.4.</p>
+<p>On MySQL a failure after those checks leaves the schema partly downgraded,<br>
+  as MySQL cannot roll back DDL. Taking a backup before attempting the<br>
+  downgrade on MySQL is advised, so it can be restored in that case.</p>
+<h6>Dag Importer for non-Python Dags (#72369, #73728, #73853, #74020, #74084, #74333, #74586)</h6>
+<p>Airflow 3.4.0 can author an entire Dag - schedule, tasks, and dependencies - in a language other<br>
+than Python. AIP-85 adds a pluggable Dag Importer in the Task SDK that teaches the Dag processor to<br>
+recognize source formats beyond <code>.py</code>: each format registers an importer, the processor runs the<br>
+matching language runtime, and the resulting Dags surface in Airflow like Python Dags. The formats<br>
+that land on it are the TypeScript, Go, and Java language SDKs and a native YAML Dag format (a<br>
+<code>.yaml</code> file with a <code>$schema</code> marker, validated against a schema and built into real operators,<br>
+with explicit templating). The Dag Importer framework and the language SDKs are experimental in 3.4<br>
+and their APIs may change.</p>
+<p>For detailed usage instructions, see :doc:<code>/administration-and-deployment/dag-importers</code>.</p>
+<h6>Unify executor workload queues under <code>BaseExecutor.executor_queues</code> (#63491)</h6>
+<p>Executor workload state is now stored on the unified <code>BaseExecutor.executor_queues</code> mapping keyed<br>
+by <code>WorkloadType</code> and scheduled through <code>trigger_workloads</code>. The previous per-type attributes<br>
+and entrypoints (<code>queued_tasks</code>, <code>queued_callbacks</code>, <code>supports_callbacks</code>, <code>trigger_tasks</code>,<br>
+<code>order_queued_tasks_by_priority</code>) and the Airflow 3.3 connection-test surface are folded into<br>
+this mapping and kept as backward-compatible shims that emit <code>RemovedInAirflow4Warning</code> (to be<br>
+removed in Airflow 4.0). Out-of-tree executors should declare <code>supported_workload_types</code> and<br>
+implement <code>trigger_workloads</code>. Connection tests are now admitted under the same per-heartbeat<br>
+budget as tasks and prioritized ahead of them. See<br>
+<code>#63491 &lt;<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/airflow/pull/63491&gt;" rel="nofollow">https://github.com/apache/airflow/pull/63491&gt;</a></code>_ for the full migration guide.</p>
+<h6>psycopg3 is now the default Postgres driver (#68496)</h6>
+<p>psycopg3 (<code>psycopg</code>) is now the default driver for the metadata database, for both the sync and<br>
+the async engine, replacing psycopg2 and asyncpg. A bare <code>postgresql://</code> (or a legacy<br>
+<code>postgres://</code> / <code>postgres+psycopg2://</code>) <code>sql_alchemy_conn</code> is rewritten to<br>
+<code>postgresql+psycopg://</code>, and the derived async URL uses <code>postgresql+psycopg_async://</code> when<br>
+psycopg3 is installed (falling back to asyncpg otherwise). Airflow also disables psycopg3's<br>
+server-side statement preparation (<code>prepare_threshold = None</code>) so the metadata database works out<br>
+of the box behind transaction-mode PgBouncer, the recommended production setup. To keep psycopg2 or<br>
+asyncpg, install the <code>apache-airflow-providers-postgres[psycopg2]</code> / <code>[asyncpg]</code> extra and<br>
+configure the connection explicitly; see #68496 and #69469 for details, including how to re-enable<br>
+statement preparation.</p>
+<h6>Asset-triggered Dags create one run per event by default (#68517)</h6>
+<p>Single-asset schedules and asset OR expressions now create one Dag run per event instead of<br>
+consuming all queued events in one run. This also applies to <code>AssetOrTimeSchedule</code> and<br>
+<code>PartitionedAssetTimetable</code>.</p>
+<p>To retain batching, set <code>batch_asset_events=True</code> on the timetable or enable <code>[scheduler]
+batch_asset_events</code> and reparse the affected Dags. Already serialized timetables without this<br>
+option retain their previous batching behavior until reparsed.</p>
+<p>Schedules requiring several events, including <code>schedule=[a, b]</code>, asset AND expressions, and<br>
+partitioned timetables using <code>RollupMapper</code>, continue to batch by default. Explicitly setting<br>
+<code>batch_asset_events=False</code> for these schedules raises a timetable validation error.</p>
+<h6>Custom graph colors return via <code>ui_color</code> and <code>ui_fgcolor</code> (#68760)</h6>
+<p>The <code>ui_color</code> and <code>ui_fgcolor</code> attributes on operators and TaskGroups color the graph view<br>
+again -- the node fill from <code>ui_color</code> and the operator label from <code>ui_fgcolor</code>, as they did in<br>
+Airflow 2. They were silently ignored since Airflow 3.0.</p>
+<p>The value can be a raw color (a hex code like <code>#e8b7e4</code> or a CSS name) or a Chakra theme token --<br>
+a palette token such as <code>blue.500</code> or a semantic token such as <code>brand.solid</code> that adapts to<br>
+light and dark mode (including tokens added through custom UI theming); a token resolves through a<br>
+theme-controlled CSS variable. The node border keeps reflecting the task-instance run state; the<br>
+custom color is applied to the fill and label only.</p>
+<h6><code>validate_key</code> now raises <code>ValueError</code> instead of <code>AirflowException</code> (#68890)</h6>
+<p>The <code>airflow.utils.helpers.validate_key</code> utility now raises <code>ValueError</code> instead of<br>
+<code>AirflowException</code> when an invalid key is provided (for example an invalid format or a<br>
+length-limit violation).</p>
+<h6>The deprecated <code>Dataset</code> alias has been removed from the <code>airflow</code> module (#70154)</h6>
+<p>Use <code>Asset</code> from <code>airflow.sdk</code> instead.</p>
+<h6>Audit log rows not tied to a Dag now require the <code>AUDIT_LOGS_ALL</code> view (#70759)</h6>
+<p>Rows in the audit log whose <code>dag_id</code> is <code>NULL</code> record operations that are not tied to a Dag,<br>
+such as Connection, Variable and Pool changes. They were returned to any caller that could read<br>
+event logs at all, because there is no per-Dag key to authorize them on and both read paths fell<br>
+back to a Dag-level audit log check.</p>
+<p>They are now gated on a dedicated <code>AccessView.AUDIT_LOGS_ALL</code>, in the same way<br>
+<code>AccessView.IMPORT_ERRORS_ALL</code> gates import errors for files with no registered Dag. Rows bound<br>
+to a Dag keep their existing per-Dag check.</p>
+<ul>
+<li><code>GET /eventLogs</code> no longer returns rows with a <code>NULL</code> <code>dag_id</code> to callers without the new<br>
+  view, and excludes them from <code>total_entries</code> and pagination. <code>GET /eventLogs/{event_log_id}</code><br>
+  returns <code>403</code> for such a row. An id matching no row still returns <code>404</code>.</li>
+<li>With the simple auth manager the view is granted to the <code>ADMIN</code> role only. With the FAB auth<br>
+  manager it maps to a new <code>All Audit Logs</code> resource, which ships in the <code>Admin</code> role; custom<br>
+  roles that need to read these rows must be granted <code>All Audit Logs.can_read</code> explicitly.</li>
+<li>An auth manager that cannot map a requested <code>AccessView</code> now denies that view and emits a<br>
+<code>UserWarning</code> instead of raising <code>KeyError</code>. This affects auth managers older than the core<br>
+  they run against, which previously failed the request with a server error.</li>
+</ul>
+<h6>Team names must now be lower case, and cannot contain two consecutive underscores (#70886)</h6>
+<p><code>airflow teams create</code> and <code>airflow teams sync</code> now accept only names matching<br>
+<code>(?!.*__)[a-z0-9_-]{3,50}</code> -- lower case letters, digits, hyphens and single underscores. Upper<br>
+case letters and <code>__</code> were previously accepted.</p>
+<p>A team name is embedded in the <code>AIRFLOW_CONN__&lt;TEAM&gt;___&lt;ID&gt;</code> environment variable namespace that<br>
+holds team scoped secrets, and the backend upper-cases the name when it builds that variable.<br>
+<code>data_eng</code> and <code>Data_Eng</code> therefore resolved a single namespace between them, and a name<br>
+containing <code>___</code> could not be told apart from the separator.</p>
+<p><code>airflow db migrate</code> lower-cases every stored team name, moving that team's Dag bundles,<br>
+Connections, Variables, Pools and Triggers with it. Two stored names that differ only in case would<br>
+collapse onto one row and silently merge two teams, so migration refuses to start while any such<br>
+pair exists -- rename all but one first. Names that stay invalid for another reason, such as<br>
+containing <code>__</code>, are migrated as they are; they keep working, but <code>airflow teams sync</code> exits<br>
+non-zero until they are renamed.</p>
+<h6>Changes to how pending asset events trigger Dag runs (#70972)</h6>
+<p>Deleting asset event records with <code>airflow db clean</code> now also removes any asset events that are<br>
+still pending for a downstream Dag. This mainly affects Dags waiting on a multi-asset condition,<br>
+where a pending event can be purged before the condition is met. Deleting an asset event now<br>
+consistently means it will not trigger a run; previously such a pending trigger could still fire<br>
+after the event had been purged.</p>
+<p>Relatedly, an asset event that was queued for a Dag while it was scheduled on that asset is still<br>
+used to trigger the run, and appears among the run's triggering events, even if the asset is later<br>
+removed from the Dag's schedule. Previously, they were silently dropped.</p>
+<h6>Callbacks now redeem a single-use token before they run (#71192)</h6>
+<p>A worker now redeems a callback's single-use token with the API server (<code>PATCH
+/execution/callbacks/{callback_id}/run</code>) before importing and running the callback. Redeeming the<br>
+token moves the callback from queued to running and swaps it for a short-lived execution-scoped<br>
+token. Before this change a callback ran without the worker making any authenticated call, so the<br>
+token minted for it was never checked.</p>
+<p>Because the token is single-use, a redelivered or replayed message that reaches a callback that is<br>
+already running or finished is refused rather than run again. A worker on 3.4 needs an API server<br>
+that serves this endpoint; a worker talking to an older API server negotiates the API version and<br>
+behaves as though the endpoint is not there.</p>
+<h6>Clearing a task now discards its task state store entries by default (#72100)</h6>
+<p>Clearing a task instance now discards its <code>task_state_store</code> entries, so the next attempt starts<br>
+from the beginning instead of resuming from a checkpoint or reconnecting to an external job<br>
+recorded by the cleared attempt. Retries are unaffected and keep task state as before. This applies<br>
+to clearing individual task instances (the clear endpoint/dialog and <code>airflowctl tasks</code>/<code>dags
+clear</code>); clearing a whole Dag run still keeps task state (tracked in<br>
+<code>#72929 &lt;<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/airflow/issues/72929&gt;" rel="nofollow">https://github.com/apache/airflow/issues/72929&gt;</a></code>_). To preserve the old behaviour, pass<br>
+<code>keep_task_state=True</code> (or tick "keep task state" in the clear dialog; a per-browser default is<br>
+available under Settings &gt; Clearing). Note a task-instance clear now also deletes<br>
+<code>task_state_store</code> rows for that task instance.</p>
+<h6><code>[core] execute_tasks_new_python_interpreter</code> now applies to Airflow 3 task processes (#72164)</h6>
+<p>On Airflow 3 the option had no effect on task execution (only the Edge worker read it). When set to<br>
+<code>True</code>, the task supervisor now <code>exec</code>\ s a fresh interpreter right after forking the task<br>
+process, which prevents the fork from inheriting a lock held by a supervisor thread (a permanent<br>
+hang at the task's first TLS call). Deployments that kept the option <code>True</code> from Airflow 2 get<br>
+this behaviour, and its per-task interpreter start-up cost, on upgrade without further action; set<br>
+it to <code>False</code> to keep bare fork. The task process reads the global value, so a team-scoped Edge<br>
+setting alone does not turn it on. Edge workers with the option <code>True</code> already start a fresh<br>
+interpreter for the supervisor and will now start a second one for the task. The Dag processor, the<br>
+triggerer and task callbacks (which the callback supervisor runs from a closure that cannot be<br>
+named for an exec'd child) are not affected and keep bare fork.</p>
+<h6>Gracefully pause Dags by draining active runs (#72407, #73225, #73055, #73763)</h6>
+<p>Airflow now supports a <code>draining</code> scheduling state for Dags. Draining stops the scheduler from<br>
+creating new scheduled or asset-triggered Dag runs while allowing already queued and running Dag<br>
+runs to continue. Explicitly triggered runs remain allowed.</p>
+<p>After outstanding Dag runs finish, the Dag automatically transitions to <code>paused</code>. Users can<br>
+cancel draining to return the Dag to <code>active</code>.</p>
+<p>Manual runs, backfills and asset materializations on a paused Dag can drain the Dag instead of<br>
+unpausing it: choose <strong>Drain</strong> in the UI, or set <code>drain_dag</code> in the REST API request. Draining<br>
+lets unfinished runs of the Dag start or resume, except those held by paused backfills, creates no<br>
+scheduled runs, and pauses the Dag again once all unfinished runs finish. Paused backfills remain<br>
+paused and must be resumed for their runs to finish and draining to complete.</p>
+<p>The UI, REST API, and <code>airflowctl</code> expose the <code>active</code>, <code>draining</code>, and <code>paused</code> scheduling<br>
+states, and the Dags list can pause, drain, or unpause several selected Dags at once. Existing<br>
+<code>is_paused</code> API usage remains supported; use <code>scheduling_state</code> when the draining state must be<br>
+selected or reported explicitly.</p>
+<h6>Reparsing a file with no registered Dag now requires the <code>REPARSE_ALL</code> view (#72896)</h6>
+<p>A file that failed to import before defining any Dag has no per-Dag key to authorize a reparse<br>
+against, so <code>PUT /parseDagFile/{file_token}</code> previously returned <code>404</code> for it. Reparsing such a<br>
+file is now gated on a dedicated <code>AccessView.REPARSE_ALL</code> -- a write action of its own, distinct<br>
+from the permission to view import errors -- and the Dag import errors modal gains a reparse action<br>
+for these files.</p>
+<ul>
+<li><code>PUT /parseDagFile/{file_token}</code> for a file with no registered Dag authorizes against<br>
+<code>REPARSE_ALL</code> and returns <code>403</code> when the caller lacks it, instead of <code>404</code>. A file that has<br>
+  a registered Dag keeps its existing per-Dag <code>can_edit</code> check.</li>
+<li>With the simple auth manager the view is granted to the <code>ADMIN</code> role only. With the FAB auth<br>
+  manager it maps to a new <code>All Reparses</code> resource, which ships in the <code>Admin</code> role; custom<br>
+  roles that need to reparse such files must be granted <code>All Reparses.can_read</code> explicitly.</li>
+</ul>
+<h6>Removed the <code>--file-io</code> option from the <code>airflow info</code> command (#73054)</h6>
+<p><code>--file-io</code> uploaded the report to <a target="_blank" rel="noopener nofollow ugc" href="http://file.io" rel="nofollow">file.io</a> and printed a shareable link. <a target="_blank" rel="noopener nofollow ugc" href="http://file.io" rel="nofollow">file.io</a> no longer<br>
+accepts anonymous uploads, so the option could not succeed; it also ended in an unhandled traceback<br>
+rather than reporting the failure.</p>
+<p>Redirect the output instead::</p>
+<pre><code>airflow info --anonymize &gt; airflow-info.txt
+</code></pre>
+<p>Note that <code>--file-io</code> applied <code>--anonymize</code> implicitly. Pass <code>--anonymize</code> explicitly when<br>
+sharing a report: plain <code>airflow info</code> prints connection strings, including passwords, in<br>
+cleartext.</p>
+<h6>Task heartbeats are no longer retried by <code>[workers] execution_api_retries</code> (#73244)</h6>
+<p>Heartbeats had two overlapping retry mechanisms: the Task SDK API client retried every request,<br>
+including heartbeats, and the supervisor separately counted consecutive heartbeat failures against<br>
+<code>[workers] max_failed_heartbeats</code>. The client retries also had the unwanted side-effect of<br>
+blocking the supervisor's monitor loop while it backed off, so during an API server outage the<br>
+supervisor would be delayed forwarding task logs and/or noticing that the task subprocess had<br>
+exited.</p>
+<p>Heartbeat retries are now governed solely by <code>max_failed_heartbeats</code>, whose default has been<br>
+adjusted from <code>3</code> to <code>30</code> to keep roughly the same tolerance for an unreachable API server as<br>
+the two mechanisms combined gave before.</p>
+<p>If you have set <code>[workers] max_failed_heartbeats</code> explicitly, you may wish reconsider value you<br>
+have chosen. It is now the whole retry budget: with the default <code>[workers]
+min_heartbeat_interval</code> of 5 seconds, the worker tolerates roughly <code>5 * max_failed_heartbeats</code><br>
+seconds of API unavailability before terminating a running task. You should likely keep the<br>
+resulting value below any configured <code>[scheduler] task_instance_heartbeat_timeout</code> (default 300<br>
+seconds).</p>
+<h6>Deadline alert callbacks validated at parse time; numeric intervals deprecated (#73294)</h6>
+<p><code>DeadlineAlert</code> now refuses a <code>callback</code> that is not exactly <code>AsyncCallback</code> or<br>
+<code>SyncCallback</code>, so a subclass fails when the Dag is parsed rather than when the scheduler reads<br>
+it back.  The scheduler decodes stored callbacks by exact class name so no class named by a Dag<br>
+author is imported or instantiated there, which means a subclass could be written and then never<br>
+read.</p>
+<p>Passing a number as the <code>interval</code> is deprecated and now emits <code>RemovedInAirflow4Warning</code>. It<br>
+is still accepted and taken as a count of seconds, but the supported types are <code>timedelta</code> and<br>
+<code>VariableInterval</code>.  A <code>timedelta</code> subclass such as <code>pendulum.duration(...)</code> is accepted and<br>
+normalized to a plain <code>timedelta</code>, where previously it passed validation and then failed during<br>
+serialization.  <code>interval=True</code> is refused, because <code>bool</code> is an <code>int</code> subclass and would<br>
+otherwise be taken as one second.</p>
+<h6>The <code>POST /assets/{asset_id}/materialize</code> endpoint now requires a JSON request body (#73328)</h6>
+<p>Previously a request with no body was accepted and the asset was materialized with default values.<br>
+The endpoint now requires an explicit JSON body, consistent with the other mutating endpoints: a<br>
+request without a body is rejected with <code>422</code>, and an empty HTML form is not a valid input<br>
+anymore. All body fields remain optional, so an empty object (<code>{}</code>) is a valid body.</p>
+<h6>TaskInstance try numbers now increase before the next try starts (#73554)</h6>
+<p>.. note::</p>
+<p>If you have any external systems that look at task logs or TI state for an up-for-retry TI, you<br>
+   will need to be aware of this change and update your code.</p>
+<p>For example, if you made a request to <code>GET
+   /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}</code> expecting to get info about<br>
+   the failed try, you will now need to look at <code>GET
+   /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}/tries/{try_number - 1}</code></p>
+<p>When a task is up_for_retry, try_number now identifies the upcoming try. To retrieve the try that<br>
+failed, request <code>/tries/{try_number - 1}</code>. The UI shows the pending try and provides a link to<br>
+the previous try's logs.</p>
+<p>Airflow now allocates a task instance's UUID and try number together immutably so they consistently<br>
+identify the same try.</p>
+<p>Previously when a task entered the retry cooldown period, it would be given a new UUID, but keep on<br>
+try number N and have the state of UP_FOR_RETRY until that period was up (at which point that try<br>
+would be marked FAILED and the try number incremented). Instead, the failed try is immediately<br>
+marked with state of FAILED, and a new try created in state UP_FOR_RETRY.</p>
+<h6>Deprecate cyclic TaskGroup dependencies (#73746)</h6>
+<p>A Dag whose TaskGroups depend on each other in a cycle, when each TaskGroup is treated as a single<br>
+unit, now issues a <code>TaskGroupCycleDeprecationWarning</code> at parse time and shows a Dag warning in<br>
+the UI that names the TaskGroups and tasks involved. These Dags still parse and run, because their<br>
+task dependencies are acyclic, but Airflow 3.5 is planned to reject them at parse time.</p>
+<p>A dependency into or out of any task in a TaskGroup counts as a dependency of the whole group, so a<br>
+path that leaves a TaskGroup and comes back into it is a cycle. For example, <code>a &gt;&gt; bridge &gt;&gt; b</code>,<br>
+with <code>a</code> and <code>b</code> in the same TaskGroup and <code>bridge</code> outside it, makes the group depend on<br>
+<code>bridge</code> and <code>bridge</code> depend on the group, even if <code>a &gt;&gt; b</code> is also set.</p>
+<ul>
+<li>Move tasks between TaskGroups, or out of them, so that each group depends on the others in one<br>
+  direction only. In the example above, move <code>bridge</code> into the group, or move <code>b</code> out of it.</li>
+<li>To catch these Dags in CI, run your Dag tests with <code>-W
+  error::airflow.sdk.exceptions.TaskGroupCycleDeprecationWarning</code>. The check runs when a Dag is<br>
+  added to a <code>DagBag</code>, so only tests that load your Dags into a <code>DagBag</code> and assert there are<br>
+  no import errors catch them; a test that only imports a Dag file does not.</li>
+</ul>
+<p>See "Cyclic TaskGroup dependencies" in the Dags documentation.</p>
+<h6>Language SDK coordinators load task handlers from a Dag bundle (#73970)</h6>
+<p>The experimental <code>jars_root</code> (Java) and <code>executables_root</code> (Go) coordinator kwargs are removed.<br>
+Put the artifacts in a Dag bundle registered in <code>[dag_processor] dag_bundle_config_list</code> and set<br>
+<code>task_handler_bundle_name</code> in the coordinator's <code>kwargs</code>, or leave it unset to use the task's<br>
+own Dag bundle. A config that still sets a removed kwarg fails with <code>Cannot instantiate
+coordinator '&lt;key&gt;'</code>.</p>
+<h6>Support for Python 3.10 has been removed (#74151)</h6>
+<p>Airflow now requires Python 3.11 or newer. Python 3.10 reaches its end of life in October 2026, and<br>
+Airflow drops support for a Python version in <code>main</code> as soon as it reaches end of life. The<br>
+<code>apache-airflow</code> distribution, the Task SDK, <code>airflowctl</code> and all providers released from<br>
+<code>main</code> declare <code>requires-python = "&gt;=3.11"</code>.</p>
+<h6>Deprecate the <code>required_kwargs</code> attribute for custom deadline references (#70714)</h6>
+<p>Implement <code>_evaluate_with()</code> with a <code>dagrun</code> parameter instead.</p>
+<h6>CI and production images are now based on Docker Hardened Images and Debian 13 (#73038)</h6>
+<p>Airflow's CI and production images are now based on <code>Docker Hardened Images &lt;<a target="_blank" rel="noopener nofollow ugc" href="https://dhi.io" rel="nofollow">https://dhi.io</a>&gt;</code>_ for<br>
+Python and Debian 13 "trixie".</p>
+<p>Python is no longer compiled from source during the image build - it comes from the hardened base<br>
+image instead, which removes the source download, its signature verification and the compilation<br>
+itself from the build. Python still lives in <code>/usr/python</code>, which is now a symlink to the<br>
+<code>/opt/python</code> location the base image uses, so paths inside the image are unchanged.</p>
+<p>The <code>BASE_IMAGE</code> build argument now defaults to<br>
+<code><a target="_blank" rel="noopener nofollow ugc" href="http://ghcr.io/apache/airflow/base/python:&lt;version&gt;-debian13-dev" rel="nofollow">ghcr.io/apache/airflow/base/python:&lt;version&gt;-debian13-dev</a></code>, Airflow's public mirror of the<br>
+upstream <code><a target="_blank" rel="noopener nofollow ugc" href="http://dhi.io/python" rel="nofollow">dhi.io/python</a></code> image, so building an image needs no registry credentials. Anyone<br>
+overriding <code>BASE_IMAGE</code> with a plain <code>debian:bookworm-slim</code> image has to switch to an image that<br>
+already provides Python, or build the <code>legacy</code> flavor.</p>
+<p>The base OS moved from Debian 12 "bookworm" to Debian 13 "trixie". Library packages renamed in<br>
+trixie's 64-bit <code>time_t</code> transition (for example <code>libssl3</code> is now <code>libssl3t64</code>) have to be<br>
+updated in custom <code>RUNTIME_APT_DEPS</code> / <code>ADDITIONAL_RUNTIME_APT_DEPS</code>, and the MySQL-compatible<br>
+client now comes from MariaDB 11.8.</p>
+<p>For the 3.4.x line, production images built the previous way - Python compiled from sources on<br>
+<code>debian:bookworm-slim</code> - are still published as the deprecated <code>legacy</code> flavor, selected with<br>
+the new <code>AIRFLOW_IMAGE_FLAVOR="legacy"</code> build argument. They will be removed in Airflow 3.5.0.</p>
+<p>The <code>PYTHON_LTO</code> build argument is gone. To build a FIPS-compliant image, point <code>BASE_IMAGE</code> at a<br>
+FIPS variant of the hardened image instead, for example <code><a target="_blank" rel="noopener nofollow ugc" href="http://dhi.io/python:3.13.16-debian13-fips-dev" rel="nofollow">dhi.io/python:3.13.16-debian13-fips-dev</a></code>.</p>
+<h6>Task SDK API client trusts the system certificate store instead of <code>certifi</code> (#73116)</h6>
+<p>With <code>[api] client_use_public_certs</code> enabled (the default), the Task SDK client that talks to the<br>
+Execution API now trusts the operating system's certificate store through <code>truststore</code> instead of<br>
+the <code>certifi</code> CA bundle. CAs from <code>[api] ssl_ca_file</code> and <code>[api] ssl_cert</code> are still trusted<br>
+in addition to the system store, and <code>certifi</code> is no longer a Task SDK dependency.</p>
+<p>Workers must have the public CAs they rely on installed in the system store (for example, the<br>
+<code>ca-certificates</code> package on Debian-based images). On macOS and Windows, certificate validation<br>
+is delegated to the operating system, which can reject server certificates that OpenSSL accepted,<br>
+such as private-CA certificates without the <code>serverAuth</code> extended key usage.</p>
+<h6>Older workers can no longer resume deferred tasks whose <code>next_kwargs</code> hold custom classes (#73577)</h6>
+<p>When a deferred task resumes on a worker with an older Task SDK, the API server no longer reconstructs arbitrary classes from the stored <code>next_kwargs</code> to convert them to the legacy format. Built-in value types, assets and asset aliases (including asset access control) are still converted, without constructing them. A deferred task whose <code>next_kwargs</code> hold any other class now fails on such a worker with an error naming the type and asking to upgrade the Task SDK, instead of crashing on a payload it cannot decode.</p>
+<p><strong>What to do:</strong> if you run workers with <code>apache-airflow-task-sdk</code> 1.1.x or older and your deferrable operators or triggers pass instances of custom classes in <code>next_kwargs</code> (for example via <code>self.defer(..., kwargs=...)</code> or in the trigger event payload), upgrade the Task SDK on those workers to 1.2.0 or later. Newer workers receive <code>next_kwargs</code> unchanged and are not affected. Until all workers are upgraded, pass only built-in values, assets and asset aliases in <code>next_kwargs</code> of tasks that may resume on older workers.</p>
+<h6>Deadline Alert callback kwargs are decoded where the callback runs (#74830)</h6>
+<p>The keyword arguments of Deadline Alert callbacks are no longer decoded by the scheduler. They<br>
+are kept in their serialized form and decoded where the callback runs: by the triggerer for an<br>
+<code>AsyncCallback</code>, and by the callback runner on the worker for a <code>SyncCallback</code>.</p>
+<p>Workers that run <code>SyncCallback</code> Deadline Alerts need a Task SDK that includes this change, so<br>
+upgrade <code>apache-airflow</code> and <code>apache-airflow-task-sdk</code> on workers together. A worker with<br>
+an upgraded <code>apache-airflow</code> and an older Task SDK fails such callbacks with an error instead<br>
+of running them. Callbacks created before the upgrade run as before.</p>
+<h6>Custom XCom backends that override <code>serialize_value</code> must implement <code>store_value</code> to support task loops (#74858)</h6>
+<p>Every iteration of a task inside a loop is its own task instance, but <code>serialize_value</code><br>
+receives the same <code>dag_id</code>, <code>run_id</code>, <code>task_id</code>, <code>map_index</code> and <code>key</code> for all of<br>
+them, so a backend that builds its storage location from those makes every iteration's XCom<br>
+read back as the last iteration's value. Backends should override <code>store_value</code> and<br>
+<code>load_value</code> instead, and build the storage location with <code>XComCoordinate.build_path</code>,<br>
+which is unique per task instance, or per write when the write cannot know the task instance.</p>
+<p>A Dag that uses a loop fails on startup when the configured XCom backend still stores values<br>
+through <code>serialize_value</code>, even if it already writes to a unique location. This includes<br>
+<code>XComObjectStorageBackend</code> from <code>apache-airflow-providers-common-io</code> 1.10.1 and earlier;<br>
+upgrade the provider before using task loops with it.</p>
+<p>Custom Task State Store backends will likewise need to include<br>
+<code>scope.region_id</code> in their storage key to support mapped tasks inside a loop<br>
+and loop iterations regenerated by clearing.</p>
+<h6><code>airflow.utils.email</code> is deprecated in favor of the SMTP provider (#75414)</h6>
+<p>The functions in <code>airflow.utils.email</code> (<code>send_email</code>, <code>send_email_smtp</code>, <code>send_mime_email</code>,<br>
+<code>build_mime_message</code> and <code>get_email_address_list</code>) now live in<br>
+<code>airflow.providers.smtp.utils.emailer</code>. The old names still work and raise a <code>DeprecatedImportWarning</code>.<br>
+Airflow now requires <code>apache-airflow-providers-smtp&gt;=3.2.0</code>.</p>
+<p>Keep <code>[email] email_backend</code> set to <code>airflow.utils.email.send_email_smtp</code>. Airflow treats that value as<br>
+"send task emails with <code>SmtpNotifier</code>", which reads all SMTP settings from the Connection. Changing it to<br>
+the provider path sends through the <code>[smtp]</code> settings instead.</p>
+<p>If you call these functions directly:</p>
+<ul>
+<li>The SMTP Connection is looked up with <code>BaseHook.get_connection</code>. A script that runs outside Airflow's<br>
+  processes needs the Connection in an environment variable or a secrets backend, not only in the metadata<br>
+  database.</li>
+<li>Settings are read through the Task SDK configuration, so values changed at runtime with<br>
+<code>airflow.configuration.conf.set()</code> are not seen. <code>airflow.cfg</code> and environment variables work as before.</li>
+<li>
+<p>Tests that patch <code>airflow.utils.email.send_mime_email</code> no longer intercept the call made by<br>
+<code>send_email_smtp</code>. Patch <code>airflow.providers.smtp.utils.emailer.send_mime_email</code> instead.</p>
+</li>
+<li>
+<p>The API server uses a second database connection pool</p>
+</li>
+</ul>
+<p>API server workers now run some database work on the async engine as well as the sync one, and each engine has its own connection pool, sized by the same <code>[database] sql_alchemy_pool_size</code> and <code>[database] sql_alchemy_max_overflow</code> settings. What uses the async pool depends on the <code>--apps</code> option of <code>airflow api-server</code>:</p>
+<ul>
+<li><code>execution</code>: task heartbeats and several Execution API reads.</li>
+<li><code>core</code>: the audit log entry recorded for each write request through the REST API or the UI.</li>
+<li><code>all</code> (the default): both of the above.</li>
+</ul>
+<p>In every mode a worker can therefore open up to twice <code>sql_alchemy_pool_size + sql_alchemy_max_overflow</code> connections (30 with the defaults) and keep up to twice <code>sql_alchemy_pool_size</code> of them idle. Account for this, per <code>[api] workers</code>, when sizing PgBouncer or the database's <code>max_connections</code>.</p>
+<p>The async pool is used since #67800, #73403, #73407 and #76416. (#76430)</p>
+<h5>New Features</h5>
+<ul>
+<li>UI: Show task group states as stacked cards in the Grid view (#75442)</li>
+<li>Let plugins add their own actions to Dag, run and task instance rows (#75427)</li>
+<li>TS SDK: Reject blank edge labels and label task edges into groups (#75190)</li>
+<li>Expose task instance loop pass and expansion size to listeners (#75132)</li>
+<li>Add a Duplicate action to the Connections list (#75110)</li>
+<li>Let retry policies reschedule a task without using a retry (#74993)</li>
+<li>Let plugin views be scoped to specific Assets (#74992)</li>
+<li>Add Map Index search to dag breadcrumb (#74893)</li>
+<li>UI: Show secondary states of mapped tasks in the Grid view (#74883)</li>
+<li>Allow loop gates to add human-readable decisions (#74806)</li>
+<li>Java SDK: Let a native Java Dag set one queue for all its tasks (#74538)</li>
+<li>Java SDK: Add edge labels to native Dags (#74523)</li>
+<li>Add asset ID filtering to <code>airflow db clean</code> (#74498)</li>
+<li>TS SDK: Add edge labels with label() (#74494)</li>
+<li>Add dag version lookup on get task endpoint (#74365)</li>
+<li>Add Logical Date column to the Runs table (#74340)</li>
+<li>UI: Add a Dag Run ID column to the Task Instances list (#74316)</li>
+<li>UI: Add duration filter to DAG Backfills tab (#74202)</li>
+<li>Add a user setting for the default search match mode (#74021)</li>
+<li>Add URL param support to calendar view (#73237) (#73762)</li>
+<li>UI: Add team filter to Human-in-the-loop task instances listing (#73726)</li>
+<li>add bundle_name tags to missing dag processor metrics (#73717)</li>
+<li>Add deadline callback log visibility to the Dag Run view in UI (#73580)</li>
+<li>Add fab-oauth meta-package extra (#73565)</li>
+<li>Allow a Job to be associated with several teams (#73561)</li>
+<li>UI: Add time range filtering to the Gantt view (#73555)</li>
+<li>Add <code>ChainRetryPolicy</code> to compose retry policies in order (#73508)</li>
+<li>Add task state store API to the Java SDK (#73464)</li>
+<li>UI: Add a default preference for expanded task groups (#73429)</li>
+<li>Add task state store support to the Go SDK task client (#73420)</li>
+<li>UI: Add team column and filter to the jobs list (#73295)</li>
+<li>Add SetVariable and DeleteVariable to the Go SDK task client (#73084)</li>
+<li>Allow template-field copies into StartTriggerArgs in operator <strong>init</strong> (#73040)</li>
+<li>Allow plugins to add or override UI translations (#72648)</li>
+<li>Support multi-column sort in the Dags list table (#72558)</li>
+<li>Add dry-run mode to teams sync (#72494)</li>
+<li>Add Has Events filter to Assets search (#72460)</li>
+<li>UI: Add 'Mark as Skipped' option to Task Instance actions (#72425)</li>
+<li>UI: Add toggle to show or hide log levels in task logs (#72363)</li>
+<li>Add async Variable methods (aget, aset, adelete, akeys) (#72329)</li>
+<li>UI: Add team column and filter to the XComs list (#72158)</li>
+<li>UI: Add team column and filter to the deadlines list (#72060)</li>
+<li>Add integrity metadata to TypeScript bundles (#72046)</li>
+<li>Multi-Team: Add teams inspect CLI command to display team resources (#72036)</li>
+<li><code>is_scheduled</code> REST API parameter (#72029)</li>
+<li>Allow Variable.get to reuse the caller's database session (#71968)</li>
+<li>UI: Add team column and filter to the audit log (#71916)</li>
+<li>Make the scheduler Dag cache size and TTL configurable (#71816)</li>
+<li>Support a regex for the API's CORS allowed origins (#71778)</li>
+<li>CLI: Add --limit flag to airflow dags list-runs (#71729)</li>
+<li>Add SSL cipher list option to the api server (#71645)</li>
+<li>Add ConnectionNotFoundError to the TypeScript SDK (#71375)</li>
+<li>Add preset filters to the Dags list page (#71368)</li>
+<li>Add Dag ID filtering to Assets search (#70971)</li>
+<li>Allow filtering the Dag runs list by Dag tags (#70861)</li>
+<li>Support DagBundle based deployment for Coordinator (#70805)</li>
+<li>Add a user settings page for cross-page UI defaults (#70687)</li>
+<li>Support a Unix Domain Socket for the metrics clients (#70517)</li>
+<li>UI: Add a time-window scope to the Dags list run state filter (#70470)</li>
+<li>UI: Add Select Recent Configurations dropdown to Trigger Dag form (#70413)</li>
+<li>UI: Add a slowest tasks chart to the Dag Overview (#70305)</li>
+<li>Add task log message when the Execution API is unreachable (#70290)</li>
+<li>UI: Add team column and filter to Dag Run and Task Instance lists (#70241)</li>
+<li>Support schema-qualified table names in db clean (#70147)</li>
+<li>UI: Add team column and filter to Dag list page (#70028)</li>
+<li>Add React plugin support to Dag and task overviews (#69992)</li>
+<li>Add Asset Tab plugin (#69986)</li>
+<li>Add serialized Dag version diff engine (#69864)</li>
+<li>UI: Add timetable type filter to Dag list (#69728)</li>
+<li>Allow embedding a Dag run in an external trace via run conf (#69633)</li>
+<li>Add support for forwarding CeleryExecutor task logs to stdout (#69597)</li>
+<li>Add deadlines to Calendar Tab (#69559)</li>
+<li>Add team_name attribute to plugins for multi-team (#69502)</li>
+<li>Add exact-match uri filter to GET /assets endpoint (#69489)</li>
+<li>Add runtime DagRun note updates (#69403)</li>
+<li>Add indexes on serialized_dag and dag_code (#69391)</li>
+<li>Add streaming task log support to BaseExecutor and FileTaskHandler (#69299)</li>
+<li>Add airflow-ts-pack bundle build tool for TypeScript SDK (#69295)</li>
+<li>UI: Allow scoping plugin tabs to specific Dags and tasks (#69148)</li>
+<li>Add metrics for how often a dag gets serialised. (#68906)</li>
+<li>Allow forcing trace head-sampling per DAG run via conf (#68860)</li>
+<li>Add Calendar Deadlines API and Data Models (#68604)</li>
+<li>Add a Node.js coordinator for running TypeScript Dags (#68548)</li>
+<li>Add async task store accessors for async tasks (#68232)</li>
+<li>Add scheduler observability metrics (#68068)</li>
+<li>Add extra field filtering for asset events (#64611)</li>
+<li>Add partition_key and partition_key_regexp_pattern filters for asset events (#64610)</li>
+<li>Add <code>AssetAndTimeSchedule</code> timetable (#58543)</li>
+</ul>
+<h5>Bug Fixes</h5>
+<ul>
+<li>Fix async engine datetimes being shifted on non-UTC MySQL servers (#76505)</li>
+<li>Scope asset-event <code>created_dagruns</code> to Dags the caller can read (#76234)</li>
+<li>Keep mapped tasks when clearing with run on latest version (#76420)</li>
+<li>Load Java Dags from a bundle path that holds a colon (#76432)</li>
+<li>UI: Fix task groups not expanding when <code>localStorage</code> is full (#76302)</li>
+<li>Keep the audit log off the API server event loop (#76416)</li>
+<li>Fix LocalExecutor deadlock when a workload put blocks (#75086)</li>
+<li>TS SDK: Inherit the Dag queue when a task passes queue undefined (#76123)</li>
+<li>UI: Fix Portuguese and Hungarian labels that show a raw placeholder (#75964)</li>
+<li>Fix the 404 on a looped task group's breadcrumb (#76050)</li>
+<li>Fix stale queued asset rows in scheduler cleanup and readiness (#76002)</li>
+<li>Stop Recent Configurations flashing on the trigger form (#75991)</li>
+<li>Avoid unbounded IN lists for queued asset events (#75943)</li>
+<li>Stop requesting the details of an empty Dag id after a bulk selection (#75862)</li>
+<li>Fix hourly cron schedules running an hour off across a DST change (#75847)</li>
+<li>Preserve XCom value types when editing in the UI (#75496)</li>
+<li>Reject non-object JSON files when importing variables (#75384)</li>
+<li>Fix dashboard Active Dags filtering (#75350)</li>
+<li>Stop a stale callback stat from forcing constant Dag file reparsing (#73433)</li>
+<li>UI: Fix a crash caused by an unresolvable Windows PT timezone (#75723)</li>
+<li>UI: Stop keyboard shortcuts firing while typing in a Monaco editor (#75684)</li>
+<li>UI: Fix slow pending Dag run checks on large databases (#75674)</li>
+<li>UI: Fix labels that render as raw translation keys (#75326)</li>
+<li>Let listeners see the end date of a skipped task instance (#75685)</li>
+<li>Refuse Human-in-the-Loop responses once the task stopped waiting (#75645)</li>
+<li>TS SDK: Reject a blank queue in Dag and task specs (#75573)</li>
+<li>Fix scheduler crash when retrying a task that timed out or was killed externally (#75472)</li>
+<li>Fix task loop iteration log links pointing to a nonexistent page (#75458)</li>
+<li>Go SDK: Fail a task whose return-value XCom push fails (#75443)</li>
+<li>UI: Fix visual and console-error bugs in the Dag list and details pages (#75418)</li>
+<li>Decide the <code>min_one_success</code> trigger rule per index in mapped task groups (#75417)</li>
+<li>Return a 5xx response on a database deadlock when updating task state (#75368)</li>
+<li>Run team tasks on the team executor when named by class or path (#75362)</li>
+<li>Fix task instance filtering for null start dates (#75321)</li>
+<li>UI: Keep the multiselect filter pill's focus ring visible (#75307)</li>
+<li>UI: Show errors when the task clear confirmation check fails (#75269)</li>
+<li>Skip scheduling tasks when their Dag cannot be deserialized (#75263)</li>
+<li>Read a team's running task logs through the team's executor (#75255)</li>
+<li>Keep the token cookie set by a route in <code>JWTRefreshMiddleware</code> (#75217)</li>
+<li>UI: Scope the partitioned Dag run asset list to readable assets (#75213)</li>
+<li>UI: Reveal selected Dag folders when names contain pipes (#75196)</li>
+<li>UI: Show a label instead of a broken link for hidden assets (#75178)</li>
+<li>Show source code lines in task log tracebacks (#75100)</li>
+<li>Fix <code>Trigger.clean_unused</code> rejecting a caller-provided session (#75096)</li>
+<li>Reserve graph header width for loop-group iteration badge (#75095)</li>
+<li>Keep Dag folder selection distinct across bundle names (#75080)</li>
+<li>Keep parent Dag folders collapsed after one click (#75079)</li>
+<li>Reject non-positive <code>max_active_runs</code> when creating a backfill (#75071)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/airflow/3.3.2/">
+      <span>← Previous</span><strong>3.3.2</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/airflow/3.4.1/">
+      <span>Next →</span><strong>3.4.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Apache Airflow</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airflow/3.4.1/">3.4.1</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-14T12:49:14Z">14 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.2/">3.3.2</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-09-17T11:10:15Z">17 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.1/">3.3.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-08-12T09:50:17Z">12 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.0/">3.3.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-07-06T15:16:00Z">06 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

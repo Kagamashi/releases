@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vLLM v0.36.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="vLLM v0.36.0">
+<meta property="og:description" content="This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/vllm--v0.36.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>vLLM</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">inference</span><span class="chip chip-tag">serving</span>    </div>
+
+    <h1>
+      vLLM
+<span class="release-version">v0.36.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>vLLM</strong>
+      · published <time datetime="2026-12-25T10:21:27Z">25 Dec 2026</time>
+      (yesterday)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**vLLM v0.36.0** \u2014 25 Dec 2026\n\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n\n\n**Breaking changes**\n- Deprecations:\n- LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).\n- KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).\n\n**Security**\n- Replaced orjson with meteorjson (#73410).\n- Validated decoded scale-out multimodal features (#66237).\n- Bounded nested checkpoint name matching (#72188).\n\n[Details](https://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/) \u00b7 [Original release notes](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)", "plain": "vLLM v0.36.0 - 25 Dec 2026\n\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/\nRelease notes: https://github.com/vllm-project/vllm/releases/tag/v0.36.0", "slack": "*vLLM v0.36.0* \u2014 25 Dec 2026\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n:warning: Breaking: Deprecations:\n:warning: Breaking: LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).\n:lock: Security: Replaced orjson with meteorjson (#73410).\n:lock: Security: Validated decoded scale-out multimodal features (#66237).\n\u003chttps://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/|Details\u003e \u00b7 \u003chttps://github.com/vllm-project/vllm/releases/tag/v0.36.0|Original release notes\u003e", "subject": "[Releases] vLLM v0.36.0", "title": "vLLM v0.36.0", "url": "https://kagamashi.github.io/release-freshener/r/vllm/v0.36.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>Deprecations:</li><li>LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).</li><li>KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).</li><li>Removals:</li><li>The gRPC Render service is removed from the Rust frontend (#71801).</li><li>Legacy gptq_gemm and ExllamaLinearKernel are replaced by Humming (#73517).</li></ul>
+      </div>
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>Replaced orjson with meteorjson (#73410).</li><li>Validated decoded scale-out multimodal features (#66237).</li><li>Bounded nested checkpoint name matching (#72188).</li><li>Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019) and bounded concurrent multimodal preparation with --renderer-num-workers (#74458).</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h4>v0.36.0</h4>
+<h5>Highlights</h5>
+<p>This release features 1,055 commits from 427 contributors (107 new)!</p>
+<ul>
+<li><strong>New models &amp; multimodal support</strong>: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B (#71616); Kanana-2-v-decide (#68878) and NemotronForDecision (#69723); Inkling 2 Small on ROCm (#67685); and Nemotron 3 Nano Omni on CPU (#74172).</li>
+<li><strong>Attention, KV cache &amp; speculative decoding</strong>: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); NVFP4 KV cache for full attention paired with FP8 for sliding-window layers (#69031); <code>--attention-backend CAKE</code> (FlashInfer Cake FMHA) (#71023); Intel XPU <code>XPU_ATTN</code> backend and Extensible KV Cache (#69588, #65280); ZAYA1.5-8B-Diffusion self-speculative decoding (#73426), standalone Cohere DSpark drafts (#73757), hierarchical LM heads (#67300), and Nemotron-3.5-Transcribe ReplaySSM (#65520); plus KV cache sizing warmup writing to the null block (#72725, #75342) and bounded-chunk eager vision tower forward for MiniMax-M3 (#77106).</li>
+<li><strong>Major NVIDIA performance wins</strong>: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear replacing per-forward dequantization (1.1–3.4x E2E throughput, #69020) and replacing legacy <code>gptq_gemm</code>/<code>ExllamaLinearKernel</code> (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71869, #71876, #72187, #73057); Nemotron Shortcut NVFP4 speedups and nonlocal expert skipping (#72056, #73933); Kimi K3 low-latency TP8×DCP8/DCP16 decode (#69998); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).</li>
+<li><strong>AMD ROCm</strong>: ROCm 10.1 image upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), <code>amd-kernels v20261201.00</code> (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse enabled on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV cache, merged K2+K1, and DSpark draft fusions (#67560, #71677, #72023); Qwen4-35B-A3B persistent FlyDSL <code>--monokernel</code> decode/MTP and fused GDN prefill (#71973, #71992, #72099); MiniMax-M3.1-Flash native <code>nvfp4_per_token</code> and NVFP4 KV/index mono decode on MI350/MI355 (#70882, #69734); and RDNA3 W4A16 WMMA prefill + RDNA INT8 <code>lm_head</code> quantization (#72089, #63402).</li>
+<li><strong>Rust frontend &amp; API</strong>: Anthropic <code>/v1/messages</code> and <code>/v1/messages/render</code> with disaggregated P/D forwarding and <code>tool_addition</code> (#64998, #71279, #71286, #73833); <code>/v1/responses/render</code> and client-executed tool search (#72236, #73782); native gpt-oss Harmony renderer &amp; unified parser dropping <code>oss-harmony</code> (#71094, #71095); beam search (#64862), compressed request decoding (#73009), <code>vllm-rs frontend --dry-run</code> (#72400), and gRPC KV cache event streaming &amp; <code>extra_args</code> forwarding (#69539, #74864, #71961).</li>
+<li><strong>Packaging &amp; build</strong>: <code>cp311-abi3</code> wheel tagging (#61283), locked CUDA release runtime dependencies in sync with CI (#74256), CUDA 13 <code>nvidia-cublas</code> 13.8.2.12 override (#73986), NCCL 2.32.3 multi-segment VMM IPC fix (#73672), unified XPU wheel index without <code>--find-links</code> (#71211, #71720), and Rubin SM107-only build support (#71444).</li>
+</ul>
+<h5>Release Artifacts</h5>
+<h6>Python Wheels</h6>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyPI (CUDA 13.2)</td>
+<td><code>pip install vllm</code></td>
+</tr>
+<tr>
+<td>PyPI (CUDA 13.2, uv)</td>
+<td><code>uv pip install vllm --torch-backend=auto</code></td>
+</tr>
+<tr>
+<td>ROCm 10.1 (Python 3.14)</td>
+<td><code>pip install vllm --extra-index-url <a target="_blank" rel="noopener nofollow ugc" href="https://wheels.vllm.ai/rocm/0.36.0/rocm101" rel="nofollow">https://wheels.vllm.ai/rocm/0.36.0/rocm101</a></code></td>
+</tr>
+<tr>
+<td>XPU</td>
+<td><code>uv pip install vllm --extra-index-url <a target="_blank" rel="noopener nofollow ugc" href="https://wheels.vllm.ai/0.36.0/xpu" rel="nofollow">https://wheels.vllm.ai/0.36.0/xpu</a> --extra-index-url <a target="_blank" rel="noopener nofollow ugc" href="https://download.pytorch.org/whl/xpu" rel="nofollow">https://download.pytorch.org/whl/xpu</a> --index-strategy unsafe-best-match</code></td>
+</tr>
+</tbody>
+</table>
+<h6>Docker Images</h6>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Docker Image</th>
+<th>Short Alias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUDA 13.2 (Default, Python 3.14)</td>
+<td><code>docker pull vllm/vllm-openai:v0.36.0</code></td>
+<td><code>vllm/vllm:v0.36.0</code></td>
+</tr>
+<tr>
+<td>CUDA 13.2 + AWS EFA</td>
+<td><code>docker pull vllm/vllm-openai:v0.36.0-efa</code></td>
+<td><code>vllm/vllm:v0.36.0-efa</code></td>
+</tr>
+<tr>
+<td>ROCm 10.1</td>
+<td><code>docker pull vllm/vllm-openai-rocm:v0.36.0</code></td>
+<td><code>vllm/vllm:v0.36.0-rocm</code> / <code>vllm/vllm-rocm:v0.36.0</code></td>
+</tr>
+<tr>
+<td>CPU</td>
+<td><code>docker pull vllm/vllm-openai-cpu:v0.36.0</code></td>
+<td><code>vllm/vllm:v0.36.0-cpu</code></td>
+</tr>
+<tr>
+<td>XPU</td>
+<td><code>docker pull vllm/vllm-openai-xpu:v0.36.0</code></td>
+<td><code>vllm/vllm:v0.36.0-xpu</code> / <code>vllm/vllm-xpu:v0.36.0</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>latest</code> tags work the same way (e.g. <code>vllm/vllm:latest</code>, <code>vllm/vllm:latest-rocm</code>, <code>vllm/vllm-rocm:latest</code>, <code>vllm/vllm-xpu:latest</code>).</p>
+<h6>Other Artifacts</h6>
+<p>Pre-built release artifacts are available in the <strong>Assets</strong> section at the bottom of this page, including:<br>
+- Source distribution tarball<br>
+- CUDA 13.2 Python wheels (<code>cp311-abi3</code>) for x86_64 and arm64</p>
+<h5>Model Support</h5>
+<ul>
+<li><strong>New text &amp; MoE models</strong>: Qwen4 MoE across CUDA, XPU, and ROCm with NVFP4, SlimQuant W8A8, and DGX Spark presets (#71659, #71866, #60650, #74366, #73519); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X (#71117, #71232); Alpamayo 2 Edge reasoning model (#67585); Inkling 2 Small on ROCm (#67685); Kanana-2-v-decide (#68878) and NemotronForDecision bidirectional decision reads (#69723); and ZAYA1.5-8B-Diffusion with single- and double-forward self-speculative decoding (#73426).</li>
+<li><strong>New multimodal, audio &amp; embedding models</strong>: Molmo3 multimodal (#73788); Cohere Transcribe 2.0 (#73094); Sirocco-ASR-v1 in Cohere ASR (#71707); SigLIP2 NaFlex embedding models (#72034, #74548); OmniEVIE-4B (#71616); and Nemotron 3 Nano Omni on CPU (#74172).</li>
+<li><strong>Multimodal &amp; model enhancements</strong>: <code>PyNvVideoCodec</code> 3.0.0 with in-memory video decoding (#74096); packed varlen audio encoders for Qwen2-Audio and GLM-ASR (#66820, #71298); batched Gemma 4 vision pooler with fused vision/audio RMSNorm and 2D RoPE (#60478); fused Triton kernels and zero-sync multi-request batching in DiffusionGemma (#60663); encoder CUDA graphs for Llama-3.1-Nemotron-Nano-VL (#72039); <code>mm_device_do_normalize</code> for CLIP, SigLIP, LLaVA-NeXT, and Cosmos3-Edge (#70974, #70985, #70615, #73561); MiniMax-M3 bounded-chunk eager vision tower forward (#77106); and direct weight reload for Inkling 2 (#73186).</li>
+<li><strong>LoRA</strong>: MoE LoRA with data parallelism (#73030); faster MoE LoRA alignment skipping non-local experts under EP (#73712) and per-bucket kernel sizing (#73980); absorbed MLA <code>kv_b_proj</code> routed through Punica (#69435); LoRA support for Kimi K2.5/K2.6 (#73274), Reflection Beam (#65764), and PaddleOCR-VL tower/connector (#70955); auto-enabling LoRA with <code>--enable-tower-connector-lora</code> (#73075); and fast-failing when EPLB and LoRA are combined (#72374).</li>
+</ul>
+<h5>Engine Core</h5>
+<ul>
+<li><strong>Attention &amp; KV cache</strong>: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); <code>--attention-backend CAKE</code> (FlashInfer Cake FMHA) (#71023); NVFP4 KV cache for full attention + FP8 for sliding-window layers (#69031) and Qwen4Exp NVFP4 KV cache across SM80–SM12x and XPU (#72087, #73459, #71939); KV cache sizing warmup writing to the null block (#72725, #75342); and <code>--release-weight-page-cache</code> to drop OS page cache after weight load (#58625).</li>
+<li><strong>Speculative decoding</strong>: ZAYA1.5-8B-Diffusion self-speculative decoding (#73426); standalone Cohere DSpark drafts (#73757); hierarchical LM head for drafters (#67300); draft temperature scaling (#72219); Nemotron-3.5-Transcribe ReplaySSM (#65520) and fp32-state GDN ReplaySSM (#71166); adaptive verification for HY4 Flash DFly (#71287); Nemotron Shortcut SDSA index reuse across MTP drafts (#72213); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).</li>
+<li><strong>Scheduling, memory &amp; startup</strong>: <code>--enable-return-routed-experts</code> <code>compact_layers</code> returning MoE layers only (#74255); Mamba decode-state retention at common cache-block boundaries (#70838) and ReplaySSM ring trackers stored in Mamba pages (#65510); UVA grammar bitmask reads in MRV2 (#71717); Fast Start direct engine-to-engine model sharing (#73272); streaming <code>runai_streamer</code> weights directly to GPU (#71321); direct weight reload enabled by default in <code>VLLM_RELOAD_MODE=auto</code> (#71565); and Sleep Mode isolating post-load runtime state from the weights pool (#73765).</li>
+</ul>
+<h5>Large Scale Serving</h5>
+<ul>
+<li><strong>HiSparse &amp; context parallelism</strong>: HiSparse enabled on AMD ROCm (#60358); token-sharded sparse-MLA prefill under TP (#67510); models opting into DCP groups spanning KV heads (#72222); DCP ShardQ fix for DeepSeek-V3.2 / shared indexer layers (#69465); and sequence-parallel shard transfer between PP stages for DeepSeek-V3.2/V4/V4.1, MiniMax-M3, and Step5 (#72131).</li>
+<li><strong>KV offloading &amp; tiering</strong>: Lazy CPU block allocation for the filesystem tier (#60128); background secondary-tier initialization (#69997); fine-grained CPU hits with lazy SimpleCPUOffload (#71032); opt-in preemption store trigger (#74021); Grace CPU pinned host memory for the P2P tier (#73113); releasing unused prefiller stores on local decoder hits (#70052); coalescing adjacent hit source ranges and avoiding unnecessary store fences (#68845, #68860); UMBP KV offloading for Qwen3.8-Flash-Next (#70114) and <code>O(1)</code> request ID lookups (#74171); and CPU cache resident/retained/hint/drop metrics (#71179, #73369, #73589, #73835).</li>
+<li><strong>KV connectors &amp; P/D disaggregation</strong>: Connector-agnostic KV checksums for P/D disaggregation with Mamba, PCP, and DCP support (#72296, #72933, #72934, #73434); NIXL spec-driven TP slicing (#67559), checkpoint/restore hooks (#64371), Mamba/SSM push mode under PP and DCP (#69369), and compact EC transfer ACKs (#71317, #71498); Mooncake KV reuse across differing PP sizes/layer partitions (#67532) and Mamba prefix-cache cutoffs (#70941); LMCache MP connector synced to v0.5.8 (#68540) with Step5 Preview support (#72808); FlexKVConnectorV1 API update (#70788); and UCX <code>ze_ipc</code> for NIXL on Intel XPU (#60025).</li>
+</ul>
+<h5>Hardware &amp; Performance</h5>
+<ul>
+<li><strong>NVIDIA CUDA</strong>: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear (1.1–3.4x E2E throughput, #69020) replacing <code>gptq_gemm</code>/<code>ExllamaLinearKernel</code> (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Ergo Hopper Humming MXFP4xBlockFP8, TRT-LLM/MegaMoE hybrid dispatch, fused TEP decode AR+norm+MXFP8, and specialized decode (#72158, #72238, #72649, #72928, #72980, #73069); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71783, #71869, #71876, #71906, #71974, #72079, #72187, #73057, #73269); Kimi K3 TP8×DCP8/DCP16 decode (#69998); fused Qwen3.5 RMSNorm + FP8/INT8 input quant and attention-gating + FP8 quant (#70028, #72853, #72990); FlashInfer GDN in-place prefill and batch-invariant prefill (#72950, #74065); copy-engine sampled-token broadcast under PP (#70919); fused top-k MoE up to 512 experts (#68801); and vectorized GDN decode state load/store (#72290).</li>
+<li><strong>AMD ROCm</strong>: ROCm 10.1 upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), <code>amd-kernels v20261201.00</code> (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV, merged K2+K1 at TP4, DSpark context KV fusions, and gfx942 sparse MLA decode (#67560, #69090, #71581, #71677, #72023); Qwen4-35B-A3B persistent FlyDSL <code>--monokernel</code> decode/MTP, zero-JIT GDN/QSA, and fused GDN prefill (#71973, #71992, #72099); MiniMax-M3.1-Flash <code>nvfp4_per_token</code> and NVFP4 KV/index mono decode (#70882, #69734); AITER <code>mqa_logits</code>/<code>paged_mqa_logits</code> sparse indexer (#60294, #60042), FP8-query prefill FA (#67145), host-sync-free extend metadata (#69378), and Gemma 4 fused QK-norm+RoPE+KV (#53918); PCP/DCP on <code>ROCM_AITER_MLA_SPARSE</code> (#66322); MORI EPv2 on Quark MXFP4 MoE (#66733) and pre-dispatch MXFP8 quant (#61962); Muse Spark AITER PTPC FP8 MoE, online FP8 dense linears, and EPLB (#67392, #67381, #63729); and RDNA3 W4A16 WMMA prefill, RDNA INT8 <code>lm_head</code> quant, and gfx115x/gfx1250 optimizations (#63402, #65716, #69521, #72089).</li>
+<li><strong>Intel XPU</strong>: <code>XPU_ATTN</code> backend (#69588); Extensible KV Cache (#65280); Qwen4 MoE and NVFP4 KV cache (#71866, #71939); Sequence Parallel with fused AG+GEMM/GEMM-RS for dense BF16 and block FP8 (#61644, #70557); block-wise FP8 W8A8 batch invariance (#70488); FP8 and W4A16 MoE LoRA (#61310); <code>pyzes</code>-based <code>ZesXPUPlatform</code> with auto NUMA binding (#69845); per-sequence causal masking with FA2 (#57747); UCX <code>ze_ipc</code> for NIXL (#60025); Intel Arc Pro B70 recipe tooling (#69091); and <code>auto-round-lib 0.17.0</code> (#71046).</li>
+<li><strong>CPU</strong>: AMD Zen CPU MXFP4 serving via <code>zentorch</code> (#64429); Nemotron 3 Nano Omni CPU support (#74172); compressed-tensors W8A16 FP8 and MXFP4 W4A16 on CPU (#72418); exact x86 C++ top-k/top-p sampler (#70150); ARM SVE128/SVE256 vectorizer backend (#50573); Gated DeltaNet BF16 prefill checkpointing (#70714); and faster CPU penalty/bad-words paths (#70576, #70753).</li>
+</ul>
+<h5>Quantization</h5>
+<ul>
+<li><strong>New formats &amp; kernels</strong>: Compressed-tensors MXFP6 MoE experts via Humming (#73950); ModelOpt <code>W8A16_FP8</code> (#71875); pre-processed AutoRound MXFP8 weights (#71237); FP8 W8A16 dequant linear kernel and compressed-tensors MXFP4A16 weight-only on ROCm and CPU (#72164, #72165, #72418); ROCm <code>nvfp4_per_token</code> on MI350 (#70882) and RDNA INT8 <code>lm_head</code> quantization (#63402); and Triton W4A16 fallback for XPU WNA16 layers (#72563).</li>
+<li><strong>Unified MXFP4 oracle &amp; online quant</strong>: Completed migration of packed MXFP4 methods and compressed-tensors MXFP4 W4A16 MoE to the MXFP4 oracle (#56523, #71570, #73179); <code>--quantization-config</code> applicable to unquantized checkpoints (#72763) with warnings when targets match no layer (#72753); Ergo online MXFP8 shared expert fused into MegaMoE (#73564); and MegaMoE NVFP4 per-scale RL weight loading (#65254).</li>
+</ul>
+<h5>API &amp; Frontend</h5>
+<ul>
+<li><strong>Rust frontend</strong>: Anthropic <code>/v1/messages</code> and <code>/v1/messages/render</code> with disaggregated P/D parameter forwarding, <code>tool_addition</code>, and Claude Code billing-header stripping (#64998, #71279, #71286, #71828, #73833); <code>/v1/responses/render</code>, streaming output logging, and client-executed tool search (#72236, #73590, #73782); native gpt-oss Harmony renderer and unified parser dropping <code>oss-harmony</code> (#71094, #71095); pre-v11 Mistral tool-calling parity (#72919) and incremental JSON tool-name streaming (#74122); beam search (<code>use_beam_search</code>, <code>length_penalty</code>) (#64862); compressed request body decoding (#73009); <code>vllm-rs frontend --dry-run</code> (#72400); gRPC KV cache event streaming (<code>SubscribeKvEvents</code>), <code>extra_args</code>, logprobs, stop strings, repetition detection, and prompt cache counts (#69539, #74864, #71961, #71527, #71599, #71631, #71663); unified <code>ModelRegistry</code>, <code>RendererRegistry</code>, and <code>MultimodalRegistry</code> (#72173, #72174, #72202); and Prometheus metrics for HiSparse, HF3FS, KVCR secondary tiers, dropped offload chunks, render duration, and process stats (#71156, #71596, #72792, #72795, #73311, #73589, #74399).</li>
+<li><strong>OpenAI / Responses / Serving APIs</strong>: <code>min_tokens</code>, <code>agent_message</code> inputs, and grammar-based/namespaced custom tools in Python Responses API (#71191, #73441, #74338); Azure Blob Storage support in <code>features.kwargs_refs</code> (#70913); multimodal options in offline pooling APIs (#69357); endpoint plugin startup/cleanup hooks (#65546); canonical KV cache group metadata exposure (#48121); faster ndarray <code>/pooling</code> serialization and direct Cohere base64 embedding encoding (#73112, #71734); and returning HTTP 422 on unreachable media URLs after retries (#63916).</li>
+</ul>
+<h5>Security</h5>
+<ul>
+<li>Replaced <code>orjson</code> with <code>meteorjson</code> (#73410).</li>
+<li>Validated decoded scale-out multimodal features (#66237).</li>
+<li>Bounded nested checkpoint name matching (#72188).</li>
+<li>Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019) and bounded concurrent multimodal preparation with <code>--renderer-num-workers</code> (#74458).</li>
+</ul>
+<h5>Dependencies</h5>
+<ul>
+<li><strong>CUDA &amp; Python</strong>: <code>flashinfer-python==0.7.6.post1</code> (#71868); <code>NCCL 2.32.3</code> in Docker images for multi-segment VMM IPC (#73672); <code>nvidia-cublas==13.8.2.12</code> override in CUDA 13 Docker images (#73986); locked CUDA release runtime dependencies in sync with CI (#74256) and pinned <code>cuda-bindings</code>/<code>cuda-python</code> (#72956); <code>PyNvVideoCodec 3.0.0</code> (#74096); <code>vllm-flash-attn</code> updated to <code>cb32b881</code> (#72532); and updated <code>DeepGEMM</code> (#71810).</li>
+<li><strong>Core Python &amp; Rust</strong>: <code>transformers 5.25.1</code> (#71120); <code>huggingface-hub 2.6.0</code> (#72515); <code>meteorjson</code> replacing <code>orjson</code> (#73410); and Rust <code>zeromq 0.7.0</code> (#74432).</li>
+<li><strong>ROCm &amp; XPU</strong>: ROCm 10.1 image on <code>torch 2.14</code> (#62530), <code>AITER v0.1.31.post1</code> (#72322), <code>amd-kernels v20261201.00</code> (#70981), updated DeepEP (#76844); Intel XPU <code>auto-round-lib==0.17.0</code> (#71046).</li>
+</ul>
+<h5>Build</h5>
+<ul>
+<li>Wheels are now tagged <code>cp311-abi3</code> (#61283).</li>
+<li>Release CUDA Docker images lock runtime dependencies against CI test requirements and search the CUDA PyTorch index before PyPI (#74256, #72916); <code>nixl-cu12</code> is dropped from CUDA 13 release images (#71639).</li>
+<li>Intel XPU wheels now live in a unified index (<code><a target="_blank" rel="noopener nofollow ugc" href="https://wheels.vllm.ai/0.36.0/xpu" rel="nofollow">https://wheels.vllm.ai/0.36.0/xpu</a></code>) and no longer require <code>--find-links</code> for <code>vllm-xpu-kernels</code> (#71211, #71720).</li>
+<li>SM107-only Rubin builds and per-compiler CUDA arch target lists are supported (#71444, #66095, #71625); ROCm <code>octave_rdna4</code> offload bundles are compressed for release arch verification (#74733).</li>
+</ul>
+<h5>Breaking Changes &amp; Deprecations</h5>
+<ul>
+<li><strong>Deprecations</strong>:</li>
+<li><code>LLM(chat_template=...)</code> is deprecated in favor of <code>ChatTemplateConfig</code> (#73329).</li>
+<li>KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).</li>
+<li><strong>Removals</strong>:</li>
+<li>The gRPC <code>Render</code> service is removed from the Rust frontend (#71801).</li>
+<li>Legacy <code>gptq_gemm</code> and <code>ExllamaLinearKernel</code> are replaced by Humming (#73517).</li>
+<li><code>oss-harmony</code> dependency is dropped in favor of the native Rust Harmony parser (#71095); <code>nixl-cu12</code> is dropped from CUDA 13 release images (#71639).</li>
+<li><strong>Behavior &amp; validation changes</strong>:</li>
+<li><code>prefix_cache_retention_interval</code> is restricted to <code>0</code> or <code>None</code> for Mamba models (#72081).</li>
+<li>Mixed page sizes in a multi-group layer-compact KV layout are refused (#73321).</li>
+<li>Combining EPLB and LoRA now fails fast at startup (#72374).</li>
+<li>Unreachable media URLs now return HTTP 422 after retries (#63916); out-of-range <code>top_k</code> / <code>stream_interval</code> return HTTP 400 (#71061).</li>
+<li>The Rust frontend falls back to Python for Mistral tokenizers under <code>auto</code> (#73338), refuses positive <code>--video-pruning-rate</code> (#73036), and no longer auto-selects <code>nemotron_v3</code> solely because a model ID contains <code>"nano"</code> (#73696).</li>
+<li><strong>Known caveats</strong>:</li>
+<li>On Hopper SM90 with FP8 KV cache (<code>head_dim</code> in <code>{64,96,128,192,256}</code>), FlashAttention 4 (#63139) may trigger a one-time CuTeDSL JIT compilation on the first prefix-cached prefill.</li>
+</ul>
+<h5>New Contributors</h5>
+<ul>
+<li>@123123213weqw made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71234" rel="nofollow">https://github.com/vllm-project/vllm/pull/71234</a></li>
+<li>@aaroncheng00 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/64862" rel="nofollow">https://github.com/vllm-project/vllm/pull/64862</a></li>
+<li>@adithyaarvind-intel made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70446" rel="nofollow">https://github.com/vllm-project/vllm/pull/70446</a></li>
+<li>@alexanderlzhu made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/54478" rel="nofollow">https://github.com/vllm-project/vllm/pull/54478</a></li>
+<li>@amanichopra made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71350" rel="nofollow">https://github.com/vllm-project/vllm/pull/71350</a></li>
+<li>@amd-preetesh made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/67327" rel="nofollow">https://github.com/vllm-project/vllm/pull/67327</a></li>
+<li>@Ankit847234 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68946" rel="nofollow">https://github.com/vllm-project/vllm/pull/68946</a></li>
+<li>@anolbn made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71603" rel="nofollow">https://github.com/vllm-project/vllm/pull/71603</a></li>
+<li>@Aravind0403 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/65159" rel="nofollow">https://github.com/vllm-project/vllm/pull/65159</a></li>
+<li>@atakann made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68387" rel="nofollow">https://github.com/vllm-project/vllm/pull/68387</a></li>
+<li>@Aureliohehe made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70276" rel="nofollow">https://github.com/vllm-project/vllm/pull/70276</a></li>
+<li>@avesed made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73459" rel="nofollow">https://github.com/vllm-project/vllm/pull/73459</a></li>
+<li>@bastianhagedorn made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72337" rel="nofollow">https://github.com/vllm-project/vllm/pull/72337</a></li>
+<li>@bfoing made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69488" rel="nofollow">https://github.com/vllm-project/vllm/pull/69488</a></li>
+<li>@billyae made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69393" rel="nofollow">https://github.com/vllm-project/vllm/pull/69393</a></li>
+<li>@bwhe2000 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72775" rel="nofollow">https://github.com/vllm-project/vllm/pull/72775</a></li>
+<li>@Chenlitao1e made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71734" rel="nofollow">https://github.com/vllm-project/vllm/pull/71734</a></li>
+<li>@chieh006 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73777" rel="nofollow">https://github.com/vllm-project/vllm/pull/73777</a></li>
+<li>@chizuchizu made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71308" rel="nofollow">https://github.com/vllm-project/vllm/pull/71308</a></li>
+<li>@Cranshine made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73519" rel="nofollow">https://github.com/vllm-project/vllm/pull/73519</a></li>
+<li>@Crzax made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71073" rel="nofollow">https://github.com/vllm-project/vllm/pull/71073</a></li>
+<li>@CyberRik made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72911" rel="nofollow">https://github.com/vllm-project/vllm/pull/72911</a></li>
+<li>@decajoin made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/50677" rel="nofollow">https://github.com/vllm-project/vllm/pull/50677</a></li>
+<li>@denelbjohn18 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70304" rel="nofollow">https://github.com/vllm-project/vllm/pull/70304</a></li>
+<li>@dev-jin made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71081" rel="nofollow">https://github.com/vllm-project/vllm/pull/71081</a></li>
+<li>@djangoz-nv made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69317" rel="nofollow">https://github.com/vllm-project/vllm/pull/69317</a></li>
+<li>@djsaunde made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72290" rel="nofollow">https://github.com/vllm-project/vllm/pull/72290</a></li>
+<li>@dmerc31 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71408" rel="nofollow">https://github.com/vllm-project/vllm/pull/71408</a></li>
+<li>@dmitryryabkov made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69945" rel="nofollow">https://github.com/vllm-project/vllm/pull/69945</a></li>
+<li>@edrethardo made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72846" rel="nofollow">https://github.com/vllm-project/vllm/pull/72846</a></li>
+<li>@Esir98 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71267" rel="nofollow">https://github.com/vllm-project/vllm/pull/71267</a></li>
+<li>@evan7ang made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70251" rel="nofollow">https://github.com/vllm-project/vllm/pull/70251</a></li>
+<li>@feichai0017 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/59410" rel="nofollow">https://github.com/vllm-project/vllm/pull/59410</a></li>
+<li>@gtkrish85 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72653" rel="nofollow">https://github.com/vllm-project/vllm/pull/72653</a></li>
+<li>@Gwatermelon made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72380" rel="nofollow">https://github.com/vllm-project/vllm/pull/72380</a></li>
+<li>@gwokhou made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69390" rel="nofollow">https://github.com/vllm-project/vllm/pull/69390</a></li>
+<li>@haoshan98 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70114" rel="nofollow">https://github.com/vllm-project/vllm/pull/70114</a></li>
+<li>@heewonlee-ai made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73348" rel="nofollow">https://github.com/vllm-project/vllm/pull/73348</a></li>
+<li>@hyudryu made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71869" rel="nofollow">https://github.com/vllm-project/vllm/pull/71869</a></li>
+<li>@jiaji-huang made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/67300" rel="nofollow">https://github.com/vllm-project/vllm/pull/67300</a></li>
+<li>@jilay made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71137" rel="nofollow">https://github.com/vllm-project/vllm/pull/71137</a></li>
+<li>@jlwass made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/74432" rel="nofollow">https://github.com/vllm-project/vllm/pull/74432</a></li>
+<li>@kihan-lee made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71760" rel="nofollow">https://github.com/vllm-project/vllm/pull/71760</a></li>
+<li>@kiran-thumma made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/67573" rel="nofollow">https://github.com/vllm-project/vllm/pull/67573</a></li>
+<li>@kk-src made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71646" rel="nofollow">https://github.com/vllm-project/vllm/pull/71646</a></li>
+<li>@KrystalRay made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71250" rel="nofollow">https://github.com/vllm-project/vllm/pull/71250</a></li>
+<li>@kunal-prodigal made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/65835" rel="nofollow">https://github.com/vllm-project/vllm/pull/65835</a></li>
+<li>@laszkiewiczp made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69436" rel="nofollow">https://github.com/vllm-project/vllm/pull/69436</a></li>
+<li>@LDD19 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71748" rel="nofollow">https://github.com/vllm-project/vllm/pull/71748</a></li>
+<li>@Lei-010 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/65527" rel="nofollow">https://github.com/vllm-project/vllm/pull/65527</a></li>
+<li>@lhy-loveworld made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72296" rel="nofollow">https://github.com/vllm-project/vllm/pull/72296</a></li>
+<li>@Lingbou made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/61102" rel="nofollow">https://github.com/vllm-project/vllm/pull/61102</a></li>
+<li>@lingxling made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68818" rel="nofollow">https://github.com/vllm-project/vllm/pull/68818</a></li>
+<li>@linxiLIFE made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70743" rel="nofollow">https://github.com/vllm-project/vllm/pull/70743</a></li>
+<li>@liteboy-bit made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71179" rel="nofollow">https://github.com/vllm-project/vllm/pull/71179</a></li>
+<li>@littlebeanhp made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73784" rel="nofollow">https://github.com/vllm-project/vllm/pull/73784</a></li>
+<li>@liufangqi made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71107" rel="nofollow">https://github.com/vllm-project/vllm/pull/71107</a></li>
+<li>@llying-001 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69616" rel="nofollow">https://github.com/vllm-project/vllm/pull/69616</a></li>
+<li>@LUX-ETVERITAS made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71496" rel="nofollow">https://github.com/vllm-project/vllm/pull/71496</a></li>
+<li>@Mayalevich made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71201" rel="nofollow">https://github.com/vllm-project/vllm/pull/71201</a></li>
+<li>@meanwo made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73121" rel="nofollow">https://github.com/vllm-project/vllm/pull/73121</a></li>
+<li>@michalmalka made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72834" rel="nofollow">https://github.com/vllm-project/vllm/pull/72834</a></li>
+<li>@milakov made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68147" rel="nofollow">https://github.com/vllm-project/vllm/pull/68147</a></li>
+<li>@NguyenNhuDi made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71357" rel="nofollow">https://github.com/vllm-project/vllm/pull/71357</a></li>
+<li>@nodelike made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73244" rel="nofollow">https://github.com/vllm-project/vllm/pull/73244</a></li>
+<li>@Ocean3tar made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73345" rel="nofollow">https://github.com/vllm-project/vllm/pull/73345</a></li>
+<li>@OussamaZekri-cohere made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73757" rel="nofollow">https://github.com/vllm-project/vllm/pull/73757</a></li>
+<li>@penghb2025 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71244" rel="nofollow">https://github.com/vllm-project/vllm/pull/71244</a></li>
+<li>@penguin-wwy made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/60779" rel="nofollow">https://github.com/vllm-project/vllm/pull/60779</a></li>
+<li>@PRANAV16181 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72227" rel="nofollow">https://github.com/vllm-project/vllm/pull/72227</a></li>
+<li>@PulkitRaju made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/62951" rel="nofollow">https://github.com/vllm-project/vllm/pull/62951</a></li>
+<li>@QAQtina made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72822" rel="nofollow">https://github.com/vllm-project/vllm/pull/72822</a></li>
+<li>@rajJayakumar made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66621" rel="nofollow">https://github.com/vllm-project/vllm/pull/66621</a></li>
+<li>@Ranoobaba made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66535" rel="nofollow">https://github.com/vllm-project/vllm/pull/66535</a></li>
+<li>@recky-c made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70961" rel="nofollow">https://github.com/vllm-project/vllm/pull/70961</a></li>
+<li>@rooty0 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66157" rel="nofollow">https://github.com/vllm-project/vllm/pull/66157</a></li>
+<li>@roydonsequeira made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/61363" rel="nofollow">https://github.com/vllm-project/vllm/pull/61363</a></li>
+<li>@rubenmarias made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/69422" rel="nofollow">https://github.com/vllm-project/vllm/pull/69422</a></li>
+<li>@runzhech made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/54140" rel="nofollow">https://github.com/vllm-project/vllm/pull/54140</a></li>
+<li>@ruoqianguo made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70564" rel="nofollow">https://github.com/vllm-project/vllm/pull/70564</a></li>
+<li>@saikrn112 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66944" rel="nofollow">https://github.com/vllm-project/vllm/pull/66944</a></li>
+<li>@seokmo-yoo-dev made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72034" rel="nofollow">https://github.com/vllm-project/vllm/pull/72034</a></li>
+<li>@Sjtale made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73003" rel="nofollow">https://github.com/vllm-project/vllm/pull/73003</a></li>
+<li>@snivertynv made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/67506" rel="nofollow">https://github.com/vllm-project/vllm/pull/67506</a></li>
+<li>@Sravanjangam made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/57153" rel="nofollow">https://github.com/vllm-project/vllm/pull/57153</a></li>
+<li>@sunil1511 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71039" rel="nofollow">https://github.com/vllm-project/vllm/pull/71039</a></li>
+<li>@tamerrkanak made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/61031" rel="nofollow">https://github.com/vllm-project/vllm/pull/61031</a></li>
+<li>@Vaibhavtripathi7 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72228" rel="nofollow">https://github.com/vllm-project/vllm/pull/72228</a></li>
+<li>@wangxiaoteng888 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71191" rel="nofollow">https://github.com/vllm-project/vllm/pull/71191</a></li>
+<li>@Wh-tjsxi made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73919" rel="nofollow">https://github.com/vllm-project/vllm/pull/73919</a></li>
+<li>@whitesscott made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/67585" rel="nofollow">https://github.com/vllm-project/vllm/pull/67585</a></li>
+<li>@wildwestoat made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/65696" rel="nofollow">https://github.com/vllm-project/vllm/pull/65696</a></li>
+<li>@WIVEB made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68471" rel="nofollow">https://github.com/vllm-project/vllm/pull/68471</a></li>
+<li>@woong-a2sys made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68620" rel="nofollow">https://github.com/vllm-project/vllm/pull/68620</a></li>
+<li>@Xiang-Wang-Panda made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/71322" rel="nofollow">https://github.com/vllm-project/vllm/pull/71322</a></li>
+<li>@xiaoba17 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/62160" rel="nofollow">https://github.com/vllm-project/vllm/pull/62160</a></li>
+<li>@xie-tj made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/64878" rel="nofollow">https://github.com/vllm-project/vllm/pull/64878</a></li>
+<li>@xinxuxin made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72320" rel="nofollow">https://github.com/vllm-project/vllm/pull/72320</a></li>
+<li>@xuhao77 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70788" rel="nofollow">https://github.com/vllm-project/vllm/pull/70788</a></li>
+<li>@Yiranwu made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66927" rel="nofollow">https://github.com/vllm-project/vllm/pull/66927</a></li>
+<li>@Yogaraj-Alamenda made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/65687" rel="nofollow">https://github.com/vllm-project/vllm/pull/65687</a></li>
+<li>@ytknzw made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/70955" rel="nofollow">https://github.com/vllm-project/vllm/pull/70955</a></li>
+<li>@zealota made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/68878" rel="nofollow">https://github.com/vllm-project/vllm/pull/68878</a></li>
+<li>@Zhang9628 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/66820" rel="nofollow">https://github.com/vllm-project/vllm/pull/66820</a></li>
+<li>@zhengfeihe made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/72808" rel="nofollow">https://github.com/vllm-project/vllm/pull/72808</a></li>
+<li>@Zinc-ion made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73269" rel="nofollow">https://github.com/vllm-project/vllm/pull/73269</a></li>
+<li>@zozo123 made their first contribution in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/pull/73889" rel="nofollow">https://github.com/vllm-project/vllm/pull/73889</a></li>
+</ul>
+<h5>Contributors</h5>
+<p>@123123213weqw, @14H034160212, @aagallo, @aarnphm, @aaroncheng00, @aarushjain29, @Abhayrkhot, @abmfy, @acisseJZhong, @adithyaarvind-intel, @AdvayMonga, @afierka-intel, @afriedri-amd, @ahsan-ca, @aijanai, @akaashrp, @akii96, @Akine-Ko, @albertoperdomo2, @Alex-ai-future, @alexanderlzhu, @alexbi29, @almayne, @almogtavor, @amanichopra, @amasin2111, @amd-dlimpus, @amd-fuweiy, @amd-mghanimi, @amd-preetesh, @amd-sriram, @amd-weisun, @amirfr3, @AmitEtelis, @AndreasKaratzas, @aniravich, @Ankit1478, @Ankit847234, @anolbn, @aoshen02, @Aravind0403, @arcusbuilds, @askliar, @atakann, @Aureliohehe, @avesed, @avininjamay8, @baichui2, @Baiiiiiiiiii, @bandham-manikanta, @bastianhagedorn, @BBAAAWWWEEK, @beanscrack, @bfoing, @bigPYJ1151, @billyae, @bnellnm, @bogdan-petkovic, @bojiang-li, @brandonpelfrey, @brucechen-ux, @BugenZhao, @bwhe2000, @bzsuni, @cagrikymk, @CAICAIIs, @chaojun-zhang, @charxwu, @chaunceyjiang, @ChengYM5685, @Chenlitao1e, @chenzl25, @chieh006, @Chinmay-Kulkarni-AMD, @chizuchizu, @christian-pinto, @Cranshine, @Crzax, @csahithi, @CyberRik, @czhu-cohere, @danielafrimi, @darshpatel1052, @davidjpyu, @deavgprime, @decajoin, @DemisEom, @denelbjohn18, @deng451e, @dev-jin, @devanshi-code18, @devshah-cohere, @devtyagi3909, @dilberx, @djangoz-nv, @djramic, @djsaunde, @dkrisman, @dmerc31, @dmitryryabkov, @DongjiGao, @dorado269, @dundysm, @EazyReal, @EdalatiAli, @edrethardo, @ekagra-ranjan, @Eliaaazzz, @elvircrn, @emmericp, @Esir98, @esmeetu, @Etelis, @evan7ang, @faaany, @fadara01, @fangchenli, @fangyuchu, @Fangzhou-Ai, @feichai0017, @frida-andersson, @fuhefei, @furionw, @fuscof-ibm, @fxmarty-amd, @galletas1712, @ganeshr10, @gau-nernst, @gc-fu, @gcanlin, @gchinora, @GCSimba, @gitbisector, @giuseppegrossi, @GodRishUniverse, @gordan12, @grYe99, @gtkrish85, @gty111, @guan404ming, @Gwatermelon, @gwokhou, @h-avsha, @haic0, @HangruiCao2000, @hao-aaron, @haoshan98, @Harry-Chen, @harshaladhav-amd, @HDCharles, @he-yufeng, @heachary, @heewonlee-ai, @Heisenberg-Yin, @Heman10x-NGU, @hickeyma, @hlin99, @hmellor, @hongxiayang, @hungnnvidia, @Huxc2020, @hyjuunn, @hyudryu, @ilyas-mallah, @imthomp, @indivats, @Isotr0py, @itayalroy, @ivanium, @Jaeyeong-CHOI, @JartX, @Jasen2201, @jatseng-ai, @javascript-jones, @jeejeelee, @Jeremiah-HL, @jhaotingc, @jiaji-huang, @JiayiYan2001, @jilay, @jlwass, @johncalesp, @Johnsonms, @johnsonshi, @jonahsamost, @josh-schell-amd, @jperezdealgaba, @jpvillam-amd, @JulienDarve, @karen-sy, @Kh4L, @khluu, @kihan-lee, @kiran-thumma, @kirillbilchenko, @kk-src, @KrystalRay, @kunal-prodigal, @kunpengW-code, @LantaoJin, @laszkiewiczp, @latioswang, @laviier, @LDD19, @Lei-010, @lhy-loveworld, @lidoraz, @lijipeng787, @Lingbou, @lingxling, @linitra24, @linxiLIFE, @liranschour, @LiRunGuo, @liteboy-bit, @littlebeanhp, @liufangqi, @lkhun9311, @llying-001, @LopezCastroRoberto, @louie-tsai, @lucamotz, @LucasWilkinson, @lucianommartins, @lunarwhite, @LUX-ETVERITAS, @maeehart, @maithilijoshi20, @maobaolong, @matteso1, @MatthewBonanni, @mawong-amd, @Mayalevich, @Mazukiri, @meanwo, @mgehre-amd, @mgoin, @micah-wil, @michalmalka, @Mike-AI-Agent, @milakov, @milesial, @mirza-halilcevic, @mispa-ms, @mjkvaak-amd, @mkhazraee, @mpashkovskii, @MRmast, @mrn3088, @nassarofficial, @netanel-haber, @NguyenNhuDi, @NickLucche, @nien-hui, @nitsingh2, @njhill, @nodelike, @noooop, @notch776, @Ocean3tar, @okorzh-amd, @olka-amd, @Ondre119, @orkhan-huseyn, @orozery, @OussamaZekri-cohere, @pdtgct, @peakcrosser7, @penghb2025, @penguin-wwy, @phambinhfin, @pisceskkk, @pkousha, @pmanczak, @PRANAV16181, @pst2154, @PulkitRaju, @pupeno, @puririshi98, @Pushkal-Gupta, @QAQtina, @qianlihuang, @QRMM, @R3hankhan123, @rajJayakumar, @Rakul-Chauhan, @Ranoobaba, @rasmith, @recky-c, @reidliu41, @rjrock, @roberteg16, @roborluo, @Rohan138, @roigarnettNvidia, @roikoren755, @Ronald1995, @rooty0, @roydonsequeira, @rubenmarias, @runzhech, @ruoqianguo, @rwtarpit, @RyanMa29, @sagearc, @Sahil170595, @saikrn112, @sawsa307, @schopde-nvidia, @seokmo-yoo-dev, @sfeng33, @shaunkotek, @shen-shanshan, @SherifWaly, @shimib, @shuoyue21, @SiluPanda, @simon-veitner-redhat, @simondanielsson, @Sjtale, @snivertynv, @sohom-cs, @specture724, @Sravanjangam, @sshlyapn, @sssqqeer, @stefankoncarevic, @stoivonen-amd, @stu-cao, @subhashpolisetti, @SumanthRH, @sunil1511, @SyaOtiLan, @tahsintunan, @tamerrkanak, @tangzzycc, @tanpinsiang, @tatimblin, @tc3oliver, @tedzhouhk, @tgghzyh, @Thangnguyenvn98, @theBestCastle97, @thegoldenflow, @TimRen01, @tjtanaa, @tlrmchlsmth, @tomasruizt, @tomeras91, @TomerBN-Nvidia, @TongLiu678, @TorinLi, @tuukkjs, @tzielinski-habana, @tzulingk, @UgaTheDev, @ultramancode, @UNIDY2002, @vadiklyutiy, @Vaibhavtripathi7, @vanshilshah97, @varun-sundar-rabindranath, @vcdlk, @viktorkou, @vineethsaivs, @vMaroon, @vorapolsiloai, @waizuichougou, @wangxiaoteng888, @wangyicong52, @waynehacking8, @weimin023, @Wh-tjsxi, @whitesscott, @whx-sjtu, @wildwestoat, @WIVEB, @wjinxu, @Woolgathererer, @woong-a2sys, @wtdcode, @wxsIcey, @xaguilar-amd, @xe69iqjU5D, @Xiang-Wang-Panda, @xiaoba17, @xie-tj, @xinxuxin, @xinyu-intel, @xsxszab, @xuhao77, @YannikHinteregger, @yarikama, @yassienashrafwasfy, @ydshieh, @yeshihai, @yewentao256, @yiminghub2024, @Yiranwu, @yiz-liu, @yma11, @Yogaraj-Alamenda, @ytknzw, @YueshenZ, @YukioZzz, @yzong-rh, @z-zanez, @zealota, @Zhang9628, @zhangyh596, @ZhanqiuHu, @zhengfeihe, @ZhengGong-amd, @zhenwei-intel, @zhenwenqi2024, @Zhenzhong1, @ZhouXiaoya25, @ziangit, @Zinc-ion, @ziruil-re, @zixi-qi, @ZJY0516, @zohaibm-amd, @zozo123, @zufangzhu, @zw-g, @zxd1997066</p>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0" rel="nofollow">https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/vllm/v0.35.0/">
+      <span>← Previous</span><strong>v0.35.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from vLLM</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/vllm/v0.35.0/">v0.35.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-08T11:07:57Z">08 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/vllm/v0.34.0/">v0.34.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-16T23:22:00Z">16 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/vllm/v0.33.0rc3/">v0.33.0rc3</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-02T10:10:05Z">02 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/vllm/v0.32.0/">v0.32.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-18T06:50:48Z">18 Oct 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

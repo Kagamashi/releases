@@ -1,0 +1,2821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Models · Release Freshener</title>
+<meta name="description" content="Model launches, deprecations and platform changes from Anthropic, OpenAI and Google.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/c/ai/"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="AI &amp; Models · Release Freshener">
+<meta property="og:description" content="Model launches, deprecations and platform changes from Anthropic, OpenAI and Google.">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/c/ai/"><meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../" class="nav-link">All</a>
+      <a href="../../c/ai/"
+         class="nav-link is-active">
+        AI &amp; Models
+<span class="nav-count">67</span>      </a>
+      <a href="../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+<span class="nav-count">77</span>      </a>
+      <a href="../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+<span class="nav-count">28</span>      </a>
+      <a href="../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+<span class="nav-count">31</span>      </a>
+      <a href="../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+<span class="nav-count">5</span>      </a>
+      <a href="../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>AI &amp; Models</h1>
+    <p class="hero-tagline">
+Model launches, deprecations and platform changes from Anthropic, OpenAI and Google.    </p>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Releases (30 days)</dt>
+        <dd>61</dd>
+      </div>
+      <div class="stat stat-breaking">
+        <dt>Breaking changes</dt>
+        <dd>5</dd>
+      </div>
+      <div class="stat stat-security">
+        <dt>Security fixes</dt>
+        <dd>2</dd>
+      </div>
+      <div class="stat">
+        <dt>Sources tracked</dt>
+        <dd>10</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="controls-bar">
+  <div class="wrap controls">
+    <div class="search-wrap">
+      <input type="search" id="search" class="search-input" placeholder="Search releases, vendors, versions…"
+             autocomplete="off" aria-label="Search releases">
+      <kbd class="search-hint">/</kbd>
+    </div>
+
+    <div class="filter-chips" role="group" aria-label="Filters">
+      <button type="button" class="toggle-chip" data-filter="breaking">Breaking</button>
+      <button type="button" class="toggle-chip" data-filter="security">Security</button>
+      <button type="button" class="toggle-chip" data-filter="major">Major</button>
+      <button type="button" class="toggle-chip" data-filter="recent">Last 7 days</button>
+      <button type="button" class="toggle-chip" data-filter="starred">My stack</button>
+    </div>
+
+    <div class="control-group">
+      <label class="visually-hidden" for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="date">Newest first</option>
+        <option value="risk">Highest risk</option>
+        <option value="vendor">Vendor A–Z</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button type="button" class="view-button is-active" data-view="cards" title="Cards">▦</button>
+        <button type="button" class="view-button" data-view="table" title="Compact table">☰</button>
+        <button type="button" class="view-button" data-view="timeline" title="Timeline">⏱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
+  <div class="release-list view-cards" id="release-list">
+        <div class="timeline-separator" data-month="2026-12">25 Dec 2026</div>
+<article class="card"
+         data-id="vllm--v0.36.0"
+         data-source="vllm"
+         data-source-name="vLLM"
+         data-category="ai"
+         data-vendor="vLLM"
+         data-risk="high"
+         data-date="2026-12-25T10:21:27Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="vllm vllm v0.36.0 v0.36.0 inference serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="vllm"
+            aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/vllm/v0.36.0/">
+      <span class="card-product">vLLM</span>
+<span class="card-version">v0.36.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650,…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">yesterday</time>
+    <span class="card-vendor">vLLM</span>
+    <a class="card-permalink" href="../../r/vllm/v0.36.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="ollama--v0.40.26"
+         data-source="ollama"
+         data-source-name="Ollama"
+         data-category="ai"
+         data-vendor="Ollama"
+         data-risk="low"
+         data-date="2026-12-24T04:43:37Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="ollama ollama v0.40.26 v0.40.26 inference local">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="ollama"
+            aria-label="Pin Ollama to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/ollama/v0.40.26/">
+      <span class="card-product">Ollama</span>
+<span class="card-version">v0.40.26</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) · Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) ·…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">2 days ago</time>
+    <span class="card-vendor">Ollama</span>
+    <a class="card-permalink" href="../../r/ollama/v0.40.26/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="claude-code--v2.1.358"
+         data-source="claude-code"
+         data-source-name="Claude Code"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-24T03:55:01Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude code anthropic v2.1.358 v2.1.358 cli agents">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="claude-code"
+            aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/claude-code/v2.1.358/">
+      <span class="card-product">Claude Code</span>
+<span class="card-version">v2.1.358</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">2 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/claude-code/v2.1.358/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-python--v3.76.1"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-23T03:12:19Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai python sdk openai v3.76.1 v3.76.1 sdk python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.76.1/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.76.1</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">3.76.1 (2026-12-23) Bug Fixes · api: remove source fields from project rate limits (#4549) (bd0b6f5)</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">3 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.76.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="claude-code--v2.1.357"
+         data-source="claude-code"
+         data-source-name="Claude Code"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-23T03:05:04Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude code anthropic v2.1.357 v2.1.357 cli agents">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="claude-code"
+            aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/claude-code/v2.1.357/">
+      <span class="card-product">Claude Code</span>
+<span class="card-version">v2.1.357</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Bug fixes and reliability improvements</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">3 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/claude-code/v2.1.357/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-python--v3.76.0"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-23T00:37:11Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai python sdk openai v3.76.0 v3.76.0 sdk python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.76.0/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.76.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">3.76.0 (2026-12-23) Features · api: show which project rate limits inherit organization defaults (#4547) (11629a3)</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">3 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.76.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-python--v3.75.0"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-22T19:29:29Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai python sdk openai v3.75.0 v3.75.0 sdk python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.75.0/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.75.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">3.75.0 (2026-12-22) Features · api: add model family and API source cost filters (#4434) (0f1856b) · api: support image edits by saved request ID or image reference (#4543) (309c255) · embeddings: share verified…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">3 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.75.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-22-how-we-got-gemini-back-to-the-frontier"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-22T19:20:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="google deepmind google how we got gemini back to the frontier gemini research llm google deepmind gemini models safety &amp; security">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">How we got Gemini back to the frontier</p>
+
+  <p class="card-excerpt">Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T19:20:00Z" title="22 Dec 2026">3 days ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="claude-code--v2.1.356"
+         data-source="claude-code"
+         data-source-name="Claude Code"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-22T18:45:18Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude code anthropic v2.1.356 v2.1.356 cli agents">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="claude-code"
+            aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/claude-code/v2.1.356/">
+      <span class="card-product">Claude Code</span>
+<span class="card-version">v2.1.356</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Bug fixes and reliability improvements</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T18:45:18Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/claude-code/v2.1.356/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-22-the-experimental-advisor-in-claude-code-turns-of"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-22T17:09:39Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic the experimental advisor in claude code turns off in january claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">The experimental advisor in Claude Code turns off in January</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T17:09:39Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-22-console-api-keys-can-now-only-view-and-test-tele"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-22T16:35:11Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude (apps, code, platform) anthropic console api keys can now only view and test telemetry destinations claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Console API keys can now only view and test telemetry destinations</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T16:35:11Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-22-projects-can-now-message-each-other"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-22T14:30:48Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude (apps, code, platform) anthropic projects can now message each other claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Projects can now message each other</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-22-bringing-real-time-security-oversight-to-ai-agen"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-22T14:30:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google bringing real-time security oversight to ai agents gemini research llm google deepmind safety &amp; security">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Bringing real-time security oversight to AI agents</p>
+
+  <p class="card-excerpt">Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="claude-code--v2.1.355"
+         data-source="claude-code"
+         data-source-name="Claude Code"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-22T05:55:45Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude code anthropic v2.1.355 v2.1.355 cli agents">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="claude-code"
+            aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/claude-code/v2.1.355/">
+      <span class="card-product">Claude Code</span>
+<span class="card-version">v2.1.355</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Bug fixes and reliability improvements</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/claude-code/v2.1.355/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-22-new-data-for-company-and-fund-research"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai new data for company and fund research gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">New data for company and fund research</p>
+
+  <p class="card-excerpt">ChatGPT for Financial Services now includes data from Grata and LSEG I/B/E/S, along with expanded fund coverage from Fiscal.ai. You can use these datasets without a separate provider subscription or login. Research…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-22-new-features-in-chatgpt-for-financial-services"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai new features in chatgpt for financial services gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">New features in ChatGPT for Financial Services</p>
+
+  <p class="card-excerpt">ChatGPT for Financial Services now includes tools for screening companies and working with financial documents directly from your inbox. Find companies that meet your investment criteria with Company Screeners. Build a…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-22-your-dot-can-follow-along-in-meetings"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai your dot can follow along in meetings gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Your dot can follow along in meetings</p>
+
+  <p class="card-excerpt">With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant. While you’re…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T21:46:37Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic you can now choose a model and effort level in claude duet claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">You can now choose a model and effort level in Claude Duet</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T21:46:37Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:54:13Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic better time estimates in claude opus 5.6 and claude sonnet 5.6 claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:54:13Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-tune-code-review-with-eval-builder"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:38:38Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude (apps, code, platform) anthropic tune code review with /eval-builder claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Tune code review with /eval-builder</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:38:38Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-structured-outputs-change-on-claude-opus-5.6-and"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:25:48Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic structured outputs change on claude opus 5.6 and claude sonnet 5.6 claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:25:48Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-thinking-summaries-no-longer-stream-on-claude-op"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:20:46Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic thinking summaries no longer stream on claude opus 5.6 and claude sonnet 5.6 claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:20:46Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:20:38Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic thinking is always on in claude sonnet 5.6 claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Thinking is always on in Claude Sonnet 5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:20:38Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-claude-opus-5.6-and-data-retention"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T20:20:30Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic claude opus 5.6 and data retention claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Claude Opus 5.6 and data retention</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T20:20:30Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="claude-code--v2.1.354"
+         data-source="claude-code"
+         data-source-name="Claude Code"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T19:35:06Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="claude code anthropic v2.1.354 v2.1.354 cli agents">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="claude-code"
+            aria-label="Pin Claude Code to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/claude-code/v2.1.354/">
+      <span class="card-product">Claude Code</span>
+<span class="card-version">v2.1.354</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T19:35:06Z" title="21 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/claude-code/v2.1.354/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-introducing-claude-3d-builds-now-in-beta"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T18:29:11Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic introducing claude 3d builds, now in beta claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Introducing Claude 3D Builds, now in beta</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T18:29:11Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="anthropic-changelog--2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6"
+         data-source="anthropic-changelog"
+         data-source-name="Claude (apps, Code, Platform)"
+         data-category="ai"
+         data-vendor="Anthropic"
+         data-risk="low"
+         data-date="2026-12-21T18:27:51Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="claude (apps, code, platform) anthropic claude opus 5.6 and claude sonnet 5.6 claude llm api">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="anthropic-changelog"
+            aria-label="Pin Claude (apps, Code, Platform) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/">
+      <span class="card-product">Claude (apps, Code, Platform)</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Claude Opus 5.6 and Claude Sonnet 5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T18:27:51Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Anthropic</span>
+    <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="langchain--langchain-1.7.1"
+         data-source="langchain"
+         data-source-name="LangChain"
+         data-category="ai"
+         data-vendor="LangChain"
+         data-risk="low"
+         data-date="2026-12-21T06:50:01Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="langchain langchain langchain==1.7.1 langchain==1.7.1 framework python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="langchain"
+            aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/langchain/langchain-1.7.1/">
+      <span class="card-product">LangChain</span>
+<span class="card-version">langchain==1.7.1</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Changes since langchain==1.7.0 release(langchain): 1.7.1 (#42573) fix(langchain): apply the default trace policy to the model node (#42569) fix(langchain): detect IPv6 in PIIMiddleware (#42521) fix(langchain): check…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">LangChain</span>
+    <a class="card-permalink" href="../../r/langchain/langchain-1.7.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-21-gpt-6.2-cyber-in-the-responses-api"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="high"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security model"
+         data-search="openai release notes openai gpt-6.2 cyber in the responses api gpt llm api api_platform">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">GPT-6.2 Cyber in the Responses API</p>
+
+  <p class="card-excerpt">Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, check access to the new model before switching.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="ollama--v0.40.25"
+         data-source="ollama"
+         data-source-name="Ollama"
+         data-category="ai"
+         data-vendor="Ollama"
+         data-risk="low"
+         data-date="2026-12-19T09:09:59Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="ollama ollama v0.40.25 v0.40.25 inference local">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="ollama"
+            aria-label="Pin Ollama to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/ollama/v0.40.25/">
+      <span class="card-product">Ollama</span>
+<span class="card-version">v0.40.25</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-19T09:09:59Z" title="19 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Ollama</span>
+    <a class="card-permalink" href="../../r/ollama/v0.40.25/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-python--v3.74.1"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-18T21:48:54Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai python sdk openai v3.74.1 v3.74.1 sdk python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.74.1/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.74.1</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">3.74.1 (2026-12-18) Performance Improvements · avoid copying growing text while draining Responses streams (#4495) (0512170) · avoid copying unused initial WebSocket metadata (#4501) (a142b53) · avoid importing NumPy…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T21:48:54Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.74.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-python--v3.74.0"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-18T17:09:18Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai python sdk openai v3.74.0 v3.74.0 sdk python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.74.0/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.74.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">3.74.0 (2026-12-18) Features · api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) · api: support Responses tool updates and preserve replayed fields (#4459) (1675455) · examples: share…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T17:09:18Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.74.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-18-googles-2026-year-in-review-research-breakthroug"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-18T16:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google google’s 2026 year in review: research breakthroughs for the agentic era gemini research llm ai google deepmind google research">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Google’s 2026 year in review: Research breakthroughs for the agentic era</p>
+
+  <p class="card-excerpt">Look back on a year of progress at Google that transformed how people work, create, and solve problems.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T16:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-18T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai live 1.2, video, and screen sharing in chatgpt voice gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Live 1.2, video, and screen sharing in ChatGPT Voice</p>
+
+  <p class="card-excerpt">We’re rolling out Live 1.2 in ChatGPT Voice. On Free and Go, you can use it for audio-only conversations in ChatGPT on the web, on desktop, and in the iOS and Android apps. On Plus and all Pro plans, Live 1.2 also…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-18-support-for-intel-based-macs-ends-january-15-202"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-18T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai support for intel-based macs ends january 15, 2027 gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Support for Intel-based Macs ends January 15, 2027</p>
+
+  <p class="card-excerpt">On January 15, 2027, OpenAI will end official support for the ChatGPT desktop app, the Codex CLI (including codex exec), and the Codex IDE extension on Intel-based Macs. Existing installations will not be disabled.…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="ollama--v0.40.24"
+         data-source="ollama"
+         data-source-name="Ollama"
+         data-category="ai"
+         data-vendor="Ollama"
+         data-risk="low"
+         data-date="2026-12-17T22:05:01Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="ollama ollama v0.40.24 v0.40.24 inference local">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="ollama"
+            aria-label="Pin Ollama to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/ollama/v0.40.24/">
+      <span class="card-product">Ollama</span>
+<span class="card-version">v0.40.24</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note: MolmoWeb2 is a browser…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T22:05:01Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Ollama</span>
+    <a class="card-permalink" href="../../r/ollama/v0.40.24/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-17T17:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google a new fund to help scientists validate ai-generated ideas gemini research llm google.org google deepmind gemini models nonprofits">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">A new fund to help scientists validate AI-generated ideas</p>
+
+  <p class="card-excerpt">We&#39;re launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T17:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-17-introducing-embeddinggemma-for-biomedicine"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-17T17:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google introducing embeddinggemma for biomedicine gemini research llm google deepmind ai developer tools health">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Introducing EmbeddingGemma for Biomedicine</p>
+
+  <p class="card-excerpt">Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T17:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-17-what-artists-taught-us-about-creative-tools-in-2"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-17T14:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google what artists taught us about creative tools in 2026 gemini research llm ai arts &amp; culture gemini models google deepmind">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">What artists taught us about creative tools in 2026</p>
+
+  <p class="card-excerpt">Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T14:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-17-your-dot-on-apple-watch"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-17T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai your dot on apple watch gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Your dot on Apple Watch</p>
+
+  <p class="card-excerpt">You can now see messages from your dot, type or dictate a reply, or start an in-app voice call with your dot in the new ChatGPT app on Apple Watch. You can also add shortcuts for chat, dictation, and voice calls to…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-17-managed-authorization-for-plugins-in-beta"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-17T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai managed authorization for plugins in beta gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Managed Authorization for plugins in beta</p>
+
+  <p class="card-excerpt">Managed Authorization for Plugins lets workspace owners and admins set up automatic sign-in once per plugin. They can also install the plugin by default. With both settings on, members can use their work tools from…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-17T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai use reminders, contacts, home and alarms on iphone gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Use Reminders, Contacts, Home and Alarms on iPhone</p>
+
+  <p class="card-excerpt">ChatGPT Plus and Pro users on iPhone can ask ChatGPT to look up a contact and create a reminder to call them tomorrow, turn off the living room lights or set an alarm. You can manage alarms you set in ChatGPT from the…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-16-use-multiple-identity-providers-for-single-sign"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-16T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai use multiple identity providers for single sign-on gpt llm api chatgpt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Use multiple identity providers for single sign-on</p>
+
+  <p class="card-excerpt">Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare, or Edu workspace.…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-16T00:00:00Z" title="16 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-15-lyria-4-evolving-music-generation-into-co-produc"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-15T18:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google lyria 4: evolving music generation into co-production gemini research llm google deepmind">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Lyria 4: Evolving music generation into co-production</p>
+
+  <p class="card-excerpt">Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-15-introducing-lyria-4-in-google-flow-music"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-15T18:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google introducing lyria 4 in google flow music gemini research llm google labs google deepmind">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Introducing Lyria 4 in Google Flow Music</p>
+
+  <p class="card-excerpt">Lyria 4 launches in Google Flow Music with precise editing, audio references, stem separation, lyric translation, and more.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-15T17:30:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="google deepmind google how gemini 4 is helping scientists accelerate their research gemini research llm google deepmind ai">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">How Gemini 4 is helping scientists accelerate their research</p>
+
+  <p class="card-excerpt">See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T17:30:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="google-deepmind--2026-12-15-how-scientists-really-use-ai-according-to-new-da"
+         data-source="google-deepmind"
+         data-source-name="Google DeepMind"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-12-15T15:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="google deepmind google how scientists really use ai, according to new data gemini research llm ai google research google deepmind">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="google-deepmind"
+            aria-label="Pin Google DeepMind to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/">
+      <span class="card-product">Google DeepMind</span>
+    </a>
+  </h3>
+
+  <p class="card-title">How scientists really use AI, according to new data</p>
+
+  <p class="card-excerpt">New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T15:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="langchain--langchain-1.7.0"
+         data-source="langchain"
+         data-source-name="LangChain"
+         data-category="ai"
+         data-vendor="LangChain"
+         data-risk="medium"
+         data-date="2026-12-15T00:01:25Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="langchain langchain langchain==1.7.0 langchain==1.7.0 framework python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="langchain"
+            aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/langchain/langchain-1.7.0/">
+      <span class="card-product">LangChain</span>
+<span class="card-version">langchain==1.7.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Changes since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent&#39;s v3 event streaming hooks (#42405)…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T00:01:25Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">LangChain</span>
+    <a class="card-permalink" href="../../r/langchain/langchain-1.7.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-15-self-serve-fine-tuning-api-shutdown"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-15T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai self-serve fine-tuning api shutdown gpt llm api api_platform">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Self-serve fine-tuning API shutdown</p>
+
+  <p class="card-excerpt">The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can still use each one for inference until its…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T00:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="openai-release-notes--2026-12-15-organization-webhook-management-with-admin-api-k"
+         data-source="openai-release-notes"
+         data-source-name="OpenAI Release Notes"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="low"
+         data-date="2026-12-15T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="openai release notes openai organization webhook management with admin api keys gpt llm api api_platform">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-release-notes"
+            aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/">
+      <span class="card-product">OpenAI Release Notes</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Organization webhook management with Admin API keys</p>
+
+  <p class="card-excerpt">Use an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server responded. The test can return success: true even…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T00:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="ollama--v0.40.23"
+         data-source="ollama"
+         data-source-name="Ollama"
+         data-category="ai"
+         data-vendor="Ollama"
+         data-risk="low"
+         data-date="2026-12-14T20:48:44Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="ollama ollama v0.40.23 v0.40.23 inference local">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="ollama"
+            aria-label="Pin Ollama to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/ollama/v0.40.23/">
+      <span class="card-product">Ollama</span>
+<span class="card-version">v0.40.23</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Nemotron 3.5 Decision 8B NVIDIA&#39;s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA&#39;s first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-14T20:48:44Z" title="14 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Ollama</span>
+    <a class="card-permalink" href="../../r/ollama/v0.40.23/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="transformers--v5.27.1"
+         data-source="transformers"
+         data-source-name="Transformers"
+         data-category="ai"
+         data-vendor="Hugging Face"
+         data-risk="low"
+         data-date="2026-12-11T15:38:15Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="transformers hugging face v5.27.1 patch release v5.27.1 library python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="transformers"
+            aria-label="Pin Transformers to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/transformers/v5.27.1/">
+      <span class="card-product">Transformers</span>
+<span class="card-version">v5.27.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Patch release v5.27.1</p>
+
+  <p class="card-excerpt">Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: · Keep the Inkling 2 Loop message gates&#39; down_proj out of quantization (#51740) by @qgallouedec ·…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-11T15:38:15Z" title="11 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Hugging Face</span>
+    <a class="card-permalink" href="../../r/transformers/v5.27.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="langchain--langchain-1.6.0"
+         data-source="langchain"
+         data-source-name="LangChain"
+         data-category="ai"
+         data-vendor="LangChain"
+         data-risk="low"
+         data-date="2026-12-10T21:20:06Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="langchain langchain langchain==1.6.0 langchain==1.6.0 framework python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="langchain"
+            aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/langchain/langchain-1.6.0/">
+      <span class="card-product">LangChain</span>
+<span class="card-version">langchain==1.6.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Changes since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode (#42248) feat(langchain): search tools…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-10T21:20:06Z" title="10 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">LangChain</span>
+    <a class="card-permalink" href="../../r/langchain/langchain-1.6.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="langchain--langchain-1.5.3"
+         data-source="langchain"
+         data-source-name="LangChain"
+         data-category="ai"
+         data-vendor="LangChain"
+         data-risk="low"
+         data-date="2026-12-09T02:15:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="langchain langchain langchain==1.5.3 langchain==1.5.3 framework python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="langchain"
+            aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/langchain/langchain-1.5.3/">
+      <span class="card-product">LangChain</span>
+<span class="card-version">langchain==1.5.3</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Changes since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends without a finish signal (#42321)…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-09T02:15:57Z" title="09 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">LangChain</span>
+    <a class="card-permalink" href="../../r/langchain/langchain-1.5.3/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="langchain--langchain-1.5.3.dev2"
+         data-source="langchain"
+         data-source-name="LangChain"
+         data-category="ai"
+         data-vendor="LangChain"
+         data-risk="low"
+         data-date="2026-12-08T15:52:37Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="langchain langchain langchain==1.5.3.dev2 langchain==1.5.3.dev2 framework python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="langchain"
+            aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/langchain/langchain-1.5.3.dev2/">
+      <span class="card-product">LangChain</span>
+<span class="card-version">langchain==1.5.3.dev2</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Changes since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge byhow/langchain/tool-search-4-search-only into…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-08T15:52:37Z" title="08 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">LangChain</span>
+    <a class="card-permalink" href="../../r/langchain/langchain-1.5.3.dev2/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="vllm--v0.35.0"
+         data-source="vllm"
+         data-source-name="vLLM"
+         data-category="ai"
+         data-vendor="vLLM"
+         data-risk="high"
+         data-date="2026-12-08T11:07:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking security deprecation"
+         data-search="vllm vllm v0.35.0 v0.35.0 inference serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="vllm"
+            aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/vllm/v0.35.0/">
+      <span class="card-product">vLLM</span>
+<span class="card-version">v0.35.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">This release features 1709 commits from 571 contributors (193 new)! · New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-08T11:07:57Z" title="08 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">vLLM</span>
+    <a class="card-permalink" href="../../r/vllm/v0.35.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="transformers--v5.27.0"
+         data-source="transformers"
+         data-source-name="Transformers"
+         data-category="ai"
+         data-vendor="Hugging Face"
+         data-risk="high"
+         data-date="2026-12-07T17:05:26Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="transformers hugging face v5.27.0 release v5.27.0 library python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="transformers"
+            aria-label="Pin Transformers to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/transformers/v5.27.0/">
+      <span class="card-product">Transformers</span>
+<span class="card-version">v5.27.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Release v5.27.0</p>
+
+  <p class="card-excerpt">Release v5.27.0 New Model additions Cohere ASR v2 &lt;img width=&#34;1920&#34; height=&#34;1080&#34; alt=&#34;image&#34; src=&#34; /&gt; Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR.…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-07T17:05:26Z" title="07 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Hugging Face</span>
+    <a class="card-permalink" href="../../r/transformers/v5.27.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="ollama--v0.40.22"
+         data-source="ollama"
+         data-source-name="Ollama"
+         data-category="ai"
+         data-vendor="Ollama"
+         data-risk="low"
+         data-date="2026-12-05T16:41:42Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="ollama ollama v0.40.22 v0.40.22 inference local">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="ollama"
+            aria-label="Pin Ollama to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/ollama/v0.40.22/">
+      <span class="card-product">Ollama</span>
+<span class="card-version">v0.40.22</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Conversation paging Ollama&#39;s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-05T16:41:42Z" title="05 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Ollama</span>
+    <a class="card-permalink" href="../../r/ollama/v0.40.22/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="transformers--v5.26.0"
+         data-source="transformers"
+         data-source-name="Transformers"
+         data-category="ai"
+         data-vendor="Hugging Face"
+         data-risk="high"
+         data-date="2026-12-04T02:09:29Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="transformers hugging face v5.26.0 release v5.26.0 library python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="transformers"
+            aria-label="Pin Transformers to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/transformers/v5.26.0/">
+      <span class="card-product">Transformers</span>
+<span class="card-version">v5.26.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Release v5.26.0</p>
+
+  <p class="card-excerpt">New Model additions Qwen4 &lt;img width=&#34;4096&#34; height=&#34;2731&#34; alt=&#34;image&#34; src=&#34; /&gt; Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-04T02:09:29Z" title="04 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Hugging Face</span>
+    <a class="card-permalink" href="../../r/transformers/v5.26.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="transformers--v5.25.1"
+         data-source="transformers"
+         data-source-name="Transformers"
+         data-category="ai"
+         data-vendor="Hugging Face"
+         data-risk="low"
+         data-date="2026-12-02T17:30:34Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="transformers hugging face v5.25.1 patch release v5.25.1 library python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="transformers"
+            aria-label="Pin Transformers to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/transformers/v5.25.1/">
+      <span class="card-product">Transformers</span>
+<span class="card-version">v5.25.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Patch release v5.25.1</p>
+
+  <p class="card-excerpt">Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: · Honor tokenizer-configured control-token sanitization in chat templates (#51599) by @younggyoseo…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-02T17:30:34Z" title="02 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Hugging Face</span>
+    <a class="card-permalink" href="../../r/transformers/v5.25.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="transformers--v5.25.0"
+         data-source="transformers"
+         data-source-name="Transformers"
+         data-category="ai"
+         data-vendor="Hugging Face"
+         data-risk="high"
+         data-date="2026-12-01T18:05:19Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="transformers hugging face v5.25.0 release v5.25.0 library python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="transformers"
+            aria-label="Pin Transformers to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/transformers/v5.25.0/">
+      <span class="card-product">Transformers</span>
+<span class="card-version">v5.25.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Release v5.25.0</p>
+
+  <p class="card-excerpt">Release v5.25.0 New Model additions Ergo &lt;img width=&#34;1436&#34; height=&#34;772&#34; alt=&#34;image&#34; src=&#34; /&gt; Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Hugging Face</span>
+    <a class="card-permalink" href="../../r/transformers/v5.25.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-11">16 Nov 2026</div>
+<article class="card"
+         data-id="vllm--v0.34.0"
+         data-source="vllm"
+         data-source-name="vLLM"
+         data-category="ai"
+         data-vendor="vLLM"
+         data-risk="high"
+         data-date="2026-11-16T23:22:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="vllm vllm v0.34.0 v0.34.0 inference serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="vllm"
+            aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/vllm/v0.34.0/">
+      <span class="card-product">vLLM</span>
+<span class="card-version">v0.34.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">1,061 commits from 412 contributors (120 new). Thank you! TL;DR · 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) · Extensible KV cache is on by default: vLLM sizes the KV cache…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-16T23:22:00Z" title="16 Nov 2026">1 month ago</time>
+    <span class="card-vendor">vLLM</span>
+    <a class="card-permalink" href="../../r/vllm/v0.34.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="vllm--v0.33.0rc3"
+         data-source="vllm"
+         data-source-name="vLLM"
+         data-category="ai"
+         data-vendor="vLLM"
+         data-risk="high"
+         data-date="2026-11-02T10:10:05Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="vllm vllm v0.33.0rc3 v0.33.0 inference serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="vllm"
+            aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/vllm/v0.33.0rc3/">
+      <span class="card-product">vLLM</span>
+<span class="card-version">v0.33.0rc3</span>    </a>
+  </h3>
+
+  <p class="card-title">v0.33.0</p>
+
+  <p class="card-excerpt">v0.33.0 Highlights This release features 927 commits from 389 contributors (122 new)! · New models: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074), Yandex AliceAI-Foundation-80B-A3B…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-02T10:10:05Z" title="02 Nov 2026">1 month ago</time>
+    <span class="card-vendor">vLLM</span>
+    <a class="card-permalink" href="../../r/vllm/v0.33.0rc3/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-10">18 Oct 2026</div>
+<article class="card"
+         data-id="vllm--v0.32.0"
+         data-source="vllm"
+         data-source-name="vLLM"
+         data-category="ai"
+         data-vendor="vLLM"
+         data-risk="high"
+         data-date="2026-10-18T06:50:48Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking security deprecation"
+         data-search="vllm vllm v0.32.0 v0.32.0 inference serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="vllm"
+            aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/vllm/v0.32.0/">
+      <span class="card-product">vLLM</span>
+<span class="card-version">v0.32.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">This release features 814 commits from 363 contributors (121 new)! · Structured decisions and generic parsers: the new POST /v1/systemone endpoint answers choice, noul and score questions over a structured state…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-18T06:50:48Z" title="18 Oct 2026">2 months ago</time>
+    <span class="card-vendor">vLLM</span>
+    <a class="card-permalink" href="../../r/vllm/v0.32.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-05">26 May 2026</div>
+<article class="card"
+         data-id="gemini-vertex--2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert"
+         data-source="gemini-vertex"
+         data-source-name="Gemini &amp; Generative AI on Vertex"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="medium"
+         data-date="2026-05-26T07:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="gemini &amp; generative ai on vertex google deprecated vertex ai extensions deprecation vertex ai extensions is deprecated and will be shut down after... (may 26, 2026) gemini google-cloud llm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="gemini-vertex"
+            aria-label="Pin Gemini &amp; Generative AI on Vertex to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/gemini-vertex/2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert/">
+      <span class="card-product">Gemini &amp; Generative AI on Vertex</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Deprecated Vertex AI Extensions deprecation Vertex AI Extensions is deprecated and will be shut down after... (May 26, 2026)</p>
+
+  <p class="card-excerpt">Deprecated Vertex AI Extensions deprecation Vertex AI Extensions is deprecated and will be shut down after November 26, 2026. We recommend migrating to Agent Platform to avoid service disruption.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-05-26T07:00:00Z" title="26 May 2026">7 months ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/gemini-vertex/2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-04">17 Apr 2026</div>
+<article class="card"
+         data-id="gemini-vertex--2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor"
+         data-source="gemini-vertex"
+         data-source-name="Gemini &amp; Generative AI on Vertex"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-04-17T07:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="gemini &amp; generative ai on vertex google feature rag cross corpus retrieval rag cross corpus retrieval is available in public preview . (april 17, 2026) gemini google-cloud llm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="gemini-vertex"
+            aria-label="Pin Gemini &amp; Generative AI on Vertex to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/">
+      <span class="card-product">Gemini &amp; Generative AI on Vertex</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . (April 17, 2026)</p>
+
+  <p class="card-excerpt">Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from multiple RAG corpora simultaneously using…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-04-17T07:00:00Z" title="17 Apr 2026">8 months ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/gemini-vertex/2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="gemini-vertex--2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus"
+         data-source="gemini-vertex"
+         data-source-name="Gemini &amp; Generative AI on Vertex"
+         data-category="ai"
+         data-vendor="Google"
+         data-risk="low"
+         data-date="2026-04-14T07:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="model"
+         data-search="gemini &amp; generative ai on vertex google feature anthropic&#39;s claude opus 4.7 claude opus 4.7 is available in model garden. (april 14, 2026) gemini google-cloud llm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="gemini-vertex"
+            aria-label="Pin Gemini &amp; Generative AI on Vertex to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/gemini-vertex/2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus/">
+      <span class="card-product">Gemini &amp; Generative AI on Vertex</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Feature Anthropic&#39;s Claude Opus 4.7 Claude Opus 4.7 is available in Model Garden. (April 14, 2026)</p>
+
+  <p class="card-excerpt">Feature Anthropic&#39;s Claude Opus 4.7 Claude Opus 4.7 is available in Model Garden.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-04-14T07:00:00Z" title="14 Apr 2026">8 months ago</time>
+    <span class="card-vendor">Google</span>
+    <a class="card-permalink" href="../../r/gemini-vertex/2026-04-14-feature-anthropic-s-claude-opus-4.7-claude-opus/">Details &rarr;</a>
+  </div>
+</article>  </div>
+
+  <p class="empty-state" id="no-results" hidden>Nothing matches those filters.</p>
+</div>
+
+<section class="wrap sources-section">
+  <h2>Tracked sources</h2>
+  <p class="section-note">Click the star on any release to pin that tool to <strong>My stack</strong>.</p>
+  <ul class="source-grid">
+    <li class="source-pill">
+      <a href="https://claude.com/changelog" target="_blank" rel="noopener">Claude (apps, Code, Platform)</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://openai.com/products/release-notes/" target="_blank" rel="noopener">OpenAI Release Notes</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes" target="_blank" rel="noopener">Gemini &amp; Generative AI on Vertex</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://blog.google/technology/google-deepmind/" target="_blank" rel="noopener">Google DeepMind</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">OpenAI Python SDK</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener">LangChain</a>
+      <span class="source-vendor">LangChain</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a>
+      <span class="source-vendor">vLLM</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a>
+      <span class="source-vendor">Ollama</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Transformers</a>
+      <span class="source-vendor">Hugging Face</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/" target="_blank" rel="noopener">Azure Databricks</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/cli" target="_blank" rel="noopener">Databricks CLI</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/terraform-provider-databricks" target="_blank" rel="noopener">Databricks Terraform Provider</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airflow.apache.org" target="_blank" rel="noopener">Apache Airflow</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/airflow" target="_blank" rel="noopener">Airflow Helm Chart</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airbyte.com" target="_blank" rel="noopener">Airbyte</a>
+      <span class="source-vendor">Airbyte</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dbt-labs/dbt-core" target="_blank" rel="noopener">dbt Core</a>
+      <span class="source-vendor">dbt Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/spark" target="_blank" rel="noopener">Apache Spark</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/delta-io/delta" target="_blank" rel="noopener">Delta Lake</a>
+      <span class="source-vendor">Delta</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/iceberg" target="_blank" rel="noopener">Apache Iceberg</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/trinodb/trino" target="_blank" rel="noopener">Trino</a>
+      <span class="source-vendor">Trino</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener">DuckDB</a>
+      <span class="source-vendor">DuckDB</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/pola-rs/polars" target="_blank" rel="noopener">Polars (Python)</a>
+      <span class="source-vendor">Polars</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dagster-io/dagster" target="_blank" rel="noopener">Dagster</a>
+      <span class="source-vendor">Dagster Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">Elasticsearch</a>
+      <span class="source-vendor">Elastic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/Azure/azure-cli" target="_blank" rel="noopener">Azure CLI</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/hashicorp/terraform-provider-azurerm" target="_blank" rel="noopener">Terraform Provider AzureRM</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/microsoft/terraform-provider-azuredevops" target="_blank" rel="noopener">Terraform Provider AzureDevOps</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://azure.microsoft.com/updates" target="_blank" rel="noopener">Azure Service Updates</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://kubernetes.io" target="_blank" rel="noopener">Kubernetes</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kedacore/keda" target="_blank" rel="noopener">KEDA</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/istio/istio" target="_blank" rel="noopener">Istio</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/argoproj/argo-cd" target="_blank" rel="noopener">Argo CD</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kubebuilder" target="_blank" rel="noopener">Kubebuilder</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kustomize" target="_blank" rel="noopener">Kustomize</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/8gears/n8n-helm-chart" target="_blank" rel="noopener">n8n Helm Chart</a>
+      <span class="source-vendor">8gears</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://developer.hashicorp.com/terraform" target="_blank" rel="noopener">Terraform</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      Updated 26 Dec 2026 ·
+      67 releases from 10 sources ·
+      <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

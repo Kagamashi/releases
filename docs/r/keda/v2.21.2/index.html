@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEDA v2.21.2</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="KEDA v2.21.2">
+<meta property="og:description" content="We are happy to release KEDA 2.21.2 🎉 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read &#34;Before…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/keda--v2.21.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>KEDA</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">autoscaling</span>    </div>
+
+    <h1>
+      KEDA
+<span class="release-version">v2.21.2</span>    </h1>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-12-16T10:14:37Z">16 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/kedacore/keda/releases/tag/v2.21.2" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/kedacore/keda/compare/v2.21.1...v2.21.2" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.21.2** \u2014 16 Dec 2026\n\nWe are happy to release KEDA 2.21.2 \ud83c\udf89 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations.\u2026\n\n\n**Breaking changes**\n- f7f5f6c : MySQL Scaler: Reject connection strings that enable unrestricted file access (#8505) (@JaydipGabani)\n- 9867551 : General: Check the namespace when resolving Secrets with restricted secret access (#8473, #8484) (@wozniakjan)\n- ecbc275 : Metrics Service: Trust only the configured CA for the internal gRPC connection (#8474, #8481) (@wozniakjan)\n\n**Security**\n- MySQL scaler (GHSA-g2j2-cwr8-7p65): a connectionString with allowAllFiles=true let the MySQL server it points to read files from the KEDA operator, including its service account token. Anyone able to create a ScaledObject or ScaledJob could use this.\n- Restricted secret access (GHSA-cq2x-jhr2-mfr4): with KEDA_RESTRICT_SECRET_ACCESS=true, a TriggerAuthentication in any namespace could read Secrets from the KEDA namespace.\n- Metrics service (GHSA-3873-j865-m24m): the internal gRPC connection between the operator and the metrics server accepted certificates issued by any CA in the system certificate store.\n\n[Details](https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.21.2)", "plain": "KEDA v2.21.2 - 16 Dec 2026\n\nWe are happy to release KEDA 2.21.2 \ud83c\udf89 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations.\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.21.2", "slack": "*KEDA v2.21.2* \u2014 16 Dec 2026\nWe are happy to release KEDA 2.21.2 \ud83c\udf89 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations.\u2026\n:warning: Breaking: f7f5f6c : MySQL Scaler: Reject connection strings that enable unrestricted file access (#8505) (@JaydipGabani)\n:warning: Breaking: 9867551 : General: Check the namespace when resolving Secrets with restricted secret access (#8473, #8484) (@wozniakjan)\n:lock: Security: MySQL scaler (GHSA-g2j2-cwr8-7p65): a connectionString with allowAllFiles=true let the MySQL server it points to read files from the KEDA operator, including its service account token. Anyone able to create a ScaledObject or ScaledJob could use this.\n:lock: Security: Restricted secret access (GHSA-cq2x-jhr2-mfr4): with KEDA_RESTRICT_SECRET_ACCESS=true, a TriggerAuthentication in any namespace could read Secrets from the KEDA namespace.\n\u003chttps://kagamashi.github.io/release-freshener/r/keda/v2.21.2/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.21.2|Original release notes\u003e", "subject": "[Releases] KEDA v2.21.2", "title": "KEDA v2.21.2", "url": "https://kagamashi.github.io/release-freshener/r/keda/v2.21.2/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>f7f5f6c : MySQL Scaler: Reject connection strings that enable unrestricted file access (#8505) (@JaydipGabani)</li><li>9867551 : General: Check the namespace when resolving Secrets with restricted secret access (#8473, #8484) (@wozniakjan)</li><li>ecbc275 : Metrics Service: Trust only the configured CA for the internal gRPC connection (#8474, #8481) (@wozniakjan)</li></ul>
+      </div>
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>MySQL scaler (GHSA-g2j2-cwr8-7p65): a connectionString with allowAllFiles=true let the MySQL server it points to read files from the KEDA operator, including its service account token. Anyone able to create a ScaledObject or ScaledJob could use this.</li><li>Restricted secret access (GHSA-cq2x-jhr2-mfr4): with KEDA_RESTRICT_SECRET_ACCESS=true, a TriggerAuthentication in any namespace could read Secrets from the KEDA namespace.</li><li>Metrics service (GHSA-3873-j865-m24m): the internal gRPC connection between the operator and the metrics server accepted certificates issued by any CA in the system certificate store.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>We are happy to release KEDA 2.21.2 🎉</p>
+<blockquote>
+<p>[!IMPORTANT]<br>
+KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read "Before upgrading" below. Before upgrading from 2.20.x or older, review the <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/migration/" rel="nofollow">2.21 migration guide</a> and the <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/" rel="nofollow">versioned documentation</a>.</p>
+</blockquote>
+<h5>Security fixes</h5>
+<ul>
+<li><strong>MySQL scaler</strong> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/security/advisories/GHSA-g2j2-cwr8-7p65" rel="nofollow">GHSA-g2j2-cwr8-7p65</a>): a <code>connectionString</code> with <code>allowAllFiles=true</code> let the MySQL server it points to read files from the KEDA operator, including its service account token. Anyone able to create a ScaledObject or ScaledJob could use this.</li>
+<li><strong>Restricted secret access</strong> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/security/advisories/GHSA-cq2x-jhr2-mfr4" rel="nofollow">GHSA-cq2x-jhr2-mfr4</a>): with <code>KEDA_RESTRICT_SECRET_ACCESS=true</code>, a <code>TriggerAuthentication</code> in any namespace could read Secrets from the KEDA namespace.</li>
+<li><strong>Metrics service</strong> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/security/advisories/GHSA-3873-j865-m24m" rel="nofollow">GHSA-3873-j865-m24m</a>): the internal gRPC connection between the operator and the metrics server accepted certificates issued by any CA in the system certificate store.</li>
+</ul>
+<p>We recommend upgrading as soon as possible, in particular for clusters where users who are not cluster admins can create ScaledObjects, ScaledJobs or TriggerAuthentications.</p>
+<h5>Before upgrading</h5>
+<h6>MySQL connection strings</h6>
+<p>A MySQL <code>connectionString</code> that contains <code>allowAllFiles=true</code> is now rejected and the trigger reports <code>mysql connectionString must not set 'allowAllFiles': local file access is not permitted</code>. Remove the parameter. The scaler never needs it, and there is no option to allow it again.</p>
+<h6>Restricted secret access</h6>
+<p>With <code>KEDA_RESTRICT_SECRET_ACCESS=true</code> (Helm: <code>permissions.operator.restrict.secret</code>), Secrets are now resolved only for a <code>ClusterTriggerAuthentication</code>, or for a <code>TriggerAuthentication</code> that lives in the KEDA namespace. A <code>TriggerAuthentication</code> in any other namespace that references a Secret stops working. Use a <code>ClusterTriggerAuthentication</code> for those, as the <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/operate/cluster/#restrict-secret-access" rel="nofollow">documentation</a> describes. Installations that do not set this option are not affected.</p>
+<h6>Custom TLS certificates</h6>
+<p>If you <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/operate/security/#use-your-own-tls-certificates" rel="nofollow">provide your own TLS certificates</a>, <code>ca.crt</code> in the KEDA certificates secret must contain the CA that issued <code>tls.crt</code>. A CA that is only present in the container's system certificate store is no longer trusted for the connection between the operator and the metrics server. Setting <code>KEDA_SERVICE_TRUST_SYSTEM_CA_POOL=true</code> on both components restores the previous behavior and is not recommended. See <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/operate/cluster/#service-ca-trust" rel="nofollow">Service CA trust</a>. The default self-generated certificates and the cert-manager integration are not affected.</p>
+<h5>Highlights</h5>
+<ul>
+<li>The Prometheus scaler returns an error instead of crashing the operator when a server returns a sample value that is not a string (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/issues/8482" rel="nofollow">#8482</a>).</li>
+<li>A scale target is no longer resolved to a different API group whose name starts with the requested one.</li>
+<li>The admission webhook pod reports ready only after its webhook server is serving.</li>
+<li>The Metrics API scaler handles IPv6 endpoint addresses and keeps the URL query string when aggregating from service endpoints.</li>
+</ul>
+<p>Learn how to deploy KEDA by reading <a target="_blank" rel="noopener nofollow ugc" href="https://keda.sh/docs/2.21/deploy/" rel="nofollow">our documentation</a>.</p>
+<p>🗓️ The next KEDA release v2.22.0 is currently estimated for January 2027, learn more in our <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/blob/main/ROADMAP.md#upcoming-release-cycles" rel="nofollow">roadmap</a>.</p>
+<h5>Breaking Changes</h5>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/f7f5f6c6c2863ad99e44db7b27938da60e4ced4b" rel="nofollow"><code>f7f5f6c</code></a> : <strong>MySQL Scaler</strong>: Reject connection strings that enable unrestricted file access (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8505" rel="nofollow">#8505</a>) (@JaydipGabani)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/98675517c8e4faa4552342b042c5efabf43d154d" rel="nofollow"><code>9867551</code></a> : <strong>General</strong>: Check the namespace when resolving Secrets with restricted secret access (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8473" rel="nofollow">#8473</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8484" rel="nofollow">#8484</a>) (@wozniakjan)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/ecbc275f04c3fabb115a7dc3ee7eb1f647498679" rel="nofollow"><code>ecbc275</code></a> : <strong>Metrics Service</strong>: Trust only the configured CA for the internal gRPC connection (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8474" rel="nofollow">#8474</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8481" rel="nofollow">#8481</a>) (@wozniakjan)</li>
+</ul>
+<h5>Improvements</h5>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/cebe3f4417f02dfb09503e8895b5f26a2b0c7cc5" rel="nofollow"><code>cebe3f4</code></a> : <strong>AWS DynamoDB Scaler</strong>: Paginate the Query request to avoid undercounting large result sets (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7912" rel="nofollow">#7912</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8439" rel="nofollow">#8439</a>) (@vidigoat)</li>
+</ul>
+<h5>Fixes</h5>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/e6584e198dc26475f03c10215cc9137abc77a337" rel="nofollow"><code>e6584e1</code></a> : <strong>Admission Webhooks</strong>: Wait for the webhook server before becoming ready (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8339" rel="nofollow">#8339</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8489" rel="nofollow">#8489</a>) (@zroubalik)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/45d405eb1355acb8196e1702661f511e1eee0fa7" rel="nofollow"><code>45d405e</code></a> : <strong>General</strong>: Fix scale target resolving to another API group whose name starts with the requested one (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8200" rel="nofollow">#8200</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8488" rel="nofollow">#8488</a>) (@wuwudu)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/664d8e513a049b847eb0189cdfe51e62f9675adb" rel="nofollow"><code>664d8e5</code></a> : <strong>General</strong>: Validate ScaledObject HPA name as a DNS-1123 subdomain (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8457" rel="nofollow">#8457</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8476" rel="nofollow">#8476</a>) (@joelsmith)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/ea038ff21ab474041f7bfb0a8e2fd37a1e2dca54" rel="nofollow"><code>ea038ff</code></a> : <strong>General</strong>: Clamp ceilToInt64 to prevent float-to-int truncation overflow (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7819" rel="nofollow">#7819</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8492" rel="nofollow">#8492</a>) (@Fedosin)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/b6ba514ee537c040c31c400461c6afa935f01cc5" rel="nofollow"><code>b6ba514</code></a> : <strong>Metrics</strong>: Fix data race in OpenTelemetry metric callbacks (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8283" rel="nofollow">#8283</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8491" rel="nofollow">#8491</a>) (@joel-gilbert)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/74c32d5a820688b889d30d2c2024b9bed8543673" rel="nofollow"><code>74c32d5</code></a> : <strong>Dynatrace Scaler</strong>: Treat missing bucket permissions as query failure (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8227" rel="nofollow">#8227</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8496" rel="nofollow">#8496</a>) (@escomputers)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/74c32d5a820688b889d30d2c2024b9bed8543673" rel="nofollow"><code>74c32d5</code></a> : <strong>GitHub Runner Scaler</strong>: Respect paging for jobs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/7973" rel="nofollow">#7973</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8496" rel="nofollow">#8496</a>)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/bce1b6eaf8ca85d9d01e1b300a23dbf54f334edd" rel="nofollow"><code>bce1b6e</code></a> : <strong>Metrics API Scaler</strong>: Bracket IPv6 endpoint addresses in aggregated URLs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8265" rel="nofollow">#8265</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8490" rel="nofollow">#8490</a>) (@mkleczek)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/cae27293012c7e0ce65ef17d748d98a42f9d487c" rel="nofollow"><code>cae2729</code></a> : <strong>Metrics API Scaler</strong>: Keep query string of url when aggregating from service endpoints (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8405" rel="nofollow">#8405</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8495" rel="nofollow">#8495</a>) (@peresureda)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/e9225a28e5920825d8072c14846f34e7fff20303" rel="nofollow"><code>e9225a2</code></a> : <strong>Prometheus Scaler</strong>: Return an error instead of panicking on a non-string sample value (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8485" rel="nofollow">#8485</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8494" rel="nofollow">#8494</a>) (@eswar-7116)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/commit/dacb50da979a1c8518c79a5db65783020caeec56" rel="nofollow"><code>dacb50d</code></a> : <strong>Temporal Scaler</strong>: Honour enableTLS=false with apiKey authentication (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8429" rel="nofollow">#8429</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/pull/8493" rel="nofollow">#8493</a>) (@mehyaa)</li>
+</ul>
+<h5>Thank you</h5>
+<p>Thank you to everyone who reported the security issues fixed in this release: @apvxlab, @asw101, @JaydipGabani and @Uhudsavasindankacanokcu2 (MySQL scaler), @j311yl0v3u and @b0b0haha (restricted secret access), @iaohkut-from-NightWolf-Team and @tommitelman-orca (metrics service).</p>
+<h6>New Contributors</h6>
+<p>Welcome to the contributors with their first change in KEDA: @wuwudu, @mkleczek, @peresureda, @joel-gilbert, @mehyaa, @eswar-7116 and @escomputers.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/keda/v2.21.1/">
+      <span>← Previous</span><strong>v2.21.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from KEDA</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/keda/v2.21.1/">v2.21.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-15T23:50:50Z">15 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/keda/v2.21.0/">v2.21.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-09-23T16:20:41Z">23 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/keda/v2.20.2/">v2.20.2</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-07-31T08:14:38Z">31 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

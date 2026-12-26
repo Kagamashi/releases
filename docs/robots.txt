@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kagamashi.github.io/release-freshener/sitemap.xml

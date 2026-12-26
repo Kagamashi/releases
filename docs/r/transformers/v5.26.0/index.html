@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers v5.26.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Transformers v5.26.0">
+<meta property="og:description" content="New Model additions Qwen4 &lt;img width=&#34;4096&#34; height=&#34;2731&#34; alt=&#34;image&#34; src=&#34; /&gt; Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/transformers--v5.26.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Transformers</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">library</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Transformers
+<span class="release-version">v5.26.0</span>    </h1>
+    <p class="release-subtitle">Release v5.26.0</p>
+
+    <p class="release-meta">
+      <strong>Hugging Face</strong>
+      · published <time datetime="2026-12-04T02:09:29Z">04 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/releases/tag/v5.26.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/compare/v5.25.1...v5.26.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.26.0** \u2014 04 Dec 2026\n\nNew Model additions Qwen4 \u003cimg width=\"4096\" height=\"2731\" alt=\"image\" src=\" /\u003e Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual\u2026\n\n\n**Breaking changes**\n- \ud83d\udea8 [PR3] [Modular Cleanup] RotaryEmbedding canonical parents and renaming (#50537) by @itazap\n- :rotating_light: [Indexer] Refactor Indexers (#51202) by @vasqu\n\n[Details](https://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.26.0)", "plain": "Transformers v5.26.0 - 04 Dec 2026\n\nNew Model additions Qwen4 \u003cimg width=\"4096\" height=\"2731\" alt=\"image\" src=\" /\u003e Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.26.0", "slack": "*Transformers v5.26.0* \u2014 04 Dec 2026\nNew Model additions Qwen4 \u003cimg width=\"4096\" height=\"2731\" alt=\"image\" src=\" /\u003e Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual\u2026\n:warning: Breaking: \ud83d\udea8 [PR3] [Modular Cleanup] RotaryEmbedding canonical parents and renaming (#50537) by @itazap\n:warning: Breaking: :rotating_light: [Indexer] Refactor Indexers (#51202) by @vasqu\n\u003chttps://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.26.0|Original release notes\u003e", "subject": "[Releases] Transformers v5.26.0", "title": "Transformers v5.26.0", "url": "https://kagamashi.github.io/release-freshener/r/transformers/v5.26.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>🚨 [PR3] [Modular Cleanup] RotaryEmbedding canonical parents and renaming (#50537) by @itazap</li><li>:rotating_light: [Indexer] Refactor Indexers (#51202) by @vasqu</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>New Model additions</h5>
+<h6>Qwen4</h6>
+<p><img width="4096" height="2731" alt="image" src="https://github.com/user-attachments/assets/a8d39373-304f-42be-aa6e-bf883798e5e3"></p>
+<p>Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward network. In Hugging Face Transformers, <code>Qwen4ForCausalLM</code> handles text generation, and <code>Qwen4ForConditionalGeneration</code> handles image and video inputs. The documentation shows usage with the <code>Qwen/Qwen4-27B</code> checkpoint.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/qwen4" rel="nofollow">Documentation</a><br>
+* Add qwen4 (#51678) by @vasqu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51678" rel="nofollow">#51678</a></p>
+<h6>Qwen4 MoE</h6>
+<p>Qwen4 MoE uses the mixture-of-experts and per-layer embedding architecture described in Qwen4-Exp. <code>Qwen4MoeForCausalLM</code> handles text generation, and <code>Qwen4MoeForConditionalGeneration</code> handles image and video inputs. The documentation gives no further detail on the model's capabilities, training, or sizes.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/qwen4_moe" rel="nofollow">Documentation</a><br>
+* Add qwen4 (#51678) by @vasqu in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51678" rel="nofollow">#51678</a></p>
+<h6>Molmo3</h6>
+<p><img width="774" height="308" alt="image" src="https://github.com/user-attachments/assets/91d60404-86f9-4428-a8af-eb191dba64ff"></p>
+<p>Molmo3 is a family of open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It accepts single images, multiple images and videos. It uses the Molmo2 architecture: a SigLIP 2-initialized vision transformer, an adapter that pools patch features into image tokens, and a Qwen3-initialized text decoder. A grounding head, introduced by MolmoPoint, generates grounding tokens instead of text coordinates. With it, the model can point to objects in images and videos, track objects in videos, segment objects, estimate depth or surface normals at a point, and predict 3D boxes.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/molmo3" rel="nofollow">Documentation</a> | <a target="_blank" rel="noopener nofollow ugc" href="https://allenai.org/papers/molmo3" rel="nofollow">Paper</a><br>
+* Add molmo3 (#51689) by @guarin in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51689" rel="nofollow">#51689</a></p>
+<h6>WeatherNext 2</h6>
+<p><img width="2096" height="1182" alt="image" src="https://github.com/user-attachments/assets/3fb864d8-5ad4-458b-ab88-503467bf201b"></p>
+<p>WeatherNext 2 is a global weather forecasting model from Google DeepMind and Google Research. It generates ensemble forecasts in six-hour steps and predicts atmospheric conditions and tropical cyclone diagnostics. Transformers now supports the full-resolution 0.25° checkpoints and a lighter 1° Mini model, with community-converted weights available in the <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/collections/weathernext-community/weathernext2" rel="nofollow">WeatherNext2 collection</a>.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/weathernext2" rel="nofollow">Documentation</a><br>
+* Add WeatherNext 2 weather forecasting model (#47874) by @kashif in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/47874" rel="nofollow">#47874</a></p>
+<h6>Liquid Codec</h6>
+<p><img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/1a7354cb-0412-47e4-898f-8a996c1a16fe"></p>
+<p>Liquid Codec is the speech codec of LFM3-Audio by Liquid AI. It converts 24 kHz audio into 12 codebooks of 2016 codes at 12.5 Hz and decodes the codes back to audio. It consists of a causal LFM3 encoder, a finite scalar quantizer, and a causal LFM3 decoder followed by an inverse STFT head that synthesizes the waveform. It supports batched processing with right padding and streaming decoding.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/liquid_codec" rel="nofollow">Documentation</a><br>
+* Add Liquid Codec (#50987) by @eustlb in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/50987" rel="nofollow">#50987</a></p>
+<h5>Breaking changes</h5>
+<ul>
+<li>🚨  [PR3] [Modular Cleanup] *RotaryEmbedding canonical parents and renaming (#50537) by @itazap</li>
+<li>:rotating_light: [<code>Indexer</code>] Refactor Indexers (#51202) by @vasqu</li>
+</ul>
+<h5>Kernels</h5>
+<p>This release updates Hub kernel integrations and compatibility: it moves to mamba-ssm v6 and flash-attn4 v2 (which no longer need pip-installed einops), fixes the sonic-moe revision/version, and adjusts kernels that didn't meet Transformers' standards. It also re-enables the Atlas Gated DeltaNet kernels for Qwen3.5/3.6/3.8 on GB10 and Strix Halo, now that</p>
+<ul>
+<li>[Atlas Inference] Re-enable the Atlas GDN hub kernels cache rename and backward fixed (#51665) by @AzeezIsh in [#51665]</li>
+<li>[<code>kernels</code>] fix sonicmoe revision/version (#51647) by @vasqu in [#51647]</li>
+<li>[<code>Kernels</code>] Adjust kernels compat (#51621) by @vasqu in [#51621]</li>
+<li>[kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587) by @kashif in [#51587]</li>
+</ul>
+<h5>Attention</h5>
+<p>This release fixes several attention-related issues. The deferred generate check is now handled correctly for linear attention and encoder-decoder models, which keeps them compatible with the default cudagraphs compile config. Flash Attention is re-enabled for Gemma 4 checkpoints that don't use bidirectional attention over images (E2B and E4B), and still raises an error for those that do. Flash Attention also no longer drops queries in non-causal cross-attention when the keys are</p>
+<ul>
+<li>Fix deferred generate check for linear attention &amp; encoder-decoder models (#51675) by @Cyrilvallez in [#51675]</li>
+<li>Allow Flash Attention for Gemma 4 checkpoints without bidirectional attention over images (#51558) by @albertvillanova in [#51558]</li>
+<li>Flash attention: keep every query in non-causal cross-attention with padded keys (#51280) by @arywk40-hue in [#51280]</li>
+</ul>
+<h5>Bugfixes and improvements</h5>
+<ul>
+<li>Add mtp (#51701) by @vasqu in [#51701]</li>
+<li>Experts: per-expert post norms through <code>_apply_post_expert_norm</code>, Ergo on the stock experts backends (#51615) by @IlyasMoutawwakil in [#51615]</li>
+<li>Left-pad prompts in the SmolVLM mixed-batch example (#51686) by @stefanielizeth73-art in [#51686]</li>
+<li>Fix export after the indexer refactor (#51687) by @IlyasMoutawwakil in [#51687]</li>
+<li>[docs] Fix the code blocks in the video classification guide (#51534) by @AlexxRussell in [#51534]</li>
+<li>[CI] Update team members for the daily CI new-failure report (#51691) by @ydshieh in [#51691]</li>
+<li>[serge] Fix 2 integration tests regressed by commit 52bac5d0e0da (PR #50897) (#51660) by @sergereview[bot] in [#51660]</li>
+<li>OpenVINO exporter: keep rms_norm, col2im and repeat_interleave whole on OpenVINO 2026.5 (#51674) by @IlyasMoutawwakil in [#51674]</li>
+<li>[docs] Native FSDP2 (#51649) by @stevhliu in [#51649]</li>
+<li>Bump doc-builder workflow (#51641) by @stevhliu in [#51641]</li>
+<li>AMD Radeon R9700 CI: report to production channel + dataset (#51676) by @Abdennacer-Badaoui in [#51676]</li>
+<li>AMD CI: add Radeon AI Pro R9700 (gfx1201) lane (#51583) by @Abdennacer-Badaoui in [#51583]</li>
+<li>Add config defaults checker in repo consistency (#51366) by @zucchini-nlp in [#51366]</li>
+<li>Continuous batching: fill the host block table through numpy (#51358) by @qgallouedec in [#51358]</li>
+<li>Fix Gemma3n sparse MLP synchronization in eager CUDA inference (#51077) by @hlin99 in [#51077]</li>
+<li>[ALM] allow inputs_embeds + input_features (#51492) by @eustlb in [#51492]</li>
+<li>Fix the Mistral 3 batched inference examples (#51591) by @AyhamJo7 in [#51591]</li>
+<li>[docs] Fix undefined names in the task guide code blocks (#51582) by @AlexxRussell in [#51582]</li>
+<li>Fix activate_past_recording default value (#51640) by @Cyrilvallez in [#51640]</li>
+<li>[tests_fetcher] Trigger processor tests of models using another model's preprocessor via the auto mappings (#51624) by @ydshieh in [#51624]</li>
+<li>Keep packed sequences apart in the Qwen3.8-Flash-Next n-gram shift (#51576) by @albertvillanova in [#51576]</li>
+<li>OpenVINO exporter: fix exports on OpenVINO 2026.5 (#51584) by @IlyasMoutawwakil in [#51584]</li>
+<li>Fix Gemma 4 per-layer inputs under tensor parallelism (#51566) by @dacorvo in [#51566]</li>
+<li>Fix shared mutable defaults in SubConfigSpec (#51616) by @sushmanthreddy in [#51616]</li>
+<li>FIX (#51623) by @zucchini-nlp in [#51623]</li>
+<li>Fix device movement (#51622) by @Cyrilvallez in [#51622]</li>
+<li>fix scaling once and forever (#51609) by @zucchini-nlp in [#51609]</li>
+<li>Refresh Ergo chat fixtures for the released tool schema (#51598) by @younggyoseo in [#51598]</li>
+<li>Fix TimesFM's ONNX export comparison for fully padded patches. (#51610) by @sywangyi in [#51610]</li>
+<li>Fix video <code>smart_resize</code> to compute the pixel budget with padded frame counts (#51155) by @11098489 in [#51155]</li>
+<li>Sum the MoE experts' top-k outputs without a float32 copy of all rows (#51491) by @eilamc14 in [#51491]</li>
+<li>cohere processor fix (#51254) by @ebezzam in [#51254]</li>
+<li>Update dev (#51586) by @vasqu in [#51586]</li>
+</ul>
+<h5>Significant community contributions</h5>
+<p>The following contributors have made significant changes to the library over the last release:</p>
+<ul>
+<li>@vasqu<ul>
+<li>Add mtp (#51701)</li>
+<li>:rotating_light: [<code>Indexer</code>] Refactor Indexers (#51202)</li>
+<li>Add qwen4 (#51678)</li>
+<li>[<code>kernels</code>] fix sonicmoe revision/version (#51647)</li>
+<li>[<code>Kernels</code>] Adjust kernels compat (#51621)</li>
+<li>Update dev (#51586)</li>
+</ul>
+</li>
+<li>@itazap<ul>
+<li>🚨  [PR3] [Modular Cleanup] *RotaryEmbedding canonical parents and renaming (#50537)</li>
+</ul>
+</li>
+<li>@kashif<ul>
+<li>Add WeatherNext 2 weather forecasting model (#47874)</li>
+<li>[kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587)</li>
+</ul>
+</li>
+<li>@eustlb<ul>
+<li>Add Liquid Codec (#50987)</li>
+<li>[ALM] allow inputs_embeds + input_features (#51492)</li>
+</ul>
+</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/transformers/v5.25.1/">
+      <span>← Previous</span><strong>v5.25.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/transformers/v5.27.0/">
+      <span>Next →</span><strong>v5.27.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Transformers</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/transformers/v5.27.1/">v5.27.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-11T15:38:15Z">11 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.27.0/">v5.27.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-07T17:05:26Z">07 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.25.1/">v5.25.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-02T17:30:34Z">02 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.25.0/">v5.25.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-01T18:05:19Z">01 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

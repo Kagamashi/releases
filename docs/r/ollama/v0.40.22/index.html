@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollama v0.40.22</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Ollama v0.40.22">
+<meta property="og:description" content="Conversation paging Ollama&#39;s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used,…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/ollama--v0.40.22.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Ollama</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">inference</span><span class="chip chip-tag">local</span>    </div>
+
+    <h1>
+      Ollama
+<span class="release-version">v0.40.22</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Ollama</strong>
+      · published <time datetime="2026-12-05T16:41:42Z">05 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/ollama/ollama/releases/tag/v0.40.22" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.22** \u2014 05 Dec 2026\n\nConversation paging Ollama\u0027s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded,\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.22)", "plain": "Ollama v0.40.22 - 05 Dec 2026\n\nConversation paging Ollama\u0027s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded,\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.22", "slack": "*Ollama v0.40.22* \u2014 05 Dec 2026\nConversation paging Ollama\u0027s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded,\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.22|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.22", "title": "Ollama v0.40.22", "url": "https://kagamashi.github.io/release-freshener/r/ollama/v0.40.22/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5>Conversation paging</h5>
+<p>Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt.</p>
+<p>Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the <a target="_blank" rel="noopener nofollow ugc" href="https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache" rel="nofollow">FAQ</a>.</p>
+<h5>DeepSeek V4.1 Flash</h5>
+<p>DeepSeek's <a target="_blank" rel="noopener nofollow ugc" href="https://ollama.com/library/deepseek-v4.1-flash" rel="nofollow">deepseek-v4.1-flash</a> is now supported locally in Ollama on Apple hardware. It is a multimodal mixture-of-experts model with a one-million-token context window, and requires at least 300 GB of VRAM.  (512G Mac Studio recommended)</p>
+<pre><code>ollama run deepseek-v4.1-flash
+</code></pre>
+<h5>What's Changed</h5>
+<ul>
+<li>Inkling 2 Mini performance improvements on MLX</li>
+<li>Improved concurrency performance for drafting models on MLX</li>
+<li>MLX models now honor stop sequences, ending generation at the first match with<br>
+  done reason stop</li>
+<li>The Go SDK and desktop app report an interruption when a chat or generate<br>
+  stream ends before done, instead of showing a truncated reply as complete</li>
+<li><code>ollama run</code> now sets thinking levels from the model's capabilities, so Qwen4<br>
+  offers off, low, high, and xhigh</li>
+<li><code>ollama launch</code> with Claude now uses the context size Ollama allocated for<br>
+  automatically sized local models</li>
+<li>EmbeddingGemma 2 image embeddings now use the reference 280-token budget,<br>
+  improving their similarity to the original model</li>
+<li>Malformed registry responses can no longer crash the server during pull or<br>
+  push</li>
+<li>Molmo 3 ends the turn instead of generating to the token limit when a chat<br>
+  reply starts a pointing response</li>
+<li>The desktop app's chat sidebar opens immediately with long histories</li>
+<li>Added B300 (sm103) support to the Windows CUDA build, and updated MLX and<br>
+  llama.cpp</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22" rel="nofollow">https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/ollama/v0.40.23/">
+      <span>Next →</span><strong>v0.40.23</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Ollama</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/ollama/v0.40.26/">v0.40.26</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-24T04:43:37Z">24 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.25/">v0.40.25</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-19T09:09:59Z">19 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.24/">v0.40.24</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-17T22:05:01Z">17 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/ollama/v0.40.23/">v0.40.23</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-14T20:48:44Z">14 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

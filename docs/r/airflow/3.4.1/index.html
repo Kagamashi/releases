@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Airflow 3.4.1</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airflow/3.4.1/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Apache Airflow 3.4.1">
+<meta property="og:description" content="We&#39;ve just released Apache Airflow 3.4.1 🎉 📦 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.1&#34; 🚏 Constraints:…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airflow/3.4.1/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airflow--3.4.1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Apache Airflow</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Apache Airflow
+<span class="release-version">3.4.1</span>    </h1>
+    <p class="release-subtitle">Apache Airflow 3.4.1</p>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-12-14T12:49:14Z">14 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/releases/tag/3.4.1" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/compare/3.4.0...3.4.1" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Airflow 3.4.1** \u2014 14 Dec 2026\n\nWe\u0027ve just released Apache Airflow 3.4.1 \ud83c\udf89 \ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.1\" \ud83d\ude8f\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airflow/3.4.1/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/3.4.1)", "plain": "Apache Airflow 3.4.1 - 14 Dec 2026\n\nWe\u0027ve just released Apache Airflow 3.4.1 \ud83c\udf89 \ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.1\" \ud83d\ude8f\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airflow/3.4.1/\nRelease notes: https://github.com/apache/airflow/releases/tag/3.4.1", "slack": "*Apache Airflow 3.4.1* \u2014 14 Dec 2026\nWe\u0027ve just released Apache Airflow 3.4.1 \ud83c\udf89 \ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.4.1\" \ud83d\ude8f\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airflow/3.4.1/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/3.4.1|Original release notes\u003e", "subject": "[Releases] Apache Airflow 3.4.1", "title": "Apache Airflow 3.4.1", "url": "https://kagamashi.github.io/release-freshener/r/airflow/3.4.1/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>We've just released Apache Airflow 3.4.1 🎉</p>
+<p>📦 PyPI: <a target="_blank" rel="noopener nofollow ugc" href="https://pypi.org/project/apache-airflow/3.4.1/" rel="nofollow">https://pypi.org/project/apache-airflow/3.4.1/</a><br>
+📚 Docs: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.4.1/" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.4.1/</a><br>
+🛠 Release Notes: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.4.1/release_notes.html" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.4.1/release_notes.html</a><br>
+🐳 Docker Image: "docker pull apache/airflow:3.4.1"<br>
+🚏 Constraints: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/airflow/tree/constraints-3.4.1" rel="nofollow">https://github.com/apache/airflow/tree/constraints-3.4.1</a></p>
+<h5>Significant Changes</h5>
+<ul>
+<li>Testing a connection uses either the stored connection or the one in the request, never a mix of both</li>
+</ul>
+<p><code>POST /api/v2/connections/test</code> with the <code>connection_id</code> of an existing connection used to fill in the stored password and <code>extra</code> for the fields the request left out or sent back masked. The request now takes one of two forms:</p>
+<ul>
+<li>only <code>connection_id</code>: the stored connection is tested as it is, or the response is a 404 when it does not exist or cannot be read. <code>team_name</code> may be sent along with it for a team connection kept only in a secrets backend, which has no stored team to read.</li>
+<li>a complete connection, with every field present (<code>null</code> when unset): it is tested exactly as sent, and nothing is read from a stored connection with the same <code>connection_id</code>.</li>
+</ul>
+<p>A partial request, or one that contains masked values (<code>***</code>), is rejected with a 422. <code>conn_type</code> is no longer required in this request. Testing a saved connection from the UI uses the new request form. The latest <code>airflowctl</code> release at the time of writing (0.1.6) still sends the old request form, so <code>airflowctl connections test</code> gets a 422 from Airflow 3.4.1 until an <code>airflowctl</code> release with the matching change is available. Use the UI or the REST API meanwhile. With an <code>airflowctl</code> that has the change, pass only <code>--connection-id</code> to test a stored connection: a <code>--conn-type</code> without the rest of the connection is rejected. (#76458)</p>
+<ul>
+<li>Dag bundles have their own read permission</li>
+</ul>
+<p>The Dag Bundles page and the Dag bundle APIs used to show a bundle to anyone who could read a Dag in<br>
+  it. They now need the new Dag bundles permission, because they show every file and count in<br>
+  a bundle. Users who can read Dags but lack it get a 403. By default it is held by:</p>
+<ul>
+<li>Simple auth manager: <code>op</code> and <code>admin</code>.</li>
+<li>FAB auth manager: <code>Op</code> and <code>Admin</code>. Upgrade <code>apache-airflow-providers-fab</code> together with<br>
+    Airflow, since older releases deny the page to every role. Custom roles need <code>can read</code> and<br>
+<code>menu access</code> on <code>Dag Bundles</code>.</li>
+<li>
+<p>Keycloak auth manager: every role. In multi-team mode, <code>SuperAdmin</code> only. Multi-team<br>
+    deployments must upgrade <code>apache-airflow-providers-keycloak</code> together with Airflow, since older<br>
+    releases let every team role read it. When upgrading from Airflow 3.4.0, also re-run<br>
+<code>airflow keycloak-auth-manager create-team</code> for each team, which removes the Dag bundles menu<br>
+    entry that team roles can no longer open. (#76474)</p>
+</li>
+<li>
+<p>HITL detail read endpoints now also require Task Instance read permission</p>
+</li>
+</ul>
+<p>For security reasons, the permission model of the HITL detail read endpoints changed. Their<br>
+  responses include the task instance, so on top of HITL Detail read permission they now require<br>
+  read permission on <code>DagAccessEntity.TASK_INSTANCE</code>, like the task instance endpoints:</p>
+<ul>
+<li><code>GET /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}/{map_index}/hitlDetails</code></li>
+<li><code>GET /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}/{map_index}/hitlDetails/tries/{try_number}</code></li>
+<li><code>GET /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/hitlDetails</code></li>
+</ul>
+<p>Users authorized to read HITL details but not <code>DagAccessEntity.TASK_INSTANCE</code> on a Dag now get a<br>
+<code>403</code> from these endpoints, including in the "Required Actions" page of the UI. Grant them read<br>
+  access on <code>DagAccessEntity.TASK_INSTANCE</code> for those Dags to keep their access. (#77794)</p>
+<ul>
+<li>Rendered fields cleanup after each task execution no longer removes every older record</li>
+</ul>
+<p>After each task execution, Airflow deletes the task's rendered template fields from Dag runs older than the<br>
+  most recent <code>[core] num_dag_runs_to_retain_rendered_fields</code> runs. Since Airflow 3.4.0 this cleanup read<br>
+  every attempt the task ever had, which made it one of the most expensive database statements on busy<br>
+  deployments and could stall the API server.</p>
+<p>The cleanup now only deletes the task's records from the next <code>num_dag_runs_to_retain_rendered_fields</code><br>
+  older Dag runs, so its cost no longer grows with the task's history. Records from older runs than that are<br>
+  no longer deleted during task execution. This affects tasks that skip many Dag runs, for example a weekly<br>
+  task in an hourly Dag, and records left behind after lowering <code>num_dag_runs_to_retain_rendered_fields</code>.</p>
+<p><strong>Action:</strong> to keep the rendered fields table bounded, run <code>airflow db clean</code> periodically. It removes<br>
+  these records together with their task instances. (#77598)</p>
+<h5>Bug Fixes</h5>
+<ul>
+<li>Fix the backfill list endpoint authorizing against the wrong Dag (#77795)</li>
+<li>Check login redirect targets the way a browser reads them (#77797)</li>
+<li>Fix logged-out tokens being accepted again before the JWT leeway ends (#77793)</li>
+<li>Keep extra cookies set by a route in <code>JWTRefreshMiddleware</code> (#75411)</li>
+<li>Encrypt trigger arguments stored in plaintext when the triggerer picks them up (#77472)</li>
+<li>Redact <code>Connection</code> extra fields that providers declare as secrets (#73797)</li>
+<li>Fix multi-line secrets leaking in logs formatted with <code>pprint</code> (#75651)</li>
+<li>Raise the FAB provider minimum to 3.10.2 so Dag permission sync works (#76509)</li>
+<li>Fix the <code>Variable</code> deprecation warning from cached <code>PythonVirtualenvOperator</code> tasks (#76911)</li>
+<li>Preserve <code>Decimal</code> precision through <code>XCom</code> serialization (#72064)</li>
+<li>Fix triggers being cut off before <code>on_kill</code> finishes when they are cancelled repeatedly (#76210)</li>
+<li>Fix asset watcher failures after an emitted event not being recorded (#77745)</li>
+<li>Fix the API server stalling under load when checking access to pools, connections and variables in multi-team mode (#76515)</li>
+<li>Fix the API server stalling under load when listing Dags and deadlines (#76525)</li>
+<li>Fix the API server stalling under load when building some responses, such as clearing Dag runs in bulk (#76537)</li>
+<li>Fix slow component health checks on databases with a long job history (#76751)</li>
+<li>Fix remote logging crashing the Dag processor for log files outside <code>[logging] base_log_folder</code> (#75572)</li>
+<li>Lock only trigger rows when the triggerer claims triggers, avoiding deadlocks (#76213)</li>
+<li>Fix <code>MetastoreBackend</code> lookups committing or closing the caller's database session (#76547)</li>
+<li>Fix <code>dag.test()</code> Debug Console hanging under IDE debuggers (#77297)</li>
+<li>Fix <code>dag.test()</code> failing for task ids with non-ASCII characters (#74472)</li>
+<li>Fix false triggerer deadlock reports when the supervisor loop is slow (#76885)</li>
+<li>Run triggerer asset listeners after the event is committed (#77024)</li>
+<li>Fix Dag bundle sync losing updates when a bundle reads a connection (#76188)</li>
+<li>Fix Airflow failing when Python runs with <code>PYTHONOPTIMIZE=2</code> (#77013)</li>
+<li>Preserve explicit falsy <code>partial()</code> values on mapped operators (#75679)</li>
+<li>Fix the scheduler refusing to start when <code>only_idle</code> is enabled (#76262)</li>
+<li>Skip Kubernetes volume internals when discovering Dag and plugin files (#76186)</li>
+<li>Fix a race when concurrent tasks first emit the same asset through an alias (#76827)</li>
+<li>Fix serialization of Dags scheduled with the Task SDK <code>EventsTimetable</code> (#77616)</li>
+<li>Fix <code>rotate-fernet-key</code> failing on trigger rows from deferred tasks (#77614)</li>
+<li>Fix stale reads in async MySQL metadata sessions by using <code>READ COMMITTED</code> (#76694)</li>
+<li>Fix triggerer startup with a fractional health check threshold (#76211)</li>
+<li>Make task success independent of <code>clear_on_success</code> cleanup failures (#76021)</li>
+<li>Fix mapped <code>XCom</code> slices with out-of-range bounds returning wrong rows or failing (#75015)</li>
+<li>Order partitioned asset fan-out keys consistently (#75524)</li>
+<li>Link asset events emitted in a task loop to their iteration (#76840)</li>
+<li>Validate Human-in-the-Loop params answers against their schemas on submit (#74569)</li>
+<li>Fix removed tasks not honoring <code>fail_fast</code> and finished task instances being overwritten (#76191)</li>
+<li>Clean up triggers still referenced by task instances with no state (#76834)</li>
+<li>Fix a notifier crash when a callback receives a serialized Dag, for example under <code>airflow dags test</code> (#74973)</li>
+<li>Fix the wrong watcher name for assets sharing an identical trigger (#76982)</li>
+<li>Fix <code>DagRun.dag_versions</code> after a partial <code>run_on_latest_version</code> clear (#71459)</li>
+<li>Stop the SQLAlchemy subquery warning when loading the latest serialized Dag (#73461)</li>
+<li>Fix psycopg 3 lock errors crashing the scheduler and Dag processor (#77246)</li>
+<li>Fix the scheduler queuing task instances that left the scheduled state (#77247)</li>
+<li>Fix <code>airflow db migrate</code> hanging on PostgreSQL with psycopg 3 when an external DB manager creates an index concurrently (#76976)</li>
+<li>Reject reserved loop keys when deleting an <code>XCom</code> (#76892)</li>
+<li>Fix <code>XCom</code> values of task-end trigger events being JSON-encoded twice (#76596)</li>
+<li>Don't retry Java tasks if the classpath can't be built (#76707)</li>
+<li>Return 404 when a Dag run disappears during task API writes (#72907)</li>
+<li>Catch lazy timetable errors when starting queued Dag runs (#76288)</li>
+<li>Fix duplicated asset events when <code>name_prefix_pattern</code> matches all (#74816)</li>
+<li>Apply the note before the state in bulk Dag run updates so listeners see it (#74890)</li>
+<li>Speed up reading the logs of finished tasks (#70671)</li>
+<li>Fix a scheduler memory spike when a Dag run has a large <code>conf</code> (#73907)</li>
+<li>Keep masked <code>Variable</code> values when saving an edited <code>Variable</code> (#76012)</li>
+<li>Fix tasks failing before they start when a Dag run consumed many asset events (#76513)</li>
+<li>Fix the Audit Log page loading slowly on large installs by using cursor pagination (#76932)</li>
+<li>Fix a bare string for Dag <code>tags</code> creating one tag per character, and accept a single string for <code>allowed_run_types</code> (#75379)</li>
+<li>Fix admin user creation in the Docker image at DEBUG log level (#77631)</li>
+<li>Fix API client errors losing their detail behind a reverse proxy (#75493)</li>
+<li>Fix global environment variables shadowing team secrets in tasks and triggers (#75998)</li>
+<li>Fix the API server stalling under load when checking backfill permissions (#76493)</li>
+<li>Fix the API server stalling under load when checking access to the audit log (#76583)</li>
+<li>Prevent bulk pool delete from removing <code>default_pool</code> (#76566)</li>
+<li>Apply per-file authorization to Dag warning messages (#76457)</li>
+<li>Fix <code>airflow dags test</code> exiting non-zero for Dags that set a <code>deadline</code> (#73430)</li>
+<li>Revoke every <code>_token</code> cookie a browser sends on logout (#77796)</li>
+<li>Authenticate with the <code>_token</code> cookie of the most specific path (#77959)</li>
+<li>Keep the scheduler running when updating the run states of paused Dags fails (#77305, #78036)</li>
+<li>Fix tasks hanging past their <code>execution_timeout</code> when the timeout fires while the task is writing a log line (#77877)</li>
+<li>Fix Dag runs mixing two bundle versions when a Dag changes twice within <code>[core] min_serialized_dag_update_interval</code> (#77847)</li>
+<li>Don't fail the request with a bare 500 on transient JWT refresh errors (#74722)</li>
+<li>Stop the CLI printing <code>argparse.FileType</code> deprecation warnings on Python 3.14 (#77853)</li>
+<li>Stop warning about a missing <code>graphviz</code> on every <code>airflow dags</code> command (#77852)</li>
+<li>Don't fail deadline callbacks when the Execution API is briefly slow or down (#76571)</li>
+<li>Fix callbacks failing to find their team in multi-team deployments (#75653)</li>
+<li>UI: Stop a failed import-error count refresh from showing a 500 error banner (#76954)</li>
+<li>UI: Keep a failing page plugin from taking down the page (#77408)</li>
+<li>UI: Name the Security menu links by their translated label (#77474)</li>
+<li>UI: Offer every run type the API accepts in the run type filter (#77473)</li>
+<li>UI: Stop the Mark As menu tooltips from shifting the page layout (#77199)</li>
+<li>UI: Keep grid and log filters when switching detail tabs (#76483)</li>
+<li>UI: Scope the Dags list import errors badge to the selected bundle (#77186)</li>
+<li>UI: Stop the Dag page from sending duplicate Grid refresh requests (#75979)</li>
+<li>UI: Render object enum values in the trigger form dropdown menus (#76606)</li>
+<li>UI: Send the hide-paused default with the first Dags list request (#76689)</li>
+<li>UI: Apply Gantt date filters to mapped tasks and task groups (#75725)</li>
+<li>UI: Refresh Dag cards after Dag run changes (#76274)</li>
+<li>UI: Fix operator-triggered runs showing a raw translation key (#77008)</li>
+<li>UI: Keep Dag list filters when returning through the Dags link (#76953)</li>
+<li>UI: Keep Dag card columns aligned across cards (#76004)</li>
+<li>UI: Fix select filter pills staying open in Safari (#76013)</li>
+<li>UI: Preserve task instance bulk selections across pages (#75905)</li>
+<li>UI: Restore the default Graph view layout (#76488)</li>
+<li>Mask the whole secret when one registered secret is a prefix of another, so a multi-line secret logged in one piece no longer leaks its short lines (#76142)</li>
+<li>Fix writing a Dag with deadline alerts again from its stored data failing with <code>AttributeError</code> (#78026)</li>
+<li>UI: Show Dag bundles whose Dags all sit at the bundle root in the Dags page folder tree (#78133)</li>
+<li>UI: Fix Calendar view colors and legend labels so cells with different run counts no longer share a color and the legend shows only ranges present in the data (#78309)</li>
+<li>Fix the PROD image log groomer trying to delete the logs directory itself when the logs volume is empty (#77196)</li>
+</ul>
+<h5>Miscellaneous</h5>
+<ul>
+<li>Emit the <code>dag.auto_paused</code> metric (#69078)</li>
+<li>Avoid needless Dag file parsing when a deferred task ends from a trigger and has no <code>on_success_callback</code> (#77741)</li>
+<li>Stop using the deprecated <code>pathspec</code> <code>GitWildMatchPattern</code> for <code>.airflowignore</code> (#77567)</li>
+<li>Warn when partitioned asset consumers wait too long (#76991)</li>
+<li>Validate the timetable of Dags from language SDK runtimes (#77304)</li>
+<li>Make <code>JWTRefreshMiddleware</code> extensible via <code>BaseAuthManager.get_jwt_refresh_middleware()</code> (#70783)</li>
+<li>Lower the severity of handled <code>XCom</code> misses (#73198)</li>
+<li>Add a <code>partition_key</code> to the <code>DagRun Finished</code> log line (#76557)</li>
+<li>Inline the GPG keys into the PROD <code>Dockerfile</code> (#76644)</li>
+<li>Speed up scheduler dependency checks by reading a task instance's Dag run more cheaply (#77979)</li>
+<li>Speed up Execution API asset-event responses (#76024)</li>
+<li>List cleared and updated task instances in the order they ran (#77950)</li>
+<li>Exclude every Python 3.15 release in <code>requires-python</code>, not only 3.15.0 (#77947)</li>
+<li>Bump the simple auth manager UI dependencies, including <code>react-router-dom</code> to <code>7.18.7</code> and <code>vite</code> to <code>8.4.0</code> (#78079)</li>
+<li>UI: Add a match-anywhere toggle to the tags filter (#73616)</li>
+<li>UI: Move the Dag list folder toggle next to the filters (#76691)</li>
+<li>UI: Show partition status per asset in a Partitions tab (#77211)</li>
+<li>UI: Expose list filters the API already supported (#74764)</li>
+<li>UI: Add tooltips to the copy buttons in import error views (#77165)</li>
+<li>UI: Copy the stack trace from the Dag import error modals (#76924)</li>
+<li>UI: Let plugin tabs show their icon beside the label (#76842)</li>
+<li>UI: Collapse detail tabs that do not fit into a More menu (#76742)</li>
+<li>UI: Load the React plugin compatibility runtime only when a plugin needs it (#75083)</li>
+<li>UI: Show the user's display name in the "Signed in as" menu (#76812)</li>
+<li>UI: Keep the end of long task names visible in the grid and graph (#77649)</li>
+<li>UI: Highlight the table row under the mouse on the list pages (#78102)</li>
+<li>UI: Add an accessible name to the Dag search input (#77608)</li>
+<li>Bump the core UI dependencies, including <code>mermaid</code> to <code>12.4.0</code>, <code>react-router-dom</code> to <code>7.18.7</code> and <code>vite</code> to <code>8.4.0</code> (#78085)</li>
+<li>Stop installing <code>prek</code> in the PROD image, which makes the image about 44 MB smaller (#78199)</li>
+<li>Stop image scanners reporting superseded OS packages in hardened images (#78184)</li>
+</ul>
+<h5>Doc Only Changes</h5>
+<ul>
+<li>Update Italian (it) UI translations (#77883)</li>
+<li>Update Portuguese (pt) UI translations (#77884)</li>
+<li>Update Spanish (es) UI translations (#77882, #76647)</li>
+<li>Update French (fr) UI translations (#77891)</li>
+<li>Update Taiwanese Mandarin (zh-TW) UI translations (#77897, #77624, #77644)</li>
+<li>Update Hebrew (he) UI translations (#77880, #76562)</li>
+<li>Update the UI translations (#77872)</li>
+<li>Update Catalan (ca) UI translations (#77602)</li>
+<li>Update Simplified Chinese (zh-CN) UI translations (#76700, #74294)</li>
+<li>Update Polish (pl) UI translations (#77992)</li>
+<li>Update German (de) UI translations (#77986, #77987)</li>
+<li>Warn that <code>BACKWARD</code> windows never fire with <code>RollupMapper</code> (#77671)</li>
+<li>Let readers open docs diagrams at full size to zoom into the ERD (#77257)</li>
+<li>Make the add-providers image example work on bookworm and ARM images (#77098)</li>
+<li>Document that the API server uses a second database connection pool (#76430)</li>
+<li>Document that a mapped task state store index is positional (#76283)</li>
+<li>Link the security policy and docs to the website security pages (#77651)</li>
+<li>Clarify the workload token and <code>ti:self</code> scope wording in the security docs (#77656)</li>
+<li>Restructure the Docker image docs around small production images (#76792)</li>
+<li>Fix dead external links in core and chart docs (#77336)</li>
+<li>Document <code>pool=None</code>, <code>-1</code> and <code>0</code> pool slots (#77203)</li>
+<li>Show the same Dag in each language SDK in tabs (#77002)</li>
+<li>Fix the last loop iteration index in the task loops docs (#76831)</li>
+<li>Keep the language SDKs marked experimental in the docs (#76584)</li>
+<li>Import <code>TriggerRule</code> from <code>airflow.sdk</code> in docs examples (#76522)</li>
+<li>Fix the hourly-to-daily rollup example in the partitioned asset docs (#77668)</li>
+<li>Describe multiple callbacks as a regular capability in the callbacks docs (#77975)</li>
+<li>Show the task lifecycle as small state diagrams (#75534)</li>
+<li>Add <code>TriggerRule</code> to the Airflow 3 upgrade guide (#78366)</li>
+<li>Clarify the Python defaults for Airflow images on the supported versions page (#78290)</li>
+<li>Fix the task instance Queue label in the Traditional Chinese (zh-TW) UI translations (#78270)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/airflow/3.4.0/">
+      <span>← Previous</span><strong>3.4.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Apache Airflow</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airflow/3.4.0/">3.4.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-06T13:08:22Z">06 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.2/">3.3.2</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-09-17T11:10:15Z">17 Sep 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.1/">3.3.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-08-12T09:50:17Z">12 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.0/">3.3.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-07-06T15:16:00Z">06 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

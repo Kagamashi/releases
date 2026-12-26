@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Lake v4.4.1</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Delta Lake v4.4.1">
+<meta property="og:description" content="We are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and fixes snapshot…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/delta-lake--v4.4.1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Delta Lake</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
+
+    <h1>
+      Delta Lake
+<span class="release-version">v4.4.1</span>    </h1>
+    <p class="release-subtitle">Delta Lake 4.4.1</p>
+
+    <p class="release-meta">
+      <strong>Delta</strong>
+      · published <time datetime="2026-10-05T23:25:36Z">05 Oct 2026</time>
+      (2 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/delta-io/delta/releases/tag/v4.4.1" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/delta-io/delta/compare/v4.4.0...v4.4.1" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.4.1** \u2014 05 Oct 2026\n\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.4.1)", "plain": "Delta Lake v4.4.1 - 05 Oct 2026\n\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.4.1", "slack": "*Delta Lake v4.4.1* \u2014 05 Oct 2026\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.4.1|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.4.1", "title": "Delta Lake v4.4.1", "url": "https://kagamashi.github.io/release-freshener/r/delta-lake/v4.4.1/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>We are pleased to announce the release of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.4.1" rel="nofollow">Delta Lake 4.4.1</a>, a patch release on top of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.4.0" rel="nofollow">Delta Lake 4.4.0</a>. This release improves maintenance safety for catalog-managed tables and fixes snapshot construction for tables that use coordinated commits.</p>
+<h5>Bug Fixes</h5>
+<ul>
+<li><strong>[Spark] Safer maintenance for catalog-managed tables:</strong> Delta extends existing safeguards on catalog-managed tables to prevent dangerous data and metadata cleanup operations. Automatic maintenance operations are skipped so writes can complete successfully without failure.   </li>
+<li><strong>[Spark] S3A Fast Listing:</strong> Fixed an issue that could produce incorrect snapshots. Users can enable fast listing with <code>delta.enableFastS3AListFrom</code> again.</li>
+</ul>
+<h5>Delta Spark</h5>
+<p>Delta Spark 4.4.1 is built for <a target="_blank" rel="noopener nofollow ugc" href="https://spark.apache.org/releases/spark-release-4-2-0.html" rel="nofollow">Apache Spark 4.2.0</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://spark.apache.org/releases/spark-release-4-1-0.html" rel="nofollow">Apache Spark 4.1.0</a>, and <a target="_blank" rel="noopener nofollow ugc" href="https://spark.apache.org/releases/spark-release-4-0-1.html" rel="nofollow">Apache Spark 4.0.1</a>. As with Apache Spark, Maven artifacts are published for Scala 2.13.</p>
+<ul>
+<li>Maven artifacts for Spark 4.2.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-spark_4.2_2.13/4.4.1/" rel="nofollow">delta-spark_4.2_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-client_4.2_2.13/4.4.1/" rel="nofollow">delta-connect-client_4.2_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-common_4.2_2.13/4.4.1/" rel="nofollow">delta-connect-common_4.2_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-server_4.2_2.13/4.4.1/" rel="nofollow">delta-connect-server_4.2_2.13</a>  </li>
+<li>Maven artifacts for Spark 4.1.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-spark_4.1_2.13/4.4.1/" rel="nofollow">delta-spark_4.1_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-client_4.1_2.13/4.4.1/" rel="nofollow">delta-connect-client_4.1_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-common_4.1_2.13/4.4.1/" rel="nofollow">delta-connect-common_4.1_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-server_4.1_2.13/4.4.1/" rel="nofollow">delta-connect-server_4.1_2.13</a>  </li>
+<li>Maven artifacts for Spark 4.0.1:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-spark_4.0_2.13/4.4.1/" rel="nofollow">delta-spark_4.0_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-client_4.0_2.13/4.4.1/" rel="nofollow">delta-connect-client_4.0_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-common_4.0_2.13/4.4.1/" rel="nofollow">delta-connect-common_4.0_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-server_4.0_2.13/4.4.1/" rel="nofollow">delta-connect-server_4.0_2.13</a>  </li>
+<li>Backward-compatibility artifacts without a Spark version in the name default to Spark 4.2.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-spark_2.13/4.4.1/" rel="nofollow">delta-spark_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-client_2.13/4.4.1/" rel="nofollow">delta-connect-client_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-common_2.13/4.4.1/" rel="nofollow">delta-connect-common_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-connect-server_2.13/4.4.1/" rel="nofollow">delta-connect-server_2.13</a>  </li>
+<li>Other Maven artifacts:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-contribs_2.13/4.4.1/" rel="nofollow">delta-contribs_2.13</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-storage/4.4.1/" rel="nofollow">delta-storage</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-storage-s3-dynamodb/4.4.1/" rel="nofollow">delta-storage-s3-dynamodb</a>  </li>
+<li>Python artifact:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://pypi.org/project/delta-spark/4.4.1/" rel="nofollow">delta-spark</a></li>
+</ul>
+<p>The fixes and behavior changes in this release are:</p>
+<ul>
+<li><strong>Safer maintenance for catalog-managed tables</strong> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/pull/7603" rel="nofollow">#7603</a>): Catalog-managed tables require the catalog to control destructive maintenance. Delta now rejects unsupported direct data cleanup, data reorganization, and transaction-log cleanup before changing the table. This release blocks metadata cleanup, column-mapping removal, and manual symlink-format manifest generation on top of those that are already blocked. Delta skips automatic log cleanup, auto compaction, and automatic symlink-format manifest generation on these tables so that the original write can complete. Tables that are not catalog-managed keep their existing behavior.  </li>
+<li><strong>Correct staged-commit handling in filesystem listings</strong> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/pull/7648" rel="nofollow">#7648</a>): An S3A Fast List setup can return files from <code>_delta_log/_staged_commits</code>. Delta now ignores these files unless the commit coordinator has ratified the commit. This prevents an orphaned staged commit from appearing as a committed table version and prevents duplicate versions when staged and backfilled copies both appear. Ratified commits remain readable before backfill completes.</li>
+</ul>
+<h5>Delta Kernel</h5>
+<p><a target="_blank" rel="noopener nofollow ugc" href="https://delta.io/blog/delta-kernel/" rel="nofollow">Delta Kernel</a> is a set of Java libraries for building Delta connectors that read and write Delta tables without requiring each connector to implement the Delta protocol directly.</p>
+<ul>
+<li>Maven artifacts:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-kernel-api/4.4.1/" rel="nofollow">delta-kernel-api</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-kernel-defaults/4.4.1/" rel="nofollow">delta-kernel-defaults</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-kernel-unitycatalog/4.4.1/" rel="nofollow">delta-kernel-unitycatalog</a></li>
+</ul>
+<p>There are no source changes to Delta Kernel in this patch release.</p>
+<h5>Delta UniForm</h5>
+<p>Delta UniForm's <code>delta-iceberg</code> module keeps Apache Iceberg metadata synchronized with Delta commits, allowing Iceberg readers to query Delta tables without duplicating data.</p>
+<ul>
+<li>Maven artifact:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-iceberg_2.13/4.4.1/" rel="nofollow">delta-iceberg_2.13</a></li>
+</ul>
+<p><strong>Note:</strong> In Delta 4.4, <code>delta-iceberg_2.13</code> supports Spark 4.1 and is not compatible with Spark 4.2.</p>
+<p>There are no source changes to Delta UniForm in this patch release.</p>
+<h5>Delta Sharing</h5>
+<p>Delta Sharing is a Spark DataSource that supports batch, streaming, change data feed, and time-travel reads on tables shared through the <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta-sharing" rel="nofollow">Delta Sharing protocol</a>.</p>
+<ul>
+<li>Maven artifact for Spark 4.2.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-sharing-spark_4.2_2.13/4.4.1/" rel="nofollow">delta-sharing-spark_4.2_2.13</a>  </li>
+<li>Maven artifact for Spark 4.1.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-sharing-spark_4.1_2.13/4.4.1/" rel="nofollow">delta-sharing-spark_4.1_2.13</a>  </li>
+<li>Maven artifact for Spark 4.0.1:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-sharing-spark_4.0_2.13/4.4.1/" rel="nofollow">delta-sharing-spark_4.0_2.13</a>  </li>
+<li>Backward-compatibility artifact without a Spark version in the name defaults to Spark 4.2.0:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-sharing-spark_2.13/4.4.1/" rel="nofollow">delta-sharing-spark_2.13</a></li>
+</ul>
+<p>There are no source changes to Delta Sharing in this patch release.</p>
+<h5>Delta Flink</h5>
+<p>The Kernel-based <code>delta-flink</code> connector remains <strong>experimental</strong>. Delta 4.4.1 supports Apache Flink 2.0.2, 2.1.3, 2.2.1, and 2.3.0.</p>
+<ul>
+<li>Maven artifacts:  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-flink_2.0/4.4.1/" rel="nofollow">delta-flink_2.0</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-flink_2.1/4.4.1/" rel="nofollow">delta-flink_2.1</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-flink_2.2/4.4.1/" rel="nofollow">delta-flink_2.2</a>  </li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://repo1.maven.org/maven2/io/delta/delta-flink_2.3/4.4.1/" rel="nofollow">delta-flink_2.3</a></li>
+</ul>
+<p>There are no source changes to Delta Flink in this patch release.</p>
+<p>For the complete commit history, see the <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/compare/v4.4.0...v4.4.1" rel="nofollow">comparison between v4.4.0 and v4.4.1</a>.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/delta-lake/v4.4.0/">
+      <span>← Previous</span><strong>v4.4.0</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/delta-lake/v4.5.0/">
+      <span>Next →</span><strong>v4.5.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Delta Lake</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/delta-lake/v4.5.0/">v4.5.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-12T02:14:20Z">12 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/delta-lake/v4.4.0/">v4.4.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-08-20T16:52:49Z">20 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/delta-lake/v3.3.3/">v3.3.3</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-08-12T21:01:45Z">12 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/delta-lake/v4.3.1/">v4.3.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-07-08T04:59:39Z">08 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

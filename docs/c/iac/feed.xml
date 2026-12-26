@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Release Freshener – IaC &amp; Platform</title>
+    <link>https://kagamashi.github.io/release-freshener/c/iac/</link>
+    <description>What shipped, what breaks, what you need to do about it.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 13:43:10 +0000</lastBuildDate>
+    <atom:link href="https://kagamashi.github.io/release-freshener/c/iac/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Terraform v1.17.3</title>
+      <link>https://kagamashi.github.io/release-freshener/r/terraform/v1.17.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform/v1.17.3/</guid>
+      <pubDate>Wed, 02 Dec 2026 13:43:10 +0000</pubDate>
+      <category>iac</category>
+      <description>1.17.3 (December 2, 2026) NOTES: This patch release contains dependency bumps (#39564) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 (#39540).</description>
+    </item>
+    <item>
+      <title>Terraform v1.17.2</title>
+      <link>https://kagamashi.github.io/release-freshener/r/terraform/v1.17.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform/v1.17.2/</guid>
+      <pubDate>Wed, 11 Nov 2026 11:56:51 +0000</pubDate>
+      <category>iac</category>
+      <description>1.17.2 (November 11, 2026) ENHANCEMENTS: · query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: · Providers referencing a managed resource with detroy=false can cause a cycle (#39507) · init: Fix repeated…</description>
+    </item>
+    <item>
+      <title>Terraform v1.17.1</title>
+      <link>https://kagamashi.github.io/release-freshener/r/terraform/v1.17.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform/v1.17.1/</guid>
+      <pubDate>Wed, 28 Oct 2026 18:02:22 +0000</pubDate>
+      <category>iac</category>
+      <description>1.17.1 (October 28, 2026) BUG FIXES: · fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) · Always evaluate module policies during destroy plan (#39455) · stacks: report every policy result for a replaced resource instead…</description>
+    </item>
+    <item>
+      <title>Terraform v1.16.7</title>
+      <link>https://kagamashi.github.io/release-freshener/r/terraform/v1.16.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform/v1.16.7/</guid>
+      <pubDate>Thu, 22 Oct 2026 09:30:19 +0000</pubDate>
+      <category>iac</category>
+      <description>1.16.7 (October 22, 2026) BUG FIXES: · command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: · Terraform is now built with Go 1.26.10, which no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs (CVE-2026-111943) (#39417)</description>
+    </item>
+    <item>
+      <title>Terraform v1.17.0</title>
+      <link>https://kagamashi.github.io/release-freshener/r/terraform/v1.17.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-freshener/r/terraform/v1.17.0/</guid>
+      <pubDate>Wed, 21 Oct 2026 17:32:54 +0000</pubDate>
+      <category>iac</category>
+      <description>1.17.0 (October 21, 2026) NEW FEATURES: · Terraform now supports variables and locals in provider requirements (#39153) · A new -minimal-refresh planning option has been added, which will only refresh resources that have proposed changes. (#35290) · policy: Terraform Policy is now generally…</description>
+    </item>
+  </channel>
+</rss>

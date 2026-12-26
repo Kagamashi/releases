@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Python SDK v3.75.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="OpenAI Python SDK v3.75.0">
+<meta property="og:description" content="3.75.0 (2026-12-22) Features · api: add model family and API source cost filters (#4434) (0f1856b) · api: support image edits by saved request ID or image reference (#4543) (309c255) · embeddings:…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/openai-python--v3.75.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>OpenAI Python SDK</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">sdk</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      OpenAI Python SDK
+<span class="release-version">v3.75.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>OpenAI</strong>
+      · published <time datetime="2026-12-22T19:29:29Z">22 Dec 2026</time>
+      (3 days ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/openai/openai-python/releases/tag/v3.75.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/openai/openai-python/compare/v3.74.1...v3.75.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.75.0** \u2014 22 Dec 2026\n\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.75.0)", "plain": "OpenAI Python SDK v3.75.0 - 22 Dec 2026\n\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.75.0", "slack": "*OpenAI Python SDK v3.75.0* \u2014 22 Dec 2026\n3.75.0 (2026-12-22) Features \u00b7 api: add model family and API source cost filters (#4434) (0f1856b) \u00b7 api: support image edits by saved request ID or image reference (#4543)\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.75.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.75.0", "title": "OpenAI Python SDK v3.75.0", "url": "https://kagamashi.github.io/release-freshener/r/openai-python/v3.75.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.74.1...v3.75.0" rel="nofollow">3.75.0</a> (2026-12-22)</h5>
+<h6>Features</h6>
+<ul>
+<li><strong>api:</strong> add model family and API source cost filters (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4434" rel="nofollow">#4434</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/0f1856bcae86860967a1025f242cc92c9aae57e5" rel="nofollow">0f1856b</a>)</li>
+<li><strong>api:</strong> support image edits by saved request ID or image reference (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4543" rel="nofollow">#4543</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/309c25535c453c73124d7e5fa7e1cd10e0ebe759" rel="nofollow">309c255</a>)</li>
+<li><strong>embeddings:</strong> share verified billing pauses across async workers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4528" rel="nofollow">#4528</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/16c8f487853b7a69793ac5ab35104e3178a24d73" rel="nofollow">16c8f48</a>)</li>
+<li><strong>examples:</strong> pace Responses workers sharing rate limits (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4512" rel="nofollow">#4512</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/f1bed0b29f822c69cb6a915856440b3c64ad69cc" rel="nofollow">f1bed0b</a>)</li>
+<li><strong>examples:</strong> share verified billing pauses across embedding workers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4511" rel="nofollow">#4511</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/d6988336872dff5dea0b4c030fdc8ee951ce3b8d" rel="nofollow">d698833</a>)</li>
+<li><strong>examples:</strong> share verified billing pauses across Responses workers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4524" rel="nofollow">#4524</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/de8493fc149643b6cd84e5fb3d097d3d2ead0ace" rel="nofollow">de8493f</a>)</li>
+<li>set a deadline for server-directed 429 retries (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4544" rel="nofollow">#4544</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/e492c7123e5eb0b198130307a176d25fc107c85f" rel="nofollow">e492c71</a>)</li>
+</ul>
+<h6>Bug Fixes</h6>
+<ul>
+<li><strong>embeddings:</strong> preserve a second billing denial from a recovery probe (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4532" rel="nofollow">#4532</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/4bcb889e113db223b1cf53fd71d819347420df8d" rel="nofollow">4bcb889</a>)</li>
+<li>encode disjoint Pydantic tagged unions with anyOf (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4531" rel="nofollow">#4531</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/e577c4efa943465b8bebca81345bc3f86116b065" rel="nofollow">e577c4e</a>)</li>
+<li><strong>examples:</strong> check legacy Chat image URLs at their original path (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4530" rel="nofollow">#4530</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/222b5549ae6e016b1dae31b78ebb59a88bff3ea7" rel="nofollow">222b554</a>)</li>
+<li><strong>examples:</strong> direct organization spend limit notices to the right owner (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4519" rel="nofollow">#4519</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/ba1894f155e8a94d5e621f98f9be713302018703" rel="nofollow">ba1894f</a>)</li>
+<li><strong>examples:</strong> honor long decimal waits in both rate-limit queues (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4527" rel="nofollow">#4527</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/09f0c38b5813b60b197fb338387266e07dcdb445" rel="nofollow">09f0c38</a>)</li>
+<li><strong>examples:</strong> honor rate-limit waits for peers when retries stop (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4521" rel="nofollow">#4521</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/177ea3d3e3bac0cbe0dd1bd39ba53b4b3af4f9fc" rel="nofollow">177ea3d</a>)</li>
+<li><strong>examples:</strong> keep ambiguous embedding billing replies out of retries and pauses (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4522" rel="nofollow">#4522</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/2b63d56f076d2d79af036729efd11d026252e42a" rel="nofollow">2b63d56</a>)</li>
+<li><strong>examples:</strong> keep ambiguous Flex replies out of the retry queue (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4513" rel="nofollow">#4513</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/223eabe3aa2df9414021062b476f0c50a7afcb3a" rel="nofollow">223eabe</a>)</li>
+<li><strong>examples:</strong> keep conflicting embedding throttles out of retries (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4514" rel="nofollow">#4514</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/0d8e91fd24caf91235f3f831e7e756fd4ec045fe" rel="nofollow">0d8e91f</a>)</li>
+<li><strong>examples:</strong> keep embedding jobs running when a billing denial names another scope (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4509" rel="nofollow">#4509</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/6eac0e853af98b1b110fa9cb6066e1e4c54c6115" rel="nofollow">6eac0e8</a>)</li>
+<li><strong>examples:</strong> keep oversized embedding jobs from blocking peers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4510" rel="nofollow">#4510</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/9c9aeb0190191aa1cb9606968ecb6d0f471f9374" rel="nofollow">9c9aeb0</a>)</li>
+<li><strong>examples:</strong> Keep the Flex queue running after an unreadable reply (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4515" rel="nofollow">#4515</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/e9c1970378fa9585acc15eb10f000b56a8243dd2" rel="nofollow">e9c1970</a>)</li>
+<li><strong>examples:</strong> Preserve safe Flex retries on unrecognized retry headers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4517" rel="nofollow">#4517</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/da79333394eaad9c64a4d277cd0ddfcd2562f413" rel="nofollow">da79333</a>)</li>
+<li><strong>examples:</strong> report missing targets for strict schema references (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4516" rel="nofollow">#4516</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/76efda3ffa2ccc63487f96a34f0d487347656aa1" rel="nofollow">76efda3</a>)</li>
+<li><strong>examples:</strong> share Flex billing stops only with the affected jobs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4523" rel="nofollow">#4523</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/f5ca9f680964057205d0bfbb38fa84c6073182bb" rel="nofollow">f5ca9f6</a>)</li>
+<li><strong>examples:</strong> warn about URI and uniqueness constraints in strict schemas (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4529" rel="nofollow">#4529</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/4918a6b2a3277801799bec60522e2f0f735fa7d9" rel="nofollow">4918a6b</a>)</li>
+<li>stop Responses tool runner retries after cancellation (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4534" rel="nofollow">#4534</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/2e6187e21368ab838aa9d866517fe7908d441644" rel="nofollow">2e6187e</a>)</li>
+</ul>
+<h6>Chores</h6>
+<ul>
+<li><strong>api:</strong> correct audio and image reference examples (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4505" rel="nofollow">#4505</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/dfe4ff4872772b15233c6a1c19b9f4282a24f6a8" rel="nofollow">dfe4ff4</a>)</li>
+<li><strong>deps:</strong> bump googleapis/release-please-action from 5.0.0 to 5.0.2 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4540" rel="nofollow">#4540</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/08edeb363e3d929b652c71e6159f4a0b98d49526" rel="nofollow">08edeb3</a>)</li>
+<li><strong>deps:</strong> bump openai/codex-action from 1.14 to 1.15 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4539" rel="nofollow">#4539</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/c47415078be877d169057f1d542211bc1f68dbf4" rel="nofollow">c474150</a>)</li>
+<li><strong>deps:</strong> bump the codeql group with 2 updates (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4538" rel="nofollow">#4538</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/04d9d604b4bf573f0f6e118220e5a6c4f89a33a3" rel="nofollow">04d9d60</a>)</li>
+</ul>
+<h6>Documentation</h6>
+<ul>
+<li><strong>examples:</strong> Keep deferred Flex jobs within their original retry budget (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4520" rel="nofollow">#4520</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/1f3fab41ad83790b8303cf5532db8bc162318683" rel="nofollow">1f3fab4</a>)</li>
+<li>show how to use openai.Timeout across SDK v2 and v3 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4533" rel="nofollow">#4533</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/f8be693bd1fc2c8e4f2e2e8d4270f7b26f93ccb8" rel="nofollow">f8be693</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/openai-python/v3.74.1/">
+      <span>← Previous</span><strong>v3.74.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/openai-python/v3.76.0/">
+      <span>Next →</span><strong>v3.76.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from OpenAI Python SDK</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/openai-python/v3.76.1/">v3.76.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-23T03:12:19Z">23 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.76.0/">v3.76.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-23T00:37:11Z">23 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.74.1/">v3.74.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-18T21:48:54Z">18 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.74.0/">v3.74.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-18T17:09:18Z">18 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Airflow 3.3.2</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/airflow/3.3.2/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Apache Airflow 3.3.2">
+<meta property="og:description" content="📦 PyPI: https://pypi.org/project/apache-airflow/3.3.2/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.3.2&#34; 🚏 Constraints: Significant Changes Backfill endpoints no longer…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/airflow/3.3.2/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/airflow--3.3.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Apache Airflow</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Apache Airflow
+<span class="release-version">3.3.2</span>    </h1>
+    <p class="release-subtitle">Apache Airflow 3.3.2</p>
+
+    <p class="release-meta">
+      <strong>Apache</strong>
+      · published <time datetime="2026-09-17T11:10:15Z">17 Sep 2026</time>
+      (3 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/releases/tag/3.3.2" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/apache/airflow/compare/3.3.1...3.3.2" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Airflow 3.3.2** \u2014 17 Sep 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.2/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.2\" \ud83d\ude8f Constraints: Significant Changes Backfill\u2026\n\n\n[Details](https://kagamashi.github.io/release-freshener/r/airflow/3.3.2/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/3.3.2)", "plain": "Apache Airflow 3.3.2 - 17 Sep 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.2/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.2\" \ud83d\ude8f Constraints: Significant Changes Backfill\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/airflow/3.3.2/\nRelease notes: https://github.com/apache/airflow/releases/tag/3.3.2", "slack": "*Apache Airflow 3.3.2* \u2014 17 Sep 2026\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.2/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.2\" \ud83d\ude8f Constraints: Significant Changes Backfill\u2026\n\u003chttps://kagamashi.github.io/release-freshener/r/airflow/3.3.2/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/3.3.2|Original release notes\u003e", "subject": "[Releases] Apache Airflow 3.3.2", "title": "Apache Airflow 3.3.2", "url": "https://kagamashi.github.io/release-freshener/r/airflow/3.3.2/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>📦 PyPI: <a target="_blank" rel="noopener nofollow ugc" href="https://pypi.org/project/apache-airflow/3.3.2/" rel="nofollow">https://pypi.org/project/apache-airflow/3.3.2/</a><br>
+📚 Docs: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.3.2/" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.3.2/</a><br>
+🛠 Release Notes: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.3.2/release_notes.html" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.3.2/release_notes.html</a><br>
+🐳 Docker Image: "docker pull apache/airflow:3.3.2"<br>
+🚏 Constraints: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/apache/airflow/tree/constraints-3.3.2" rel="nofollow">https://github.com/apache/airflow/tree/constraints-3.3.2</a></p>
+<h5>Significant Changes</h5>
+<h6>Backfill endpoints no longer disclose which backfill ids exist across Dags</h6>
+<p>The four routes that name a backfill in their path -- <code>GET /backfills/{backfill_id}</code><br>
+  and the <code>pause</code>, <code>unpause</code> and <code>cancel</code> routes -- resolved the Dag they authorize<br>
+  against from the <code>dag_id</code> supplied on the request whenever the path's id matched no row.<br>
+  An unknown id and a backfill on a Dag the caller cannot see therefore answered differently,<br>
+  which enumerates backfill ids across Dags.</p>
+<p>The backfill named in the path is now the only thing those routes authorize against.</p>
+<p><strong>Behaviour changes:</strong></p>
+<ul>
+<li>Requesting a backfill on a Dag the caller cannot read now returns <code>404</code><br>
+    (<code>Backfill not found</code>) -- the same response an unknown id gets -- instead of the<br>
+<code>403</code> returned before. A caller who can read the Dag still gets <code>403</code> for a write<br>
+    they are not allowed to make.</li>
+<li>A <code>backfill_id</code> in the path is never authorized against a <code>dag_id</code> in the request body<br>
+    or query string. <code>GET /backfills</code>, <code>POST /backfills</code> and <code>POST /backfills/dry_run</code><br>
+    name no backfill in their path and keep authorizing off the request.</li>
+<li>All four routes now answer an unknown id with the same detail, <code>Backfill not found</code>.<br>
+    The <code>pause</code>, <code>unpause</code> and <code>cancel</code> routes previously answered<br>
+<code>Could not find backfill with id {backfill_id}</code>. Clients matching on <code>detail</code><br>
+    must be updated. (#71113)</li>
+</ul>
+<h6>An explicit credential now takes precedence over the session cookie</h6>
+<p><code>get_user()</code> is written to prefer an explicit bearer token, then OAuth2, then the<br>
+  session cookie, but that precedence was unreachable whenever a cookie was present.<br>
+<code>JWTRefreshMiddleware</code> runs<br>
+  first, resolves a user from the <code>_token</code> cookie alone and stamps it on<br>
+<code>request.state</code>, and <code>get_user()</code> returned that cached user before looking at either<br>
+  explicit credential. The effective order on every core-API route was cookie over bearer.</p>
+<p>A request carrying both a session cookie and an explicit credential therefore executed,<br>
+  and was recorded in the audit log, as the cookie's principal rather than the identity the<br>
+  client presented. The cached user is now honoured only when the request carries no<br>
+  explicit credential.</p>
+<p><strong>Behaviour changes:</strong></p>
+<h6>A request carrying <strong>both</strong> a <code>_token</code> cookie and an <code>Authorization: Bearer</code> header</h6>
+<pre><code>is now resolved as the bearer token's principal, where it was previously resolved as the
+cookie's. The same applies to a cookie combined with an OAuth2 token.
+</code></pre>
+<h6>An <strong>invalid or expired</strong> explicit credential is now rejected with <code>401</code>/<code>403</code> even</h6>
+<pre><code>when a valid ``_token`` cookie accompanies it. Previously the cookie silently took over
+and the request succeeded as the cookie's principal; the failure is now loud.
+</code></pre>
+<h6>Requests carrying a single credential are unaffected. Cookie-only browser sessions keep</h6>
+<pre><code>the token-refresh behaviour of ``JWTRefreshMiddleware`` unchanged.
+</code></pre>
+<h6>Clients that relied on the cookie winning -- for example a browser-based tool that sent a</h6>
+<pre><code>service account's bearer token while a user session cookie was present, and expected the
+user's identity to apply -- will now act as the bearer token's principal. Remove the
+header, or the cookie, to select the intended identity explicitly. (#72225)
+</code></pre>
+<h6>Bug Fixes</h6>
+<ul>
+<li>Optimize the previous-task-instance lookup by removing a redundant <code>dag_run</code> join (#72944)</li>
+<li>Revoke every credential presented to the logout endpoint, not just the session cookie (#72933)</li>
+<li>API: Return HTTP 404 instead of 500 when a task starts against a missing Dag run (#72900)</li>
+<li>Fix <code>airflow db clean</code> never purging the <code>callback</code> table (#72899)</li>
+<li>Fix the Dag version inflation check not warning about custom <code>DAG</code> subclasses or aliased-module imports (#72898)</li>
+<li>Fix <code>DeadlockImminentError</code> when a connection is resolved inside an async task (#72895)</li>
+<li>Fix dag processor crash when an orphaned processor is killed (#72888)</li>
+<li>Prevent corruption of <code>XCom</code> values that already parse as JSON during the bytea-to-JSONB migration (#72886)</li>
+<li>Fix HTTP 500 for non-dict JSON bodies on the Variable and Connection API endpoints (#72878)</li>
+<li>Fix resolution of deprecated imports in <code>airflow.utils.helpers</code> (#72868)</li>
+<li>Bound single-row lookups with <code>LIMIT 1</code> to avoid scanning large tables (#72842)</li>
+<li>UI: Fix clipping of the Last Run state badge (#72841)</li>
+<li>UI: Fix Calendar view computing planned cron runs in UTC instead of the Dag's timezone (#72839)</li>
+<li>Fix <code>airflow info --file-io</code> uploading an empty report (#72832)</li>
+<li>Preserve custom operator defaults in mapped tasks (#72828)</li>
+<li>Gate the asset event <code>partition_key</code> behind the 2026-06-30 Execution API version (#72827)</li>
+<li>Improve deadline diagnostics for null <code>DagRun</code> fields (#72812)</li>
+<li>Fix missing HTTP access logs when the api-server omits the core app (#72808)</li>
+<li>Clarify when the auth manager <code>is_authorized_hitl_task</code> (Human-in-the-loop) hook runs (#72807)</li>
+<li>Fix <code>td_format</code> rendering of negative durations (#72798)</li>
+<li>UI: Make copied task log text match the on-screen format (#72771)</li>
+<li>UI: Fix connection test with a null host and port (#72747)</li>
+<li>Allow <code>airflow jobs check --allow-multiple</code> with <code>--limit 0</code> (#72744)</li>
+<li>UI: Keep task log selection stable while dragging (#72743)</li>
+<li>UI: Restore counts on the Dag Run and Task Instance lists (#72739)</li>
+<li>UI: Fix the Dags list Last Run / Next Run going stale after runs complete (#72735)</li>
+<li>UI: Fix the first startup request being sent to an unset API base URL (#72733)</li>
+<li>UI: Fix task instance links leading to 404s for tasks outside the run's date range (#72732)</li>
+<li>UI: Fix the Human-in-the-loop form crashing on null values (#72731)</li>
+<li>UI: Fix copying task logs dropping rows that scrolled out of view (#72729)</li>
+<li>UI: Label Dag active runs accurately (#72722)</li>
+<li>Bound single-row <code>XCom</code> existence lookups with <code>LIMIT 1</code> to avoid full scans (#72702)</li>
+<li>UI: Fix Firefox multi-line drag selection in the task log view (#72700)</li>
+<li>Fix Dag scheduling stall after switching to a coarser cron (#72679)</li>
+<li>Fix memray profiling capturing interpreter startup instead of the dag-processor job (#72661)</li>
+<li>Prevent Dag-existence disclosure on the partitioned dag runs listing (#72660)</li>
+<li>Fix mark-failed <code>KeyError</code> for removed-task task instances (#72620)</li>
+<li>UI: Fix <code>hierarchical_alphabetical</code> sort order breaking the graph and grid (#72618)</li>
+<li>Clarify <code>@task</code>-decorated callable errors when extra positional arguments are passed (#72616)</li>
+<li>Load the correct Dag version when a task starts from a trigger (#72614)</li>
+<li>Fix <code>airflow db migrate</code> failing under the PyMySQL driver when a schema migration drops unique constraints (#72613)</li>
+<li>Stop <code>airflow providers get --full</code> mutating cached provider metadata (#72601)</li>
+<li>Fix <code>airflow connections test</code> returning a success exit code on failure (#72583)</li>
+<li>Stop <code>airflow standalone</code> leaking components when one fails to start (#72568)</li>
+<li>Fix <code>DAG.cli()</code> crashing on <code>dags pause</code> and <code>dags unpause</code> (#72565)</li>
+<li>Prevent Dag CLI subcommands from being silently dropped (#72365)</li>
+<li>Respect the <code>limit</code> search param in the task overview duration chart (#72357)</li>
+<li>UI: Show duration chart tooltips in the selected timezone (#72339)</li>
+<li>Export <code>AIRFLOW_TEST_MODE</code> from <code>airflow tasks test</code> without <code>--env-vars</code> (#72320)</li>
+<li>Authenticate only once per task process to external secrets backends (#72237)</li>
+<li>Remove the unreachable 404 response from the create Variable API endpoint (#72190)</li>
+<li>Speed up bulk updates of Variables and Pools by fixing an N+1 query (#72160)</li>
+<li>UI: Fix a React plugin rendering a previously loaded plugin's component (#72136)</li>
+<li>Fix Variable write-conflict checks comparing against the wrong team (#72125)</li>
+<li>UI: Surface connection test errors instead of failing silently (#71963)</li>
+<li>Fix the runtime-varying-value checker skipping tasks defined after a nested <code>with</code> block (#71956)</li>
+<li>Speed up marking a Dag run failed when it has many mapped task instances (#71955)</li>
+<li>UI: Include the JSON parse-error message in the Variable form warning (#71953)</li>
+<li>UI: Allow file downloads from plugin external-view iframes (#71952)</li>
+<li>UI: Make the grid run bar tooltip time zone aware (#71951)</li>
+<li>Reduce memory used when deleting queued asset events (#71937)</li>
+<li>UI: Activate assets materialized from an AssetAlias so they appear in the Assets tab (#71935)</li>
+<li>Fix <code>Variable.set</code> rewriting the <code>team_name</code> of existing variables (#71904)</li>
+<li>Reduce memory used when deleting a Dag with a large history (#71889)</li>
+<li>UI: Show an empty object for object params with no value (#71876)</li>
+<li>Fix Dag callbacks silently dropped when the version inflation check blocks parsing (#71865)</li>
+<li>Return HTTP 404 from task state store endpoints for unknown task instances (#71860)</li>
+<li>Fix deadline never firing after a non-deadline Dag edit (#71859)</li>
+<li>Honor the API server Dag cache TTL when no size limit is set (#71845)</li>
+<li>Require Dag edit permission to delete asset queued events (#71828)</li>
+<li>Bound the scheduler's deserialized Dag cache to prevent unbounded memory growth (#71821)</li>
+<li>Stop variables export/import from silently corrupting values (#71791)</li>
+<li>UI: Fix datetime pickers unusable on Firefox and Safari (#71788)</li>
+<li>Scope <code>/assets/events</code> to the Dags the caller may read (#71785)</li>
+<li>Serve logs from the scheduler if any executor is LocalExecutor (#71781)</li>
+<li>Fix cleared tasks getting stuck when a Dag run has no version (#71773)</li>
+<li>Stop the dag processor warning on every file path normalized for stats (#71764)</li>
+<li>UI: Fix the last section on the page not being clickable (#71755)</li>
+<li>Fix deadline serialization, repr, and prune edge cases (#71726)</li>
+<li>Dispatch the highest-priority tasks first in the executor (#71715)</li>
+<li>Keep ZIP-archived Dags active when <code>dag_discovery_safe_mode</code> is False (#71714)</li>
+<li>Honor <code>FORWARDED_ALLOW_IPS</code> when the API server runs under gunicorn (#71708)</li>
+<li>Fix <code>airflow config lint</code> staying silent on conditional removal rules (#71651)</li>
+<li>Avoid exhausting the DB connection pool when rendering the grid structure for large Dags (#71626)</li>
+<li>Fix Task SDK IPC short reads crashing the subprocess or hanging the supervisor (#71609)</li>
+<li>Fix one bad callback request crashing the Dag processor and dropping the rest (#71608)</li>
+<li>Fix <code>clearTaskInstances</code> returning HTTP 500 instead of 422 on an invalid body (#71559)</li>
+<li>Mark only a run's most recent asset event as triggering it (#71547)</li>
+<li>Fix Variables API handling of non-string JSON values (#71526)</li>
+<li>Include server error detail in Task SDK API error tracebacks (#71491)</li>
+<li>Show each Dag only once in <code>airflow dags list</code> (#71481)</li>
+<li>Keep Dag run Execution API endpoints working for older Task SDK clients (#71438)</li>
+<li>UI: Fix Calendar view hanging for Dags with high-frequency cron schedules (#71435)</li>
+<li>Require existing-connection read access when testing an existing connection (#71428)</li>
+<li>UI: Fix Grid view failing to load large Dags on MySQL (#71370)</li>
+<li>Catch general Exception when initializing a Dag bundle (#71363)</li>
+<li>Fix deactivation of stale ZIP-packaged Dags (#71326)</li>
+<li>Avoid scheduler crash when periodic maintenance actions fail (#71288)</li>
+<li>Fix <code>_team_name</code> missing from <code>DagRun</code> passed to some listener calls (#71262)</li>
+</ul>
+<h6>Miscellaneous</h6>
+<ul>
+<li>Add async asset store accessors for async tasks and watcher triggers (#72851)</li>
+<li>UI: Add Consuming Tasks, Aliases, and Watchers to the assets pages (#72780)</li>
+<li>Improve confirmation output when connections are added via the CLI (#72779)</li>
+<li>UI: Sync the browser URL with navigation inside iframe views (#72776)</li>
+<li>Reduce Dag-processor log noise by logging a bundle that is not due for refresh at debug instead of info (#72749)</li>
+<li>Allow deadline alert UUID references in the serialized Dag schema (#72738)</li>
+<li>Add <code>SerializedVariableInterval</code> for deadline alerts (#72244)</li>
+<li>Report Dag cache metrics under each component's own namespace (#71925)</li>
+<li>Add a password field type to <code>FlexibleForm</code> (#71573)</li>
+<li>Add <code>BaseDeadlineReference</code> and <code>deadline_reference</code> to the SDK public interface (#71208)</li>
+</ul>
+<h6>Doc Only Changes</h6>
+<ul>
+<li>Update Catalan (ca) UI translations (#73026)</li>
+<li>Fix a missing newline in the overview docs that prevented an image from rendering (#73013)</li>
+<li>Document durable execution in the core concepts docs (#73012)</li>
+<li>Clarify authentication and add an authorization example for plugin FastAPI apps (#72942)</li>
+<li>Document that plugin FastAPI apps are not authenticated by Airflow (#72932)</li>
+<li>Close German UI translation gaps (#72843)</li>
+<li>Fix the Postgres tutorial for psycopg3 (#72837)</li>
+<li>Document scope boundaries the security model leaves implicit (#72829)</li>
+<li>Make the first tutorial example more explicit about Airflow syntax (#72805)</li>
+<li>Add a <code>create_async_metadata_engine</code> example to the docs (#72804)</li>
+<li>Add a systemd unit file for the Airflow Dag processor (#72797)</li>
+<li>UI: Complete zh-CN Simplified Chinese translations (#72789)</li>
+<li>Drop the extraneous "common" tag in i18n (#72781)</li>
+<li>Add missing Russian UI translations (#72755)</li>
+<li>Complete German UI translations (#72736)</li>
+<li>UI: Complete Polish UI translations (#72624)</li>
+<li>Record recurring non-issue shapes in the security model (#72617)</li>
+<li>Complete Taiwanese Mandarin (zh-TW) UI translations (#72615)</li>
+<li>UI: Translate durations and relative times in the selected language (#72334)</li>
+<li>Remove the TaskFlow recommendation from the tutorial docs (#72118)</li>
+<li>Split the task execution architecture docs into an overview and a dev guide (#71858)</li>
+<li>Document <a target="_blank" rel="noopener nofollow ugc" href="http://service.name" rel="nofollow">service.name</a> and <a target="_blank" rel="noopener nofollow ugc" href="http://service.instance.id" rel="nofollow">service.instance.id</a> for OpenTelemetry metrics (#71854)</li>
+<li>UI: Improve French translation wording (#71846)</li>
+<li>Complete French UI translations (#71790)</li>
+<li>Improve Arabic UI translations (#71789)</li>
+<li>Document HTTP statuses that API routes raise but never declared (#71622)</li>
+<li>Recommend <code>dag.test()</code> for testing custom operators in the docs (#71587)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/airflow/3.3.1/">
+      <span>← Previous</span><strong>3.3.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/airflow/3.4.0/">
+      <span>Next →</span><strong>3.4.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Apache Airflow</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/airflow/3.4.1/">3.4.1</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-14T12:49:14Z">14 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.4.0/">3.4.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-06T13:08:22Z">06 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.1/">3.3.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-08-12T09:50:17Z">12 Aug 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/airflow/3.3.0/">3.3.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-07-06T15:16:00Z">06 Jul 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

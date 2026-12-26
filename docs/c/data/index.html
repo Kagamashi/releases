@@ -1,0 +1,3219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; Orchestration · Release Freshener</title>
+<meta name="description" content="Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/c/data/"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Data &amp; Orchestration · Release Freshener">
+<meta property="og:description" content="Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/c/data/"><meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../" class="nav-link">All</a>
+      <a href="../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+<span class="nav-count">67</span>      </a>
+      <a href="../../c/data/"
+         class="nav-link is-active">
+        Data &amp; Orchestration
+<span class="nav-count">77</span>      </a>
+      <a href="../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+<span class="nav-count">28</span>      </a>
+      <a href="../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+<span class="nav-count">31</span>      </a>
+      <a href="../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+<span class="nav-count">5</span>      </a>
+      <a href="../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Data &amp; Orchestration</h1>
+    <p class="hero-tagline">
+Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Releases (30 days)</dt>
+        <dd>37</dd>
+      </div>
+      <div class="stat stat-breaking">
+        <dt>Breaking changes</dt>
+        <dd>5</dd>
+      </div>
+      <div class="stat stat-security">
+        <dt>Security fixes</dt>
+        <dd>4</dd>
+      </div>
+      <div class="stat">
+        <dt>Sources tracked</dt>
+        <dd>15</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="controls-bar">
+  <div class="wrap controls">
+    <div class="search-wrap">
+      <input type="search" id="search" class="search-input" placeholder="Search releases, vendors, versions…"
+             autocomplete="off" aria-label="Search releases">
+      <kbd class="search-hint">/</kbd>
+    </div>
+
+    <div class="filter-chips" role="group" aria-label="Filters">
+      <button type="button" class="toggle-chip" data-filter="breaking">Breaking</button>
+      <button type="button" class="toggle-chip" data-filter="security">Security</button>
+      <button type="button" class="toggle-chip" data-filter="major">Major</button>
+      <button type="button" class="toggle-chip" data-filter="recent">Last 7 days</button>
+      <button type="button" class="toggle-chip" data-filter="starred">My stack</button>
+    </div>
+
+    <div class="control-group">
+      <label class="visually-hidden" for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="date">Newest first</option>
+        <option value="risk">Highest risk</option>
+        <option value="vendor">Vendor A–Z</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button type="button" class="view-button is-active" data-view="cards" title="Cards">▦</button>
+        <button type="button" class="view-button" data-view="table" title="Compact table">☰</button>
+        <button type="button" class="view-button" data-view="timeline" title="Timeline">⏱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
+  <div class="release-list view-cards" id="release-list">
+        <div class="timeline-separator" data-month="2026-12">23 Dec 2026</div>
+<article class="card"
+         data-id="databricks-azure--2026-12-23-zerobus-ingest-persistent-streams-are-in-beta"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-23T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks zerobus ingest persistent streams are in beta lakehouse azure product ingestion lakeflow connect">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Zerobus Ingest persistent streams are in Beta</p>
+
+  <p class="card-excerpt">Persistent streams for Zerobus Ingest in Lakeflow Connect are in Beta . They support exactly-once semantics and let your client resume ingestion after a failure. See Persistent streams .</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">3 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-cli--v1.33.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T16:06:42Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="databricks cli databricks v1.33.0 v1.33.0 cli asset-bundles">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.33.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.33.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Notable Changes · bundle deploy now adopts existing grants the first time a grants block is added and revokes principals and privileges not in the configuration; revocations need approval or --auto-approve. A failed…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.33.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v8.19.27"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-12-22T13:28:47Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="elasticsearch elastic v8.19.27 elasticsearch 8.19.27 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v8.19.27/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v8.19.27</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 8.19.27</p>
+
+  <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T13:28:47Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v8.19.27/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-terraform--v1.149.0"
+         data-source="databricks-terraform"
+         data-source-name="Databricks Terraform Provider"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-22T13:00:19Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking security"
+         data-search="databricks terraform provider databricks v1.149.0 v1.149.0 terraform iac">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-terraform"
+            aria-label="Pin Databricks Terraform Provider to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-terraform/v1.149.0/">
+      <span class="card-product">Databricks Terraform Provider</span>
+<span class="card-version">v1.149.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Breaking Changes · Remove release_notes attribute from data source databricks_lakewatch_content_library_rule. · Remove revision attribute from data source databricks_lakewatch_content_library_rule. · Remove…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-terraform/v1.149.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v9.5.9"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-12-22T12:57:13Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="elasticsearch elastic v9.5.9 elasticsearch 9.5.9 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v9.5.9/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v9.5.9</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 9.5.9</p>
+
+  <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T12:57:13Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v9.5.9/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks send lakewatch alerts to microsoft teams and pagerduty lakehouse azure product security lakewatch">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Send Lakewatch alerts to Microsoft Teams and PagerDuty</p>
+
+  <p class="card-excerpt">Lakewatch can now send alerts and system errors to Microsoft Teams and PagerDuty through a workspace notification destination. In Lakewatch Settings &gt; Alerts , set Alert destination to Databricks notification…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-ai-functions-asynchronous-api-is-now-generally-a"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks ai functions asynchronous api is now generally available lakehouse azure product generative ai">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">AI Functions Asynchronous API is now generally available</p>
+
+  <p class="card-excerpt">The AI Functions Asynchronous API is now generally available and supports ai_decide . Use it to run batch workloads from external applications and orchestrators. For batch pipelines on Azure Databricks, Databricks…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="medium"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="azure databricks databricks deepseek v4.1 flash (1017) will be retired on february 19, 2027 lakehouse azure generative ai product">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</p>
+
+  <p class="card-excerpt">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027. DeepSeek V4.1 Flash (1214) is the recommended replacement. See Legacy, deprecated, and retired models for migration guidance.</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-oracle-integrated-change-data-capture-cdc-connec"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks oracle integrated change data capture (cdc) connector is now generally available lakehouse azure product ingestion lakeflow connect">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Oracle integrated change data capture (CDC) connector is now generally available</p>
+
+  <p class="card-excerpt">The Oracle integrated CDC connector in Lakeflow Connect is now generally available. It reads changes from Oracle with LogMiner and applies them to Unity Catalog tables in one pipeline. See Oracle integrated CDC…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-restrict-workspace-admins-across-every-workspace"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks restrict workspace admins across every workspace in an account lakehouse azure product security">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Restrict workspace admins across every workspace in an account</p>
+
+  <p class="card-excerpt">Account admins can now set the RestrictWorkspaceAdmins setting at the account level to apply it to every workspace in the account, including new workspaces. See Apply the setting to the whole account . The setting can…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-notification-recipient-controls-apply-to-every-a"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks notification recipient controls apply to every account starting february 1, 2027 lakehouse azure product administration whatscoming">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Notification recipient controls apply to every account starting February 1, 2027</p>
+
+  <p class="card-excerpt">Notification recipient controls let account admins approve email domains and allow or block individual recipients of Azure Databricks email notifications. The controls are in Beta and apply only to accounts that turn…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-22T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks upcoming change: the ai functions asynchronous api will no longer accept text and path row keys lakehouse azure product machine learning &amp; ai whatscoming">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</p>
+
+  <p class="card-excerpt">Starting January 31, 2027, the AI Functions Asynchronous API will no longer accept the text row key for ai_classify and ai_extract or the path row key for ai_parse_document . To prepare, rename the text or path key in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks skip tables and columns in data classification scans (beta) lakehouse azure product unity catalog data classification">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Skip tables and columns in Data Classification scans (Beta)</p>
+
+  <p class="card-excerpt">Data Classification scans now skip tables and columns that have the system.data_classification_scan_strategy system tag set to skip . You can assign the tag to a table, column, schema, or catalog. Skipped tables and…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-unwrap-cribl-text-logs-in-lakewatch"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks unwrap cribl text logs in lakewatch lakehouse azure product security lakewatch">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Unwrap Cribl text logs in Lakewatch</p>
+
+  <p class="card-excerpt">Lakewatch Cribl unwrapping now supports the Text input format, for Cribl records whose _raw value is a single line of text. Extract fields from each line with a text-extraction parser. You set the Text input format…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-view-the-stats-of-a-single-lakewatch-datasource"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks view the stats of a single lakewatch datasource run lakehouse azure product security lakewatch">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">View the stats of a single Lakewatch datasource run</p>
+
+  <p class="card-excerpt">The Run history tab of a Lakewatch cloud storage or existing-table datasource now has a Stats column. It opens the Run Stats panel, which shows what one run read and wrote: its row and byte totals, a trend across the…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-adobe-analytics-connector-is-available-in-beta"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks adobe analytics connector is available in beta lakehouse azure product ingestion lakeflow connect">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Adobe Analytics connector is available in Beta</p>
+
+  <p class="card-excerpt">The managed Adobe Analytics connector is now available in Beta in Lakeflow Connect. Workspace admins can enable Lakeflow Connect for Adobe Analytics on the Previews page . Use the connector to ingest custom reports…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-control-who-receives-email-notifications-from-yo"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks control who receives email notifications from your account (beta) lakehouse azure product administration">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Control who receives email notifications from your account (Beta)</p>
+
+  <p class="card-excerpt">Account admins can now control which email addresses outside the account receive Azure Databricks email notifications, such as job, pipeline, and alert notifications. Approve email domains, and allow or block…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-custom-model-serving-is-now-available-in-southaf"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks custom model serving is now available in southafricanorth lakehouse azure product machine learning model serving">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Custom Model Serving is now available in southafricanorth</p>
+
+  <p class="card-excerpt">You can now create Custom Model Serving endpoints with CPU serving in the southafricanorth region. See Model serving features availability .</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-21-lakehouse-rt-uses-java-regular-expression-semant"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-21T00:00:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="azure databricks databricks lakehouse//rt uses java regular expression semantics (public preview) lakehouse azure product data warehousing sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Lakehouse//RT uses Java regular expression semantics (Public Preview)</p>
+
+  <p class="card-excerpt">Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dagster--1.13.35"
+         data-source="dagster"
+         data-source-name="Dagster"
+         data-category="data"
+         data-vendor="Dagster Labs"
+         data-risk="low"
+         data-date="2026-12-18T23:05:01Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="dagster dagster labs 1.13.35 1.13.35 (core) / 0.29.35 (libraries) orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dagster"
+            aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dagster/1.13.35/">
+      <span class="card-product">Dagster</span>
+<span class="card-version">1.13.35</span>    </a>
+  </h3>
+
+  <p class="card-title">1.13.35 (core) / 0.29.35 (libraries)</p>
+
+  <p class="card-excerpt">New · AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when partitions is omitted. Pass…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T23:05:01Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Dagster Labs</span>
+    <a class="card-permalink" href="../../r/dagster/1.13.35/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-terraform--v1.148.0"
+         data-source="databricks-terraform"
+         data-source-name="Databricks Terraform Provider"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-18T07:12:18Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="databricks terraform provider databricks v1.148.0 v1.148.0 terraform iac">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-terraform"
+            aria-label="Pin Databricks Terraform Provider to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-terraform/v1.148.0/">
+      <span class="card-product">Databricks Terraform Provider</span>
+<span class="card-version">v1.148.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Breaking Changes · databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-terraform/v1.148.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-cli--v1.32.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-17T11:57:40Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security"
+         data-search="databricks cli databricks v1.32.0 v1.32.0 cli asset-bundles">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.32.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.32.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Notable Changes · Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can&#39;t be referenced or have permissions. Renaming a deployed resource recreates…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-17T11:57:40Z" title="17 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.32.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dagster--1.13.34"
+         data-source="dagster"
+         data-source-name="Dagster"
+         data-category="data"
+         data-vendor="Dagster Labs"
+         data-risk="high"
+         data-date="2026-12-15T19:43:42Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security"
+         data-search="dagster dagster labs 1.13.34 1.13.34 (core) / 0.29.34 (libraries) orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dagster"
+            aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dagster/1.13.34/">
+      <span class="card-product">Dagster</span>
+<span class="card-version">1.13.34</span>    </a>
+  </h3>
+
+  <p class="card-title">1.13.34 (core) / 0.29.34 (libraries)</p>
+
+  <p class="card-excerpt">New · [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security · Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Dagster Labs</span>
+    <a class="card-permalink" href="../../r/dagster/1.13.34/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v9.5.8"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-12-15T15:07:23Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="elasticsearch elastic v9.5.8 elasticsearch 9.5.8 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v9.5.8/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v9.5.8</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 9.5.8</p>
+
+  <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-15T15:07:23Z" title="15 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v9.5.8/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow--3.4.1"
+         data-source="airflow"
+         data-source-name="Apache Airflow"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-12-14T12:49:14Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="apache airflow apache 3.4.1 apache airflow 3.4.1 orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow"
+            aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow/3.4.1/">
+      <span class="card-product">Apache Airflow</span>
+<span class="card-version">3.4.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow 3.4.1</p>
+
+  <p class="card-excerpt">We&#39;ve just released Apache Airflow 3.4.1 🎉 📦 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.1&#34; 🚏 Constraints: Significant Changes · Testing…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-14T12:49:14Z" title="14 Dec 2026">1 week ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow/3.4.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="delta-lake--v4.5.0"
+         data-source="delta-lake"
+         data-source-name="Delta Lake"
+         data-category="data"
+         data-vendor="Delta"
+         data-risk="high"
+         data-date="2026-12-12T02:14:20Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="delta lake delta v4.5.0 delta lake 4.5.0 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="delta-lake"
+            aria-label="Pin Delta Lake to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/delta-lake/v4.5.0/">
+      <span class="card-product">Delta Lake</span>
+<span class="card-version">v4.5.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Delta Lake 4.5.0</p>
+
+  <p class="card-excerpt">We are excited to announce the release of Delta Lake 4.5.0. This release adds Apache Spark 4.3.0 support, introduces native Amazon S3 conditional writes for multi-driver concurrent commits, and upgrades Delta UniForm…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-12T02:14:20Z" title="12 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Delta</span>
+    <a class="card-permalink" href="../../r/delta-lake/v4.5.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dagster--1.13.33"
+         data-source="dagster"
+         data-source-name="Dagster"
+         data-category="data"
+         data-vendor="Dagster Labs"
+         data-risk="low"
+         data-date="2026-12-10T17:41:41Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="dagster dagster labs 1.13.33 1.13.33 (core) / 0.29.33 (libraries) orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dagster"
+            aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dagster/1.13.33/">
+      <span class="card-product">Dagster</span>
+<span class="card-version">1.13.33</span>    </a>
+  </h3>
+
+  <p class="card-title">1.13.33 (core) / 0.29.33 (libraries)</p>
+
+  <p class="card-excerpt">New · Improved the performance of asset backfill ticks and run submission, which now make fewer database queries per run. · Dagster no longer reloads a run from the database after most run status changes. (Thanks,…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-10T17:41:41Z" title="10 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Dagster Labs</span>
+    <a class="card-permalink" href="../../r/dagster/1.13.33/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-cli--v1.31.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-10T09:52:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="databricks cli databricks v1.31.0 v1.31.0 cli asset-bundles">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.31.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.31.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">CLI · databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links they installed. (#8358) · Fix auth token…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-10T09:52:57Z" title="10 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.31.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-terraform--v1.147.1"
+         data-source="databricks-terraform"
+         data-source-name="Databricks Terraform Provider"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-09T10:11:51Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="databricks terraform provider databricks v1.147.1 v1.147.1 terraform iac">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-terraform"
+            aria-label="Pin Databricks Terraform Provider to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-terraform/v1.147.1/">
+      <span class="card-product">Databricks Terraform Provider</span>
+<span class="card-version">v1.147.1</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Bug Fixes · Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the configuration does not set, and in an…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-09T10:11:51Z" title="09 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-terraform/v1.147.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-terraform--v1.147.0"
+         data-source="databricks-terraform"
+         data-source-name="Databricks Terraform Provider"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-09T08:08:22Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="databricks terraform provider databricks v1.147.0 v1.147.0 terraform iac">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-terraform"
+            aria-label="Pin Databricks Terraform Provider to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-terraform/v1.147.0/">
+      <span class="card-product">Databricks Terraform Provider</span>
+<span class="card-version">v1.147.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">New Features and Improvements · Configure managed or external secret storage on databricks_schema with secret_storage. · Support GCP targets in the opt-in Plugin Framework implementation of…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-09T08:08:22Z" title="09 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-terraform/v1.147.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v9.6.0"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-12-07T13:38:27Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="elasticsearch elastic v9.6.0 elasticsearch 9.6.0 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v9.6.0/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v9.6.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 9.6.0</p>
+
+  <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-07T13:38:27Z" title="07 Dec 2026">2 weeks ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v9.6.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dagster--1.13.32"
+         data-source="dagster"
+         data-source-name="Dagster"
+         data-category="data"
+         data-vendor="Dagster Labs"
+         data-risk="high"
+         data-date="2026-12-04T20:32:34Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="dagster dagster labs 1.13.32 1.13.32 (core) / 0.29.32 (libraries) orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dagster"
+            aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dagster/1.13.32/">
+      <span class="card-product">Dagster</span>
+<span class="card-version">1.13.32</span>    </a>
+  </h3>
+
+  <p class="card-title">1.13.32 (core) / 0.29.32 (libraries)</p>
+
+  <p class="card-excerpt">Breaking Changes · [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-04T20:32:34Z" title="04 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Dagster Labs</span>
+    <a class="card-permalink" href="../../r/dagster/1.13.32/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-cli--v1.30.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="medium"
+         data-date="2026-12-03T15:14:44Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="databricks cli databricks v1.30.0 v1.30.0 cli asset-bundles">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.30.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.30.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">CLI · Respect CODEX_HOME and COPILOT_HOME when installing skill files. Existing links in the default home may need cleanup after switching homes. (#8277) · databricks sync and bundle file sync no longer report a remote…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-03T15:14:44Z" title="03 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.30.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dbt-core--v2.0.15"
+         data-source="dbt-core"
+         data-source-name="dbt Core"
+         data-category="data"
+         data-vendor="dbt Labs"
+         data-risk="high"
+         data-date="2026-12-03T09:55:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security"
+         data-search="dbt core dbt labs v2.0.15 v2.0.15 transformation sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dbt-core"
+            aria-label="Pin dbt Core to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dbt-core/v2.0.15/">
+      <span class="card-product">dbt Core</span>
+<span class="card-version">v2.0.15</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">2.0.15 Released December 03, 2026 Features · Allow empty or omitted artifact source account lists to include all accounts in the selected deployment. Fixes · BigQuery: read dataset location with the BigQuery API…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-03T09:55:57Z" title="03 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">dbt Labs</span>
+    <a class="card-permalink" href="../../r/dbt-core/v2.0.15/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-terraform--v1.146.0"
+         data-source="databricks-terraform"
+         data-source-name="Databricks Terraform Provider"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-02T15:52:40Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="databricks terraform provider databricks v1.146.0 v1.146.0 terraform iac">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-terraform"
+            aria-label="Pin Databricks Terraform Provider to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-terraform/v1.146.0/">
+      <span class="card-product">Databricks Terraform Provider</span>
+<span class="card-version">v1.146.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Breaking Changes · Replace the connection secrets map with inline Unity Catalog secret references in options (#6211). The secrets argument has been removed. Move each entry into the existing options map and wrap its…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-02T15:52:40Z" title="02 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-terraform/v1.146.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-cli--v1.29.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="medium"
+         data-date="2026-12-02T12:57:09Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="databricks cli databricks v1.29.0 v1.29.0 cli asset-bundles">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.29.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.29.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Notable Changes · Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH session, by approving the login in a browser…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-02T12:57:09Z" title="02 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.29.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dbt-core--v1.12.8"
+         data-source="dbt-core"
+         data-source-name="dbt Core"
+         data-category="data"
+         data-vendor="dbt Labs"
+         data-risk="low"
+         data-date="2026-12-02T09:30:41Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="dbt core dbt labs v1.12.8 dbt v1.12.8 transformation sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dbt-core"
+            aria-label="Pin dbt Core to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dbt-core/v1.12.8/">
+      <span class="card-product">dbt Core</span>
+<span class="card-version">v1.12.8</span>    </a>
+  </h3>
+
+  <p class="card-title">dbt v1.12.8</p>
+
+  <p class="card-excerpt">dbt-core 1.12.8 - December 02, 2026 Fixes · Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) · Recognize Databricks row_filter, persist_constraints, environment_key and…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-02T09:30:41Z" title="02 Dec 2026">3 weeks ago</time>
+    <span class="card-vendor">dbt Labs</span>
+    <a class="card-permalink" href="../../r/dbt-core/v1.12.8/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-11">24 Nov 2026</div>
+<article class="card"
+         data-id="polars--py-2.2.0"
+         data-source="polars"
+         data-source-name="Polars (Python)"
+         data-category="data"
+         data-vendor="Polars"
+         data-risk="high"
+         data-date="2026-11-24T18:19:22Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="polars (python) polars py-2.2.0 python polars 2.2.0 dataframes python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="polars"
+            aria-label="Pin Polars (Python) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/polars/py-2.2.0/">
+      <span class="card-product">Polars (Python)</span>
+<span class="card-version">py-2.2.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Python Polars 2.2.0</p>
+
+  <p class="card-excerpt">🏆 Highlights · Out-of-core joins (#30679) 💥 Breaking changes · Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026) · Require scalar function arguments at plan time (#30914) · Make SQL…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-24T18:19:22Z" title="24 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Polars</span>
+    <a class="card-permalink" href="../../r/polars/py-2.2.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v9.4.10"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-11-23T18:54:34Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="elasticsearch elastic v9.4.10 elasticsearch 9.4.10 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v9.4.10/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v9.4.10</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 9.4.10</p>
+
+  <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-23T18:54:34Z" title="23 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v9.4.10/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="duckdb--v2.0.1"
+         data-source="duckdb"
+         data-source-name="DuckDB"
+         data-category="data"
+         data-vendor="DuckDB"
+         data-risk="low"
+         data-date="2026-11-20T13:34:16Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="duckdb duckdb v2.0.1 duckdb v2.0.1 bugfix release olap embedded">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="duckdb"
+            aria-label="Pin DuckDB to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/duckdb/v2.0.1/">
+      <span class="card-product">DuckDB</span>
+<span class="card-version">v2.0.1</span>    </a>
+  </h3>
+
+  <p class="card-title">DuckDB v2.0.1 Bugfix Release</p>
+
+  <p class="card-excerpt">This is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What&#39;s Changed · Merge Rust extension CI groups by @smvv in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-20T13:34:16Z" title="20 Nov 2026">1 month ago</time>
+    <span class="card-vendor">DuckDB</span>
+    <a class="card-permalink" href="../../r/duckdb/v2.0.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dagster--1.13.31"
+         data-source="dagster"
+         data-source-name="Dagster"
+         data-category="data"
+         data-vendor="Dagster Labs"
+         data-risk="high"
+         data-date="2026-11-19T22:35:08Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="dagster dagster labs 1.13.31 1.13.31 (core) / 0.29.31 (libraries) orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dagster"
+            aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dagster/1.13.31/">
+      <span class="card-product">Dagster</span>
+<span class="card-version">1.13.31</span>    </a>
+  </h3>
+
+  <p class="card-title">1.13.31 (core) / 0.29.31 (libraries)</p>
+
+  <p class="card-excerpt">Breaking Changes · The dagster Claude Code plugin no longer reads the DAGSTER_CLOUD_MCP_URL environment variable, so setting it no longer points the Dagster+ MCP server at the EU region. Organizations in the EU region…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-19T22:35:08Z" title="19 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Dagster Labs</span>
+    <a class="card-permalink" href="../../r/dagster/1.13.31/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dbt-core--v1.12.7"
+         data-source="dbt-core"
+         data-source-name="dbt Core"
+         data-category="data"
+         data-vendor="dbt Labs"
+         data-risk="medium"
+         data-date="2026-11-12T09:53:01Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="dbt core dbt labs v1.12.7 dbt v1.12.7 transformation sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dbt-core"
+            aria-label="Pin dbt Core to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dbt-core/v1.12.7/">
+      <span class="card-product">dbt Core</span>
+<span class="card-version">v1.12.7</span>    </a>
+  </h3>
+
+  <p class="card-title">dbt v1.12.7</p>
+
+  <p class="card-excerpt">dbt-core 1.12.7 - November 12, 2026 Features · Extend RunResult with the state_decision_id attribute (#0) Fixes · Fall back to per-source freshness checks when batch metadata freshness computation fails, instead of…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-12T09:53:01Z" title="12 Nov 2026">1 month ago</time>
+    <span class="card-vendor">dbt Labs</span>
+    <a class="card-permalink" href="../../r/dbt-core/v1.12.7/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow--3.4.0"
+         data-source="airflow"
+         data-source-name="Apache Airflow"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="high"
+         data-date="2026-11-06T13:08:22Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="apache airflow apache 3.4.0 apache airflow 3.4.0 orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow"
+            aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow/3.4.0/">
+      <span class="card-product">Apache Airflow</span>
+<span class="card-version">3.4.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow 3.4.0</p>
+
+  <p class="card-excerpt">📦 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.0&#34; 🚏 Constraints: Significant Changes Task Loops (#73005, #74222, #74275, #74345) Airflow…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-06T13:08:22Z" title="06 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow/3.4.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dbt-core--v1.11.17"
+         data-source="dbt-core"
+         data-source-name="dbt Core"
+         data-category="data"
+         data-vendor="dbt Labs"
+         data-risk="low"
+         data-date="2026-11-06T07:07:47Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="dbt core dbt labs v1.11.17 dbt v1.11.17 transformation sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dbt-core"
+            aria-label="Pin dbt Core to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dbt-core/v1.11.17/">
+      <span class="card-product">dbt Core</span>
+<span class="card-version">v1.11.17</span>    </a>
+  </h3>
+
+  <p class="card-title">dbt v1.11.17</p>
+
+  <p class="card-excerpt">dbt-core 1.11.17 - November 06, 2026 Fixes · Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of redirecting repositories keep working…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-06T07:07:47Z" title="06 Nov 2026">1 month ago</time>
+    <span class="card-vendor">dbt Labs</span>
+    <a class="card-permalink" href="../../r/dbt-core/v1.11.17/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="dbt-core--v2.0.11"
+         data-source="dbt-core"
+         data-source-name="dbt Core"
+         data-category="data"
+         data-vendor="dbt Labs"
+         data-risk="medium"
+         data-date="2026-11-03T09:23:42Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="dbt core dbt labs v2.0.11 v2.0.11 transformation sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="dbt-core"
+            aria-label="Pin dbt Core to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/dbt-core/v2.0.11/">
+      <span class="card-product">dbt Core</span>
+<span class="card-version">v2.0.11</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">2.0.11 Released November 03, 2026 Features · Add support for BigQuery query reservation configuration at model and connection levels (#15486) · Report whether each node ran remotely, locally, or on Lake Compute in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-11-03T09:23:42Z" title="03 Nov 2026">1 month ago</time>
+    <span class="card-vendor">dbt Labs</span>
+    <a class="card-permalink" href="../../r/dbt-core/v2.0.11/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="elasticsearch--v9.5.6"
+         data-source="elasticsearch"
+         data-source-name="Elasticsearch"
+         data-category="data"
+         data-vendor="Elastic"
+         data-risk="low"
+         data-date="2026-11-02T00:00:00Z"
+         data-first-seen="2026-11-02T00:00:00Z"
+         data-flags=""
+         data-search="elasticsearch elastic v9.5.6 elasticsearch 9.5.6 search storage">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="elasticsearch"
+            aria-label="Pin Elasticsearch to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/elasticsearch/v9.5.6/">
+      <span class="card-product">Elasticsearch</span>
+<span class="card-version">v9.5.6</span>    </a>
+  </h3>
+
+  <p class="card-title">Elasticsearch 9.5.6</p>
+
+
+  <div class="card-meta">
+    <time datetime="2026-11-02T00:00:00Z" title="02 Nov 2026">1 month ago</time>
+    <span class="card-vendor">Elastic</span>
+    <a class="card-permalink" href="../../r/elasticsearch/v9.5.6/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-10">27 Oct 2026</div>
+<article class="card"
+         data-id="spark--v4.3.0"
+         data-source="spark"
+         data-source-name="Apache Spark"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="low"
+         data-date="2026-10-27T00:24:15Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="apache spark apache v4.3.0 v4.3.0 compute jvm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="spark"
+            aria-label="Pin Apache Spark to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/spark/v4.3.0/">
+      <span class="card-product">Apache Spark</span>
+<span class="card-version">v4.3.0</span>    </a>
+  </h3>
+
+
+
+  <div class="card-meta">
+    <time datetime="2026-10-27T00:24:15Z" title="27 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/spark/v4.3.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="spark--v4.3.0-rc3"
+         data-source="spark"
+         data-source-name="Apache Spark"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="low"
+         data-date="2026-10-27T00:24:15Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="apache spark apache v4.3.0-rc3 v4.3.0-rc3 compute jvm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="spark"
+            aria-label="Pin Apache Spark to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/spark/v4.3.0-rc3/">
+      <span class="card-product">Apache Spark</span>
+<span class="card-version">v4.3.0-rc3</span>    </a>
+  </h3>
+
+
+
+  <div class="card-meta">
+    <time datetime="2026-10-27T00:24:15Z" title="27 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/spark/v4.3.0-rc3/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="polars--py-2.1.0"
+         data-source="polars"
+         data-source-name="Polars (Python)"
+         data-category="data"
+         data-vendor="Polars"
+         data-risk="high"
+         data-date="2026-10-25T18:24:39Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="polars (python) polars py-2.1.0 python polars 2.1.0 dataframes python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="polars"
+            aria-label="Pin Polars (Python) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/polars/py-2.1.0/">
+      <span class="card-product">Polars (Python)</span>
+<span class="card-version">py-2.1.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Python Polars 2.1.0</p>
+
+  <p class="card-excerpt">💥 Breaking changes · Disallow mixed string \&lt;=&gt; numeric arithmetic in eager (#30071) 🚀 Performance improvements · Limit the memory of buckets sorted ahead in the sort flush (#30297) · Make file readers wait for spills…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-25T18:24:39Z" title="25 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Polars</span>
+    <a class="card-permalink" href="../../r/polars/py-2.1.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="spark--v4.2.1"
+         data-source="spark"
+         data-source-name="Apache Spark"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="low"
+         data-date="2026-10-21T19:17:26Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="apache spark apache v4.2.1 v4.2.1 compute jvm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="spark"
+            aria-label="Pin Apache Spark to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/spark/v4.2.1/">
+      <span class="card-product">Apache Spark</span>
+<span class="card-version">v4.2.1</span>    </a>
+  </h3>
+
+
+
+  <div class="card-meta">
+    <time datetime="2026-10-21T19:17:26Z" title="21 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/spark/v4.2.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="duckdb--v2.0.0"
+         data-source="duckdb"
+         data-source-name="DuckDB"
+         data-category="data"
+         data-vendor="DuckDB"
+         data-risk="medium"
+         data-date="2026-10-21T12:49:12Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation major"
+         data-search="duckdb duckdb v2.0.0 duckdb v2.0.0 &#34;cyanoptera&#34; olap embedded">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="duckdb"
+            aria-label="Pin DuckDB to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/duckdb/v2.0.0/">
+      <span class="card-product">DuckDB</span>
+<span class="card-version">v2.0.0</span>    </a>
+  </h3>
+
+  <p class="card-title">DuckDB v2.0.0 &#34;Cyanoptera&#34;</p>
+
+  <p class="card-excerpt">This release of DuckDB is named &#34;Cyanoptera&#34; after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog post: What&#39;s Changed · Make Identifier a…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-21T12:49:12Z" title="21 Oct 2026">2 months ago</time>
+    <span class="card-vendor">DuckDB</span>
+    <a class="card-permalink" href="../../r/duckdb/v2.0.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="trino--484"
+         data-source="trino"
+         data-source-name="Trino"
+         data-category="data"
+         data-vendor="Trino"
+         data-risk="low"
+         data-date="2026-10-16T00:08:12Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="trino trino 484 trino 484 query-engine sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="trino"
+            aria-label="Pin Trino to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/trino/484/">
+      <span class="card-product">Trino</span>
+<span class="card-version">484</span>    </a>
+  </h3>
+
+  <p class="card-title">Trino 484</p>
+
+  <p class="card-excerpt">See the release notes or download Trino</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-16T00:08:12Z" title="16 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Trino</span>
+    <a class="card-permalink" href="../../r/trino/484/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="spark--v4.3.0-rc2"
+         data-source="spark"
+         data-source-name="Apache Spark"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="low"
+         data-date="2026-10-12T21:30:56Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="apache spark apache v4.3.0-rc2 v4.3.0-rc2 compute jvm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="spark"
+            aria-label="Pin Apache Spark to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/spark/v4.3.0-rc2/">
+      <span class="card-product">Apache Spark</span>
+<span class="card-version">v4.3.0-rc2</span>    </a>
+  </h3>
+
+
+
+  <div class="card-meta">
+    <time datetime="2026-10-12T21:30:56Z" title="12 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/spark/v4.3.0-rc2/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="polars--py-2.0.0"
+         data-source="polars"
+         data-source-name="Polars (Python)"
+         data-category="data"
+         data-vendor="Polars"
+         data-risk="high"
+         data-date="2026-10-06T11:52:15Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="polars (python) polars py-2.0.0 python polars 2.0.0 dataframes python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="polars"
+            aria-label="Pin Polars (Python) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/polars/py-2.0.0/">
+      <span class="card-product">Polars (Python)</span>
+<span class="card-version">py-2.0.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Python Polars 2.0.0</p>
+
+  <p class="card-excerpt">💥 Breaking changes · Run SQL window functions over grouped rows on the aggregated rows, and evaluate QUALIFY before the projection (#29746) · Type exact SQL numeric literals as Decimal and truncate SQL %/DIV (#29536) ·…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-06T11:52:15Z" title="06 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Polars</span>
+    <a class="card-permalink" href="../../r/polars/py-2.0.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="delta-lake--v4.4.1"
+         data-source="delta-lake"
+         data-source-name="Delta Lake"
+         data-category="data"
+         data-vendor="Delta"
+         data-risk="low"
+         data-date="2026-10-05T23:25:36Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="delta lake delta v4.4.1 delta lake 4.4.1 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="delta-lake"
+            aria-label="Pin Delta Lake to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/delta-lake/v4.4.1/">
+      <span class="card-product">Delta Lake</span>
+<span class="card-version">v4.4.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Delta Lake 4.4.1</p>
+
+  <p class="card-excerpt">We are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and fixes snapshot construction for tables…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-10-05T23:25:36Z" title="05 Oct 2026">2 months ago</time>
+    <span class="card-vendor">Delta</span>
+    <a class="card-permalink" href="../../r/delta-lake/v4.4.1/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-09">30 Sep 2026</div>
+<article class="card"
+         data-id="iceberg--apache-iceberg-1.12.0"
+         data-source="iceberg"
+         data-source-name="Apache Iceberg"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-09-30T01:52:18Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="apache iceberg apache apache-iceberg-1.12.0 apache-iceberg-1.12.0 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="iceberg"
+            aria-label="Pin Apache Iceberg to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/iceberg/apache-iceberg-1.12.0/">
+      <span class="card-product">Apache Iceberg</span>
+<span class="card-version">apache-iceberg-1.12.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Build: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 · Core: Fix ByteBufferInputStream.read() to return -1 at EOF by @sachinnn99 in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-09-30T01:52:18Z" title="30 Sep 2026">2 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/iceberg/apache-iceberg-1.12.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="duckdb--v1.5.6"
+         data-source="duckdb"
+         data-source-name="DuckDB"
+         data-category="data"
+         data-vendor="DuckDB"
+         data-risk="medium"
+         data-date="2026-09-28T13:35:11Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="duckdb duckdb v1.5.6 duckdb v1.5.6 bugfix release olap embedded">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="duckdb"
+            aria-label="Pin DuckDB to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/duckdb/v1.5.6/">
+      <span class="card-product">DuckDB</span>
+<span class="card-version">v1.5.6</span>    </a>
+  </h3>
+
+  <p class="card-title">DuckDB v1.5.6 Bugfix Release</p>
+
+  <p class="card-excerpt">This is a bug fix release for various issues discovered after we released v1.5.5 What&#39;s Changed · Use relative includes in unity build sources for cache reuse by @NiclasHaderer in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-09-28T13:35:11Z" title="28 Sep 2026">2 months ago</time>
+    <span class="card-vendor">DuckDB</span>
+    <a class="card-permalink" href="../../r/duckdb/v1.5.6/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow--3.3.2"
+         data-source="airflow"
+         data-source-name="Apache Airflow"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-09-17T11:10:15Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="apache airflow apache 3.3.2 apache airflow 3.3.2 orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow"
+            aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow/3.3.2/">
+      <span class="card-product">Apache Airflow</span>
+<span class="card-version">3.3.2</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow 3.3.2</p>
+
+  <p class="card-excerpt">📦 PyPI: https://pypi.org/project/apache-airflow/3.3.2/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.3.2&#34; 🚏 Constraints: Significant Changes Backfill endpoints no longer disclose which backfill…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-09-17T11:10:15Z" title="17 Sep 2026">3 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow/3.3.2/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="polars--py-1.44.2"
+         data-source="polars"
+         data-source-name="Polars (Python)"
+         data-category="data"
+         data-vendor="Polars"
+         data-risk="low"
+         data-date="2026-09-09T07:42:33Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="polars (python) polars py-1.44.2 python polars 1.44.2 dataframes python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="polars"
+            aria-label="Pin Polars (Python) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/polars/py-1.44.2/">
+      <span class="card-product">Polars (Python)</span>
+<span class="card-version">py-1.44.2</span>    </a>
+  </h3>
+
+  <p class="card-title">Python Polars 1.44.2</p>
+
+  <p class="card-excerpt">🛠️ Other improvements · Backport 1.44.2 (#29216) Thank you to all our contributors for making this release possible! @EndPositive, @dsprenkels, @kdn36, @lun3x, @nameexhaustion and @orlp</p>
+
+  <div class="card-meta">
+    <time datetime="2026-09-09T07:42:33Z" title="09 Sep 2026">3 months ago</time>
+    <span class="card-vendor">Polars</span>
+    <a class="card-permalink" href="../../r/polars/py-1.44.2/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-08">31 Aug 2026</div>
+<article class="card"
+         data-id="spark--v4.3.0-rc1"
+         data-source="spark"
+         data-source-name="Apache Spark"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="low"
+         data-date="2026-08-31T03:24:11Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="apache spark apache v4.3.0-rc1 v4.3.0-rc1 compute jvm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="spark"
+            aria-label="Pin Apache Spark to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/spark/v4.3.0-rc1/">
+      <span class="card-product">Apache Spark</span>
+<span class="card-version">v4.3.0-rc1</span>    </a>
+  </h3>
+
+
+
+  <div class="card-meta">
+    <time datetime="2026-08-31T03:24:11Z" title="31 Aug 2026">3 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/spark/v4.3.0-rc1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="polars--py-1.44.1"
+         data-source="polars"
+         data-source-name="Polars (Python)"
+         data-category="data"
+         data-vendor="Polars"
+         data-risk="low"
+         data-date="2026-08-26T07:09:34Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="polars (python) polars py-1.44.1 python polars 1.44.1 dataframes python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="polars"
+            aria-label="Pin Polars (Python) to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/polars/py-1.44.1/">
+      <span class="card-product">Polars (Python)</span>
+<span class="card-version">py-1.44.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Python Polars 1.44.1</p>
+
+  <p class="card-excerpt">Thank you to all our contributors for making this release possible! @Kevin-Patyk, @henrytsanford, @jonasdedden, @orlp and @ritchie46</p>
+
+  <div class="card-meta">
+    <time datetime="2026-08-26T07:09:34Z" title="26 Aug 2026">4 months ago</time>
+    <span class="card-vendor">Polars</span>
+    <a class="card-permalink" href="../../r/polars/py-1.44.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="delta-lake--v4.4.0"
+         data-source="delta-lake"
+         data-source-name="Delta Lake"
+         data-category="data"
+         data-vendor="Delta"
+         data-risk="low"
+         data-date="2026-08-20T16:52:49Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="delta lake delta v4.4.0 delta lake 4.4.0 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="delta-lake"
+            aria-label="Pin Delta Lake to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/delta-lake/v4.4.0/">
+      <span class="card-product">Delta Lake</span>
+<span class="card-version">v4.4.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Delta Lake 4.4.0</p>
+
+  <p class="card-excerpt">We are excited to announce the release of Delta Lake 4.4.0. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column and generated-column support to Delta…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-08-20T16:52:49Z" title="20 Aug 2026">4 months ago</time>
+    <span class="card-vendor">Delta</span>
+    <a class="card-permalink" href="../../r/delta-lake/v4.4.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="delta-lake--v3.3.3"
+         data-source="delta-lake"
+         data-source-name="Delta Lake"
+         data-category="data"
+         data-vendor="Delta"
+         data-risk="low"
+         data-date="2026-08-12T21:01:45Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="delta lake delta v3.3.3 delta lake 3.3.3 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="delta-lake"
+            aria-label="Pin Delta Lake to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/delta-lake/v3.3.3/">
+      <span class="card-product">Delta Lake</span>
+<span class="card-version">v3.3.3</span>    </a>
+  </h3>
+
+  <p class="card-title">Delta Lake 3.3.3</p>
+
+  <p class="card-excerpt">We are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of 3.3.2 with targeted fixes for Delta Sharing cache correctness, transaction log retention safety, and a Kernel Parquet-reader…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-08-12T21:01:45Z" title="12 Aug 2026">4 months ago</time>
+    <span class="card-vendor">Delta</span>
+    <a class="card-permalink" href="../../r/delta-lake/v3.3.3/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow--3.3.1"
+         data-source="airflow"
+         data-source-name="Apache Airflow"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="high"
+         data-date="2026-08-12T09:50:17Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security deprecation"
+         data-search="apache airflow apache 3.3.1 apache airflow 3.3.1 orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow"
+            aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow/3.3.1/">
+      <span class="card-product">Apache Airflow</span>
+<span class="card-version">3.3.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow 3.3.1</p>
+
+  <p class="card-excerpt">📦 PyPI: https://pypi.org/project/apache-airflow/3.3.1/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.3.1&#34; 🚏 Constraints: Significant Changes Pandas 3 changes how DataFrame XComs are stored and…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-08-12T09:50:17Z" title="12 Aug 2026">4 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow/3.3.1/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-07">22 Jul 2026</div>
+<article class="card"
+         data-id="duckdb--v1.5.5"
+         data-source="duckdb"
+         data-source-name="DuckDB"
+         data-category="data"
+         data-vendor="DuckDB"
+         data-risk="high"
+         data-date="2026-07-22T10:51:50Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security"
+         data-search="duckdb duckdb v1.5.5 duckdb v1.5.5 bugfix release olap embedded">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="duckdb"
+            aria-label="Pin DuckDB to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/duckdb/v1.5.5/">
+      <span class="card-product">DuckDB</span>
+<span class="card-version">v1.5.5</span>    </a>
+  </h3>
+
+  <p class="card-title">DuckDB v1.5.5 Bugfix Release</p>
+
+  <p class="card-excerpt">This is a bug fix release for various issues discovered after we released v1.5.4. What&#39;s Changed · backport the out-of-bounds security fixes made in #23100 by @Tishj in https://github.com/duckdb/duckdb/pull/23197 ·…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-07-22T10:51:50Z" title="22 Jul 2026">5 months ago</time>
+    <span class="card-vendor">DuckDB</span>
+    <a class="card-permalink" href="../../r/duckdb/v1.5.5/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="trino--483"
+         data-source="trino"
+         data-source-name="Trino"
+         data-category="data"
+         data-vendor="Trino"
+         data-risk="low"
+         data-date="2026-07-18T01:28:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="trino trino 483 trino 483 query-engine sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="trino"
+            aria-label="Pin Trino to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/trino/483/">
+      <span class="card-product">Trino</span>
+<span class="card-version">483</span>    </a>
+  </h3>
+
+  <p class="card-title">Trino 483</p>
+
+  <p class="card-excerpt">See the release notes or download Trino</p>
+
+  <div class="card-meta">
+    <time datetime="2026-07-18T01:28:57Z" title="18 Jul 2026">5 months ago</time>
+    <span class="card-vendor">Trino</span>
+    <a class="card-permalink" href="../../r/trino/483/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="delta-lake--v4.3.1"
+         data-source="delta-lake"
+         data-source-name="Delta Lake"
+         data-category="data"
+         data-vendor="Delta"
+         data-risk="low"
+         data-date="2026-07-08T04:59:39Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="delta lake delta v4.3.1 delta lake 4.3.1 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="delta-lake"
+            aria-label="Pin Delta Lake to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/delta-lake/v4.3.1/">
+      <span class="card-product">Delta Lake</span>
+<span class="card-version">v4.3.1</span>    </a>
+  </h3>
+
+  <p class="card-title">Delta Lake 4.3.1</p>
+
+  <p class="card-excerpt">Delta Lake 4.3.1 We are pleased to announce the release of Delta Lake 4.3.1, a patch release on top of 4.3.0 with targeted bug fixes for OAuth authentication in the Delta REST Catalog, S3A fast listing through…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-07-08T04:59:39Z" title="08 Jul 2026">5 months ago</time>
+    <span class="card-vendor">Delta</span>
+    <a class="card-permalink" href="../../r/delta-lake/v4.3.1/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow--3.3.0"
+         data-source="airflow"
+         data-source-name="Apache Airflow"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-07-06T15:16:00Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="apache airflow apache 3.3.0 apache airflow 3.3.0 orchestration python">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow"
+            aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow/3.3.0/">
+      <span class="card-product">Apache Airflow</span>
+<span class="card-version">3.3.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow 3.3.0</p>
+
+  <p class="card-excerpt">📦 PyPI: https://pypi.org/project/apache-airflow/3.3.0/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.3.0&#34; 🚏 Constraints: Significant Changes Asset Partitioning (#64571, #65447, #66030, #66848,…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-07-06T15:16:00Z" title="06 Jul 2026">5 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow/3.3.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-06">25 Jun 2026</div>
+<article class="card"
+         data-id="trino--482"
+         data-source="trino"
+         data-source-name="Trino"
+         data-category="data"
+         data-vendor="Trino"
+         data-risk="low"
+         data-date="2026-06-25T19:22:28Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags=""
+         data-search="trino trino 482 trino 482 query-engine sql">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="trino"
+            aria-label="Pin Trino to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/trino/482/">
+      <span class="card-product">Trino</span>
+<span class="card-version">482</span>    </a>
+  </h3>
+
+  <p class="card-title">Trino 482</p>
+
+  <p class="card-excerpt">See the release notes or download Trino</p>
+
+  <div class="card-meta">
+    <time datetime="2026-06-25T19:22:28Z" title="25 Jun 2026">6 months ago</time>
+    <span class="card-vendor">Trino</span>
+    <a class="card-permalink" href="../../r/trino/482/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="airflow-helm-chart--1.22.0"
+         data-source="airflow-helm-chart"
+         data-source-name="Airflow Helm Chart"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="high"
+         data-date="2026-06-13T23:37:21Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="airflow helm chart apache 1.22.0 apache airflow helm chart 1.22.0 orchestration helm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow-helm-chart"
+            aria-label="Pin Airflow Helm Chart to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow-helm-chart/1.22.0/">
+      <span class="card-product">Airflow Helm Chart</span>
+<span class="card-version">1.22.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow Helm Chart 1.22.0</p>
+
+  <p class="card-excerpt">Significant Changes Minimum Helm version was updated to 3.19.0 (#66970) Default Airflow image is updated to 3.2.2 (#67681) The default Airflow image that is used with the Chart is now 3.2.2, previously it was 3.2.1.…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-06-13T23:37:21Z" title="13 Jun 2026">6 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow-helm-chart/1.22.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-05">20 May 2026</div>
+<article class="card"
+         data-id="iceberg--apache-iceberg-1.11.0"
+         data-source="iceberg"
+         data-source-name="Apache Iceberg"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-05-20T08:47:57Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="apache iceberg apache apache-iceberg-1.11.0 apache-iceberg-1.11.0 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="iceberg"
+            aria-label="Pin Apache Iceberg to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/iceberg/apache-iceberg-1.11.0/">
+      <span class="card-product">Apache Iceberg</span>
+<span class="card-version">apache-iceberg-1.11.0</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Revert &#34;[SPEC] Add implementation note about schema evolution (#13936)&#34; by @emkornfield in https://github.com/apache/iceberg/pull/14002 · Fixing AssertJ assertions in TestS3FileIOProperties by @AnatolyPopov in…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-05-20T08:47:57Z" title="20 May 2026">7 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/iceberg/apache-iceberg-1.11.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="iceberg--apache-iceberg-1.10.2"
+         data-source="iceberg"
+         data-source-name="Apache Iceberg"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="high"
+         data-date="2026-05-18T21:58:12Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="security"
+         data-search="apache iceberg apache apache-iceberg-1.10.2 apache-iceberg-1.10.2 table-format lakehouse">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="iceberg"
+            aria-label="Pin Apache Iceberg to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/iceberg/apache-iceberg-1.10.2/">
+      <span class="card-product">Apache Iceberg</span>
+<span class="card-version">apache-iceberg-1.10.2</span>    </a>
+  </h3>
+
+
+  <p class="card-excerpt">Core, Spark: Fix equality deletes non-deterministic schema ordering (#13873)(Backports #15514) by @RussellSpitzer in https://github.com/apache/iceberg/pull/15605 · Build: Bump org.apache.avro:avro from 1.12.0 to 1.12.1…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-05-18T21:58:12Z" title="18 May 2026">7 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/iceberg/apache-iceberg-1.10.2/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-04">24 Apr 2026</div>
+<article class="card"
+         data-id="airflow-helm-chart--1.21.0"
+         data-source="airflow-helm-chart"
+         data-source-name="Airflow Helm Chart"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="medium"
+         data-date="2026-04-24T20:54:43Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="deprecation"
+         data-search="airflow helm chart apache 1.21.0 apache airflow helm chart 1.21.0 orchestration helm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow-helm-chart"
+            aria-label="Pin Airflow Helm Chart to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow-helm-chart/1.21.0/">
+      <span class="card-product">Airflow Helm Chart</span>
+<span class="card-version">1.21.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow Helm Chart 1.21.0</p>
+
+  <p class="card-excerpt">Significant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: · workers.safeToEvict is now deprecated in favor of…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-04-24T20:54:43Z" title="24 Apr 2026">8 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow-helm-chart/1.21.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2026-03">22 Mar 2026</div>
+<article class="card"
+         data-id="airflow-helm-chart--1.20.0"
+         data-source="airflow-helm-chart"
+         data-source-name="Airflow Helm Chart"
+         data-category="data"
+         data-vendor="Apache"
+         data-risk="high"
+         data-date="2026-03-22T22:34:36Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="airflow helm chart apache 1.20.0 apache airflow helm chart 1.20.0 orchestration helm">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airflow-helm-chart"
+            aria-label="Pin Airflow Helm Chart to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airflow-helm-chart/1.20.0/">
+      <span class="card-product">Airflow Helm Chart</span>
+<span class="card-version">1.20.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Apache Airflow Helm Chart 1.20.0</p>
+
+  <p class="card-excerpt">Significant Changes Support for old versions of Apache Airflow &lt;2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an old version of Apache Airflow, please…</p>
+
+  <div class="card-meta">
+    <time datetime="2026-03-22T22:34:36Z" title="22 Mar 2026">9 months ago</time>
+    <span class="card-vendor">Apache</span>
+    <a class="card-permalink" href="../../r/airflow-helm-chart/1.20.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2025-10">15 Oct 2025</div>
+<article class="card"
+         data-id="airbyte--v2.0.0"
+         data-source="airbyte"
+         data-source-name="Airbyte"
+         data-category="data"
+         data-vendor="Airbyte"
+         data-risk="high"
+         data-date="2025-10-15T21:21:41Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking security major"
+         data-search="airbyte airbyte v2.0.0 airbyte 2.0 ingestion elt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airbyte"
+            aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airbyte/v2.0.0/">
+      <span class="card-product">Airbyte</span>
+<span class="card-version">v2.0.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Airbyte 2.0</p>
+
+  <p class="card-excerpt">We&#39;re back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte&#39;s platform architecture. We&#39;re excited to share new improvements and changes…</p>
+
+  <div class="card-meta">
+    <time datetime="2025-10-15T21:21:41Z" title="15 Oct 2025">15 Oct 2025</time>
+    <span class="card-vendor">Airbyte</span>
+    <a class="card-permalink" href="../../r/airbyte/v2.0.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2025-08">14 Aug 2025</div>
+<article class="card"
+         data-id="airbyte--v1.8.0"
+         data-source="airbyte"
+         data-source-name="Airbyte"
+         data-category="data"
+         data-vendor="Airbyte"
+         data-risk="high"
+         data-date="2025-08-14T17:41:49Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking"
+         data-search="airbyte airbyte v1.8.0 airbyte 1.8 ingestion elt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airbyte"
+            aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airbyte/v1.8.0/">
+      <span class="card-product">Airbyte</span>
+<span class="card-version">v1.8.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Airbyte 1.8</p>
+
+  <p class="card-excerpt">Why don&#39;t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform.…</p>
+
+  <div class="card-meta">
+    <time datetime="2025-08-14T17:41:49Z" title="14 Aug 2025">14 Aug 2025</time>
+    <span class="card-vendor">Airbyte</span>
+    <a class="card-permalink" href="../../r/airbyte/v1.8.0/">Details &rarr;</a>
+  </div>
+</article>        <div class="timeline-separator" data-month="2025-06">17 Jun 2025</div>
+<article class="card"
+         data-id="airbyte--v1.7.0"
+         data-source="airbyte"
+         data-source-name="Airbyte"
+         data-category="data"
+         data-vendor="Airbyte"
+         data-risk="high"
+         data-date="2025-06-17T22:23:06Z"
+         data-first-seen="2026-12-26T18:34:47Z"
+         data-flags="breaking deprecation"
+         data-search="airbyte airbyte v1.7.0 airbyte 1.7 ingestion elt">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="airbyte"
+            aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/airbyte/v1.7.0/">
+      <span class="card-product">Airbyte</span>
+<span class="card-version">v1.7.0</span>    </a>
+  </h3>
+
+  <p class="card-title">Airbyte 1.7</p>
+
+  <p class="card-excerpt">People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform. Platform…</p>
+
+  <div class="card-meta">
+    <time datetime="2025-06-17T22:23:06Z" title="17 Jun 2025">17 Jun 2025</time>
+    <span class="card-vendor">Airbyte</span>
+    <a class="card-permalink" href="../../r/airbyte/v1.7.0/">Details &rarr;</a>
+  </div>
+</article>  </div>
+
+  <p class="empty-state" id="no-results" hidden>Nothing matches those filters.</p>
+</div>
+
+<section class="wrap sources-section">
+  <h2>Tracked sources</h2>
+  <p class="section-note">Click the star on any release to pin that tool to <strong>My stack</strong>.</p>
+  <ul class="source-grid">
+    <li class="source-pill">
+      <a href="https://claude.com/changelog" target="_blank" rel="noopener">Claude (apps, Code, Platform)</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://openai.com/products/release-notes/" target="_blank" rel="noopener">OpenAI Release Notes</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes" target="_blank" rel="noopener">Gemini &amp; Generative AI on Vertex</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://blog.google/technology/google-deepmind/" target="_blank" rel="noopener">Google DeepMind</a>
+      <span class="source-vendor">Google</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>
+      <span class="source-vendor">Anthropic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">OpenAI Python SDK</a>
+      <span class="source-vendor">OpenAI</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener">LangChain</a>
+      <span class="source-vendor">LangChain</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a>
+      <span class="source-vendor">vLLM</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a>
+      <span class="source-vendor">Ollama</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Transformers</a>
+      <span class="source-vendor">Hugging Face</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/" target="_blank" rel="noopener">Azure Databricks</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/cli" target="_blank" rel="noopener">Databricks CLI</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/databricks/terraform-provider-databricks" target="_blank" rel="noopener">Databricks Terraform Provider</a>
+      <span class="source-vendor">Databricks</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airflow.apache.org" target="_blank" rel="noopener">Apache Airflow</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/airflow" target="_blank" rel="noopener">Airflow Helm Chart</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://airbyte.com" target="_blank" rel="noopener">Airbyte</a>
+      <span class="source-vendor">Airbyte</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dbt-labs/dbt-core" target="_blank" rel="noopener">dbt Core</a>
+      <span class="source-vendor">dbt Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/spark" target="_blank" rel="noopener">Apache Spark</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/delta-io/delta" target="_blank" rel="noopener">Delta Lake</a>
+      <span class="source-vendor">Delta</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/apache/iceberg" target="_blank" rel="noopener">Apache Iceberg</a>
+      <span class="source-vendor">Apache</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/trinodb/trino" target="_blank" rel="noopener">Trino</a>
+      <span class="source-vendor">Trino</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener">DuckDB</a>
+      <span class="source-vendor">DuckDB</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/pola-rs/polars" target="_blank" rel="noopener">Polars (Python)</a>
+      <span class="source-vendor">Polars</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/dagster-io/dagster" target="_blank" rel="noopener">Dagster</a>
+      <span class="source-vendor">Dagster Labs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">Elasticsearch</a>
+      <span class="source-vendor">Elastic</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/Azure/azure-cli" target="_blank" rel="noopener">Azure CLI</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/hashicorp/terraform-provider-azurerm" target="_blank" rel="noopener">Terraform Provider AzureRM</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/microsoft/terraform-provider-azuredevops" target="_blank" rel="noopener">Terraform Provider AzureDevOps</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://azure.microsoft.com/updates" target="_blank" rel="noopener">Azure Service Updates</a>
+      <span class="source-vendor">Microsoft</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://kubernetes.io" target="_blank" rel="noopener">Kubernetes</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kedacore/keda" target="_blank" rel="noopener">KEDA</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/istio/istio" target="_blank" rel="noopener">Istio</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/argoproj/argo-cd" target="_blank" rel="noopener">Argo CD</a>
+      <span class="source-vendor">CNCF</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kubebuilder" target="_blank" rel="noopener">Kubebuilder</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/kubernetes-sigs/kustomize" target="_blank" rel="noopener">Kustomize</a>
+      <span class="source-vendor">Kubernetes SIGs</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://github.com/8gears/n8n-helm-chart" target="_blank" rel="noopener">n8n Helm Chart</a>
+      <span class="source-vendor">8gears</span>
+    </li>
+    <li class="source-pill">
+      <a href="https://developer.hashicorp.com/terraform" target="_blank" rel="noopener">Terraform</a>
+      <span class="source-vendor">HashiCorp</span>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      Updated 26 Dec 2026 ·
+      77 releases from 15 sources ·
+      <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

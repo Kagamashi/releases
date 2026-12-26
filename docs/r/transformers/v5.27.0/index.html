@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers v5.27.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Freshener">
+<meta property="og:title" content="Transformers v5.27.0">
+<meta property="og:description" content="Release v5.27.0 New Model additions Cohere ASR v2 &lt;img width=&#34;1920&#34; height=&#34;1080&#34; alt=&#34;image&#34; src=&#34; /&gt; Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the…">
+<meta property="og:url" content="https://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/"><meta property="og:image" content="https://kagamashi.github.io/release-freshener/og/transformers--v5.27.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Freshener" href="https://kagamashi.github.io/release-freshener/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Freshener</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>Transformers</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">library</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      Transformers
+<span class="release-version">v5.27.0</span>    </h1>
+    <p class="release-subtitle">Release v5.27.0</p>
+
+    <p class="release-meta">
+      <strong>Hugging Face</strong>
+      · published <time datetime="2026-12-07T17:05:26Z">07 Dec 2026</time>
+      (2 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/releases/tag/v5.27.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/huggingface/transformers/compare/v5.26.0...v5.27.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.27.0** \u2014 07 Dec 2026\n\nRelease v5.27.0 New Model additions Cohere ASR v2 \u003cimg width=\"1920\" height=\"1080\" alt=\"image\" src=\" /\u003e Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from\u2026\n\n\n**Breaking changes**\n- :rotating_light: Granite docling v2 naming (#51383) by @nassarofficial\n- \ud83d\udea8 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova\n- \ud83d\udea8 Experts: \"auto\" implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil\n\n[Details](https://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.27.0)", "plain": "Transformers v5.27.0 - 07 Dec 2026\n\nRelease v5.27.0 New Model additions Cohere ASR v2 \u003cimg width=\"1920\" height=\"1080\" alt=\"image\" src=\" /\u003e Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from\u2026\n\n\nDetails: https://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.27.0", "slack": "*Transformers v5.27.0* \u2014 07 Dec 2026\nRelease v5.27.0 New Model additions Cohere ASR v2 \u003cimg width=\"1920\" height=\"1080\" alt=\"image\" src=\" /\u003e Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from\u2026\n:warning: Breaking: :rotating_light: Granite docling v2 naming (#51383) by @nassarofficial\n:warning: Breaking: \ud83d\udea8 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova\n\u003chttps://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.27.0|Original release notes\u003e", "subject": "[Releases] Transformers v5.27.0", "title": "Transformers v5.27.0", "url": "https://kagamashi.github.io/release-freshener/r/transformers/v5.27.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>:rotating_light: Granite docling v2 naming (#51383) by @nassarofficial</li><li>🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova</li><li>🚨 Experts: &#34;auto&#34; implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil</li><li>🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h4>Release v5.27.0</h4>
+<h5>New Model additions</h5>
+<h6>Cohere ASR v2</h6>
+<p><img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4002be53-6291-49cf-b76a-702ee4769ee4"></p>
+<p>Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B "nano" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads.</p>
+<p><strong>Links:</strong> <a target="_blank" rel="noopener nofollow ugc" href="https://huggingface.co/docs/transformers/main/en/model_doc/cohere_asr_v2" rel="nofollow">Documentation</a><br>
+* Add Cohere ASR v2 (#51833) by @ebezzam in <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/huggingface/transformers/pull/51833" rel="nofollow">#51833</a></p>
+<h5>Breaking changes</h5>
+<ul>
+<li>:rotating_light: Granite docling v2 naming (#51383) by @nassarofficial</li>
+<li>🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova</li>
+<li>🚨 Experts: "auto" implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil</li>
+<li>🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or</li>
+</ul>
+<h5>Kernels</h5>
+<p>This release restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU, which fixes CPU crashes and XPU slowness caused by the Triton-only path. It also fixes hub kernel initialization when <code>device_map</code> uses integer device indices (e.g. <code>{"": 1}</code>), and corrects the liquid_codec kernel tests so <code>causal_conv1d</code> width 7 runs in half precision.</p>
+<ul>
+<li>Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614) by @jiqing-feng in [#51614]</li>
+<li>Fix hub kernel initialization when Accelerate supplies integer device… (#51810) by @sywangyi in [#51810]</li>
+<li>Load models on a GPU given by an integer index in <code>device_map</code> with kernels enabled (#51748) by @albertvillanova in [#51748]</li>
+<li>Fix liquid_codec kernels tests (causal_conv1d width 7 needs half precision) (#51736) by @eustlb in [#51736]</li>
+</ul>
+<h5>Bugfixes and improvements</h5>
+<ul>
+<li>[Cohere transcribe v2] Skip test_flash_attn_2_fp32_ln (#51838) by @ebezzam in [#51838]</li>
+<li>[Indexers] Pass the forward's kwargs to the indexers' and compressors' module-level functions (#51751) by @albertvillanova in [#51751]</li>
+<li>Fix default model entry for any-to-any pipeline (#51705) by @JeremyL691 in [#51705]</li>
+<li>Update <a target="_blank" rel="noopener nofollow ugc" href="http://CONTRIBUTING.md" rel="nofollow">CONTRIBUTING.md</a> (#51741) by @Rocketknight1 in [#51741]</li>
+<li>Shard the Qwen3-VL, Emu3, LFM2 and LFM3 decoders under tensor parallelism (#51680) by @dacorvo in [#51680]</li>
+<li>Start the text after a video after the video's positions in Qwen2-VL, Qwen2.5-VL and Ernie-4.5-VL (#51634) by @THuynh-91 in [#51634]</li>
+<li>Resolve <code>output_router_logits</code> with decorator (#51551) by @zucchini-nlp in [#51551]</li>
+<li>[Masking] Avoid int32 intermediate allocation in build_selection_mask (#51828) by @eg-bole in [#51828]</li>
+<li>Fix CPU and disk offload of Qwen4-Exp and Qwen4 MoE (#51715) by @albertvillanova in [#51715]</li>
+<li>[WeatherNext2] Use <code>index_add</code> instead of <code>embedding_bag</code> when exporting (fix OpenVINO export) (#51775) by @ydshieh in [#51775]</li>
+<li>[Molmo3] Fix CPU/disk offload: pass patch features (not a weight) to the rotary embedding (#51774) by @ydshieh in [#51774]</li>
+<li>[CB] Separate varlen and decode batches (#51769) by @remi-or in [#51769]</li>
+<li>Extend accelerator test coverage to XPU (#51719) by @sywangyi in [#51719]</li>
+<li>[CB] Add the option for the pause to release memory (#51670) by @remi-or in [#51670]</li>
+<li>Fix qwen4 MTP (#51805) by @remi-or in [#51805]</li>
+<li>[docs] Fix six broken code examples in <a target="_blank" rel="noopener nofollow ugc" href="http://MIGRATION_GUIDE_V5.md" rel="nofollow">MIGRATION_GUIDE_V5.md</a> (#51807) by @itsYoga in [#51807]</li>
+<li>Skip test_generate_with_mtp for Qwen4-MoE (#51733) by @tarekziade in [#51733]</li>
+<li>test(fastspeech2_conformer): change set_seed from 42 to 0 in test_training_integration (#50405) by @Ridham2509 in [#50405]</li>
+<li>Fix the default frame count for V-JEPA 2 video classification (#51644) by @LE0-Lin in [#51644]</li>
+<li>[vLLM CI] Run the vLLM CI jobs on GPU (A10G) too (#51694) by @ydshieh in [#51694]</li>
+<li>Fix table-question-answering pipeline crashing with batch_size &gt; 1 (#51690) by @chriselli-dev in [#51690]</li>
+<li>Fix for broken diffusers doc-builder (#51588) by @stevhliu in [#51588]</li>
+<li>move mic to 0.1.5 (#51731) by @tarekziade in [#51731]</li>
+<li>Move WeatherNext 2 channel layout (#51728) by @kashif in [#51728]</li>
+<li>fix mtp mellum (#51713) by @ArthurZucker in [#51713]</li>
+<li>vLLM CI: import vLLM's CPU torch shim for test_transformers, update siglip2-giant deselect (#51727) by @ydshieh in [#51727]</li>
+<li>Fix flaky IDEFICS <code>test_generate_continue_from_inputs_embeds</code>: force left padding (#51658) by @ydshieh in [#51658]</li>
+<li>update dev version (#51708) by @ArthurZucker in [#51708]</li>
+<li>Fix test_generate_with_mtp for Qwen4Moe VLM test (#51707) by @ArthurZucker in [#51707]</li>
+</ul>
+<h5>Significant community contributions</h5>
+<p>The following contributors have made significant changes to the library over the last release:</p>
+<ul>
+<li>@ebezzam<ul>
+<li>[Cohere transcribe v2] Skip test_flash_attn_2_fp32_ln (#51838)</li>
+<li>Add Cohere ASR v2 (#51833)</li>
+</ul>
+</li>
+<li>@nassarofficial<ul>
+<li>:rotating_light: Granite docling v2 naming (#51383)</li>
+</ul>
+</li>
+<li>@ydshieh<ul>
+<li>Copy the CI docker images to the Hugging Face registry (<a target="_blank" rel="noopener nofollow ugc" href="http://cr.hf.co" rel="nofollow">cr.hf.co</a>) (#51835)</li>
+<li>[WeatherNext2] Use <code>index_add</code> instead of <code>embedding_bag</code> when exporting (fix OpenVINO export) (#51775)</li>
+<li>[Molmo3] Fix CPU/disk offload: pass patch features (not a weight) to the rotary embedding (#51774)</li>
+<li>Fix flaky <code>test_generate_continue_from_inputs_embeds</code> (MuseSpark): don't generate modality tokens (#51654)</li>
+<li>[vLLM CI] Run the vLLM CI jobs on GPU (A10G) too (#51694)</li>
+<li>vLLM CI: import vLLM's CPU torch shim for test_transformers, update siglip2-giant deselect (#51727)</li>
+<li>Fix flaky IDEFICS <code>test_generate_continue_from_inputs_embeds</code>: force left padding (#51658)</li>
+</ul>
+</li>
+<li>@remi-or<ul>
+<li>[CB] Separate varlen and decode batches (#51769)</li>
+<li>[CB] Do not accept requests too big for the cache (#51483)</li>
+<li>[CB] Add the option for the pause to release memory (#51670)</li>
+<li>Fix qwen4 MTP (#51805)</li>
+<li>🚨 [CB] Measure forward passes to size the cache (#51031)</li>
+</ul>
+</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/transformers/v5.26.0/">
+      <span>← Previous</span><strong>v5.26.0</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/transformers/v5.27.1/">
+      <span>Next →</span><strong>v5.27.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Transformers</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/transformers/v5.27.1/">v5.27.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-11T15:38:15Z">11 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.26.0/">v5.26.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-04T02:09:29Z">04 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.25.1/">v5.25.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-02T17:30:34Z">02 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/transformers/v5.25.0/">v5.25.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-01T18:05:19Z">01 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-freshener/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/release-freshener/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>
