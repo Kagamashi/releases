@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "langchain--langchain-1.7.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:19:35Z",
+  "summary": {
+    "headline": "langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs",
+    "tldr": [
+      "Deprecates the agent's v3 event streaming hooks (#42405). No removal date is given in the notes.",
+      "Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).",
+      "Perf: omitted middleware inputs are no longer scrubbed (#42462).",
+      "Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0."
+    ],
+    "breaking": [],
+    "security": [
+      "fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE."
+    ],
+    "deprecations": [
+      "Agent's v3 event streaming hooks (#42405). No retirement date is given in the notes."
+    ],
+    "upgrade_notes": "No breaking changes are listed. Upgrade to langchain==1.7.0 to get the PIIMiddleware redaction fix. If you use the agent's v3 event streaming hooks, plan a migration, since they are deprecated and the notes give no removal date.",
+    "impact": "Teams using PIIMiddleware should upgrade to 1.7.0 so redacted output is not streamed or persisted unredacted, and teams using the agent's v3 event streaming hooks should plan a migration off them.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineering",
+      "security"
+    ]
+  }
+}

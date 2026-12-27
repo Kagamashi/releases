@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/</guid>
       <pubDate>Wed, 16 Dec 2026 16:26:03 +0000</pubDate>
       <category>k8s</category>
-      <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
+      <description>Kubernetes v1.38.0 released; release notes list no specific changes, so check CHANGELOG-1.38.md</description>
     </item>
     <item>
       <title>KEDA v2.21.2</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.2/</guid>
       <pubDate>Wed, 16 Dec 2026 10:14:37 +0000</pubDate>
       <category>k8s</category>
-      <description>We are happy to release KEDA 2.21.2 🎉 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read &#34;Before upgrading&#34; below. Before upgrading from 2.20.x or older, review the 2.21 migration guide and the…</description>
+      <description>KEDA v2.21.2 security release: fixes three advisories with behavior changes for MySQL, restricted secrets, and custom TLS CA</description>
     </item>
     <item>
       <title>Argo CD v3.5.13</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/</guid>
       <pubDate>Tue, 15 Dec 2026 18:09:44 +0000</pubDate>
       <category>k8s</category>
-      <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
+      <description>Argo CD v3.5.13: patch release with security hardening and bug fixes on release-3.5</description>
     </item>
     <item>
       <title>Argo CD v3.4.19</title>
@@ -61,7 +61,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:04 +0000</pubDate>
       <category>k8s</category>
-      <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
+      <description>Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening</description>
     </item>
     <item>
       <title>Argo CD v3.6.7</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/</guid>
       <pubDate>Tue, 15 Dec 2026 17:59:32 +0000</pubDate>
       <category>k8s</category>
-      <description>Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify. Release Notes Blog Post For a detailed…</description>
+      <description>Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer</description>
     </item>
     <item>
       <title>Argo CD v3.6.6</title>

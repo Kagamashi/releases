@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-21-lakehouse-rt-uses-java-regular-expression-semant",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:06Z",
+  "summary": {
+    "headline": "Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)",
+    "tldr": [
+      "Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.",
+      "Lookarounds and backreferences now work in Lakehouse//RT.",
+      "Some regex patterns and their results change under Java semantics.",
+      "The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout."
+    ],
+    "breaking": [
+      "Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Identify regular expressions used in Lakehouse//RT workloads and test them for changed matching results, since some patterns behave differently under Java semantics. Check the 'Regular expressions' documentation linked in the release notes for the specific differences. Expect behaviour to vary across environments until the rollout completes.",
+    "impact": "Teams running workloads on Lakehouse//RT should test regex-dependent pipelines and queries before the gradual rollout reaches their environment, because some patterns and results will change.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineering"
+    ]
+  }
+}

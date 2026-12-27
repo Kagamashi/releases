@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "keda--v2.21.2",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:19:03Z",
+  "summary": {
+    "headline": "KEDA v2.21.2 security release: fixes three advisories with behavior changes for MySQL, restricted secrets, and custom TLS CA",
+    "tldr": [
+      "Security release fixing GHSA-g2j2-cwr8-7p65 (MySQL scaler allowAllFiles file read from operator), GHSA-cq2x-jhr2-mfr4 (TriggerAuthentication cross-namespace Secret read with KEDA_RESTRICT_SECRET_ACCESS=true), and GHSA-3873-j865-m24m (operator-to-metrics-server gRPC trusted any system CA)",
+      "MySQL connectionString containing allowAllFiles=true is now rejected; the parameter must be removed",
+      "With restricted secret access, TriggerAuthentication outside the KEDA namespace referencing Secrets stops working; use ClusterTriggerAuthentication instead",
+      "Custom TLS users: ca.crt must contain the issuing CA unless KEDA_SERVICE_TRUST_SYSTEM_CA_POOL=true is set on both components (not recommended)",
+      "Fixes include Prometheus scaler panic on non-string sample values, Metrics API scaler IPv6 and query string handling, Temporal enableTLS=false with apiKey, and webhook readiness"
+    ],
+    "breaking": [
+      "MySQL scaler rejects connection strings with allowAllFiles=true; trigger reports an error and the parameter must be removed, with no option to re-allow it",
+      "With KEDA_RESTRICT_SECRET_ACCESS=true (Helm: permissions.operator.restrict.secret), Secrets resolve only for ClusterTriggerAuthentication or TriggerAuthentication in the KEDA namespace; other-namespace TriggerAuthentications referencing Secrets stop working",
+      "Metrics service: operator-to-metrics-server gRPC trusts only the configured CA; custom-certificate users must place the issuing CA in ca.crt, and cert-manager and default self-generated certificates are not affected"
+    ],
+    "security": [
+      "GHSA-g2j2-cwr8-7p65: MySQL scaler allowAllFiles=true allowed reading files from the KEDA operator, including its service account token; exploitable by anyone able to create a ScaledObject or ScaledJob",
+      "GHSA-cq2x-jhr2-mfr4: with KEDA_RESTRICT_SECRET_ACCESS=true, a TriggerAuthentication in any namespace could read Secrets from the KEDA namespace",
+      "GHSA-3873-j865-m24m: internal gRPC connection between operator and metrics server accepted certificates from any CA in the system certificate store"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading from 2.20.x or older, review the 2.21 migration guide (https://keda.sh/docs/2.21/migration/). Remove allowAllFiles from MySQL connection strings. If KEDA_RESTRICT_SECRET_ACCESS=true, move cross-namespace TriggerAuthentications that use Secrets to ClusterTriggerAuthentication. If using your own TLS certificates, ensure ca.crt contains the issuing CA. Upgrade promptly, especially where non-admin users can create ScaledObjects, ScaledJobs or TriggerAuthentications. Next release v2.22.0 is estimated for January 2027.",
+    "impact": "Before upgrading, check for MySQL triggers using allowAllFiles, cross-namespace TriggerAuthentications referencing Secrets when restricted secret access is enabled, and custom TLS CA setups, since these will fail after the upgrade.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "security",
+      "cluster admins"
+    ]
+  }
+}

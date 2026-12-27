@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/vllm/v0.36.0/</guid>
       <pubDate>Fri, 25 Dec 2026 10:21:27 +0000</pubDate>
       <category>ai</category>
-      <description>This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming…</description>
+      <description>vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals</description>
     </item>
     <item>
       <title>Ollama v0.40.26</title>
@@ -373,7 +373,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>You can now create Custom Model Serving endpoints with CPU serving in the southafricanorth region. See Model serving features availability .</description>
+      <description>Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region</description>
     </item>
     <item>
       <title>Azure Databricks Lakehouse//RT uses Java regular expression semantics (Public Preview)</title>
@@ -381,7 +381,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This change is rolling out gradually. See Regular expressions .</description>
+      <description>Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)</description>
     </item>
     <item>
       <title>OpenAI Release Notes GPT-6.2 Cyber in the Responses API</title>
@@ -389,7 +389,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, check access to the new model before switching.</description>
+      <description>OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)</description>
     </item>
     <item>
       <title>Ollama v0.40.25</title>
@@ -397,7 +397,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.25/</guid>
       <pubDate>Sat, 19 Dec 2026 09:09:59 +0000</pubDate>
       <category>ai</category>
-      <description>mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649 · cmd: skip opening a browser for signin on…</description>
+      <description>Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</description>
     </item>
     <item>
       <title>Dagster 1.13.35</title>
@@ -405,7 +405,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.35/</guid>
       <pubDate>Fri, 18 Dec 2026 23:05:01 +0000</pubDate>
       <category>data</category>
-      <description>New · AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when partitions is omitted. Pass partitions in batches across separate requests. Requests over this limit, or over the…</description>
+      <description>Dagster 1.13.35 / 0.29.35: GraphQL partition cap, Redis 7 default in Helm, dbt/dlt/Fivetran fixes</description>
     </item>
   </channel>
 </rss>

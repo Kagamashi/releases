@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="LangChain langchain==1.7.0">
-<meta property="og:description" content="Changes since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent&#39;s v3 event streaming hooks…">
+<meta property="og:description" content="langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/langchain--langchain-1.7.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
 
     <h1>
       LangChain
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.7.0** \u2014 15 Dec 2026\n\nChanges since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent\u0027s v3\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0)", "plain": "LangChain langchain==1.7.0 - 15 Dec 2026\n\nChanges since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent\u0027s v3\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0", "slack": "*LangChain langchain==1.7.0* \u2014 15 Dec 2026\nChanges since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent\u0027s v3\u2026\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.7.0", "title": "LangChain langchain==1.7.0", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.7.0** \u2014 15 Dec 2026\n\nlangchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs\n\n- Deprecates the agent\u0027s v3 event streaming hooks (#42405). No removal date is given in the notes.\n- Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).\n- Perf: omitted middleware inputs are no longer scrubbed (#42462).\n- Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.\n\n**Security**\n- fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE.\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0)", "plain": "LangChain langchain==1.7.0 - 15 Dec 2026\n\nlangchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs\n\n* Deprecates the agent\u0027s v3 event streaming hooks (#42405). No removal date is given in the notes.\n* Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).\n* Perf: omitted middleware inputs are no longer scrubbed (#42462).\n* Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.\n\nImpact: Teams using PIIMiddleware should upgrade to 1.7.0 so redacted output is not streamed or persisted unredacted, and teams using the agent\u0027s v3 event streaming hooks should plan a migration off them.\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0", "slack": "*LangChain langchain==1.7.0* \u2014 15 Dec 2026\nlangchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs\n\u2022 Deprecates the agent\u0027s v3 event streaming hooks (#42405). No removal date is given in the notes.\n\u2022 Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).\n\u2022 Perf: omitted middleware inputs are no longer scrubbed (#42462).\n\u2022 Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.\n:lock: Security: fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE.\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.7.0", "title": "LangChain langchain==1.7.0", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Deprecates the agent&#39;s v3 event streaming hooks (#42405). No removal date is given in the notes.</li><li>Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).</li><li>Perf: omitted middleware inputs are no longer scrubbed (#42462).</li><li>Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.</li></ul>
+    </div>
+
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE.</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Agent&#39;s v3 event streaming hooks (#42405). No retirement date is given in the notes.</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using PIIMiddleware should upgrade to 1.7.0 so redacted output is not streamed or persisted unredacted, and teams using the agent&#39;s v3 event streaming hooks should plan a migration off them.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes are listed. Upgrade to langchain==1.7.0 to get the PIIMiddleware redaction fix. If you use the agent&#39;s v3 event streaming hooks, plan a migration, since they are deprecated and the notes give no removal date.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineering</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Changes since langchain==1.6.0</p>
 <p>release(langchain): 1.7.0 (#42480)<br>

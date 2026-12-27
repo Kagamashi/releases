@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/dagster/1.13.34/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Dagster 1.13.34">
-<meta property="og:description" content="New · [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security · Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources…">
+<meta property="og:description" content="Dagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/dagster/1.13.34/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dagster--1.13.34.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,16 +105,30 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Dagster 1.13.34** \u2014 15 Dec 2026\n\nNew \u00b7 [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security \u00b7 Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and\u2026\n\n\n**Security**\n- Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived presigned Amazon S3 URLs could appear in logs and error messages when certain file transfers failed or were retried. See the following security advisories for affected versions, potential impact, and upgrade instructions:\n- GHSA-qvwh-82p5-wch3 \u2014 Dagster+ Serverless workflows (High).\n- GHSA-rh7c-vh57-5v55 \u2014 Dagster+ Hybrid and Serverless workflows (Medium).\n\n[Details](https://kagamashi.github.io/releases/r/dagster/1.13.34/) \u00b7 [Original release notes](https://github.com/dagster-io/dagster/releases/tag/1.13.34)", "plain": "Dagster 1.13.34 - 15 Dec 2026\n\nNew \u00b7 [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security \u00b7 Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/dagster/1.13.34/\nRelease notes: https://github.com/dagster-io/dagster/releases/tag/1.13.34", "slack": "*Dagster 1.13.34* \u2014 15 Dec 2026\nNew \u00b7 [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security \u00b7 Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and\u2026\n:lock: Security: Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived presigned Amazon S3 URLs could appear in logs and error messages when certain file transfers failed or were retried. See the following security advisories for affected versions, potential impact, and upgrade instructions:\n:lock: Security: GHSA-qvwh-82p5-wch3 \u2014 Dagster+ Serverless workflows (High).\n\u003chttps://kagamashi.github.io/releases/r/dagster/1.13.34/|Details\u003e \u00b7 \u003chttps://github.com/dagster-io/dagster/releases/tag/1.13.34|Original release notes\u003e", "subject": "[Releases] Dagster 1.13.34", "title": "Dagster 1.13.34", "url": "https://kagamashi.github.io/releases/r/dagster/1.13.34/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Dagster 1.13.34** \u2014 15 Dec 2026\n\nDagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed\n\n- UI: Tokens tab and Provisioning page now show when each token was last used\n- Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources\n- Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)\n- orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library\n\n**Security**\n- Presigned Amazon S3 URLs could appear in logs and error messages on failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources (GHSA-qvwh-82p5-wch3, High, Dagster+ Serverless; GHSA-rh7c-vh57-5v55, Medium, Dagster+ Hybrid and Serverless)\n- orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution following reports of vulnerabilities in the library\n\n[Details](https://kagamashi.github.io/releases/r/dagster/1.13.34/) \u00b7 [Original release notes](https://github.com/dagster-io/dagster/releases/tag/1.13.34)", "plain": "Dagster 1.13.34 - 15 Dec 2026\n\nDagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed\n\n* UI: Tokens tab and Provisioning page now show when each token was last used\n* Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources\n* Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)\n* orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library\n\nImpact: Teams running Dagster+ Serverless or Hybrid, or using dagster-dbt, dagster-cloud-cli, or dagster-dg-cli, should upgrade and check logs for exposed presigned S3 URLs from past failed transfers, then review the linked advisories for remediation steps.\n\nDetails: https://kagamashi.github.io/releases/r/dagster/1.13.34/\nRelease notes: https://github.com/dagster-io/dagster/releases/tag/1.13.34", "slack": "*Dagster 1.13.34* \u2014 15 Dec 2026\nDagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed\n\u2022 UI: Tokens tab and Provisioning page now show when each token was last used\n\u2022 Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources\n\u2022 Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)\n\u2022 orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library\n:lock: Security: Presigned Amazon S3 URLs could appear in logs and error messages on failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources (GHSA-qvwh-82p5-wch3, High, Dagster+ Serverless; GHSA-rh7c-vh57-5v55, Medium, Dagster+ Hybrid and Serverless)\n:lock: Security: orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution following reports of vulnerabilities in the library\n\u003chttps://kagamashi.github.io/releases/r/dagster/1.13.34/|Details\u003e \u00b7 \u003chttps://github.com/dagster-io/dagster/releases/tag/1.13.34|Original release notes\u003e", "subject": "[Releases] Dagster 1.13.34", "title": "Dagster 1.13.34", "url": "https://kagamashi.github.io/releases/r/dagster/1.13.34/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-security">
-        <h2>Security</h2>
-        <ul><li>Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived presigned Amazon S3 URLs could appear in logs and error messages when certain file transfers failed or were retried. See the following security advisories for affected versions, potential impact, and upgrade instructions:</li><li>GHSA-qvwh-82p5-wch3 — Dagster+ Serverless workflows (High).</li><li>GHSA-rh7c-vh57-5v55 — Dagster+ Hybrid and Serverless workflows (Medium).</li><li>Removed the orjson dependency from Dagster+ packages and dagster-dbt as a precaution following reports of security vulnerabilities in the library.</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">Dagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>UI: Tokens tab and Provisioning page now show when each token was last used</li><li>Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources</li><li>Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)</li><li>orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library</li></ul>
+    </div>
+
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Presigned Amazon S3 URLs could appear in logs and error messages on failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources (GHSA-qvwh-82p5-wch3, High, Dagster+ Serverless; GHSA-rh7c-vh57-5v55, Medium, Dagster+ Hybrid and Serverless)</li><li>orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution following reports of vulnerabilities in the library</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Dagster+ Serverless or Hybrid, or using dagster-dbt, dagster-cloud-cli, or dagster-dg-cli, should upgrade and check logs for exposed presigned S3 URLs from past failed transfers, then review the linked advisories for remediation steps.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Upgrade to 1.13.34 / 0.29.34 to pick up the presigned URL fix. Review the linked GHSA advisories for affected versions and upgrade instructions. Confirm whether your code or tooling imports orjson indirectly through these packages, since it is no longer a dependency. No breaking changes or required migrations are listed in the notes.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
@@ -145,7 +159,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/dagster/1.13.35/">1.13.35</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-18T23:05:01Z">18 Dec 2026</time>
       </li>
       <li>

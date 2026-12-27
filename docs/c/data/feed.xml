@@ -149,7 +149,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>You can now create Custom Model Serving endpoints with CPU serving in the southafricanorth region. See Model serving features availability .</description>
+      <description>Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region</description>
     </item>
     <item>
       <title>Azure Databricks Lakehouse//RT uses Java regular expression semantics (Public Preview)</title>
@@ -157,7 +157,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
-      <description>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This change is rolling out gradually. See Regular expressions .</description>
+      <description>Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)</description>
     </item>
     <item>
       <title>Dagster 1.13.35</title>
@@ -165,7 +165,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.35/</guid>
       <pubDate>Fri, 18 Dec 2026 23:05:01 +0000</pubDate>
       <category>data</category>
-      <description>New · AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when partitions is omitted. Pass partitions in batches across separate requests. Requests over this limit, or over the…</description>
+      <description>Dagster 1.13.35 / 0.29.35: GraphQL partition cap, Redis 7 default in Helm, dbt/dlt/Fivetran fixes</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.148.0</title>
@@ -173,7 +173,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.148.0/</guid>
       <pubDate>Fri, 18 Dec 2026 07:12:18 +0000</pubDate>
       <category>data</category>
-      <description>Breaking Changes · databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the provider never sent it to the API, so setting it had no effect. Every plan after…</description>
+      <description>Databricks Terraform Provider v1.148.0: breaking change to databricks_custom_app_integration principal_id, plus EMAIL recipients, zero-ops resources and bug fixes</description>
     </item>
     <item>
       <title>Databricks CLI v1.32.0</title>
@@ -181,7 +181,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/</guid>
       <pubDate>Thu, 17 Dec 2026 11:57:40 +0000</pubDate>
       <category>data</category>
-      <description>Notable Changes · Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can&#39;t be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind it, rename the key and bind it again. (#8601) CLI · The…</description>
+      <description>Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps</description>
     </item>
     <item>
       <title>Dagster 1.13.34</title>
@@ -189,7 +189,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.34/</guid>
       <pubDate>Tue, 15 Dec 2026 19:43:42 +0000</pubDate>
       <category>data</category>
-      <description>New · [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security · Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived presigned Amazon S3 URLs could appear in logs and error messages when certain file…</description>
+      <description>Dagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed</description>
     </item>
     <item>
       <title>Elasticsearch v9.5.8</title>

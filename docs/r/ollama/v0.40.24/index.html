@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/ollama/v0.40.24/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Ollama v0.40.24">
-<meta property="og:description" content="MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note:…">
+<meta property="og:description" content="Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/ollama/v0.40.24/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/ollama--v0.40.24.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.24** \u2014 17 Dec 2026\n\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.24/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.24)", "plain": "Ollama v0.40.24 - 17 Dec 2026\n\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.24/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.24", "slack": "*Ollama v0.40.24* \u2014 17 Dec 2026\nMolmoWeb2 Ai2\u0027s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading\u2026\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.24/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.24|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.24", "title": "Ollama v0.40.24", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.24/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.24** \u2014 17 Dec 2026\n\nOllama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes\n\n- Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2\u0027s Chrome extension.\n- More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).\n- Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).\n- Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.24/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.24)", "plain": "Ollama v0.40.24 - 17 Dec 2026\n\nOllama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes\n\n* Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2\u0027s Chrome extension.\n* More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).\n* Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).\n* Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).\n\nImpact: Upgrade at your normal cadence; watch tool-calling behaviour on the OpenAI-compatible API and memory use on macOS, and see the MolmoWeb2 model page if you plan to use the browser agent.\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.24/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.24", "slack": "*Ollama v0.40.24* \u2014 17 Dec 2026\nOllama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes\n\u2022 Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2\u0027s Chrome extension.\n\u2022 More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).\n\u2022 Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).\n\u2022 Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.24/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.24|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.24", "title": "Ollama v0.40.24", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.24/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2&#39;s Chrome extension.</li><li>More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).</li><li>Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).</li><li>Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).</li><li>Better memory tracking on macOS (#19897); `ollama launch pi` now sets up Pi via the Ollama plugin (#19798).</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade at your normal cadence; watch tool-calling behaviour on the OpenAI-compatible API and memory use on macOS, and see the MolmoWeb2 model page if you plan to use the browser agent.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes, or deprecations are listed in the notes. Upgrading is low-risk from the notes alone. If you use the OpenAI-compatible API with tool calling, or run Qwen models on Apple silicon or macOS, check those paths after upgrading. MolmoWeb2 setup steps are on the model page linked in the notes.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">ML engineers running local models</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>MolmoWeb2</h5>
 <p>Ai2's <a target="_blank" rel="noopener nofollow ugc" href="https://ollama.com/library/molmoweb2" rel="nofollow">molmoweb2</a> is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots.</p>

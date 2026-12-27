@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/</guid>
       <pubDate>Fri, 18 Dec 2026 18:22:05 +0000</pubDate>
       <category>cloud</category>
-      <description>Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer&#39;s virtual network (VNet), and to networks connected to it, through a single managed gateway. Customers can</description>
+      <description>Azure Databricks Private network gateway is now generally available</description>
     </item>
     <item>
       <title>Azure Service Updates [Launched] Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2</title>

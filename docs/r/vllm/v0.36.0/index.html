@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/vllm/v0.36.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="vLLM v0.36.0">
-<meta property="og:description" content="This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes…">
+<meta property="og:description" content="vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/vllm/v0.36.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/vllm--v0.36.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">inference</span><span class="chip chip-tag">serving</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">inference</span><span class="chip chip-tag">serving</span>    </div>
 
     <h1>
       vLLM
@@ -91,7 +91,7 @@
     <p class="release-meta">
       <strong>vLLM</strong>
       · published <time datetime="2026-12-25T10:21:27Z">25 Dec 2026</time>
-      (yesterday)
+      (2 days ago)
     </p>
 
     <div class="share-bar" id="share-bar">
@@ -104,20 +104,38 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**vLLM v0.36.0** \u2014 25 Dec 2026\n\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n\n\n**Breaking changes**\n- Deprecations:\n- LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).\n- KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).\n\n**Security**\n- Replaced orjson with meteorjson (#73410).\n- Validated decoded scale-out multimodal features (#66237).\n- Bounded nested checkpoint name matching (#72188).\n\n[Details](https://kagamashi.github.io/releases/r/vllm/v0.36.0/) \u00b7 [Original release notes](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)", "plain": "vLLM v0.36.0 - 25 Dec 2026\n\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/vllm/v0.36.0/\nRelease notes: https://github.com/vllm-project/vllm/releases/tag/v0.36.0", "slack": "*vLLM v0.36.0* \u2014 25 Dec 2026\nThis release features 1,055 commits from 427 contributors (107 new)! \u00b7 New models \u0026 multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX\u2026\n:warning: Breaking: Deprecations:\n:warning: Breaking: LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).\n:lock: Security: Replaced orjson with meteorjson (#73410).\n:lock: Security: Validated decoded scale-out multimodal features (#66237).\n\u003chttps://kagamashi.github.io/releases/r/vllm/v0.36.0/|Details\u003e \u00b7 \u003chttps://github.com/vllm-project/vllm/releases/tag/v0.36.0|Original release notes\u003e", "subject": "[Releases] vLLM v0.36.0", "title": "vLLM v0.36.0", "url": "https://kagamashi.github.io/releases/r/vllm/v0.36.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**vLLM v0.36.0** \u2014 25 Dec 2026\n\nvLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals\n\n- Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU\n- Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)\n- Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)\n- Breaking: gRPC Render service removed, oss-harmony dropped, gptq_gemm/ExllamaLinearKernel replaced by Humming, EPLB+LoRA now fails at startup, and several new HTTP 400/422 validation paths\n\n**Breaking changes**\n- gRPC Render service removed from the Rust frontend (#71801)\n- Legacy gptq_gemm and ExllamaLinearKernel replaced by Humming (#73517)\n- oss-harmony dependency dropped in favor of the native Rust Harmony parser (#71095)\n\n**Security**\n- Replaced orjson with meteorjson (#73410)\n- Validated decoded scale-out multimodal features (#66237)\n- Bounded nested checkpoint name matching (#72188)\n\n[Details](https://kagamashi.github.io/releases/r/vllm/v0.36.0/) \u00b7 [Original release notes](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)", "plain": "vLLM v0.36.0 - 25 Dec 2026\n\nvLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals\n\n* Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU\n* Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)\n* Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)\n* Breaking: gRPC Render service removed, oss-harmony dropped, gptq_gemm/ExllamaLinearKernel replaced by Humming, EPLB+LoRA now fails at startup, and several new HTTP 400/422 validation paths\n\nImpact: Teams running vLLM should audit deployments for the removed and changed APIs and config combinations listed under breaking changes before upgrading, and watch first-request latency on Hopper FP8-KV prefix-cached prefills.\n\nDetails: https://kagamashi.github.io/releases/r/vllm/v0.36.0/\nRelease notes: https://github.com/vllm-project/vllm/releases/tag/v0.36.0", "slack": "*vLLM v0.36.0* \u2014 25 Dec 2026\nvLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals\n\u2022 Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU\n\u2022 Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)\n\u2022 Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)\n\u2022 Breaking: gRPC Render service removed, oss-harmony dropped, gptq_gemm/ExllamaLinearKernel replaced by Humming, EPLB+LoRA now fails at startup, and several new HTTP 400/422 validation paths\n:warning: Breaking: gRPC Render service removed from the Rust frontend (#71801)\n:warning: Breaking: Legacy gptq_gemm and ExllamaLinearKernel replaced by Humming (#73517)\n:lock: Security: Replaced orjson with meteorjson (#73410)\n:lock: Security: Validated decoded scale-out multimodal features (#66237)\n\u003chttps://kagamashi.github.io/releases/r/vllm/v0.36.0/|Details\u003e \u00b7 \u003chttps://github.com/vllm-project/vllm/releases/tag/v0.36.0|Original release notes\u003e", "subject": "[Releases] vLLM v0.36.0", "title": "vLLM v0.36.0", "url": "https://kagamashi.github.io/releases/r/vllm/v0.36.0/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-breaking">
-        <h2>Breaking changes</h2>
-        <ul><li>Deprecations:</li><li>LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329).</li><li>KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).</li><li>Removals:</li><li>The gRPC Render service is removed from the Rust frontend (#71801).</li><li>Legacy gptq_gemm and ExllamaLinearKernel are replaced by Humming (#73517).</li></ul>
-      </div>
-      <div class="panel panel-security">
-        <h2>Security</h2>
-        <ul><li>Replaced orjson with meteorjson (#73410).</li><li>Validated decoded scale-out multimodal features (#66237).</li><li>Bounded nested checkpoint name matching (#72188).</li><li>Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019) and bounded concurrent multimodal preparation with --renderer-num-workers (#74458).</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU</li><li>Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)</li><li>Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)</li><li>Breaking: gRPC Render service removed, oss-harmony dropped, gptq_gemm/ExllamaLinearKernel replaced by Humming, EPLB+LoRA now fails at startup, and several new HTTP 400/422 validation paths</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>gRPC Render service removed from the Rust frontend (#71801)</li><li>Legacy gptq_gemm and ExllamaLinearKernel replaced by Humming (#73517)</li><li>oss-harmony dependency dropped in favor of the native Rust Harmony parser (#71095)</li><li>nixl-cu12 dropped from CUDA 13 release images (#71639)</li><li>prefix_cache_retention_interval restricted to 0 or None for Mamba models (#72081)</li><li>Mixed page sizes in a multi-group layer-compact KV layout are refused (#73321)</li><li>Combining EPLB and LoRA now fails fast at startup (#72374)</li><li>Unreachable media URLs return HTTP 422 after retries (#63916); out-of-range top_k / stream_interval return HTTP 400 (#71061)</li><li>Rust frontend falls back to Python for Mistral tokenizers under auto (#73338), refuses positive --video-pruning-rate (#73036), and no longer auto-selects nemotron_v3 solely because the model ID contains &#39;nano&#39; (#73696)</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Replaced orjson with meteorjson (#73410)</li><li>Validated decoded scale-out multimodal features (#66237)</li><li>Bounded nested checkpoint name matching (#72188)</li><li>Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019)</li><li>Bounded concurrent multimodal preparation with --renderer-num-workers (#74458)</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329); no removal date given</li><li>KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535); no removal date given</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running vLLM should audit deployments for the removed and changed APIs and config combinations listed under breaking changes before upgrading, and watch first-request latency on Hopper FP8-KV prefix-cached prefills.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, check for use of gRPC Render, oss-harmony, gptq_gemm/ExllamaLinearKernel, LLM(chat_template=...), Mamba prefix_cache_retention_interval values other than 0 or None, and EPLB combined with LoRA. Update clients that handle 400/422 responses for media URLs and out-of-range sampling parameters. Mistral tokenizer handling and nemotron_v3 auto-selection changed in the Rust frontend. CUDA 13 images no longer include nixl-cu12. Wheels are now tagged cp311-abi3. Known caveat: on Hopper SM90 with FP8 KV cache, FlashAttention 4 may trigger a one-time CuTeDSL JIT compile on the first prefix-cached prefill.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">ML inference engineers</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

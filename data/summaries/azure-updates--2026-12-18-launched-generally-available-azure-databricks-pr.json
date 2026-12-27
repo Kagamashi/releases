@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-12-18-launched-generally-available-azure-databricks-pr",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:24Z",
+  "summary": {
+    "headline": "Azure Databricks Private network gateway is now generally available",
+    "tldr": [
+      "Private network gateway for Azure Databricks is now generally available (GA).",
+      "It connects Azure Databricks serverless compute to resources in a customer's VNet and networks connected to it, through a single managed gateway.",
+      "No breaking changes, security fixes, or deprecations are listed in the notes.",
+      "The notes are truncated mid-sentence after 'Customers can', so the remaining details are not available."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No upgrade steps, migrations, or configuration changes are given. The release notes are truncated after 'Customers can', so check the full entry at the source URL before acting.",
+    "impact": "Teams running Azure Databricks serverless compute that need access to resources in a VNet can evaluate the GA private network gateway, and should read the full announcement at the source URL for setup details.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform team"
+    ]
+  }
+}

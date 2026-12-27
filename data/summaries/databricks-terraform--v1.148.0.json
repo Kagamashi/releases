@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "databricks-terraform--v1.148.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:30Z",
+  "summary": {
+    "headline": "Databricks Terraform Provider v1.148.0: breaking change to databricks_custom_app_integration principal_id, plus EMAIL recipients, zero-ops resources and bug fixes",
+    "tldr": [
+      "databricks_custom_app_integration.principal_id is now computed-only; HCL assignments must be removed or plans fail",
+      "New databricks_recipient authentication_type = \"EMAIL\" support, requiring the OpenSharing By Email preview",
+      "New resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule",
+      "Bug fixes cover databricks_alert thresholds and notify_on_ok, cluster library reinstall on read, external location file events, and exporter gaps for Postgres and secrets"
+    ],
+    "breaking": [
+      "databricks_custom_app_integration: principal_id is now computed-only and can no longer be set in HCL; configurations that assign it must remove the assignment (v1.147.1 accepted it but never sent it to the API)"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Remove any explicit principal_id assignment from databricks_custom_app_integration resources; the value remains readable as databricks_custom_app_integration.<name>.principal_id after apply. Use it with databricks_service_principal_secret for bounded-lifetime client secrets. Creating EMAIL recipients requires the account's OpenSharing By Email preview. Running clusters with failed libraries will have those libraries reinstalled by terraform apply; wheels need a cluster restart to retry.",
+    "impact": "Teams using databricks_custom_app_integration must delete any principal_id assignment before upgrading, or plans referencing it will fail; also review databricks_external_location enable_file_events and databricks_alert threshold settings after upgrading.",
+    "risk": "high",
+    "audience": [
+      "platform",
+      "data engineers",
+      "infrastructure as code maintainers"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:33Z",
+  "summary": {
+    "headline": "ChatGPT Voice gets Live 1.2 with video/screen sharing, 15 new voices, and new Realtime API session options",
+    "tldr": [
+      "Live 1.2 rolls out in ChatGPT Voice: audio-only on Free and Go; audio in Work on Plus and Pro plans",
+      "Plus and Pro can share camera or screen during voice chats, only in the ChatGPT iOS and Android apps",
+      "15 new voices added across eligible plans, including Free and Go",
+      "API: model gpt-live-1.2 accepts live video in WebRTC offers; 10 new built-in voices selectable via session.audio.output.voice",
+      "New session options: session.delegation.responses.include_input_audio and session.speech_eagerness (default \"medium\")"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "For ChatGPT app users, update to the latest ChatGPT app to use screen/camera sharing. For API users, to use video set session.model to gpt-live-1.2 and include video in the WebRTC offer; to pick a new voice set session.audio.output.voice at session creation; set session.delegation.responses.include_input_audio to true to send caller audio with the Responses delegation transcript; set session.speech_eagerness to \"low\" or \"high\" if the default \"medium\" is not wanted. Turning on video does not consume allowance faster for Plus, Pro, and Business users.",
+    "impact": "Teams calling the Realtime/voice API should review the new optional session settings and, if they want video, test the gpt-live-1.2 model and WebRTC offer change; no existing behaviour is stated to change.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "API integrators building voice applications"
+    ]
+  }
+}

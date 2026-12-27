@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-17-your-dot-on-apple-watch",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:49Z",
+  "summary": {
+    "headline": "ChatGPT adds Apple Watch app for messaging, dictation and voice calls with a dot (watchOS 26+)",
+    "tldr": [
+      "New ChatGPT app on Apple Watch: view messages from your dot, type or dictate replies, start in-app voice calls",
+      "Watch face shortcuts available for chat, dictation, and voice calls",
+      "Watch connects over Wi-Fi or cellular after sign-in via paired iPhone, so the phone need not be nearby",
+      "Requires an active dot, watchOS 26 or later, and the latest ChatGPT app on the paired iPhone",
+      "Limited to eligible Plus, Pro, and Business users aged 18+; regular ChatGPT conversations are not available on watch"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Eligibility: Plus, Pro, or Business users aged 18+ only. Not available for Enterprise, Edu, or Healthcare workspaces, or any workspace requiring single sign-on. Standard MFA works, but sign-in fails with Advanced Account Security turned on. Prerequisites: active dot, watchOS 26 or later, latest ChatGPT iPhone app.",
+    "impact": "Platform teams supporting ChatGPT users should check whether their workspace types (Enterprise, Edu, Healthcare, SSO-required) or Advanced Account Security settings exclude them from the Apple Watch app, and confirm watchOS 26 and the latest iPhone app are deployed to eligible users.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "IT administrators",
+      "security teams managing Advanced Account Security policies"
+    ]
+  }
+}

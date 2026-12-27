@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/ollama/v0.40.25/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Ollama v0.40.25">
-<meta property="og:description" content="mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by…">
+<meta property="og:description" content="Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/ollama/v0.40.25/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/ollama--v0.40.25.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.25** \u2014 19 Dec 2026\n\nmlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 \u00b7 mlxrunner: add NemoChonk (Mistral 5) with quantized\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.25/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.25)", "plain": "Ollama v0.40.25 - 19 Dec 2026\n\nmlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 \u00b7 mlxrunner: add NemoChonk (Mistral 5) with quantized\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.25/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.25", "slack": "*Ollama v0.40.25* \u2014 19 Dec 2026\nmlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 \u00b7 mlxrunner: add NemoChonk (Mistral 5) with quantized\u2026\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.25/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.25|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.25", "title": "Ollama v0.40.25", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.25/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.25** \u2014 19 Dec 2026\n\nOllama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494\n\n- mlxrunner: drafts next block behind a lone verification (PR #20590)\n- mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)\n- mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)\n- cmd: skips opening a browser for signin on headless Linux (PR #20662)\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.25/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.25)", "plain": "Ollama v0.40.25 - 19 Dec 2026\n\nOllama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494\n\n* mlxrunner: drafts next block behind a lone verification (PR #20590)\n* mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)\n* mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)\n* cmd: skips opening a browser for signin on headless Linux (PR #20662)\n\nImpact: Routine release with no listed breaking changes; teams using mlxrunner or the signin flow on headless Linux should test model output and login behavior after upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.25/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.25", "slack": "*Ollama v0.40.25* \u2014 19 Dec 2026\nOllama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494\n\u2022 mlxrunner: drafts next block behind a lone verification (PR #20590)\n\u2022 mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)\n\u2022 mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)\n\u2022 cmd: skips opening a browser for signin on headless Linux (PR #20662)\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.25/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.25|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.25", "title": "Ollama v0.40.25", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.25/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>mlxrunner: drafts next block behind a lone verification (PR #20590)</li><li>mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)</li><li>mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)</li><li>cmd: skips opening a browser for signin on headless Linux (PR #20662)</li><li>llama.cpp bumped to b13494 (PR #20676); adds muse-glimmer-1.5 model (PR #20680)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Routine release with no listed breaking changes; teams using mlxrunner or the signin flow on headless Linux should test model output and login behavior after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes, or deprecations are listed in the release notes. Review the mlxrunner tokenization change (PR #20661) if your prompts contain literal control-token text, since it is now tokenized as text.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>What's Changed</h5>
 <ul>

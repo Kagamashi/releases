@@ -79,11 +79,11 @@ What shipped, what breaks, what you need to do about it.    </p>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>17</dd>
+        <dd>22</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
-        <dd>8</dd>
+        <dd>13</dd>
       </div>
       <div class="stat">
         <dt>Sources tracked</dt>
@@ -140,15 +140,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2026-12-25T10:21:27Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="vllm vllm v0.36.0 v0.36.0 inference serving">
+         data-flags="breaking security deprecation"
+         data-search="vllm vllm v0.36.0 v0.36.0 inference serving vllm v0.36.0: new qwen4 moe and ergo models, fp8/nvfp4 kv cache, anthropic api, and several breaking removals adds qwen4 moe, amazon-fmr ergo, molmo3, cohere transcribe 2.0, siglip2 naflex and other new models across nvidia, rocm, xpu and cpu attention and kv cache: fp8-kv attention on hopper sm90 via flashattention 4 (#63139), nvfp4 kv cache for full attention (#69031), and --attention-backend cake (#71023) rust frontend adds anthropic /v1/messages and /v1/responses/render, native gpt-oss harmony renderer, and beam search (#64862) breaking: grpc render service removed, oss-harmony dropped, gptq_gemm/exllamalinearkernel replaced by humming, eplb+lora now fails at startup, and several new http 400/422 validation paths">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="vllm"
             aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
@@ -161,10 +161,11 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650,…</p>
+  <ul class="card-tldr">
+<li>Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU</li><li>Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)</li><li>Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">yesterday</time>
+    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">2 days ago</time>
     <span class="card-vendor">vLLM</span>
     <a class="card-permalink" href="r/vllm/v0.36.0/">Details &rarr;</a>
   </div>
@@ -202,7 +203,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)</li><li>MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)</li><li>Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">3 days ago</time>
     <span class="card-vendor">Ollama</span>
     <a class="card-permalink" href="r/ollama/v0.40.26/">Details &rarr;</a>
   </div>
@@ -239,7 +240,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">3 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.358/">Details &rarr;</a>
   </div>
@@ -277,7 +278,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.76.1 is a patch release with one bug fix, published 2026-12-23.</li><li>The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).</li><li>The notes do not name the removed fields or the exact models affected.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.76.1/">Details &rarr;</a>
   </div>
@@ -314,7 +315,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.357/">Details &rarr;</a>
   </div>
@@ -352,7 +353,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)</li><li>Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.76.0/">Details &rarr;</a>
   </div>
@@ -391,7 +392,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Zerobus Ingest in Lakeflow Connect now offers persistent streams, currently in Beta</li><li>Persistent streams support exactly-once semantics</li><li>Clients can resume ingestion after a failure</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/">Details &rarr;</a>
   </div>
@@ -842,7 +843,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.355/">Details &rarr;</a>
   </div>
@@ -881,7 +882,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Lakewatch can send alerts and system errors to Microsoft Teams and PagerDuty</li><li>Configure in Lakewatch Settings &gt; Alerts by setting Alert destination to Databricks notification destination</li><li>Choose a Microsoft Teams or PagerDuty notification destination</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/">Details &rarr;</a>
   </div>
@@ -920,7 +921,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>AI Functions Asynchronous API is now generally available (Databricks / Azure Databricks, December 2026 changelog)</li><li>Supports ai_decide in addition to existing AI functions</li><li>Intended for batch workloads run from external applications and orchestrators</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/">Details &rarr;</a>
   </div>
@@ -959,7 +960,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027.</li><li>DeepSeek V4.1 Flash (1214) is the recommended replacement.</li><li>Migration guidance is in the &#39;Legacy, deprecated, and retired models&#39; documentation.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/">Details &rarr;</a>
   </div>
@@ -998,7 +999,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Oracle integrated change data capture connector in Lakeflow Connect is now generally available</li><li>Reads Oracle changes via LogMiner and applies them to Unity Catalog tables in a single pipeline</li><li>No breaking changes, security fixes, or deprecations are listed in this entry</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/">Details &rarr;</a>
   </div>
@@ -1037,7 +1038,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account admins can set RestrictWorkspaceAdmins at the account level, applying it to every workspace in the account</li><li>The account-level setting also covers workspaces created later</li><li>The setting can prevent workspace admins from creating domains (Public Preview)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/">Details &rarr;</a>
   </div>
@@ -1076,7 +1077,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on</li><li>From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review</li><li>On February 1, 2027, the controls become generally available and apply to every account</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/">Details &rarr;</a>
   </div>
@@ -1115,7 +1116,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract</li><li>The path row key for ai_parse_document is also no longer accepted after that date</li><li>Migration: rename text or path to content in the body of each JSONL input line, e.g. {&#34;text&#34;: &#34;...&#34;} becomes {&#34;content&#34;: &#34;...&#34;}</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/">Details &rarr;</a>
   </div>
@@ -1154,7 +1155,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage</li><li>Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&amp;A</li><li>LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/">Details &rarr;</a>
   </div>
@@ -1193,7 +1194,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures</li><li>Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions</li><li>Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/">Details &rarr;</a>
   </div>
@@ -1232,7 +1233,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Your dot can now follow along in meetings and transcribe them, with everyone&#39;s permission</li><li>It uses the computer&#39;s audio and does not join the meeting as a participant</li><li>Users can privately message dot during a meeting to ask questions about what was agreed</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/">Details &rarr;</a>
   </div>
@@ -1641,7 +1642,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.</li><li>PIIMiddleware now detects IPv6 addresses (#42521).</li><li>PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">LangChain</span>
     <a class="card-permalink" href="r/langchain/langchain-1.7.1/">Details &rarr;</a>
   </div>
@@ -1680,7 +1681,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip</li><li>Tag can be applied to a table, column, schema, or catalog</li><li>Skipped tables and columns are not scanned or classified</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">Details &rarr;</a>
   </div>
@@ -1719,7 +1720,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Lakewatch Cribl unwrapping now accepts the Text input format</li><li>Applies to Cribl records whose _raw value is a single line of text</li><li>Fields are extracted per line with a text-extraction parser</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/">Details &rarr;</a>
   </div>
@@ -1758,7 +1759,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Run history tab of Lakewatch cloud storage and existing-table datasources gains a Stats column</li><li>Stats column opens a Run Stats panel for a single datasource run</li><li>Panel shows rows and bytes read and written, a trend across the run&#39;s writes, and parsed rows per parser</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/">Details &rarr;</a>
   </div>
@@ -1797,7 +1798,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Managed Adobe Analytics connector is now in Beta in Lakeflow Connect</li><li>Enabled by workspace admins on the Previews page</li><li>Ingests custom Adobe Analytics reports via Reporting API 2.0</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/">Details &rarr;</a>
   </div>
@@ -1836,7 +1837,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications</li><li>Configured on the Notifications tab of the account console settings</li><li>Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/">Details &rarr;</a>
   </div>
@@ -1850,7 +1851,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure databricks databricks custom model serving is now available in southafricanorth lakehouse azure product machine learning model serving">
+         data-search="azure databricks databricks custom model serving is now available in southafricanorth lakehouse azure product machine learning model serving custom model serving with cpu serving now available in azure databricks southafricanorth region custom model serving endpoints can now be created in the southafricanorth region only cpu serving is mentioned in the notes; gpu availability is not stated feature availability reference: model serving features availability page linked from the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1871,10 +1872,11 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Custom Model Serving is now available in southafricanorth</p>
 
-  <p class="card-excerpt">You can now create Custom Model Serving endpoints with CPU serving in the southafricanorth region. See Model serving features availability .</p>
+  <ul class="card-tldr">
+<li>Custom Model Serving endpoints can now be created in the southafricanorth region</li><li>Only CPU serving is mentioned in the notes; GPU availability is not stated</li><li>Feature availability reference: Model serving features availability page linked from the notes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/">Details &rarr;</a>
   </div>
@@ -1884,18 +1886,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Azure Databricks"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="azure databricks databricks lakehouse//rt uses java regular expression semantics (public preview) lakehouse azure product data warehousing sql">
+         data-flags="breaking"
+         data-search="azure databricks databricks lakehouse//rt uses java regular expression semantics (public preview) lakehouse azure product data warehousing sql lakehouse//rt switches regex evaluation from re2 to java semantics (public preview, rolling out gradually) lakehouse//rt now evaluates regular expressions with java semantics instead of re2, matching databricks sql and databricks runtime. lookarounds and backreferences now work in lakehouse//rt. some regex patterns and their results change under java semantics. the change is in public preview and is rolling out gradually, so behaviour may differ between environments during rollout.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-azure"
             aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
@@ -1909,10 +1911,11 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Lakehouse//RT uses Java regular expression semantics (Public Preview)</p>
 
-  <p class="card-excerpt">Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This…</p>
+  <ul class="card-tldr">
+<li>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.</li><li>Lookarounds and backreferences now work in Lakehouse//RT.</li><li>Some regex patterns and their results change under Java semantics.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/">Details &rarr;</a>
   </div>
@@ -1926,7 +1929,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="security model"
-         data-search="openai release notes openai gpt-6.2 cyber in the responses api gpt llm api api_platform">
+         data-search="openai release notes openai gpt-6.2 cyber in the responses api gpt llm api api_platform openai adds gpt-6.2 cyber to the responses api for approved organizations (2026-12-21) gpt-6.2 cyber is now available through the responses api to organizations that have been approved for it intended use: investigating vulnerabilities in code and binaries and verifying patches access is gated by organization approval, not open to all api users teams already on gpt-6 cyber should confirm they have access to gpt-6.2 cyber before switching models">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1947,10 +1950,11 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">GPT-6.2 Cyber in the Responses API</p>
 
-  <p class="card-excerpt">Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, check access to the new model before switching.</p>
+  <ul class="card-tldr">
+<li>GPT-6.2 Cyber is now available through the Responses API to organizations that have been approved for it</li><li>Intended use: investigating vulnerabilities in code and binaries and verifying patches</li><li>Access is gated by organization approval, not open to all API users</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">Details &rarr;</a>
   </div>
@@ -1964,7 +1968,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-19T09:09:59Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.25 v0.40.25 inference local">
+         data-search="ollama ollama v0.40.25 v0.40.25 inference local ollama v0.40.25: mlxrunner updates, nemochonk model support, headless linux signin fix, llama.cpp bump to b13494 mlxrunner: drafts next block behind a lone verification (pr #20590) mlxrunner: adds nemochonk (mistral 5) with quantized trunk import (pr #20649) mlxrunner: tokenizes message text that spells a control token as plain text (pr #20661) cmd: skips opening a browser for signin on headless linux (pr #20662) llama.cpp bumped to b13494 (pr #20676); adds muse-glimmer-1.5 model (pr #20680)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1984,7 +1988,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in…</p>
+  <ul class="card-tldr">
+<li>mlxrunner: drafts next block behind a lone verification (PR #20590)</li><li>mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)</li><li>mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-19T09:09:59Z" title="19 Dec 2026">1 week ago</time>
@@ -1997,18 +2002,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Dagster"
          data-category="data"
          data-vendor="Dagster Labs"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-18T23:05:01Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="dagster dagster labs 1.13.35 1.13.35 (core) / 0.29.35 (libraries) orchestration python">
+         data-flags="breaking"
+         data-search="dagster dagster labs 1.13.35 1.13.35 (core) / 0.29.35 (libraries) orchestration python dagster 1.13.35 / 0.29.35: graphql partition cap, redis 7 default in helm, dbt/dlt/fivetran fixes graphql latestmaterializationbypartition now errors above 10,000 total partitions per request; over-limit requests return http 400 instead of 500. limit is configurable via dagster_latest_materialization_by_partition_max_partitions on self-hosted. helm: default redis image for redis.internal: true is now bitnamilegacy/redis:7.4.3 (was 6.0.16). upgrading rewrites saved redis data in redis 7 format, so rolling back the chart requires deleting the redis pvc first. dagster plus: microsoft teams and webhook alert destinations no longer follow http redirects; a redirect is reported as a failed delivery. dagster-looker now requires python-liquid&lt;3 to fix an import error; dagster-dbt, dagster-dlt and dagster-fivetran received several bugfixes. dg api default timeout raised from 5 to 60 seconds; declarative automation and runs page ui changes added.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="dagster"
             aria-label="Pin Dagster to My stack" title="Pin to My stack">★</button>
@@ -2022,7 +2027,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">1.13.35 (core) / 0.29.35 (libraries)</p>
 
-  <p class="card-excerpt">New · AssetNode.latestMaterializationByPartition in the GraphQL API now returns an error if a request would load more than 10,000 partitions in total across all assets, including when partitions is omitted. Pass…</p>
+  <ul class="card-tldr">
+<li>GraphQL latestMaterializationByPartition now errors above 10,000 total partitions per request; over-limit requests return HTTP 400 instead of 500. Limit is configurable via DAGSTER_LATEST_MATERIALIZATION_BY_PARTITION_MAX_PARTITIONS on self-hosted.</li><li>Helm: default redis image for redis.internal: true is now bitnamilegacy/redis:7.4.3 (was 6.0.16). Upgrading rewrites saved Redis data in Redis 7 format, so rolling back the chart requires deleting the Redis PVC first.</li><li>Dagster Plus: Microsoft Teams and webhook alert destinations no longer follow HTTP redirects; a redirect is reported as a failed delivery.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T23:05:01Z" title="18 Dec 2026">1 week ago</time>
@@ -2039,7 +2045,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-18T21:48:54Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.74.1 v3.74.1 sdk python">
+         data-search="openai python sdk openai v3.74.1 v3.74.1 sdk python openai python sdk v3.74.1: performance-only patch release, no breaking or security changes v3.74.1 (2026-12-18) contains only performance improvements; no features or bug fixes are listed in the notes responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495) parsing/validation: large json parsed directly from bytes, chat completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475) client startup and memory: aiohttp deferred until client construction, numpy no longer imported for the first embedding (#4485, #4484) inline media and uploads: large inline media encoded directly to bytes, upload parts released before the next chunk (#4503, #4486)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2059,7 +2065,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">3.74.1 (2026-12-18) Performance Improvements · avoid copying growing text while draining Responses streams (#4495) (0512170) · avoid copying unused initial WebSocket metadata (#4501) (a142b53) · avoid importing NumPy…</p>
+  <ul class="card-tldr">
+<li>v3.74.1 (2026-12-18) contains only Performance Improvements; no Features or Bug Fixes are listed in the notes</li><li>Responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495)</li><li>Parsing/validation: large JSON parsed directly from bytes, Chat Completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T21:48:54Z" title="18 Dec 2026">1 week ago</time>
@@ -2076,7 +2083,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-18T18:22:05Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [launched] generally available: azure databricks private network gateway azure platform launched ai + machine learning analytics azure databricks feature">
+         data-search="azure service updates microsoft [launched] generally available: azure databricks private network gateway azure platform launched ai + machine learning analytics azure databricks feature azure databricks private network gateway is now generally available private network gateway for azure databricks is now generally available (ga). it connects azure databricks serverless compute to resources in a customer&#39;s vnet and networks connected to it, through a single managed gateway. no breaking changes, security fixes, or deprecations are listed in the notes. the notes are truncated mid-sentence after &#39;customers can&#39;, so the remaining details are not available.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -2097,7 +2104,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[Launched] Generally Available: Azure Databricks Private network gateway</p>
 
-  <p class="card-excerpt">Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer&#39;s virtual network (VNet), and to networks connected to it, through a…</p>
+  <ul class="card-tldr">
+<li>Private network gateway for Azure Databricks is now generally available (GA).</li><li>It connects Azure Databricks serverless compute to resources in a customer&#39;s VNet and networks connected to it, through a single managed gateway.</li><li>No breaking changes, security fixes, or deprecations are listed in the notes.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T18:22:05Z" title="18 Dec 2026">1 week ago</time>
@@ -2114,7 +2122,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-18T17:09:18Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.74.0 v3.74.0 sdk python">
+         data-search="openai python sdk openai v3.74.0 v3.74.0 sdk python openai python sdk v3.74.0: live speech eagerness/audio delegation/webrtc video, responses tool updates, embedding billing example v3.74.0 released 2026-12-18 with three feature entries and no fixes listed api: adds live speech eagerness, audio delegation and webrtc video support api: adds responses tool updates and preserves replayed fields examples: embedding billing pauses can be shared across local workers (example code, not sdk runtime)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2134,7 +2142,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">3.74.0 (2026-12-18) Features · api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) · api: support Responses tool updates and preserve replayed fields (#4459) (1675455) · examples: share…</p>
+  <ul class="card-tldr">
+<li>v3.74.0 released 2026-12-18 with three feature entries and no fixes listed</li><li>api: adds Live speech eagerness, audio delegation and WebRTC video support</li><li>api: adds Responses tool updates and preserves replayed fields</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T17:09:18Z" title="18 Dec 2026">1 week ago</time>
@@ -2189,7 +2198,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-18T07:12:18Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="databricks terraform provider databricks v1.148.0 v1.148.0 terraform iac">
+         data-search="databricks terraform provider databricks v1.148.0 v1.148.0 terraform iac databricks terraform provider v1.148.0: breaking change to databricks_custom_app_integration principal_id, plus email recipients, zero-ops resources and bug fixes databricks_custom_app_integration.principal_id is now computed-only; hcl assignments must be removed or plans fail new databricks_recipient authentication_type = &#34;email&#34; support, requiring the opensharing by email preview new resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule bug fixes cover databricks_alert thresholds and notify_on_ok, cluster library reinstall on read, external location file events, and exporter gaps for postgres and secrets">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -2209,7 +2218,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Breaking Changes · databricks_custom_app_integration: principal_id is now a computed-only attribute and can no longer be set in HCL. v1.147.1 picked it up from the Databricks Go SDK as an optional argument, but the…</p>
+  <ul class="card-tldr">
+<li>databricks_custom_app_integration.principal_id is now computed-only; HCL assignments must be removed or plans fail</li><li>New databricks_recipient authentication_type = &#34;EMAIL&#34; support, requiring the OpenSharing By Email preview</li><li>New resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">1 week ago</time>
@@ -2226,7 +2236,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-18T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai live 1.2, video, and screen sharing in chatgpt voice gpt llm api chatgpt">
+         data-search="openai release notes openai live 1.2, video, and screen sharing in chatgpt voice gpt llm api chatgpt chatgpt voice gets live 1.2 with video/screen sharing, 15 new voices, and new realtime api session options live 1.2 rolls out in chatgpt voice: audio-only on free and go; audio in work on plus and pro plans plus and pro can share camera or screen during voice chats, only in the chatgpt ios and android apps 15 new voices added across eligible plans, including free and go api: model gpt-live-1.2 accepts live video in webrtc offers; 10 new built-in voices selectable via session.audio.output.voice new session options: session.delegation.responses.include_input_audio and session.speech_eagerness (default &#34;medium&#34;)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2247,7 +2257,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Live 1.2, video, and screen sharing in ChatGPT Voice</p>
 
-  <p class="card-excerpt">We’re rolling out Live 1.2 in ChatGPT Voice. On Free and Go, you can use it for audio-only conversations in ChatGPT on the web, on desktop, and in the iOS and Android apps. On Plus and all Pro plans, Live 1.2 also…</p>
+  <ul class="card-tldr">
+<li>Live 1.2 rolls out in ChatGPT Voice: audio-only on Free and Go; audio in Work on Plus and Pro plans</li><li>Plus and Pro can share camera or screen during voice chats, only in the ChatGPT iOS and Android apps</li><li>15 new voices added across eligible plans, including Free and Go</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
@@ -2260,18 +2271,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="OpenAI Release Notes"
          data-category="ai"
          data-vendor="OpenAI"
-         data-risk="low"
+         data-risk="medium"
          data-date="2026-12-18T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="openai release notes openai support for intel-based macs ends january 15, 2027 gpt llm api chatgpt">
+         data-flags="deprecation"
+         data-search="openai release notes openai support for intel-based macs ends january 15, 2027 gpt llm api chatgpt openai ends official support for intel-based macs on january 15, 2027 on 2027-01-15, official support ends for the chatgpt desktop app, codex cli (including codex exec), and codex ide extension on intel-based macs existing installations will not be disabled mac owners on apple silicon running an intel build of chatgpt or codex can install the native version on the same machine">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="openai-release-notes"
             aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
@@ -2285,7 +2296,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Support for Intel-based Macs ends January 15, 2027</p>
 
-  <p class="card-excerpt">On January 15, 2027, OpenAI will end official support for the ChatGPT desktop app, the Codex CLI (including codex exec), and the Codex IDE extension on Intel-based Macs. Existing installations will not be disabled.…</p>
+  <ul class="card-tldr">
+<li>On 2027-01-15, official support ends for the ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs</li><li>Existing installations will not be disabled</li><li>Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
@@ -2302,7 +2314,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-17T22:05:01Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.24 v0.40.24 inference local">
+         data-search="ollama ollama v0.40.24 v0.40.24 inference local ollama v0.40.24 adds molmoweb2 browser-agent models and tool-calling, macos memory, and qwen fixes adds molmoweb2 (ai2 browser agents, 2b/4b/9b/27b) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through ai2&#39;s chrome extension. more reliable tool calling through the openai-compatible api (prs #20564, #20587). qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597). fixes a crash when loading qwen4 with a draft model on apple silicon (#20592). better memory tracking on macos (#19897); `ollama launch pi` now sets up pi via the ollama plugin (#19798).">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2322,7 +2334,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note: MolmoWeb2 is a browser…</p>
+  <ul class="card-tldr">
+<li>Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2&#39;s Chrome extension.</li><li>More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).</li><li>Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T22:05:01Z" title="17 Dec 2026">1 week ago</time>
@@ -2563,15 +2576,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2026-12-17T11:57:40Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="security"
-         data-search="databricks cli databricks v1.32.0 v1.32.0 cli asset-bundles">
+         data-flags="breaking security"
+         data-search="databricks cli databricks v1.32.0 v1.32.0 cli asset-bundles databricks cli v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn. `bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier cli versions. json input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`. python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy. dependencies with known vulnerabilities were bumped (#9016); no cve ids are listed in the notes.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-cli"
             aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
@@ -2584,7 +2597,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Notable Changes · Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can&#39;t be referenced or have permissions. Renaming a deployed resource recreates…</p>
+  <ul class="card-tldr">
+<li>Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.</li><li>`bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.</li><li>JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T11:57:40Z" title="17 Dec 2026">1 week ago</time>
@@ -2601,7 +2615,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai your dot on apple watch gpt llm api chatgpt">
+         data-search="openai release notes openai your dot on apple watch gpt llm api chatgpt chatgpt adds apple watch app for messaging, dictation and voice calls with a dot (watchos 26+) new chatgpt app on apple watch: view messages from your dot, type or dictate replies, start in-app voice calls watch face shortcuts available for chat, dictation, and voice calls watch connects over wi-fi or cellular after sign-in via paired iphone, so the phone need not be nearby requires an active dot, watchos 26 or later, and the latest chatgpt app on the paired iphone limited to eligible plus, pro, and business users aged 18+; regular chatgpt conversations are not available on watch">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2622,7 +2636,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Your dot on Apple Watch</p>
 
-  <p class="card-excerpt">You can now see messages from your dot, type or dictate a reply, or start an in-app voice call with your dot in the new ChatGPT app on Apple Watch. You can also add shortcuts for chat, dictation, and voice calls to…</p>
+  <ul class="card-tldr">
+<li>New ChatGPT app on Apple Watch: view messages from your dot, type or dictate replies, start in-app voice calls</li><li>Watch face shortcuts available for chat, dictation, and voice calls</li><li>Watch connects over Wi-Fi or cellular after sign-in via paired iPhone, so the phone need not be nearby</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -2639,7 +2654,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai managed authorization for plugins in beta gpt llm api chatgpt">
+         data-search="openai release notes openai managed authorization for plugins in beta gpt llm api chatgpt chatgpt business and enterprise: managed authorization for plugins now in beta managed authorization for plugins is in beta for chatgpt business and enterprise workspaces worldwide. workspace owners and admins can set automatic sign-in once per plugin and optionally install the plugin by default. automatic sign-in is off by default; for business it applies to all users with plugin access, for enterprise it can be scoped to roles such as engineering. the beta excludes custom plugins owned by the workspace; 21 plugins are supported. identity options vary by plugin: openai-issued identity without sso, or okta cross app access with eligible okta saml sso. microsoft entra agent id support is coming soon.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2660,7 +2675,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Managed Authorization for plugins in beta</p>
 
-  <p class="card-excerpt">Managed Authorization for Plugins lets workspace owners and admins set up automatic sign-in once per plugin. They can also install the plugin by default. With both settings on, members can use their work tools from…</p>
+  <ul class="card-tldr">
+<li>Managed Authorization for plugins is in beta for ChatGPT Business and Enterprise workspaces worldwide.</li><li>Workspace owners and admins can set automatic sign-in once per plugin and optionally install the plugin by default.</li><li>Automatic sign-in is off by default; for Business it applies to all users with plugin access, for Enterprise it can be scoped to roles such as Engineering.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -2677,7 +2693,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai use reminders, contacts, home and alarms on iphone gpt llm api chatgpt">
+         data-search="openai release notes openai use reminders, contacts, home and alarms on iphone gpt llm api chatgpt chatgpt on iphone gains reminders, contacts, home and alarms integrations for plus and pro users chatgpt plus and pro users on iphone can now use reminders, contacts, home and alarms from within chatgpt examples given: look up a contact and create a reminder to call them tomorrow, turn off living room lights, set an alarm alarms set in chatgpt are managed in the alarms plugin settings and do not appear in the clock app enable by asking chatgpt to connect an app, or via the plugin directory by choosing an app and reviewing its requested permissions">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2698,7 +2714,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Use Reminders, Contacts, Home and Alarms on iPhone</p>
 
-  <p class="card-excerpt">ChatGPT Plus and Pro users on iPhone can ask ChatGPT to look up a contact and create a reminder to call them tomorrow, turn off the living room lights or set an alarm. You can manage alarms you set in ChatGPT from the…</p>
+  <ul class="card-tldr">
+<li>ChatGPT Plus and Pro users on iPhone can now use Reminders, Contacts, Home and Alarms from within ChatGPT</li><li>Examples given: look up a contact and create a reminder to call them tomorrow, turn off living room lights, set an alarm</li><li>Alarms set in ChatGPT are managed in the Alarms plugin settings and do not appear in the Clock app</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -2715,7 +2732,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-16T16:26:03Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="kubernetes cncf v1.38.0 v1.38.0 orchestration core">
+         data-search="kubernetes cncf v1.38.0 v1.38.0 orchestration core kubernetes v1.38.0 released; release notes list no specific changes, so check changelog-1.38.md kubernetes v1.38.0 was published 2026-12-16 on github. the release notes name no features, apis, flags, or fixes; they only link to the changelog. full change details, including binary downloads, are in changelog-1.38.md. no breaking changes, security fixes, or deprecations are stated in these notes.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -2735,7 +2752,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</p>
+  <ul class="card-tldr">
+<li>Kubernetes v1.38.0 was published 2026-12-16 on GitHub.</li><li>The release notes name no features, APIs, flags, or fixes; they only link to the CHANGELOG.</li><li>Full change details, including binary downloads, are in CHANGELOG-1.38.md.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T16:26:03Z" title="16 Dec 2026">1 week ago</time>
@@ -2752,7 +2770,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-16T10:14:37Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking security"
-         data-search="keda cncf v2.21.2 v2.21.2 autoscaling">
+         data-search="keda cncf v2.21.2 v2.21.2 autoscaling keda v2.21.2 security release: fixes three advisories with behavior changes for mysql, restricted secrets, and custom tls ca security release fixing ghsa-g2j2-cwr8-7p65 (mysql scaler allowallfiles file read from operator), ghsa-cq2x-jhr2-mfr4 (triggerauthentication cross-namespace secret read with keda_restrict_secret_access=true), and ghsa-3873-j865-m24m (operator-to-metrics-server grpc trusted any system ca) mysql connectionstring containing allowallfiles=true is now rejected; the parameter must be removed with restricted secret access, triggerauthentication outside the keda namespace referencing secrets stops working; use clustertriggerauthentication instead custom tls users: ca.crt must contain the issuing ca unless keda_service_trust_system_ca_pool=true is set on both components (not recommended) fixes include prometheus scaler panic on non-string sample values, metrics api scaler ipv6 and query string handling, temporal enabletls=false with apikey, and webhook readiness">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -2772,7 +2790,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">We are happy to release KEDA 2.21.2 🎉 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read &#34;Before upgrading&#34; below.…</p>
+  <ul class="card-tldr">
+<li>Security release fixing GHSA-g2j2-cwr8-7p65 (MySQL scaler allowAllFiles file read from operator), GHSA-cq2x-jhr2-mfr4 (TriggerAuthentication cross-namespace Secret read with KEDA_RESTRICT_SECRET_ACCESS=true), and GHSA-3873-j865-m24m (operator-to-metrics-server gRPC trusted any system CA)</li><li>MySQL connectionString containing allowAllFiles=true is now rejected; the parameter must be removed</li><li>With restricted secret access, TriggerAuthentication outside the KEDA namespace referencing Secrets stops working; use ClusterTriggerAuthentication instead</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T10:14:37Z" title="16 Dec 2026">1 week ago</time>
@@ -2789,7 +2808,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-16T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai use multiple identity providers for single sign-on gpt llm api chatgpt">
+         data-search="openai release notes openai use multiple identity providers for single sign-on gpt llm api chatgpt openai adds support for multiple sso identity providers in admin console (enterprise, healthcare, edu) global admins can configure multiple identity providers for sso in admin console separate sso defaults can be set for chatgpt and the api platform admins choose which providers members can use per chatgpt workspace or linked api organization an existing provider can stay active while a new one is tested during migration feature requires at least one active chatgpt enterprise, healthcare, or edu workspace">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2810,7 +2829,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Use multiple identity providers for single sign-on</p>
 
-  <p class="card-excerpt">Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare, or Edu workspace.…</p>
+  <ul class="card-tldr">
+<li>Global admins can configure multiple identity providers for SSO in Admin Console</li><li>Separate SSO defaults can be set for ChatGPT and the API Platform</li><li>Admins choose which providers members can use per ChatGPT workspace or linked API organization</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T00:00:00Z" title="16 Dec 2026">1 week ago</time>
@@ -2827,7 +2847,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-15T19:43:42Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="security"
-         data-search="dagster dagster labs 1.13.34 1.13.34 (core) / 0.29.34 (libraries) orchestration python">
+         data-search="dagster dagster labs 1.13.34 1.13.34 (core) / 0.29.34 (libraries) orchestration python dagster 1.13.34 / 0.29.34: token last-used display, s3 presigned url log leak fix (two ghsas), orjson removed ui: tokens tab and provisioning page now show when each token was last used security fix: short-lived presigned amazon s3 urls could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources two advisories cover this: ghsa-qvwh-82p5-wch3 (high, dagster+ serverless) and ghsa-rh7c-vh57-5v55 (medium, dagster+ hybrid and serverless) orjson dependency removed from dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -2848,7 +2868,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">1.13.34 (core) / 0.29.34 (libraries)</p>
 
-  <p class="card-excerpt">New · [ui] The Tokens tab and the Provisioning page now show when each token was last used. Security · Fixed an issue in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources where short-lived…</p>
+  <ul class="card-tldr">
+<li>UI: Tokens tab and Provisioning page now show when each token was last used</li><li>Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources</li><li>Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">1 week ago</time>
@@ -2861,18 +2882,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Argo CD"
          data-category="k8s"
          data-vendor="CNCF"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-15T18:09:44Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="argo cd cncf v3.5.13 v3.5.13 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.5.13 v3.5.13 gitops cd argo cd v3.5.13: patch release with security hardening and bug fixes on release-3.5 patch release v3.5.13 on the release-3.5 branch, published 2026-12-15 security-related fixes: badge svg text escaping, client-supplied argo cd headers no longer forwarded to extension backends, implicit bare git repositories refused, helm post-renderer refused in the kustomize helm wrapper behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the helm post-renderer is refused in the kustomize helm wrapper other fixes: argocd_gpg_enabled=false now skips all source integrity checks instead of only the first, negated namespaces apply to project destinations selected by name, maxupdate is enforced on the synced shortcut in progressive sync, podlogs stack overflow on cyclic parentrefs, and the azure workload identity option is hidden for oci repositories the notes list no cve identifiers; the merge branch name references ghsa patches">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -2885,7 +2906,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15</li><li>Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper</li><li>Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">1 week ago</time>
@@ -2898,18 +2920,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Argo CD"
          data-category="k8s"
          data-vendor="CNCF"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-15T18:00:04Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="argo cd cncf v3.4.19 v3.4.19 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.4.19 v3.4.19 gitops cd argo cd v3.4.19 patch release: security hardening (ghsa patches), appset and project fixes, behavior tightening patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a ghsa patch branch but lists no cve ids security-relevant fixes: badge svg text escaping, stripping of client-supplied argo cd headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the helm post-renderer in the kustomize helm wrapper behavior fixes: maxupdate admission enforced on the synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name ui fix hides the azure workload identity option for oci repositories no deprecations announced in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -2922,7 +2944,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs</li><li>Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper</li><li>Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">1 week ago</time>
@@ -3014,15 +3037,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2026-12-15T17:59:32Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking"
-         data-search="argo cd cncf v3.6.7 v3.6.7 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.6.7 v3.6.7 gitops cd argo cd v3.6.7: security-related fixes for badge, extension headers, git bare repos, podlogs, and helm post-renderer patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits badge svg now escapes inserted text; extension proxy no longer forwards client-supplied argo cd headers to backends git now refuses implicit bare repositories; kustomize helm wrapper now refuses helm post-renderers podlogs no longer overflows the stack on cyclic parentrefs; ui hides azure workload identity for oci repositories argocd_gpg_enabled=false now only skips the first source integrity check, per the fix in commit 4cfa3114">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -3035,7 +3058,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits</li><li>Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends</li><li>Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">1 week ago</time>
@@ -3162,18 +3186,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="LangChain"
          data-category="ai"
          data-vendor="LangChain"
-         data-risk="medium"
+         data-risk="high"
          data-date="2026-12-15T00:01:25Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="deprecation"
-         data-search="langchain langchain langchain==1.7.0 langchain==1.7.0 framework python">
+         data-flags="security deprecation"
+         data-search="langchain langchain langchain==1.7.0 langchain==1.7.0 framework python langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes pii redaction leak, skips scrubbing omitted middleware inputs deprecates the agent&#39;s v3 event streaming hooks (#42405). no removal date is given in the notes. fixes piimiddleware so its output is redacted before it streams or persists (#41580). perf: omitted middleware inputs are no longer scrubbed (#42462). release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="langchain"
             aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
@@ -3186,7 +3210,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent&#39;s v3 event streaming hooks (#42405)…</p>
+  <ul class="card-tldr">
+<li>Deprecates the agent&#39;s v3 event streaming hooks (#42405). No removal date is given in the notes.</li><li>Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).</li><li>Perf: omitted middleware inputs are no longer scrubbed (#42462).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T00:01:25Z" title="15 Dec 2026">1 week ago</time>
@@ -5968,7 +5993,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-10-28T00:00:00Z" title="28 Oct 2026">1 month ago</time>
+    <time datetime="2026-10-28T00:00:00Z" title="28 Oct 2026">2 months ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="r/kubernetes/v1.37.2/">Details &rarr;</a>
   </div>
@@ -8132,7 +8157,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 26 Dec 2026 ·
+      Updated 27 Dec 2026 ·
       208 releases from 37 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>

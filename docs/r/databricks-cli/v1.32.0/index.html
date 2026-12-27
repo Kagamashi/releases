@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Databricks CLI v1.32.0">
-<meta property="og:description" content="Notable Changes · Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can&#39;t be referenced or have permissions. Renaming a deployed…">
+<meta property="og:description" content="Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/databricks-cli--v1.32.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
 
     <h1>
       Databricks CLI
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.32.0** \u2014 17 Dec 2026\n\nNotable Changes \u00b7 Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can\u0027t be referenced or have permissions.\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.32.0)", "plain": "Databricks CLI v1.32.0 - 17 Dec 2026\n\nNotable Changes \u00b7 Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can\u0027t be referenced or have permissions.\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.32.0", "slack": "*Databricks CLI v1.32.0* \u2014 17 Dec 2026\nNotable Changes \u00b7 Reject resource keys containing (bundle destroy, bundle deployment unbind and bundle summary only warn); such resources can\u0027t be referenced or have permissions.\u2026\n\u003chttps://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.32.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.32.0", "title": "Databricks CLI v1.32.0", "url": "https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.32.0** \u2014 17 Dec 2026\n\nDatabricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps\n\n- Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.\n- `bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.\n- JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.\n- Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.\n\n**Breaking changes**\n- Resource keys containing `*` are rejected; such resources cannot be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind, rename the key, and bind it again.\n- `bundle deploy --plan` rejects plans saved by an earlier CLI version.\n- `bundle plan -o json` reports `update` instead of `resize` and `update_id`, with `\"changes_id\": true` marking ID changes.\n\n**Security**\n- Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs.\n\n[Details](https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.32.0)", "plain": "Databricks CLI v1.32.0 - 17 Dec 2026\n\nDatabricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps\n\n* Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.\n* `bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.\n* JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.\n* Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.\n\nImpact: Teams running Databricks bundles should check for `*` in resource keys and re-plan before deploying, because a materialization set may be recreated after the Python empty-object change, and saved plans from earlier CLI versions must be regenerated.\n\nDetails: https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.32.0", "slack": "*Databricks CLI v1.32.0* \u2014 17 Dec 2026\nDatabricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps\n\u2022 Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.\n\u2022 `bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.\n\u2022 JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.\n\u2022 Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.\n:warning: Breaking: Resource keys containing `*` are rejected; such resources cannot be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind, rename the key, and bind it again.\n:warning: Breaking: `bundle deploy --plan` rejects plans saved by an earlier CLI version.\n:lock: Security: Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs.\n\u003chttps://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.32.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.32.0", "title": "Databricks CLI v1.32.0", "url": "https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.</li><li>`bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.</li><li>JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.</li><li>Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.</li><li>Dependencies with known vulnerabilities were bumped (#9016); no CVE IDs are listed in the notes.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Resource keys containing `*` are rejected; such resources cannot be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind, rename the key, and bind it again.</li><li>`bundle deploy --plan` rejects plans saved by an earlier CLI version.</li><li>`bundle plan -o json` reports `update` instead of `resize` and `update_id`, with `&#34;changes_id&#34;: true` marking ID changes.</li><li>`--json` and other JSON input now reject content after a stray closing `}` or `]` instead of silently dropping it.</li><li>Python resources now send empty `StreamingMode()`, `TableTrigger()`, `ExternalTrigger()`, `RollingWindow()` and `SawtoothWindow()` as `{}`. A materialization set deployed from `StreamingMode()` by an earlier version was created without it, so the next deploy asks to recreate the whole set.</li><li>`bundle validate` rejects a `thumbnail` key on an app; use `thumbnail_path` instead.</li><li>`databricks auth token` reports an error when `DATABRICKS_CONFIG_PROFILE` names a profile for a different host or account than the one given, instead of returning that profile&#39;s token.</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs.</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Databricks bundles should check for `*` in resource keys and re-plan before deploying, because a materialization set may be recreated after the Python empty-object change, and saved plans from earlier CLI versions must be regenerated.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, check bundles for resource keys containing `*` and rename them. Re-run `bundle plan` after upgrading and check for recreate prompts, especially on materialization sets created from `StreamingMode()`. Regenerate any saved `--plan` files, since earlier versions&#39; plans are rejected. Check scripts that parse `bundle plan -o json` for `resize` or `update_id`, and check JSON inputs for trailing content. Set `DATABRICKS_SSH_PYPI_INDEX_URL` if a PyPI mirror is needed for `ssh connect`. To migrate Ed25519 native SSH aliases to the new sandbox keys, run `databricks sandbox ssh-setup &lt;sandbox-id&gt; --name &lt;alias&gt; --profile &lt;profile&gt; --overwrite`.</p>      <p class="audience"><span class="chip chip-tag">data engineers running Databricks bundles</span><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h6>Notable Changes</h6>
 <ul>

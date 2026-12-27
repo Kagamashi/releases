@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "argo-cd--v3.5.13",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:19:16Z",
+  "summary": {
+    "headline": "Argo CD v3.5.13: patch release with security hardening and bug fixes on release-3.5",
+    "tldr": [
+      "Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15",
+      "Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper",
+      "Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper",
+      "Other fixes: ARGOCD_GPG_ENABLED=false now skips all source integrity checks instead of only the first, negated namespaces apply to project destinations selected by name, maxUpdate is enforced on the Synced shortcut in progressive sync, PodLogs stack overflow on cyclic parentRefs, and the Azure Workload Identity option is hidden for OCI repositories",
+      "The notes list no CVE identifiers; the merge branch name references GHSA patches"
+    ],
+    "breaking": [
+      "Implicit bare git repositories are now refused (fix(git): refuse implicit bare repositories); configurations relying on them will fail",
+      "Helm post-renderer is now refused in the kustomize helm wrapper; applications using it will fail",
+      "ARGOCD_GPG_ENABLED=false now skips all source integrity checks rather than only the first; verify expected behaviour if this flag is set"
+    ],
+    "security": [
+      "Escape text inserted into the status badge SVG (a4f8fa7)",
+      "Stop forwarding client-supplied Argo CD headers to extension backends (b6fd20d)",
+      "Refuse implicit bare git repositories (8287ce2)",
+      "Refuse helm post-renderer in kustomize helm wrapper (e212c9c)",
+      "No CVE IDs are given in the release notes"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Patch release within 3.5. The notes give no explicit migration steps. Install with the standard manifests at tag v3.5.13 (non-HA manifests/install.yaml or HA manifests/ha/install.yaml) using kubectl server-side apply. Images are cosign-signed. If upgrading from a different minor version, follow the upgrading documentation.",
+    "impact": "Running Argo CD 3.5.x should upgrade to v3.5.13 for the security fixes, and before upgrading check for git repositories used without explicit bare configuration, Helm post-renderers in kustomize helm setups, and any use of ARGOCD_GPG_ENABLED=false.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "GitOps operators",
+      "security",
+      "data engineers using Argo CD for application delivery"
+    ]
+  }
+}

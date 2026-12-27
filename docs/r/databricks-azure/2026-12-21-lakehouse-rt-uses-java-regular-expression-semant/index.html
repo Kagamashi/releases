@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Databricks ">
-<meta property="og:description" content="Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and…">
+<meta property="og:description" content="Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/databricks-azure--2026-12-21-lakehouse-rt-uses-java-regular-expression-semant.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">data warehousing</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">data warehousing</span>    </div>
 
     <h1>
       Azure Databricks
@@ -92,7 +92,7 @@
     <p class="release-meta">
       <strong>Databricks</strong>
       · published <time datetime="2026-12-21T00:00:00Z">21 Dec 2026</time>
-      (5 days ago)
+      (6 days ago)
     </p>
 
     <div class="share-bar" id="share-bar">
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 21 Dec 2026\n\nLakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview)", "plain": "Azure Databricks - 21 Dec 2026\n\nLakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview", "slack": "*Azure Databricks* \u2014 21 Dec 2026\nLakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and\u2026\n\u003chttps://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 21 Dec 2026\n\nLakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)\n\n- Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.\n- Lookarounds and backreferences now work in Lakehouse//RT.\n- Some regex patterns and their results change under Java semantics.\n- The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout.\n\n**Breaking changes**\n- Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change.\n\n[Details](https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview)", "plain": "Azure Databricks - 21 Dec 2026\n\nLakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)\n\n* Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.\n* Lookarounds and backreferences now work in Lakehouse//RT.\n* Some regex patterns and their results change under Java semantics.\n* The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout.\n\nImpact: Teams running workloads on Lakehouse//RT should test regex-dependent pipelines and queries before the gradual rollout reaches their environment, because some patterns and results will change.\n\nDetails: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview", "slack": "*Azure Databricks* \u2014 21 Dec 2026\nLakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)\n\u2022 Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.\n\u2022 Lookarounds and backreferences now work in Lakehouse//RT.\n\u2022 Some regex patterns and their results change under Java semantics.\n\u2022 The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout.\n:warning: Breaking: Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change.\n\u003chttps://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview|Original release notes\u003e", "subject": "[Releases] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.</li><li>Lookarounds and backreferences now work in Lakehouse//RT.</li><li>Some regex patterns and their results change under Java semantics.</li><li>The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running workloads on Lakehouse//RT should test regex-dependent pipelines and queries before the gradual rollout reaches their environment, because some patterns and results will change.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Identify regular expressions used in Lakehouse//RT workloads and test them for changed matching results, since some patterns behave differently under Java semantics. Check the &#39;Regular expressions&#39; documentation linked in the release notes for the specific differences. Expect behaviour to vary across environments until the rollout completes.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineering</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This change is rolling out gradually. See <a target="_blank" rel="noopener nofollow ugc" href="/azure/databricks/compute/sql-warehouse/real-time#regular-expressions">Regular expressions</a>.</p></div>
   </details>

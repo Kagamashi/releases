@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "ollama--v0.40.25",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:11Z",
+  "summary": {
+    "headline": "Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494",
+    "tldr": [
+      "mlxrunner: drafts next block behind a lone verification (PR #20590)",
+      "mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)",
+      "mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)",
+      "cmd: skips opening a browser for signin on headless Linux (PR #20662)",
+      "llama.cpp bumped to b13494 (PR #20676); adds muse-glimmer-1.5 model (PR #20680)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the release notes. Review the mlxrunner tokenization change (PR #20661) if your prompts contain literal control-token text, since it is now tokenized as text.",
+    "impact": "Routine release with no listed breaking changes; teams using mlxrunner or the signin flow on headless Linux should test model output and login behavior after upgrading.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers"
+    ]
+  }
+}

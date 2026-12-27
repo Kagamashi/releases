@@ -83,7 +83,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
-        <dd>2</dd>
+        <dd>4</dd>
       </div>
       <div class="stat">
         <dt>Sources tracked</dt>
@@ -140,15 +140,15 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-risk="high"
          data-date="2026-12-25T10:21:27Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="vllm vllm v0.36.0 v0.36.0 inference serving">
+         data-flags="breaking security deprecation"
+         data-search="vllm vllm v0.36.0 v0.36.0 inference serving vllm v0.36.0: new qwen4 moe and ergo models, fp8/nvfp4 kv cache, anthropic api, and several breaking removals adds qwen4 moe, amazon-fmr ergo, molmo3, cohere transcribe 2.0, siglip2 naflex and other new models across nvidia, rocm, xpu and cpu attention and kv cache: fp8-kv attention on hopper sm90 via flashattention 4 (#63139), nvfp4 kv cache for full attention (#69031), and --attention-backend cake (#71023) rust frontend adds anthropic /v1/messages and /v1/responses/render, native gpt-oss harmony renderer, and beam search (#64862) breaking: grpc render service removed, oss-harmony dropped, gptq_gemm/exllamalinearkernel replaced by humming, eplb+lora now fails at startup, and several new http 400/422 validation paths">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="vllm"
             aria-label="Pin vLLM to My stack" title="Pin to My stack">★</button>
@@ -161,10 +161,11 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650,…</p>
+  <ul class="card-tldr">
+<li>Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU</li><li>Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)</li><li>Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">yesterday</time>
+    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">2 days ago</time>
     <span class="card-vendor">vLLM</span>
     <a class="card-permalink" href="../../r/vllm/v0.36.0/">Details &rarr;</a>
   </div>
@@ -202,7 +203,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)</li><li>MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)</li><li>Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">3 days ago</time>
     <span class="card-vendor">Ollama</span>
     <a class="card-permalink" href="../../r/ollama/v0.40.26/">Details &rarr;</a>
   </div>
@@ -239,7 +240,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <p class="card-excerpt">Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">3 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/claude-code/v2.1.358/">Details &rarr;</a>
   </div>
@@ -277,7 +278,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>v3.76.1 is a patch release with one bug fix, published 2026-12-23.</li><li>The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).</li><li>The notes do not name the removed fields or the exact models affected.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-python/v3.76.1/">Details &rarr;</a>
   </div>
@@ -314,7 +315,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/claude-code/v2.1.357/">Details &rarr;</a>
   </div>
@@ -352,7 +353,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)</li><li>Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">4 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-python/v3.76.0/">Details &rarr;</a>
   </div>
@@ -651,7 +652,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/claude-code/v2.1.355/">Details &rarr;</a>
   </div>
@@ -690,7 +691,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage</li><li>Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&amp;A</li><li>LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/">Details &rarr;</a>
   </div>
@@ -729,7 +730,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures</li><li>Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions</li><li>Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/">Details &rarr;</a>
   </div>
@@ -768,7 +769,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>Your dot can now follow along in meetings and transcribe them, with everyone&#39;s permission</li><li>It uses the computer&#39;s audio and does not join the meeting as a participant</li><li>Users can privately message dot during a meeting to ask questions about what was agreed</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/">Details &rarr;</a>
   </div>
@@ -1177,7 +1178,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.</li><li>PIIMiddleware now detects IPv6 addresses (#42521).</li><li>PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">LangChain</span>
     <a class="card-permalink" href="../../r/langchain/langchain-1.7.1/">Details &rarr;</a>
   </div>
@@ -1191,7 +1192,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-21T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="security model"
-         data-search="openai release notes openai gpt-6.2 cyber in the responses api gpt llm api api_platform">
+         data-search="openai release notes openai gpt-6.2 cyber in the responses api gpt llm api api_platform openai adds gpt-6.2 cyber to the responses api for approved organizations (2026-12-21) gpt-6.2 cyber is now available through the responses api to organizations that have been approved for it intended use: investigating vulnerabilities in code and binaries and verifying patches access is gated by organization approval, not open to all api users teams already on gpt-6 cyber should confirm they have access to gpt-6.2 cyber before switching models">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1212,10 +1213,11 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">GPT-6.2 Cyber in the Responses API</p>
 
-  <p class="card-excerpt">Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, check access to the new model before switching.</p>
+  <ul class="card-tldr">
+<li>GPT-6.2 Cyber is now available through the Responses API to organizations that have been approved for it</li><li>Intended use: investigating vulnerabilities in code and binaries and verifying patches</li><li>Access is gated by organization approval, not open to all API users</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="../../r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">Details &rarr;</a>
   </div>
@@ -1229,7 +1231,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-19T09:09:59Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.25 v0.40.25 inference local">
+         data-search="ollama ollama v0.40.25 v0.40.25 inference local ollama v0.40.25: mlxrunner updates, nemochonk model support, headless linux signin fix, llama.cpp bump to b13494 mlxrunner: drafts next block behind a lone verification (pr #20590) mlxrunner: adds nemochonk (mistral 5) with quantized trunk import (pr #20649) mlxrunner: tokenizes message text that spells a control token as plain text (pr #20661) cmd: skips opening a browser for signin on headless linux (pr #20662) llama.cpp bumped to b13494 (pr #20676); adds muse-glimmer-1.5 model (pr #20680)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1249,7 +1251,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in…</p>
+  <ul class="card-tldr">
+<li>mlxrunner: drafts next block behind a lone verification (PR #20590)</li><li>mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)</li><li>mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-19T09:09:59Z" title="19 Dec 2026">1 week ago</time>
@@ -1266,7 +1269,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-18T21:48:54Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.74.1 v3.74.1 sdk python">
+         data-search="openai python sdk openai v3.74.1 v3.74.1 sdk python openai python sdk v3.74.1: performance-only patch release, no breaking or security changes v3.74.1 (2026-12-18) contains only performance improvements; no features or bug fixes are listed in the notes responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495) parsing/validation: large json parsed directly from bytes, chat completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475) client startup and memory: aiohttp deferred until client construction, numpy no longer imported for the first embedding (#4485, #4484) inline media and uploads: large inline media encoded directly to bytes, upload parts released before the next chunk (#4503, #4486)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1286,7 +1289,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">3.74.1 (2026-12-18) Performance Improvements · avoid copying growing text while draining Responses streams (#4495) (0512170) · avoid copying unused initial WebSocket metadata (#4501) (a142b53) · avoid importing NumPy…</p>
+  <ul class="card-tldr">
+<li>v3.74.1 (2026-12-18) contains only Performance Improvements; no Features or Bug Fixes are listed in the notes</li><li>Responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495)</li><li>Parsing/validation: large JSON parsed directly from bytes, Chat Completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T21:48:54Z" title="18 Dec 2026">1 week ago</time>
@@ -1303,7 +1307,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-18T17:09:18Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai python sdk openai v3.74.0 v3.74.0 sdk python">
+         data-search="openai python sdk openai v3.74.0 v3.74.0 sdk python openai python sdk v3.74.0: live speech eagerness/audio delegation/webrtc video, responses tool updates, embedding billing example v3.74.0 released 2026-12-18 with three feature entries and no fixes listed api: adds live speech eagerness, audio delegation and webrtc video support api: adds responses tool updates and preserves replayed fields examples: embedding billing pauses can be shared across local workers (example code, not sdk runtime)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1323,7 +1327,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">3.74.0 (2026-12-18) Features · api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) · api: support Responses tool updates and preserve replayed fields (#4459) (1675455) · examples: share…</p>
+  <ul class="card-tldr">
+<li>v3.74.0 released 2026-12-18 with three feature entries and no fixes listed</li><li>api: adds Live speech eagerness, audio delegation and WebRTC video support</li><li>api: adds Responses tool updates and preserves replayed fields</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T17:09:18Z" title="18 Dec 2026">1 week ago</time>
@@ -1378,7 +1383,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-18T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai live 1.2, video, and screen sharing in chatgpt voice gpt llm api chatgpt">
+         data-search="openai release notes openai live 1.2, video, and screen sharing in chatgpt voice gpt llm api chatgpt chatgpt voice gets live 1.2 with video/screen sharing, 15 new voices, and new realtime api session options live 1.2 rolls out in chatgpt voice: audio-only on free and go; audio in work on plus and pro plans plus and pro can share camera or screen during voice chats, only in the chatgpt ios and android apps 15 new voices added across eligible plans, including free and go api: model gpt-live-1.2 accepts live video in webrtc offers; 10 new built-in voices selectable via session.audio.output.voice new session options: session.delegation.responses.include_input_audio and session.speech_eagerness (default &#34;medium&#34;)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1399,7 +1404,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Live 1.2, video, and screen sharing in ChatGPT Voice</p>
 
-  <p class="card-excerpt">We’re rolling out Live 1.2 in ChatGPT Voice. On Free and Go, you can use it for audio-only conversations in ChatGPT on the web, on desktop, and in the iOS and Android apps. On Plus and all Pro plans, Live 1.2 also…</p>
+  <ul class="card-tldr">
+<li>Live 1.2 rolls out in ChatGPT Voice: audio-only on Free and Go; audio in Work on Plus and Pro plans</li><li>Plus and Pro can share camera or screen during voice chats, only in the ChatGPT iOS and Android apps</li><li>15 new voices added across eligible plans, including Free and Go</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
@@ -1412,18 +1418,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="OpenAI Release Notes"
          data-category="ai"
          data-vendor="OpenAI"
-         data-risk="low"
+         data-risk="medium"
          data-date="2026-12-18T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="openai release notes openai support for intel-based macs ends january 15, 2027 gpt llm api chatgpt">
+         data-flags="deprecation"
+         data-search="openai release notes openai support for intel-based macs ends january 15, 2027 gpt llm api chatgpt openai ends official support for intel-based macs on january 15, 2027 on 2027-01-15, official support ends for the chatgpt desktop app, codex cli (including codex exec), and codex ide extension on intel-based macs existing installations will not be disabled mac owners on apple silicon running an intel build of chatgpt or codex can install the native version on the same machine">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="openai-release-notes"
             aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
@@ -1437,7 +1443,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Support for Intel-based Macs ends January 15, 2027</p>
 
-  <p class="card-excerpt">On January 15, 2027, OpenAI will end official support for the ChatGPT desktop app, the Codex CLI (including codex exec), and the Codex IDE extension on Intel-based Macs. Existing installations will not be disabled.…</p>
+  <ul class="card-tldr">
+<li>On 2027-01-15, official support ends for the ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs</li><li>Existing installations will not be disabled</li><li>Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
@@ -1454,7 +1461,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-17T22:05:01Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.24 v0.40.24 inference local">
+         data-search="ollama ollama v0.40.24 v0.40.24 inference local ollama v0.40.24 adds molmoweb2 browser-agent models and tool-calling, macos memory, and qwen fixes adds molmoweb2 (ai2 browser agents, 2b/4b/9b/27b) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through ai2&#39;s chrome extension. more reliable tool calling through the openai-compatible api (prs #20564, #20587). qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597). fixes a crash when loading qwen4 with a draft model on apple silicon (#20592). better memory tracking on macos (#19897); `ollama launch pi` now sets up pi via the ollama plugin (#19798).">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1474,7 +1481,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note: MolmoWeb2 is a browser…</p>
+  <ul class="card-tldr">
+<li>Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2&#39;s Chrome extension.</li><li>More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).</li><li>Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T22:05:01Z" title="17 Dec 2026">1 week ago</time>
@@ -1605,7 +1613,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai your dot on apple watch gpt llm api chatgpt">
+         data-search="openai release notes openai your dot on apple watch gpt llm api chatgpt chatgpt adds apple watch app for messaging, dictation and voice calls with a dot (watchos 26+) new chatgpt app on apple watch: view messages from your dot, type or dictate replies, start in-app voice calls watch face shortcuts available for chat, dictation, and voice calls watch connects over wi-fi or cellular after sign-in via paired iphone, so the phone need not be nearby requires an active dot, watchos 26 or later, and the latest chatgpt app on the paired iphone limited to eligible plus, pro, and business users aged 18+; regular chatgpt conversations are not available on watch">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1626,7 +1634,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Your dot on Apple Watch</p>
 
-  <p class="card-excerpt">You can now see messages from your dot, type or dictate a reply, or start an in-app voice call with your dot in the new ChatGPT app on Apple Watch. You can also add shortcuts for chat, dictation, and voice calls to…</p>
+  <ul class="card-tldr">
+<li>New ChatGPT app on Apple Watch: view messages from your dot, type or dictate replies, start in-app voice calls</li><li>Watch face shortcuts available for chat, dictation, and voice calls</li><li>Watch connects over Wi-Fi or cellular after sign-in via paired iPhone, so the phone need not be nearby</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -1643,7 +1652,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai managed authorization for plugins in beta gpt llm api chatgpt">
+         data-search="openai release notes openai managed authorization for plugins in beta gpt llm api chatgpt chatgpt business and enterprise: managed authorization for plugins now in beta managed authorization for plugins is in beta for chatgpt business and enterprise workspaces worldwide. workspace owners and admins can set automatic sign-in once per plugin and optionally install the plugin by default. automatic sign-in is off by default; for business it applies to all users with plugin access, for enterprise it can be scoped to roles such as engineering. the beta excludes custom plugins owned by the workspace; 21 plugins are supported. identity options vary by plugin: openai-issued identity without sso, or okta cross app access with eligible okta saml sso. microsoft entra agent id support is coming soon.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1664,7 +1673,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Managed Authorization for plugins in beta</p>
 
-  <p class="card-excerpt">Managed Authorization for Plugins lets workspace owners and admins set up automatic sign-in once per plugin. They can also install the plugin by default. With both settings on, members can use their work tools from…</p>
+  <ul class="card-tldr">
+<li>Managed Authorization for plugins is in beta for ChatGPT Business and Enterprise workspaces worldwide.</li><li>Workspace owners and admins can set automatic sign-in once per plugin and optionally install the plugin by default.</li><li>Automatic sign-in is off by default; for Business it applies to all users with plugin access, for Enterprise it can be scoped to roles such as Engineering.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -1681,7 +1691,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-17T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai use reminders, contacts, home and alarms on iphone gpt llm api chatgpt">
+         data-search="openai release notes openai use reminders, contacts, home and alarms on iphone gpt llm api chatgpt chatgpt on iphone gains reminders, contacts, home and alarms integrations for plus and pro users chatgpt plus and pro users on iphone can now use reminders, contacts, home and alarms from within chatgpt examples given: look up a contact and create a reminder to call them tomorrow, turn off living room lights, set an alarm alarms set in chatgpt are managed in the alarms plugin settings and do not appear in the clock app enable by asking chatgpt to connect an app, or via the plugin directory by choosing an app and reviewing its requested permissions">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1702,7 +1712,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Use Reminders, Contacts, Home and Alarms on iPhone</p>
 
-  <p class="card-excerpt">ChatGPT Plus and Pro users on iPhone can ask ChatGPT to look up a contact and create a reminder to call them tomorrow, turn off the living room lights or set an alarm. You can manage alarms you set in ChatGPT from the…</p>
+  <ul class="card-tldr">
+<li>ChatGPT Plus and Pro users on iPhone can now use Reminders, Contacts, Home and Alarms from within ChatGPT</li><li>Examples given: look up a contact and create a reminder to call them tomorrow, turn off living room lights, set an alarm</li><li>Alarms set in ChatGPT are managed in the Alarms plugin settings and do not appear in the Clock app</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-17T00:00:00Z" title="17 Dec 2026">1 week ago</time>
@@ -1719,7 +1730,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-16T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai use multiple identity providers for single sign-on gpt llm api chatgpt">
+         data-search="openai release notes openai use multiple identity providers for single sign-on gpt llm api chatgpt openai adds support for multiple sso identity providers in admin console (enterprise, healthcare, edu) global admins can configure multiple identity providers for sso in admin console separate sso defaults can be set for chatgpt and the api platform admins choose which providers members can use per chatgpt workspace or linked api organization an existing provider can stay active while a new one is tested during migration feature requires at least one active chatgpt enterprise, healthcare, or edu workspace">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -1740,7 +1751,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Use multiple identity providers for single sign-on</p>
 
-  <p class="card-excerpt">Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare, or Edu workspace.…</p>
+  <ul class="card-tldr">
+<li>Global admins can configure multiple identity providers for SSO in Admin Console</li><li>Separate SSO defaults can be set for ChatGPT and the API Platform</li><li>Admins choose which providers members can use per ChatGPT workspace or linked API organization</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T00:00:00Z" title="16 Dec 2026">1 week ago</time>
@@ -1905,18 +1917,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="LangChain"
          data-category="ai"
          data-vendor="LangChain"
-         data-risk="medium"
+         data-risk="high"
          data-date="2026-12-15T00:01:25Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="deprecation"
-         data-search="langchain langchain langchain==1.7.0 langchain==1.7.0 framework python">
+         data-flags="security deprecation"
+         data-search="langchain langchain langchain==1.7.0 langchain==1.7.0 framework python langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes pii redaction leak, skips scrubbing omitted middleware inputs deprecates the agent&#39;s v3 event streaming hooks (#42405). no removal date is given in the notes. fixes piimiddleware so its output is redacted before it streams or persists (#41580). perf: omitted middleware inputs are no longer scrubbed (#42462). release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="langchain"
             aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
@@ -1929,7 +1941,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent&#39;s v3 event streaming hooks (#42405)…</p>
+  <ul class="card-tldr">
+<li>Deprecates the agent&#39;s v3 event streaming hooks (#42405). No removal date is given in the notes.</li><li>Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).</li><li>Perf: omitted middleware inputs are no longer scrubbed (#42462).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T00:01:25Z" title="15 Dec 2026">1 week ago</time>
@@ -2818,7 +2831,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 26 Dec 2026 ·
+      Updated 27 Dec 2026 ·
       67 releases from 10 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>

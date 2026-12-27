@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "kubernetes--v1.38.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:58Z",
+  "summary": {
+    "headline": "Kubernetes v1.38.0 released; release notes list no specific changes, so check CHANGELOG-1.38.md",
+    "tldr": [
+      "Kubernetes v1.38.0 was published 2026-12-16 on GitHub.",
+      "The release notes name no features, APIs, flags, or fixes; they only link to the CHANGELOG.",
+      "Full change details, including binary downloads, are in CHANGELOG-1.38.md.",
+      "No breaking changes, security fixes, or deprecations are stated in these notes."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes give no migration steps. Before upgrading, read CHANGELOG-1.38.md (https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) for breaking changes, default changes, and required migrations, and check the kubernetes-announce mailing list.",
+    "impact": "Before upgrading clusters to v1.38.0, read the CHANGELOG-1.38.md linked from the release notes, since these notes contain no concrete change details.",
+    "risk": "low",
+    "audience": [
+      "platform engineering"
+    ]
+  }
+}

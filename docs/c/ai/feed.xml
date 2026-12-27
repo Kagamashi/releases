@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/vllm/v0.36.0/</guid>
       <pubDate>Fri, 25 Dec 2026 10:21:27 +0000</pubDate>
       <category>ai</category>
-      <description>This release features 1,055 commits from 427 contributors (107 new)! · New models &amp; multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming…</description>
+      <description>vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals</description>
     </item>
     <item>
       <title>Ollama v0.40.26</title>
@@ -237,7 +237,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>Organizations approved for GPT-6.2 Cyber can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, check access to the new model before switching.</description>
+      <description>OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)</description>
     </item>
     <item>
       <title>Ollama v0.40.25</title>
@@ -245,7 +245,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.25/</guid>
       <pubDate>Sat, 19 Dec 2026 09:09:59 +0000</pubDate>
       <category>ai</category>
-      <description>mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 · mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649 · cmd: skip opening a browser for signin on…</description>
+      <description>Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.74.1</title>
@@ -253,7 +253,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.74.1/</guid>
       <pubDate>Fri, 18 Dec 2026 21:48:54 +0000</pubDate>
       <category>ai</category>
-      <description>3.74.1 (2026-12-18) Performance Improvements · avoid copying growing text while draining Responses streams (#4495) (0512170) · avoid copying unused initial WebSocket metadata (#4501) (a142b53) · avoid importing NumPy for the first embedding (#4484) (6928eb8) · consider the combined size of inline…</description>
+      <description>OpenAI Python SDK v3.74.1: performance-only patch release, no breaking or security changes</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.74.0</title>
@@ -261,7 +261,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.74.0/</guid>
       <pubDate>Fri, 18 Dec 2026 17:09:18 +0000</pubDate>
       <category>ai</category>
-      <description>3.74.0 (2026-12-18) Features · api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) · api: support Responses tool updates and preserve replayed fields (#4459) (1675455) · examples: share embedding billing pauses across local workers (#4467) (a271f60)</description>
+      <description>OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example</description>
     </item>
     <item>
       <title>Google DeepMind Google’s 2026 year in review: Research breakthroughs for the agentic era</title>
@@ -277,7 +277,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>We’re rolling out Live 1.2 in ChatGPT Voice. On Free and Go, you can use it for audio-only conversations in ChatGPT on the web, on desktop, and in the iOS and Android apps. On Plus and all Pro plans, Live 1.2 also powers audio in Work. On Plus and Pro, you can share your camera or screen while you…</description>
+      <description>ChatGPT Voice gets Live 1.2 with video/screen sharing, 15 new voices, and new Realtime API session options</description>
     </item>
     <item>
       <title>OpenAI Release Notes Support for Intel-based Macs ends January 15, 2027</title>
@@ -285,7 +285,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>On January 15, 2027, OpenAI will end official support for the ChatGPT desktop app, the Codex CLI (including codex exec), and the Codex IDE extension on Intel-based Macs. Existing installations will not be disabled. Check which processor your Mac uses to see how this change affects you. If your Mac…</description>
+      <description>OpenAI ends official support for Intel-based Macs on January 15, 2027</description>
     </item>
     <item>
       <title>Ollama v0.40.24</title>
@@ -293,7 +293,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.24/</guid>
       <pubDate>Thu, 17 Dec 2026 22:05:01 +0000</pubDate>
       <category>ai</category>
-      <description>MolmoWeb2 Ai2&#39;s molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note: MolmoWeb2 is a browser agent and runs through Ai2&#39;s Chrome extension. Setup steps are on the model page.…</description>
+      <description>Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes</description>
     </item>
     <item>
       <title>Google DeepMind A new fund to help scientists validate AI-generated ideas</title>
@@ -325,7 +325,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>You can now see messages from your dot, type or dictate a reply, or start an in-app voice call with your dot in the new ChatGPT app on Apple Watch. You can also add shortcuts for chat, dictation, and voice calls to your watch face. Once you sign in with your iPhone, your watch can connect over…</description>
+      <description>ChatGPT adds Apple Watch app for messaging, dictation and voice calls with a dot (watchOS 26+)</description>
     </item>
     <item>
       <title>OpenAI Release Notes Managed Authorization for plugins in beta</title>
@@ -333,7 +333,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>Managed Authorization for Plugins lets workspace owners and admins set up automatic sign-in once per plugin. They can also install the plugin by default. With both settings on, members can use their work tools from their first chat. For example, they can ask ChatGPT to summarize a Slack thread or…</description>
+      <description>ChatGPT Business and Enterprise: Managed Authorization for plugins now in beta</description>
     </item>
     <item>
       <title>OpenAI Release Notes Use Reminders, Contacts, Home and Alarms on iPhone</title>
@@ -341,7 +341,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>ChatGPT Plus and Pro users on iPhone can ask ChatGPT to look up a contact and create a reminder to call them tomorrow, turn off the living room lights or set an alarm. You can manage alarms you set in ChatGPT from the Alarms plugin settings. They won’t appear in the Clock app. To get started, just…</description>
+      <description>ChatGPT on iPhone gains Reminders, Contacts, Home and Alarms integrations for Plus and Pro users</description>
     </item>
     <item>
       <title>OpenAI Release Notes Use multiple identity providers for single sign-on</title>
@@ -349,7 +349,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare, or Edu workspace. Global admins can set separate defaults for ChatGPT and the API Platform and choose…</description>
+      <description>OpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)</description>
     </item>
     <item>
       <title>Google DeepMind Lyria 4: Evolving music generation into co-production</title>
@@ -389,7 +389,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/</guid>
       <pubDate>Tue, 15 Dec 2026 00:01:25 +0000</pubDate>
       <category>ai</category>
-      <description>Changes since langchain==1.6.0 release(langchain): 1.7.0 (#42480) perf(langchain): skip scrubbing omitted middleware inputs (#42462) feat(langchain): deprecate the agent&#39;s v3 event streaming hooks (#42405) fix(langchain): redact PIIMiddleware output before it streams or persists (#41580)</description>
+      <description>langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs</description>
     </item>
     <item>
       <title>OpenAI Release Notes Self-serve fine-tuning API shutdown</title>

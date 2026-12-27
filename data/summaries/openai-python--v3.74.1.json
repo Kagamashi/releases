@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.74.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:21Z",
+  "summary": {
+    "headline": "OpenAI Python SDK v3.74.1: performance-only patch release, no breaking or security changes",
+    "tldr": [
+      "v3.74.1 (2026-12-18) contains only Performance Improvements; no Features or Bug Fixes are listed in the notes",
+      "Responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495)",
+      "Parsing/validation: large JSON parsed directly from bytes, Chat Completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475)",
+      "Client startup and memory: aiohttp deferred until client construction, NumPy no longer imported for the first embedding (#4485, #4484)",
+      "Inline media and uploads: large inline media encoded directly to bytes, upload parts released before the next chunk (#4503, #4486)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps or API changes are listed in the release notes. Upgrading from v3.74.0 is a routine dependency bump; verify behaviour in your test suite, particularly if you use Responses streaming, Chat Completion streaming, WebSocket, or file uploads, since these code paths changed internally.",
+    "impact": "Teams on v3.74.x should upgrade for lower memory use and faster parsing in streaming and large-payload paths, and should watch for any unexpected differences in streamed response handling or inline media encoding during testing.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform engineering"
+    ]
+  }
+}

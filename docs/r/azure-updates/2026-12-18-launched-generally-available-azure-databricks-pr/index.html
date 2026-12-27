@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Service Updates ">
-<meta property="og:description" content="Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer&#39;s virtual network (VNet), and to networks…">
+<meta property="og:description" content="Azure Databricks Private network gateway is now generally available">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/azure-updates--2026-12-18-launched-generally-available-azure-databricks-pr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 18 Dec 2026\n\nPrivate network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer\u0027s virtual network (VNet), and\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=583590)", "plain": "Azure Service Updates - 18 Dec 2026\n\nPrivate network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer\u0027s virtual network (VNet), and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/\nRelease notes: https://azure.microsoft.com/updates?id=583590", "slack": "*Azure Service Updates* \u2014 18 Dec 2026\nPrivate network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer\u0027s virtual network (VNet), and\u2026\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=583590|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 18 Dec 2026\n\nAzure Databricks Private network gateway is now generally available\n\n- Private network gateway for Azure Databricks is now generally available (GA).\n- It connects Azure Databricks serverless compute to resources in a customer\u0027s VNet and networks connected to it, through a single managed gateway.\n- No breaking changes, security fixes, or deprecations are listed in the notes.\n- The notes are truncated mid-sentence after \u0027Customers can\u0027, so the remaining details are not available.\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=583590)", "plain": "Azure Service Updates - 18 Dec 2026\n\nAzure Databricks Private network gateway is now generally available\n\n* Private network gateway for Azure Databricks is now generally available (GA).\n* It connects Azure Databricks serverless compute to resources in a customer\u0027s VNet and networks connected to it, through a single managed gateway.\n* No breaking changes, security fixes, or deprecations are listed in the notes.\n* The notes are truncated mid-sentence after \u0027Customers can\u0027, so the remaining details are not available.\n\nImpact: Teams running Azure Databricks serverless compute that need access to resources in a VNet can evaluate the GA private network gateway, and should read the full announcement at the source URL for setup details.\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/\nRelease notes: https://azure.microsoft.com/updates?id=583590", "slack": "*Azure Service Updates* \u2014 18 Dec 2026\nAzure Databricks Private network gateway is now generally available\n\u2022 Private network gateway for Azure Databricks is now generally available (GA).\n\u2022 It connects Azure Databricks serverless compute to resources in a customer\u0027s VNet and networks connected to it, through a single managed gateway.\n\u2022 No breaking changes, security fixes, or deprecations are listed in the notes.\n\u2022 The notes are truncated mid-sentence after \u0027Customers can\u0027, so the remaining details are not available.\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=583590|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Azure Databricks Private network gateway is now generally available</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Private network gateway for Azure Databricks is now generally available (GA).</li><li>It connects Azure Databricks serverless compute to resources in a customer&#39;s VNet and networks connected to it, through a single managed gateway.</li><li>No breaking changes, security fixes, or deprecations are listed in the notes.</li><li>The notes are truncated mid-sentence after &#39;Customers can&#39;, so the remaining details are not available.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Azure Databricks serverless compute that need access to resources in a VNet can evaluate the GA private network gateway, and should read the full announcement at the source URL for setup details.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No upgrade steps, migrations, or configuration changes are given. The release notes are truncated after &#39;Customers can&#39;, so check the full entry at the source URL before acting.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform team</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose">Private network gateway for Azure Databricks is now generally
 available. It connects Azure Databricks serverless compute to resources in a

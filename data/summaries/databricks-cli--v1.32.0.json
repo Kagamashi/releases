@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "databricks-cli--v1.32.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:46Z",
+  "summary": {
+    "headline": "Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps",
+    "tldr": [
+      "Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.",
+      "`bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.",
+      "JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.",
+      "Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.",
+      "Dependencies with known vulnerabilities were bumped (#9016); no CVE IDs are listed in the notes."
+    ],
+    "breaking": [
+      "Resource keys containing `*` are rejected; such resources cannot be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind, rename the key, and bind it again.",
+      "`bundle deploy --plan` rejects plans saved by an earlier CLI version.",
+      "`bundle plan -o json` reports `update` instead of `resize` and `update_id`, with `\"changes_id\": true` marking ID changes.",
+      "`--json` and other JSON input now reject content after a stray closing `}` or `]` instead of silently dropping it.",
+      "Python resources now send empty `StreamingMode()`, `TableTrigger()`, `ExternalTrigger()`, `RollingWindow()` and `SawtoothWindow()` as `{}`. A materialization set deployed from `StreamingMode()` by an earlier version was created without it, so the next deploy asks to recreate the whole set.",
+      "`bundle validate` rejects a `thumbnail` key on an app; use `thumbnail_path` instead.",
+      "`databricks auth token` reports an error when `DATABRICKS_CONFIG_PROFILE` names a profile for a different host or account than the one given, instead of returning that profile's token."
+    ],
+    "security": [
+      "Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs."
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, check bundles for resource keys containing `*` and rename them. Re-run `bundle plan` after upgrading and check for recreate prompts, especially on materialization sets created from `StreamingMode()`. Regenerate any saved `--plan` files, since earlier versions' plans are rejected. Check scripts that parse `bundle plan -o json` for `resize` or `update_id`, and check JSON inputs for trailing content. Set `DATABRICKS_SSH_PYPI_INDEX_URL` if a PyPI mirror is needed for `ssh connect`. To migrate Ed25519 native SSH aliases to the new sandbox keys, run `databricks sandbox ssh-setup <sandbox-id> --name <alias> --profile <profile> --overwrite`.",
+    "impact": "Teams running Databricks bundles should check for `*` in resource keys and re-plan before deploying, because a materialization set may be recreated after the Python empty-object change, and saved plans from earlier CLI versions must be regenerated.",
+    "risk": "high",
+    "audience": [
+      "data engineers running Databricks bundles",
+      "platform engineers",
+      "security"
+    ]
+  }
+}

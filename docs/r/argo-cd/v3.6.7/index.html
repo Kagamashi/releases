@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Argo CD v3.6.7">
-<meta property="og:description" content="Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level…">
+<meta property="og:description" content="Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/argo-cd--v3.6.7.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
 
     <h1>
       Argo CD
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.6.7** \u2014 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.7)", "plain": "Argo CD v3.6.7 - 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7", "slack": "*Argo CD v3.6.7* \u2014 15 Dec 2026\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.6.7/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.6.7|Original release notes\u003e", "subject": "[Releases] Argo CD v3.6.7", "title": "Argo CD v3.6.7", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.6.7** \u2014 15 Dec 2026\n\nArgo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer\n\n- Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits\n- Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends\n- Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers\n- PodLogs no longer overflows the stack on cyclic parentRefs; UI hides Azure Workload Identity for OCI repositories\n\n**Breaking changes**\n- git: implicit bare repositories are now refused (commit 55f358ee2a34f1b76dcc87e274c75b59c5ef82e7). Notes do not label this as breaking, but a setup relying on implicit bare repos may fail\n- kustomize helm wrapper: Helm post-renderers are now refused (commit 3e1f9007979baa6e4dd072c70cf4b9b25d0689ea). Notes do not label this as breaking, but manifests using a post-renderer through this wrapper may fail to render\n\n**Security**\n- fix(badge): escape text inserted into the status badge SVG (c0fb624ac3586e5a4158e1a9030b0c660515dfdd)\n- fix(extension): don\u0027t forward client-supplied Argo CD headers to backends (c7cc01836f95d6c025abbfb7e7fbea71955c86ea)\n- fix(git): refuse implicit bare repositories (55f358ee2a34f1b76dcc87e274c75b59c5ef82e7)\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.7)", "plain": "Argo CD v3.6.7 - 15 Dec 2026\n\nArgo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer\n\n* Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits\n* Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends\n* Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers\n* PodLogs no longer overflows the stack on cyclic parentRefs; UI hides Azure Workload Identity for OCI repositories\n\nImpact: Upgrade to v3.6.7 and, before rolling out, test any git sources that rely on implicit bare repositories and any kustomize helm wrapper usage that involves post-renderers, since both now fail.\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7", "slack": "*Argo CD v3.6.7* \u2014 15 Dec 2026\nArgo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer\n\u2022 Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits\n\u2022 Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends\n\u2022 Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers\n\u2022 PodLogs no longer overflows the stack on cyclic parentRefs; UI hides Azure Workload Identity for OCI repositories\n:warning: Breaking: git: implicit bare repositories are now refused (commit 55f358ee2a34f1b76dcc87e274c75b59c5ef82e7). Notes do not label this as breaking, but a setup relying on implicit bare repos may fail\n:warning: Breaking: kustomize helm wrapper: Helm post-renderers are now refused (commit 3e1f9007979baa6e4dd072c70cf4b9b25d0689ea). Notes do not label this as breaking, but manifests using a post-renderer through this wrapper may fail to render\n:lock: Security: fix(badge): escape text inserted into the status badge SVG (c0fb624ac3586e5a4158e1a9030b0c660515dfdd)\n:lock: Security: fix(extension): don\u0027t forward client-supplied Argo CD headers to backends (c7cc01836f95d6c025abbfb7e7fbea71955c86ea)\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.6.7/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.6.7|Original release notes\u003e", "subject": "[Releases] Argo CD v3.6.7", "title": "Argo CD v3.6.7", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits</li><li>Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends</li><li>Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers</li><li>PodLogs no longer overflows the stack on cyclic parentRefs; UI hides Azure Workload Identity for OCI repositories</li><li>ARGOCD_GPG_ENABLED=false now only skips the first source integrity check, per the fix in commit 4cfa3114</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>git: implicit bare repositories are now refused (commit 55f358ee2a34f1b76dcc87e274c75b59c5ef82e7). Notes do not label this as breaking, but a setup relying on implicit bare repos may fail</li><li>kustomize helm wrapper: Helm post-renderers are now refused (commit 3e1f9007979baa6e4dd072c70cf4b9b25d0689ea). Notes do not label this as breaking, but manifests using a post-renderer through this wrapper may fail to render</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>fix(badge): escape text inserted into the status badge SVG (c0fb624ac3586e5a4158e1a9030b0c660515dfdd)</li><li>fix(extension): don&#39;t forward client-supplied Argo CD headers to backends (c7cc01836f95d6c025abbfb7e7fbea71955c86ea)</li><li>fix(git): refuse implicit bare repositories (55f358ee2a34f1b76dcc87e274c75b59c5ef82e7)</li><li>fix(server): prevent stack overflow in PodLogs on cyclic parentRefs (edd33cb0088eb6d18758c0b453aa702c9c00f9c3)</li><li>fix: refuse helm post-renderer in kustomize helm wrapper (3e1f9007979baa6e4dd072c70cf4b9b25d0689ea)</li><li>No CVE identifiers are listed in the notes. A merge branch is named ghsa-patches-dec-15-2026-release-3.6, which suggests a GitHub security advisory batch, but this is not confirmed in the notes</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade to v3.6.7 and, before rolling out, test any git sources that rely on implicit bare repositories and any kustomize helm wrapper usage that involves post-renderers, since both now fail.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Apply with kubectl apply --server-side --force-conflicts using manifests/install.yaml (non-HA) or manifests/ha/install.yaml (HA) at tag v3.6.7. Images are cosign-signed, and SLSA Level 3 provenance is provided; verification steps are in the signed-release-assets docs. If upgrading from a different minor version, read the upgrading overview docs. The notes also point to the 3.6.6 upgrade guide covering a Helm external ref breaking change. Check that guide if you are coming from 3.6.5 or earlier.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">security</span><span class="chip chip-tag">GitOps / Argo CD operators</span><span class="chip chip-tag">anyone running Argo CD extensions or the status badge endpoint</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>Quick Start</h5>
 <h6>Non-HA:</h6>
@@ -163,12 +188,12 @@ kubectl apply -n argocd --server-side --force-conflicts -f <a target="_blank" re
     <ul class="related-list">
       <li>
         <a href="../../../r/argo-cd/v3.5.13/">v3.5.13</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-15T18:09:44Z">15 Dec 2026</time>
       </li>
       <li>
         <a href="../../../r/argo-cd/v3.4.19/">v3.4.19</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-15T18:00:04Z">15 Dec 2026</time>
       </li>
       <li>

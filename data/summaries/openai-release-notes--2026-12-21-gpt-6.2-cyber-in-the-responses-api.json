@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-21-gpt-6.2-cyber-in-the-responses-api",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:09Z",
+  "summary": {
+    "headline": "OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)",
+    "tldr": [
+      "GPT-6.2 Cyber is now available through the Responses API to organizations that have been approved for it",
+      "Intended use: investigating vulnerabilities in code and binaries and verifying patches",
+      "Access is gated by organization approval, not open to all API users",
+      "Teams already on GPT-6 Cyber should confirm they have access to GPT-6.2 Cyber before switching models"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or migrations are listed. If you currently use GPT-6 Cyber, verify your organization has GPT-6.2 Cyber access before switching the model in your Responses API calls. The notes do not state whether GPT-6 Cyber is deprecated.",
+    "impact": "If your organization is approved for GPT-6.2 Cyber, you can use it via the Responses API for vulnerability investigation and patch verification; before switching from GPT-6 Cyber, confirm your access to the new model first.",
+    "risk": "low",
+    "audience": [
+      "security",
+      "platform",
+      "data engineers"
+    ]
+  }
+}

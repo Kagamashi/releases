@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "argo-cd--v3.4.19",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:19:23Z",
+  "summary": {
+    "headline": "Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening",
+    "tldr": [
+      "Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs",
+      "Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper",
+      "Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name",
+      "UI fix hides the Azure Workload Identity option for OCI repositories",
+      "No deprecations announced in these notes"
+    ],
+    "breaking": [
+      "Implicit bare git repositories are now refused (commit e1c9552), so repo configurations relying on them will fail",
+      "Helm post-renderer is refused in the kustomize helm wrapper (commit d8da2bc), so apps using it will stop rendering",
+      "Negated namespaces now apply to project destinations selected by name (commit 3e81729), which may change which apps are permitted or blocked",
+      "maxUpdate admission is now enforced on the Synced shortcut in progressive sync (commit 2ad32dc), which may slow or change rollout behavior for ApplicationSets"
+    ],
+    "security": [
+      "Escape text inserted into the status badge SVG (commit 9d899e8)",
+      "Do not forward client-supplied Argo CD headers to extension backends (commit 71ba861)",
+      "Refuse implicit bare git repositories (commit e1c9552)",
+      "Refuse helm post-renderer in kustomize helm wrapper (commit d8da2bc)"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Patch release within the 3.4 line; no explicit migration steps are given in the notes. Before rolling out, check for git repos configured as implicit bare repositories, apps using a Helm post-renderer via the kustomize helm wrapper, project destinations using negated namespaces by name, and ApplicationSets using progressive sync with maxUpdate. Install manifests: manifests/install.yaml (non-HA) or manifests/ha/install.yaml (HA) at tag v3.4.19. Images are cosign-signed; SLSA L3 provenance is available. Notes say to read the upgrading docs when moving from a different minor version.",
+    "impact": "Running teams should test the refused git repos, Helm post-renderer usage, negated namespace project rules, and progressive ApplicationSet sync before upgrading, since these changes can cause sync failures, and should apply the security fixes promptly.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "GitOps/application operators",
+      "security",
+      "ApplicationSet and project administrators"
+    ]
+  }
+}

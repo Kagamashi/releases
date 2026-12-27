@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="OpenAI Release Notes ">
-<meta property="og:description" content="Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare,…">
+<meta property="og:description" content="OpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/openai-release-notes--2026-12-16-use-multiple-identity-providers-for-single-sign.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 16 Dec 2026\n\nGlobal admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261216-CHAT-679)", "plain": "OpenAI Release Notes - 16 Dec 2026\n\nGlobal admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/\nRelease notes: https://openai.com/products/release-notes#CL-20261216-CHAT-679", "slack": "*OpenAI Release Notes* \u2014 16 Dec 2026\nGlobal admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT\u2026\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261216-CHAT-679|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 16 Dec 2026\n\nOpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)\n\n- Global admins can configure multiple identity providers for SSO in Admin Console\n- Separate SSO defaults can be set for ChatGPT and the API Platform\n- Admins choose which providers members can use per ChatGPT workspace or linked API organization\n- An existing provider can stay active while a new one is tested during migration\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261216-CHAT-679)", "plain": "OpenAI Release Notes - 16 Dec 2026\n\nOpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)\n\n* Global admins can configure multiple identity providers for SSO in Admin Console\n* Separate SSO defaults can be set for ChatGPT and the API Platform\n* Admins choose which providers members can use per ChatGPT workspace or linked API organization\n* An existing provider can stay active while a new one is tested during migration\n\nImpact: Admins of ChatGPT Enterprise, Healthcare, or Edu tenants can add a second identity provider and keep the current one active during an SSO migration; no breaking change is announced.\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/\nRelease notes: https://openai.com/products/release-notes#CL-20261216-CHAT-679", "slack": "*OpenAI Release Notes* \u2014 16 Dec 2026\nOpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)\n\u2022 Global admins can configure multiple identity providers for SSO in Admin Console\n\u2022 Separate SSO defaults can be set for ChatGPT and the API Platform\n\u2022 Admins choose which providers members can use per ChatGPT workspace or linked API organization\n\u2022 An existing provider can stay active while a new one is tested during migration\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261216-CHAT-679|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Global admins can configure multiple identity providers for SSO in Admin Console</li><li>Separate SSO defaults can be set for ChatGPT and the API Platform</li><li>Admins choose which providers members can use per ChatGPT workspace or linked API organization</li><li>An existing provider can stay active while a new one is tested during migration</li><li>Feature requires at least one active ChatGPT Enterprise, Healthcare, or Edu workspace</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Admins of ChatGPT Enterprise, Healthcare, or Edu tenants can add a second identity provider and keep the current one active during an SSO migration; no breaking change is announced.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration or required action is stated in the notes. Global admins can configure additional SSO providers in Admin Console; members choose among providers available to them at sign-in.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">security</span><span class="chip chip-tag">IT administrators</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Global admins can now configure multiple identity providers for single sign-on (SSO) in Admin Console. This feature is available to tenants with at least one active ChatGPT Enterprise, Healthcare, or Edu workspace. Global admins can set separate defaults for ChatGPT and the API Platform and choose which providers members can use for each ChatGPT workspace or linked API organization. During a migration, they can keep an existing provider active while they test a new one. Members can choose from the providers available to them when they sign in.</p></div>
   </details>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/openai-python/v3.74.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="OpenAI Python SDK v3.74.0">
-<meta property="og:description" content="3.74.0 (2026-12-18) Features · api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) · api: support Responses tool updates and preserve replayed fields (#4459)…">
+<meta property="og:description" content="OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/openai-python/v3.74.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/openai-python--v3.74.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.74.0** \u2014 18 Dec 2026\n\n3.74.0 (2026-12-18) Features \u00b7 api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) \u00b7 api: support Responses tool updates and preserve replayed\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/openai-python/v3.74.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.74.0)", "plain": "OpenAI Python SDK v3.74.0 - 18 Dec 2026\n\n3.74.0 (2026-12-18) Features \u00b7 api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) \u00b7 api: support Responses tool updates and preserve replayed\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/openai-python/v3.74.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.74.0", "slack": "*OpenAI Python SDK v3.74.0* \u2014 18 Dec 2026\n3.74.0 (2026-12-18) Features \u00b7 api: add Live speech eagerness, audio delegation and WebRTC video (#4469) (e5c61a9) \u00b7 api: support Responses tool updates and preserve replayed\u2026\n\u003chttps://kagamashi.github.io/releases/r/openai-python/v3.74.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.74.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.74.0", "title": "OpenAI Python SDK v3.74.0", "url": "https://kagamashi.github.io/releases/r/openai-python/v3.74.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.74.0** \u2014 18 Dec 2026\n\nOpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example\n\n- v3.74.0 released 2026-12-18 with three feature entries and no fixes listed\n- api: adds Live speech eagerness, audio delegation and WebRTC video support\n- api: adds Responses tool updates and preserves replayed fields\n- examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)\n\n[Details](https://kagamashi.github.io/releases/r/openai-python/v3.74.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.74.0)", "plain": "OpenAI Python SDK v3.74.0 - 18 Dec 2026\n\nOpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example\n\n* v3.74.0 released 2026-12-18 with three feature entries and no fixes listed\n* api: adds Live speech eagerness, audio delegation and WebRTC video support\n* api: adds Responses tool updates and preserves replayed fields\n* examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)\n\nImpact: No mandatory action is indicated; if you use the Live API, WebRTC video, or Responses tool features, review the new capabilities and test them in staging before adopting.\n\nDetails: https://kagamashi.github.io/releases/r/openai-python/v3.74.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.74.0", "slack": "*OpenAI Python SDK v3.74.0* \u2014 18 Dec 2026\nOpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example\n\u2022 v3.74.0 released 2026-12-18 with three feature entries and no fixes listed\n\u2022 api: adds Live speech eagerness, audio delegation and WebRTC video support\n\u2022 api: adds Responses tool updates and preserves replayed fields\n\u2022 examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)\n\u003chttps://kagamashi.github.io/releases/r/openai-python/v3.74.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.74.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.74.0", "title": "OpenAI Python SDK v3.74.0", "url": "https://kagamashi.github.io/releases/r/openai-python/v3.74.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>v3.74.0 released 2026-12-18 with three feature entries and no fixes listed</li><li>api: adds Live speech eagerness, audio delegation and WebRTC video support</li><li>api: adds Responses tool updates and preserves replayed fields</li><li>examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>No mandatory action is indicated; if you use the Live API, WebRTC video, or Responses tool features, review the new capabilities and test them in staging before adopting.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes, or deprecations are listed in the release notes. The notes do not specify the exact API surface, parameter names, or migration steps for the new Live, Responses, or WebRTC features, so check the linked commits (e5c61a9, 1675455, a271f60) and PRs (#4469, #4459, #4467) for details before relying on them.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">backend developers using the OpenAI Python SDK</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.73.0...v3.74.0" rel="nofollow">3.74.0</a> (2026-12-18)</h5>
 <h6>Features</h6>

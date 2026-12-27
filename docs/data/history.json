@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T22:26:57Z",
+  "generated_at": "2026-12-27T12:19:35Z",
   "releases": [
     {
       "id": "vllm--v0.36.0",
@@ -23,13 +23,52 @@
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
         "breaking": true,
-        "security": false,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals",
+        "tldr": [
+          "Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU",
+          "Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)",
+          "Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)",
+          "Breaking: gRPC Render service removed, oss-harmony dropped, gptq_gemm/ExllamaLinearKernel replaced by Humming, EPLB+LoRA now fails at startup, and several new HTTP 400/422 validation paths"
+        ],
+        "breaking": [
+          "gRPC Render service removed from the Rust frontend (#71801)",
+          "Legacy gptq_gemm and ExllamaLinearKernel replaced by Humming (#73517)",
+          "oss-harmony dependency dropped in favor of the native Rust Harmony parser (#71095)",
+          "nixl-cu12 dropped from CUDA 13 release images (#71639)",
+          "prefix_cache_retention_interval restricted to 0 or None for Mamba models (#72081)",
+          "Mixed page sizes in a multi-group layer-compact KV layout are refused (#73321)",
+          "Combining EPLB and LoRA now fails fast at startup (#72374)",
+          "Unreachable media URLs return HTTP 422 after retries (#63916); out-of-range top_k / stream_interval return HTTP 400 (#71061)",
+          "Rust frontend falls back to Python for Mistral tokenizers under auto (#73338), refuses positive --video-pruning-rate (#73036), and no longer auto-selects nemotron_v3 solely because the model ID contains 'nano' (#73696)"
+        ],
+        "security": [
+          "Replaced orjson with meteorjson (#73410)",
+          "Validated decoded scale-out multimodal features (#66237)",
+          "Bounded nested checkpoint name matching (#72188)",
+          "Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019)",
+          "Bounded concurrent multimodal preparation with --renderer-num-workers (#74458)"
+        ],
+        "deprecations": [
+          "LLM(chat_template=...) is deprecated in favor of ChatTemplateConfig (#73329); no removal date given",
+          "KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535); no removal date given"
+        ],
+        "upgrade_notes": "Before upgrading, check for use of gRPC Render, oss-harmony, gptq_gemm/ExllamaLinearKernel, LLM(chat_template=...), Mamba prefix_cache_retention_interval values other than 0 or None, and EPLB combined with LoRA. Update clients that handle 400/422 responses for media URLs and out-of-range sampling parameters. Mistral tokenizer handling and nemotron_v3 auto-selection changed in the Rust frontend. CUDA 13 images no longer include nixl-cu12. Wheels are now tagged cp311-abi3. Known caveat: on Hopper SM90 with FP8 KV cache, FlashAttention 4 may trigger a one-time CuTeDSL JIT compile on the first prefix-cached prefill.",
+        "impact": "Teams running vLLM should audit deployments for the removed and changed APIs and config combinations listed under breaking changes before upgrading, and watch first-request latency on Hopper FP8-KV prefix-cached prefills.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "ML inference engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "ollama--v0.40.26",
@@ -1890,7 +1929,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region",
+        "tldr": [
+          "Custom Model Serving endpoints can now be created in the southafricanorth region",
+          "Only CPU serving is mentioned in the notes; GPU availability is not stated",
+          "Feature availability reference: Model serving features availability page linked from the notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or configuration change is described. Teams in southafricanorth that want to host models can create CPU Custom Model Serving endpoints there; check the linked feature availability page for details beyond CPU serving.",
+        "impact": "Teams with workloads in southafricanorth can now deploy custom models to CPU serving endpoints locally; no action is required for other regions or existing deployments.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "databricks-azure--2026-12-21-lakehouse-rt-uses-java-regular-expression-semant",
@@ -1915,14 +1971,34 @@
       "compare_url": "",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)",
+        "tldr": [
+          "Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.",
+          "Lookarounds and backreferences now work in Lakehouse//RT.",
+          "Some regex patterns and their results change under Java semantics.",
+          "The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout."
+        ],
+        "breaking": [
+          "Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Identify regular expressions used in Lakehouse//RT workloads and test them for changed matching results, since some patterns behave differently under Java semantics. Check the 'Regular expressions' documentation linked in the release notes for the specific differences. Expect behaviour to vary across environments until the rollout completes.",
+        "impact": "Teams running workloads on Lakehouse//RT should test regex-dependent pipelines and queries before the gradual rollout reaches their environment, because some patterns and results will change.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-21-gpt-6.2-cyber-in-the-responses-api",
@@ -1953,7 +2029,26 @@
         "model": true
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)",
+        "tldr": [
+          "GPT-6.2 Cyber is now available through the Responses API to organizations that have been approved for it",
+          "Intended use: investigating vulnerabilities in code and binaries and verifying patches",
+          "Access is gated by organization approval, not open to all API users",
+          "Teams already on GPT-6 Cyber should confirm they have access to GPT-6.2 Cyber before switching models"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or migrations are listed. If you currently use GPT-6 Cyber, verify your organization has GPT-6.2 Cyber access before switching the model in your Responses API calls. The notes do not state whether GPT-6 Cyber is deprecated.",
+        "impact": "If your organization is approved for GPT-6.2 Cyber, you can use it via the Responses API for vulnerability investigation and patch verification; before switching from GPT-6 Cyber, confirm your access to the new model first.",
+        "risk": "low",
+        "audience": [
+          "security",
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "ollama--v0.40.25",
@@ -1982,7 +2077,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494",
+        "tldr": [
+          "mlxrunner: drafts next block behind a lone verification (PR #20590)",
+          "mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)",
+          "mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)",
+          "cmd: skips opening a browser for signin on headless Linux (PR #20662)",
+          "llama.cpp bumped to b13494 (PR #20676); adds muse-glimmer-1.5 model (PR #20680)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the release notes. Review the mlxrunner tokenization change (PR #20661) if your prompts contain literal control-token text, since it is now tokenized as text.",
+        "impact": "Routine release with no listed breaking changes; teams using mlxrunner or the signin flow on headless Linux should test model output and login behavior after upgrading.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "dagster--1.13.35",
@@ -2004,14 +2118,42 @@
       "compare_url": "https://github.com/dagster-io/dagster/compare/1.13.34...1.13.35",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Dagster 1.13.35 / 0.29.35: GraphQL partition cap, Redis 7 default in Helm, dbt/dlt/Fivetran fixes",
+        "tldr": [
+          "GraphQL latestMaterializationByPartition now errors above 10,000 total partitions per request; over-limit requests return HTTP 400 instead of 500. Limit is configurable via DAGSTER_LATEST_MATERIALIZATION_BY_PARTITION_MAX_PARTITIONS on self-hosted.",
+          "Helm: default redis image for redis.internal: true is now bitnamilegacy/redis:7.4.3 (was 6.0.16). Upgrading rewrites saved Redis data in Redis 7 format, so rolling back the chart requires deleting the Redis PVC first.",
+          "Dagster Plus: Microsoft Teams and webhook alert destinations no longer follow HTTP redirects; a redirect is reported as a failed delivery.",
+          "dagster-looker now requires python-liquid<3 to fix an import error; dagster-dbt, dagster-dlt and dagster-fivetran received several bugfixes.",
+          "dg api default timeout raised from 5 to 60 seconds; declarative automation and Runs page UI changes added."
+        ],
+        "breaking": [
+          "AssetNode.latestMaterializationByPartition (GraphQL) returns an error when a request loads more than 10,000 partitions across all assets, including when partitions is omitted; callers must batch partitions across requests.",
+          "Over-limit requests to latestMaterializationByPartition or assetNodesConnection now return HTTP 400 rather than 500; clients that handle 500 specifically need updating.",
+          "Helm default Redis image (redis.internal: true) changed to bitnamilegacy/redis:7.4.3 from 6.0.16; saved data is rewritten in Redis 7 format and a helm rollback to an older chart cannot load it without deleting the Redis PVC.",
+          "Microsoft Teams and webhook alert destinations no longer follow HTTP redirects; endpoints that rely on redirects will now show failed deliveries.",
+          "dagster-looker now requires python-liquid<3; environments resolving python-liquid 3 must pin or downgrade it."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading: check any GraphQL clients calling latestMaterializationByPartition or assetNodesConnection for large partition requests and for handling of HTTP 500 responses; check alert webhook URLs for redirects; if using Helm with redis.internal: true, note that rolling back requires deleting the Redis PVC; if using dagster-looker, ensure python-liquid<3 is resolved. Snowflake dlt sessions will now get QUERY_TAG automatically when no query_tag is configured.",
+        "impact": "Platform teams running self-hosted Dagster via Helm should plan the Redis 7 image change and its rollback constraint before upgrading, and verify GraphQL clients and alert webhooks for the new partition limit, HTTP 400 status, and no-redirect behavior.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "Helm chart operators",
+          "dagster-dbt, dagster-dlt, dagster-fivetran and dagster-looker users",
+          "Dagster Plus admins"
+        ]
+      }
     },
     {
       "id": "openai-python--v3.74.1",
@@ -2040,7 +2182,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI Python SDK v3.74.1: performance-only patch release, no breaking or security changes",
+        "tldr": [
+          "v3.74.1 (2026-12-18) contains only Performance Improvements; no Features or Bug Fixes are listed in the notes",
+          "Responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495)",
+          "Parsing/validation: large JSON parsed directly from bytes, Chat Completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475)",
+          "Client startup and memory: aiohttp deferred until client construction, NumPy no longer imported for the first embedding (#4485, #4484)",
+          "Inline media and uploads: large inline media encoded directly to bytes, upload parts released before the next chunk (#4503, #4486)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps or API changes are listed in the release notes. Upgrading from v3.74.0 is a routine dependency bump; verify behaviour in your test suite, particularly if you use Responses streaming, Chat Completion streaming, WebSocket, or file uploads, since these code paths changed internally.",
+        "impact": "Teams on v3.74.x should upgrade for lower memory use and faster parsing in streaming and large-payload paths, and should watch for any unexpected differences in streamed response handling or inline media encoding during testing.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform engineering"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-12-18-launched-generally-available-azure-databricks-pr",
@@ -2074,7 +2235,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Databricks Private network gateway is now generally available",
+        "tldr": [
+          "Private network gateway for Azure Databricks is now generally available (GA).",
+          "It connects Azure Databricks serverless compute to resources in a customer's VNet and networks connected to it, through a single managed gateway.",
+          "No breaking changes, security fixes, or deprecations are listed in the notes.",
+          "The notes are truncated mid-sentence after 'Customers can', so the remaining details are not available."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No upgrade steps, migrations, or configuration changes are given. The release notes are truncated after 'Customers can', so check the full entry at the source URL before acting.",
+        "impact": "Teams running Azure Databricks serverless compute that need access to resources in a VNet can evaluate the GA private network gateway, and should read the full announcement at the source URL for setup details.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform team"
+        ]
+      }
     },
     {
       "id": "openai-python--v3.74.0",
@@ -2103,7 +2282,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example",
+        "tldr": [
+          "v3.74.0 released 2026-12-18 with three feature entries and no fixes listed",
+          "api: adds Live speech eagerness, audio delegation and WebRTC video support",
+          "api: adds Responses tool updates and preserves replayed fields",
+          "examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the release notes. The notes do not specify the exact API surface, parameter names, or migration steps for the new Live, Responses, or WebRTC features, so check the linked commits (e5c61a9, 1675455, a271f60) and PRs (#4469, #4459, #4467) for details before relying on them.",
+        "impact": "No mandatory action is indicated; if you use the Live API, WebRTC video, or Responses tool features, review the new capabilities and test them in staging before adopting.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "backend developers using the OpenAI Python SDK"
+        ]
+      }
     },
     {
       "id": "google-deepmind--2026-12-18-googles-2026-year-in-review-research-breakthroug",
@@ -2165,7 +2363,28 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.148.0: breaking change to databricks_custom_app_integration principal_id, plus EMAIL recipients, zero-ops resources and bug fixes",
+        "tldr": [
+          "databricks_custom_app_integration.principal_id is now computed-only; HCL assignments must be removed or plans fail",
+          "New databricks_recipient authentication_type = \"EMAIL\" support, requiring the OpenSharing By Email preview",
+          "New resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule",
+          "Bug fixes cover databricks_alert thresholds and notify_on_ok, cluster library reinstall on read, external location file events, and exporter gaps for Postgres and secrets"
+        ],
+        "breaking": [
+          "databricks_custom_app_integration: principal_id is now computed-only and can no longer be set in HCL; configurations that assign it must remove the assignment (v1.147.1 accepted it but never sent it to the API)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Remove any explicit principal_id assignment from databricks_custom_app_integration resources; the value remains readable as databricks_custom_app_integration.<name>.principal_id after apply. Use it with databricks_service_principal_secret for bounded-lifetime client secrets. Creating EMAIL recipients requires the account's OpenSharing By Email preview. Running clusters with failed libraries will have those libraries reinstalled by terraform apply; wheels need a cluster restart to retry.",
+        "impact": "Teams using databricks_custom_app_integration must delete any principal_id assignment before upgrading, or plans referencing it will fail; also review databricks_external_location enable_file_events and databricks_alert threshold settings after upgrading.",
+        "risk": "high",
+        "audience": [
+          "platform",
+          "data engineers",
+          "infrastructure as code maintainers"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi",
@@ -2196,7 +2415,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT Voice gets Live 1.2 with video/screen sharing, 15 new voices, and new Realtime API session options",
+        "tldr": [
+          "Live 1.2 rolls out in ChatGPT Voice: audio-only on Free and Go; audio in Work on Plus and Pro plans",
+          "Plus and Pro can share camera or screen during voice chats, only in the ChatGPT iOS and Android apps",
+          "15 new voices added across eligible plans, including Free and Go",
+          "API: model gpt-live-1.2 accepts live video in WebRTC offers; 10 new built-in voices selectable via session.audio.output.voice",
+          "New session options: session.delegation.responses.include_input_audio and session.speech_eagerness (default \"medium\")"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "For ChatGPT app users, update to the latest ChatGPT app to use screen/camera sharing. For API users, to use video set session.model to gpt-live-1.2 and include video in the WebRTC offer; to pick a new voice set session.audio.output.voice at session creation; set session.delegation.responses.include_input_audio to true to send caller audio with the Responses delegation transcript; set session.speech_eagerness to \"low\" or \"high\" if the default \"medium\" is not wanted. Turning on video does not consume allowance faster for Plus, Pro, and Business users.",
+        "impact": "Teams calling the Realtime/voice API should review the new optional session settings and, if they want video, test the gpt-live-1.2 model and WebRTC offer change; no existing behaviour is stated to change.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "API integrators building voice applications"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-18-support-for-intel-based-macs-ends-january-15-202",
@@ -2222,12 +2461,32 @@
       "flags": {
         "breaking": false,
         "security": false,
-        "deprecation": false,
+        "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "medium",
+      "summary": {
+        "headline": "OpenAI ends official support for Intel-based Macs on January 15, 2027",
+        "tldr": [
+          "On 2027-01-15, official support ends for the ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs",
+          "Existing installations will not be disabled",
+          "Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [
+          "Official support for ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs ends January 15, 2027"
+        ],
+        "upgrade_notes": "Check which processor each Mac uses. Intel Macs running these tools should plan a move to supported hardware before January 15, 2027. Apple silicon Macs running Intel builds should reinstall the native version.",
+        "impact": "Teams with Intel-based Macs running the ChatGPT desktop app, Codex CLI, or Codex IDE extension should plan hardware or support changes before January 15, 2027; existing installs keep working but will no longer receive official support.",
+        "risk": "medium",
+        "audience": [
+          "platform engineering",
+          "developer tooling",
+          "IT/endpoint management"
+        ]
+      }
     },
     {
       "id": "ollama--v0.40.24",
@@ -2256,7 +2515,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes",
+        "tldr": [
+          "Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2's Chrome extension.",
+          "More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).",
+          "Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).",
+          "Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).",
+          "Better memory tracking on macOS (#19897); `ollama launch pi` now sets up Pi via the Ollama plugin (#19798)."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the notes. Upgrading is low-risk from the notes alone. If you use the OpenAI-compatible API with tool calling, or run Qwen models on Apple silicon or macOS, check those paths after upgrading. MolmoWeb2 setup steps are on the model page linked in the notes.",
+        "impact": "Upgrade at your normal cadence; watch tool-calling behaviour on the OpenAI-compatible API and memory use on macOS, and see the MolmoWeb2 model page if you plan to use the browser agent.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "ML engineers running local models"
+        ]
+      }
     },
     {
       "id": "google-deepmind--2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera",
@@ -2464,14 +2743,44 @@
       "compare_url": "https://github.com/databricks/cli/compare/v1.31.0...v1.32.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnerability bumps",
+        "tldr": [
+          "Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.",
+          "`bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.",
+          "JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.",
+          "Python resources send empty lifetime-window objects as `{}`, so a materialization set deployed earlier may be recreated on the next deploy.",
+          "Dependencies with known vulnerabilities were bumped (#9016); no CVE IDs are listed in the notes."
+        ],
+        "breaking": [
+          "Resource keys containing `*` are rejected; such resources cannot be referenced or have permissions. Renaming a deployed resource recreates it; to keep it, unbind, rename the key, and bind it again.",
+          "`bundle deploy --plan` rejects plans saved by an earlier CLI version.",
+          "`bundle plan -o json` reports `update` instead of `resize` and `update_id`, with `\"changes_id\": true` marking ID changes.",
+          "`--json` and other JSON input now reject content after a stray closing `}` or `]` instead of silently dropping it.",
+          "Python resources now send empty `StreamingMode()`, `TableTrigger()`, `ExternalTrigger()`, `RollingWindow()` and `SawtoothWindow()` as `{}`. A materialization set deployed from `StreamingMode()` by an earlier version was created without it, so the next deploy asks to recreate the whole set.",
+          "`bundle validate` rejects a `thumbnail` key on an app; use `thumbnail_path` instead.",
+          "`databricks auth token` reports an error when `DATABRICKS_CONFIG_PROFILE` names a profile for a different host or account than the one given, instead of returning that profile's token."
+        ],
+        "security": [
+          "Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs."
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, check bundles for resource keys containing `*` and rename them. Re-run `bundle plan` after upgrading and check for recreate prompts, especially on materialization sets created from `StreamingMode()`. Regenerate any saved `--plan` files, since earlier versions' plans are rejected. Check scripts that parse `bundle plan -o json` for `resize` or `update_id`, and check JSON inputs for trailing content. Set `DATABRICKS_SSH_PYPI_INDEX_URL` if a PyPI mirror is needed for `ssh connect`. To migrate Ed25519 native SSH aliases to the new sandbox keys, run `databricks sandbox ssh-setup <sandbox-id> --name <alias> --profile <profile> --overwrite`.",
+        "impact": "Teams running Databricks bundles should check for `*` in resource keys and re-plan before deploying, because a materialization set may be recreated after the Python empty-object change, and saved plans from earlier CLI versions must be regenerated.",
+        "risk": "high",
+        "audience": [
+          "data engineers running Databricks bundles",
+          "platform engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-17-your-dot-on-apple-watch",
@@ -2502,7 +2811,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT adds Apple Watch app for messaging, dictation and voice calls with a dot (watchOS 26+)",
+        "tldr": [
+          "New ChatGPT app on Apple Watch: view messages from your dot, type or dictate replies, start in-app voice calls",
+          "Watch face shortcuts available for chat, dictation, and voice calls",
+          "Watch connects over Wi-Fi or cellular after sign-in via paired iPhone, so the phone need not be nearby",
+          "Requires an active dot, watchOS 26 or later, and the latest ChatGPT app on the paired iPhone",
+          "Limited to eligible Plus, Pro, and Business users aged 18+; regular ChatGPT conversations are not available on watch"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Eligibility: Plus, Pro, or Business users aged 18+ only. Not available for Enterprise, Edu, or Healthcare workspaces, or any workspace requiring single sign-on. Standard MFA works, but sign-in fails with Advanced Account Security turned on. Prerequisites: active dot, watchOS 26 or later, latest ChatGPT iPhone app.",
+        "impact": "Platform teams supporting ChatGPT users should check whether their workspace types (Enterprise, Edu, Healthcare, SSO-required) or Advanced Account Security settings exclude them from the Apple Watch app, and confirm watchOS 26 and the latest iPhone app are deployed to eligible users.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "IT administrators",
+          "security teams managing Advanced Account Security policies"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-17-managed-authorization-for-plugins-in-beta",
@@ -2533,7 +2862,28 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT Business and Enterprise: Managed Authorization for plugins now in beta",
+        "tldr": [
+          "Managed Authorization for plugins is in beta for ChatGPT Business and Enterprise workspaces worldwide.",
+          "Workspace owners and admins can set automatic sign-in once per plugin and optionally install the plugin by default.",
+          "Automatic sign-in is off by default; for Business it applies to all users with plugin access, for Enterprise it can be scoped to roles such as Engineering.",
+          "The beta excludes custom plugins owned by the workspace; 21 plugins are supported.",
+          "Identity options vary by plugin: OpenAI-issued identity without SSO, or Okta Cross App Access with eligible Okta SAML SSO. Microsoft Entra Agent ID support is coming soon."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "To set up: go to Workspace settings > Plugins, choose a supported plugin, and select Set up under Managed Authorization. Configure the service and test the connection before turning on automatic sign-in. Members need an active work account with the service and access to the plugin and its app in ChatGPT; they keep their existing permissions in the service.",
+        "impact": "Admins enabling this should confirm the target service connection and identity option (OpenAI-issued or Okta Cross App Access) work before enabling automatic sign-in, and scope it deliberately, since Business applies it to everyone with plugin access; custom workspace-owned plugins are not covered in the beta.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "security",
+          "IT administrators",
+          "workspace owners"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone",
@@ -2564,7 +2914,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "ChatGPT on iPhone gains Reminders, Contacts, Home and Alarms integrations for Plus and Pro users",
+        "tldr": [
+          "ChatGPT Plus and Pro users on iPhone can now use Reminders, Contacts, Home and Alarms from within ChatGPT",
+          "Examples given: look up a contact and create a reminder to call them tomorrow, turn off living room lights, set an alarm",
+          "Alarms set in ChatGPT are managed in the Alarms plugin settings and do not appear in the Clock app",
+          "Enable by asking ChatGPT to connect an app, or via the Plugin directory by choosing an app and reviewing its requested permissions"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required. To use the integrations, connect the app via ChatGPT or the Plugin directory and review the permissions it requests. Alarms created in ChatGPT are not visible in the iPhone Clock app; manage them in the Alarms plugin settings.",
+        "impact": "Teams supporting iPhone users on ChatGPT Plus or Pro should note that alarms created through ChatGPT will not show in the Clock app and must be managed in the Alarms plugin settings, and should review the permissions requested when connecting these apps.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "end-user support",
+          "security"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.38.0",
@@ -2593,7 +2962,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kubernetes v1.38.0 released; release notes list no specific changes, so check CHANGELOG-1.38.md",
+        "tldr": [
+          "Kubernetes v1.38.0 was published 2026-12-16 on GitHub.",
+          "The release notes name no features, APIs, flags, or fixes; they only link to the CHANGELOG.",
+          "Full change details, including binary downloads, are in CHANGELOG-1.38.md.",
+          "No breaking changes, security fixes, or deprecations are stated in these notes."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes give no migration steps. Before upgrading, read CHANGELOG-1.38.md (https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) for breaking changes, default changes, and required migrations, and check the kubernetes-announce mailing list.",
+        "impact": "Before upgrading clusters to v1.38.0, read the CHANGELOG-1.38.md linked from the release notes, since these notes contain no concrete change details.",
+        "risk": "low",
+        "audience": [
+          "platform engineering"
+        ]
+      }
     },
     {
       "id": "keda--v2.21.2",
@@ -2621,7 +3007,36 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "KEDA v2.21.2 security release: fixes three advisories with behavior changes for MySQL, restricted secrets, and custom TLS CA",
+        "tldr": [
+          "Security release fixing GHSA-g2j2-cwr8-7p65 (MySQL scaler allowAllFiles file read from operator), GHSA-cq2x-jhr2-mfr4 (TriggerAuthentication cross-namespace Secret read with KEDA_RESTRICT_SECRET_ACCESS=true), and GHSA-3873-j865-m24m (operator-to-metrics-server gRPC trusted any system CA)",
+          "MySQL connectionString containing allowAllFiles=true is now rejected; the parameter must be removed",
+          "With restricted secret access, TriggerAuthentication outside the KEDA namespace referencing Secrets stops working; use ClusterTriggerAuthentication instead",
+          "Custom TLS users: ca.crt must contain the issuing CA unless KEDA_SERVICE_TRUST_SYSTEM_CA_POOL=true is set on both components (not recommended)",
+          "Fixes include Prometheus scaler panic on non-string sample values, Metrics API scaler IPv6 and query string handling, Temporal enableTLS=false with apiKey, and webhook readiness"
+        ],
+        "breaking": [
+          "MySQL scaler rejects connection strings with allowAllFiles=true; trigger reports an error and the parameter must be removed, with no option to re-allow it",
+          "With KEDA_RESTRICT_SECRET_ACCESS=true (Helm: permissions.operator.restrict.secret), Secrets resolve only for ClusterTriggerAuthentication or TriggerAuthentication in the KEDA namespace; other-namespace TriggerAuthentications referencing Secrets stop working",
+          "Metrics service: operator-to-metrics-server gRPC trusts only the configured CA; custom-certificate users must place the issuing CA in ca.crt, and cert-manager and default self-generated certificates are not affected"
+        ],
+        "security": [
+          "GHSA-g2j2-cwr8-7p65: MySQL scaler allowAllFiles=true allowed reading files from the KEDA operator, including its service account token; exploitable by anyone able to create a ScaledObject or ScaledJob",
+          "GHSA-cq2x-jhr2-mfr4: with KEDA_RESTRICT_SECRET_ACCESS=true, a TriggerAuthentication in any namespace could read Secrets from the KEDA namespace",
+          "GHSA-3873-j865-m24m: internal gRPC connection between operator and metrics server accepted certificates from any CA in the system certificate store"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading from 2.20.x or older, review the 2.21 migration guide (https://keda.sh/docs/2.21/migration/). Remove allowAllFiles from MySQL connection strings. If KEDA_RESTRICT_SECRET_ACCESS=true, move cross-namespace TriggerAuthentications that use Secrets to ClusterTriggerAuthentication. If using your own TLS certificates, ensure ca.crt contains the issuing CA. Upgrade promptly, especially where non-admin users can create ScaledObjects, ScaledJobs or TriggerAuthentications. Next release v2.22.0 is estimated for January 2027.",
+        "impact": "Before upgrading, check for MySQL triggers using allowAllFiles, cross-namespace TriggerAuthentications referencing Secrets when restricted secret access is enabled, and custom TLS CA setups, since these will fail after the upgrade.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "security",
+          "cluster admins"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-16-use-multiple-identity-providers-for-single-sign",
@@ -2652,7 +3067,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)",
+        "tldr": [
+          "Global admins can configure multiple identity providers for SSO in Admin Console",
+          "Separate SSO defaults can be set for ChatGPT and the API Platform",
+          "Admins choose which providers members can use per ChatGPT workspace or linked API organization",
+          "An existing provider can stay active while a new one is tested during migration",
+          "Feature requires at least one active ChatGPT Enterprise, Healthcare, or Edu workspace"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or required action is stated in the notes. Global admins can configure additional SSO providers in Admin Console; members choose among providers available to them at sign-in.",
+        "impact": "Admins of ChatGPT Enterprise, Healthcare, or Edu tenants can add a second identity provider and keep the current one active during an SSO migration; no breaking change is announced.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "security",
+          "IT administrators"
+        ]
+      }
     },
     {
       "id": "dagster--1.13.34",
@@ -2681,7 +3116,29 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Dagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fix (two GHSAs), orjson removed",
+        "tldr": [
+          "UI: Tokens tab and Provisioning page now show when each token was last used",
+          "Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources",
+          "Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)",
+          "orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution after reported vulnerabilities in the library"
+        ],
+        "breaking": [],
+        "security": [
+          "Presigned Amazon S3 URLs could appear in logs and error messages on failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources (GHSA-qvwh-82p5-wch3, High, Dagster+ Serverless; GHSA-rh7c-vh57-5v55, Medium, Dagster+ Hybrid and Serverless)",
+          "orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution following reports of vulnerabilities in the library"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Upgrade to 1.13.34 / 0.29.34 to pick up the presigned URL fix. Review the linked GHSA advisories for affected versions and upgrade instructions. Confirm whether your code or tooling imports orjson indirectly through these packages, since it is no longer a dependency. No breaking changes or required migrations are listed in the notes.",
+        "impact": "Teams running Dagster+ Serverless or Hybrid, or using dagster-dbt, dagster-cloud-cli, or dagster-dg-cli, should upgrade and check logs for exposed presigned S3 URLs from past failed transfers, then review the linked advisories for remediation steps.",
+        "risk": "high",
+        "audience": [
+          "platform",
+          "security",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "argo-cd--v3.5.13",
@@ -2703,14 +3160,45 @@
       "compare_url": "https://github.com/argoproj/argo-cd/compare/v3.4.19...v3.5.13",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Argo CD v3.5.13: patch release with security hardening and bug fixes on release-3.5",
+        "tldr": [
+          "Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15",
+          "Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper",
+          "Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper",
+          "Other fixes: ARGOCD_GPG_ENABLED=false now skips all source integrity checks instead of only the first, negated namespaces apply to project destinations selected by name, maxUpdate is enforced on the Synced shortcut in progressive sync, PodLogs stack overflow on cyclic parentRefs, and the Azure Workload Identity option is hidden for OCI repositories",
+          "The notes list no CVE identifiers; the merge branch name references GHSA patches"
+        ],
+        "breaking": [
+          "Implicit bare git repositories are now refused (fix(git): refuse implicit bare repositories); configurations relying on them will fail",
+          "Helm post-renderer is now refused in the kustomize helm wrapper; applications using it will fail",
+          "ARGOCD_GPG_ENABLED=false now skips all source integrity checks rather than only the first; verify expected behaviour if this flag is set"
+        ],
+        "security": [
+          "Escape text inserted into the status badge SVG (a4f8fa7)",
+          "Stop forwarding client-supplied Argo CD headers to extension backends (b6fd20d)",
+          "Refuse implicit bare git repositories (8287ce2)",
+          "Refuse helm post-renderer in kustomize helm wrapper (e212c9c)",
+          "No CVE IDs are given in the release notes"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Patch release within 3.5. The notes give no explicit migration steps. Install with the standard manifests at tag v3.5.13 (non-HA manifests/install.yaml or HA manifests/ha/install.yaml) using kubectl server-side apply. Images are cosign-signed. If upgrading from a different minor version, follow the upgrading documentation.",
+        "impact": "Running Argo CD 3.5.x should upgrade to v3.5.13 for the security fixes, and before upgrading check for git repositories used without explicit bare configuration, Helm post-renderers in kustomize helm setups, and any use of ARGOCD_GPG_ENABLED=false.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "GitOps operators",
+          "security",
+          "data engineers using Argo CD for application delivery"
+        ]
+      }
     },
     {
       "id": "argo-cd--v3.4.19",
@@ -2732,14 +3220,45 @@
       "compare_url": "https://github.com/argoproj/argo-cd/compare/v3.6.7...v3.4.19",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening",
+        "tldr": [
+          "Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs",
+          "Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper",
+          "Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name",
+          "UI fix hides the Azure Workload Identity option for OCI repositories",
+          "No deprecations announced in these notes"
+        ],
+        "breaking": [
+          "Implicit bare git repositories are now refused (commit e1c9552), so repo configurations relying on them will fail",
+          "Helm post-renderer is refused in the kustomize helm wrapper (commit d8da2bc), so apps using it will stop rendering",
+          "Negated namespaces now apply to project destinations selected by name (commit 3e81729), which may change which apps are permitted or blocked",
+          "maxUpdate admission is now enforced on the Synced shortcut in progressive sync (commit 2ad32dc), which may slow or change rollout behavior for ApplicationSets"
+        ],
+        "security": [
+          "Escape text inserted into the status badge SVG (commit 9d899e8)",
+          "Do not forward client-supplied Argo CD headers to extension backends (commit 71ba861)",
+          "Refuse implicit bare git repositories (commit e1c9552)",
+          "Refuse helm post-renderer in kustomize helm wrapper (commit d8da2bc)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Patch release within the 3.4 line; no explicit migration steps are given in the notes. Before rolling out, check for git repos configured as implicit bare repositories, apps using a Helm post-renderer via the kustomize helm wrapper, project destinations using negated namespaces by name, and ApplicationSets using progressive sync with maxUpdate. Install manifests: manifests/install.yaml (non-HA) or manifests/ha/install.yaml (HA) at tag v3.4.19. Images are cosign-signed; SLSA L3 provenance is available. Notes say to read the upgrading docs when moving from a different minor version.",
+        "impact": "Running teams should test the refused git repos, Helm post-renderer usage, negated namespace project rules, and progressive ApplicationSet sync before upgrading, since these changes can cause sync failures, and should apply the security fixes promptly.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "GitOps/application operators",
+          "security",
+          "ApplicationSet and project administrators"
+        ]
+      }
     },
     {
       "id": "google-deepmind--2026-12-15-lyria-4-evolving-music-generation-into-co-produc",
@@ -2825,13 +3344,44 @@
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
         "breaking": true,
-        "security": false,
+        "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer",
+        "tldr": [
+          "Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits",
+          "Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends",
+          "Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers",
+          "PodLogs no longer overflows the stack on cyclic parentRefs; UI hides Azure Workload Identity for OCI repositories",
+          "ARGOCD_GPG_ENABLED=false now only skips the first source integrity check, per the fix in commit 4cfa3114"
+        ],
+        "breaking": [
+          "git: implicit bare repositories are now refused (commit 55f358ee2a34f1b76dcc87e274c75b59c5ef82e7). Notes do not label this as breaking, but a setup relying on implicit bare repos may fail",
+          "kustomize helm wrapper: Helm post-renderers are now refused (commit 3e1f9007979baa6e4dd072c70cf4b9b25d0689ea). Notes do not label this as breaking, but manifests using a post-renderer through this wrapper may fail to render"
+        ],
+        "security": [
+          "fix(badge): escape text inserted into the status badge SVG (c0fb624ac3586e5a4158e1a9030b0c660515dfdd)",
+          "fix(extension): don't forward client-supplied Argo CD headers to backends (c7cc01836f95d6c025abbfb7e7fbea71955c86ea)",
+          "fix(git): refuse implicit bare repositories (55f358ee2a34f1b76dcc87e274c75b59c5ef82e7)",
+          "fix(server): prevent stack overflow in PodLogs on cyclic parentRefs (edd33cb0088eb6d18758c0b453aa702c9c00f9c3)",
+          "fix: refuse helm post-renderer in kustomize helm wrapper (3e1f9007979baa6e4dd072c70cf4b9b25d0689ea)",
+          "No CVE identifiers are listed in the notes. A merge branch is named ghsa-patches-dec-15-2026-release-3.6, which suggests a GitHub security advisory batch, but this is not confirmed in the notes"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Apply with kubectl apply --server-side --force-conflicts using manifests/install.yaml (non-HA) or manifests/ha/install.yaml (HA) at tag v3.6.7. Images are cosign-signed, and SLSA Level 3 provenance is provided; verification steps are in the signed-release-assets docs. If upgrading from a different minor version, read the upgrading overview docs. The notes also point to the 3.6.6 upgrade guide covering a Helm external ref breaking change. Check that guide if you are coming from 3.6.5 or earlier.",
+        "impact": "Upgrade to v3.6.7 and, before rolling out, test any git sources that rely on implicit bare repositories and any kustomize helm wrapper usage that involves post-renderers, since both now fail.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "security",
+          "GitOps / Argo CD operators",
+          "anyone running Argo CD extensions or the status badge endpoint"
+        ]
+      }
     },
     {
       "id": "google-deepmind--2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th",
@@ -2948,13 +3498,36 @@
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
         "breaking": false,
-        "security": false,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs",
+        "tldr": [
+          "Deprecates the agent's v3 event streaming hooks (#42405). No removal date is given in the notes.",
+          "Fixes PIIMiddleware so its output is redacted before it streams or persists (#41580).",
+          "Perf: omitted middleware inputs are no longer scrubbed (#42462).",
+          "Release commit for 1.7.0 (#42480); changes listed are since langchain==1.6.0."
+        ],
+        "breaking": [],
+        "security": [
+          "fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE."
+        ],
+        "deprecations": [
+          "Agent's v3 event streaming hooks (#42405). No retirement date is given in the notes."
+        ],
+        "upgrade_notes": "No breaking changes are listed. Upgrade to langchain==1.7.0 to get the PIIMiddleware redaction fix. If you use the agent's v3 event streaming hooks, plan a migration, since they are deprecated and the notes give no removal date.",
+        "impact": "Teams using PIIMiddleware should upgrade to 1.7.0 so redacted output is not streamed or persisted unredacted, and teams using the agent's v3 event streaming hooks should plan a migration off them.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineering",
+          "security"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-15-self-serve-fine-tuning-api-shutdown",

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-18-support-for-intel-based-macs-ends-january-15-202",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:35Z",
+  "summary": {
+    "headline": "OpenAI ends official support for Intel-based Macs on January 15, 2027",
+    "tldr": [
+      "On 2027-01-15, official support ends for the ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs",
+      "Existing installations will not be disabled",
+      "Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [
+      "Official support for ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs ends January 15, 2027"
+    ],
+    "upgrade_notes": "Check which processor each Mac uses. Intel Macs running these tools should plan a move to supported hardware before January 15, 2027. Apple silicon Macs running Intel builds should reinstall the native version.",
+    "impact": "Teams with Intel-based Macs running the ChatGPT desktop app, Codex CLI, or Codex IDE extension should plan hardware or support changes before January 15, 2027; existing installs keep working but will no longer receive official support.",
+    "risk": "medium",
+    "audience": [
+      "platform engineering",
+      "developer tooling",
+      "IT/endpoint management"
+    ]
+  }
+}

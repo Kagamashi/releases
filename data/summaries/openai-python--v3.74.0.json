@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.74.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:26Z",
+  "summary": {
+    "headline": "OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example",
+    "tldr": [
+      "v3.74.0 released 2026-12-18 with three feature entries and no fixes listed",
+      "api: adds Live speech eagerness, audio delegation and WebRTC video support",
+      "api: adds Responses tool updates and preserves replayed fields",
+      "examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the release notes. The notes do not specify the exact API surface, parameter names, or migration steps for the new Live, Responses, or WebRTC features, so check the linked commits (e5c61a9, 1675455, a271f60) and PRs (#4469, #4459, #4467) for details before relying on them.",
+    "impact": "No mandatory action is indicated; if you use the Live API, WebRTC video, or Responses tool features, review the new capabilities and test them in staging before adopting.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "backend developers using the OpenAI Python SDK"
+    ]
+  }
+}

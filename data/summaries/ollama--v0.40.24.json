@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "ollama--v0.40.24",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T12:18:39Z",
+  "summary": {
+    "headline": "Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes",
+    "tldr": [
+      "Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2's Chrome extension.",
+      "More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).",
+      "Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).",
+      "Fixes a crash when loading Qwen4 with a draft model on Apple silicon (#20592).",
+      "Better memory tracking on macOS (#19897); `ollama launch pi` now sets up Pi via the Ollama plugin (#19798)."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the notes. Upgrading is low-risk from the notes alone. If you use the OpenAI-compatible API with tool calling, or run Qwen models on Apple silicon or macOS, check those paths after upgrading. MolmoWeb2 setup steps are on the model page linked in the notes.",
+    "impact": "Upgrade at your normal cadence; watch tool-calling behaviour on the OpenAI-compatible API and memory use on macOS, and see the MolmoWeb2 model page if you plan to use the browser agent.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "ML engineers running local models"
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Argo CD v3.4.19">
-<meta property="og:description" content="Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level…">
+<meta property="og:description" content="Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/argo-cd--v3.4.19.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
 
     <h1>
       Argo CD
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.4.19** \u2014 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.4.19)", "plain": "Argo CD v3.4.19 - 15 Dec 2026\n\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.4.19", "slack": "*Argo CD v3.4.19* \u2014 15 Dec 2026\nQuick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which\u2026\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.4.19/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.4.19|Original release notes\u003e", "subject": "[Releases] Argo CD v3.4.19", "title": "Argo CD v3.4.19", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.4.19** \u2014 15 Dec 2026\n\nArgo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening\n\n- Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs\n- Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper\n- Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name\n- UI fix hides the Azure Workload Identity option for OCI repositories\n\n**Breaking changes**\n- Implicit bare git repositories are now refused (commit e1c9552), so repo configurations relying on them will fail\n- Helm post-renderer is refused in the kustomize helm wrapper (commit d8da2bc), so apps using it will stop rendering\n- Negated namespaces now apply to project destinations selected by name (commit 3e81729), which may change which apps are permitted or blocked\n\n**Security**\n- Escape text inserted into the status badge SVG (commit 9d899e8)\n- Do not forward client-supplied Argo CD headers to extension backends (commit 71ba861)\n- Refuse implicit bare git repositories (commit e1c9552)\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.4.19)", "plain": "Argo CD v3.4.19 - 15 Dec 2026\n\nArgo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening\n\n* Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs\n* Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper\n* Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name\n* UI fix hides the Azure Workload Identity option for OCI repositories\n\nImpact: Running teams should test the refused git repos, Helm post-renderer usage, negated namespace project rules, and progressive ApplicationSet sync before upgrading, since these changes can cause sync failures, and should apply the security fixes promptly.\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.4.19", "slack": "*Argo CD v3.4.19* \u2014 15 Dec 2026\nArgo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening\n\u2022 Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs\n\u2022 Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper\n\u2022 Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name\n\u2022 UI fix hides the Azure Workload Identity option for OCI repositories\n:warning: Breaking: Implicit bare git repositories are now refused (commit e1c9552), so repo configurations relying on them will fail\n:warning: Breaking: Helm post-renderer is refused in the kustomize helm wrapper (commit d8da2bc), so apps using it will stop rendering\n:lock: Security: Escape text inserted into the status badge SVG (commit 9d899e8)\n:lock: Security: Do not forward client-supplied Argo CD headers to extension backends (commit 71ba861)\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.4.19/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.4.19|Original release notes\u003e", "subject": "[Releases] Argo CD v3.4.19", "title": "Argo CD v3.4.19", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs</li><li>Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper</li><li>Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name</li><li>UI fix hides the Azure Workload Identity option for OCI repositories</li><li>No deprecations announced in these notes</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Implicit bare git repositories are now refused (commit e1c9552), so repo configurations relying on them will fail</li><li>Helm post-renderer is refused in the kustomize helm wrapper (commit d8da2bc), so apps using it will stop rendering</li><li>Negated namespaces now apply to project destinations selected by name (commit 3e81729), which may change which apps are permitted or blocked</li><li>maxUpdate admission is now enforced on the Synced shortcut in progressive sync (commit 2ad32dc), which may slow or change rollout behavior for ApplicationSets</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Escape text inserted into the status badge SVG (commit 9d899e8)</li><li>Do not forward client-supplied Argo CD headers to extension backends (commit 71ba861)</li><li>Refuse implicit bare git repositories (commit e1c9552)</li><li>Refuse helm post-renderer in kustomize helm wrapper (commit d8da2bc)</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Running teams should test the refused git repos, Helm post-renderer usage, negated namespace project rules, and progressive ApplicationSet sync before upgrading, since these changes can cause sync failures, and should apply the security fixes promptly.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Patch release within the 3.4 line; no explicit migration steps are given in the notes. Before rolling out, check for git repos configured as implicit bare repositories, apps using a Helm post-renderer via the kustomize helm wrapper, project destinations using negated namespaces by name, and ApplicationSets using progressive sync with maxUpdate. Install manifests: manifests/install.yaml (non-HA) or manifests/ha/install.yaml (HA) at tag v3.4.19. Images are cosign-signed; SLSA L3 provenance is available. Notes say to read the upgrading docs when moving from a different minor version.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">GitOps/application operators</span><span class="chip chip-tag">security</span><span class="chip chip-tag">ApplicationSet and project administrators</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>Quick Start</h5>
 <h6>Non-HA:</h6>
@@ -160,7 +185,7 @@ kubectl apply -n argocd --server-side --force-conflicts -f <a target="_blank" re
     <ul class="related-list">
       <li>
         <a href="../../../r/argo-cd/v3.5.13/">v3.5.13</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-15T18:09:44Z">15 Dec 2026</time>
       </li>
       <li>

@@ -79,11 +79,11 @@ Kubernetes and the cloud-native tooling around it.    </p>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>2</dd>
+        <dd>4</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
-        <dd>2</dd>
+        <dd>5</dd>
       </div>
       <div class="stat">
         <dt>Sources tracked</dt>
@@ -252,7 +252,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-12-16T16:26:03Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="kubernetes cncf v1.38.0 v1.38.0 orchestration core">
+         data-search="kubernetes cncf v1.38.0 v1.38.0 orchestration core kubernetes v1.38.0 released; release notes list no specific changes, so check changelog-1.38.md kubernetes v1.38.0 was published 2026-12-16 on github. the release notes name no features, apis, flags, or fixes; they only link to the changelog. full change details, including binary downloads, are in changelog-1.38.md. no breaking changes, security fixes, or deprecations are stated in these notes.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -272,7 +272,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</p>
+  <ul class="card-tldr">
+<li>Kubernetes v1.38.0 was published 2026-12-16 on GitHub.</li><li>The release notes name no features, APIs, flags, or fixes; they only link to the CHANGELOG.</li><li>Full change details, including binary downloads, are in CHANGELOG-1.38.md.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T16:26:03Z" title="16 Dec 2026">1 week ago</time>
@@ -289,7 +290,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-12-16T10:14:37Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking security"
-         data-search="keda cncf v2.21.2 v2.21.2 autoscaling">
+         data-search="keda cncf v2.21.2 v2.21.2 autoscaling keda v2.21.2 security release: fixes three advisories with behavior changes for mysql, restricted secrets, and custom tls ca security release fixing ghsa-g2j2-cwr8-7p65 (mysql scaler allowallfiles file read from operator), ghsa-cq2x-jhr2-mfr4 (triggerauthentication cross-namespace secret read with keda_restrict_secret_access=true), and ghsa-3873-j865-m24m (operator-to-metrics-server grpc trusted any system ca) mysql connectionstring containing allowallfiles=true is now rejected; the parameter must be removed with restricted secret access, triggerauthentication outside the keda namespace referencing secrets stops working; use clustertriggerauthentication instead custom tls users: ca.crt must contain the issuing ca unless keda_service_trust_system_ca_pool=true is set on both components (not recommended) fixes include prometheus scaler panic on non-string sample values, metrics api scaler ipv6 and query string handling, temporal enabletls=false with apikey, and webhook readiness">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -309,7 +310,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">We are happy to release KEDA 2.21.2 🎉 [!IMPORTANT] KEDA 2.21.2 is a security release. It fixes three security advisories, and each fix changes behavior for some configurations. Please read &#34;Before upgrading&#34; below.…</p>
+  <ul class="card-tldr">
+<li>Security release fixing GHSA-g2j2-cwr8-7p65 (MySQL scaler allowAllFiles file read from operator), GHSA-cq2x-jhr2-mfr4 (TriggerAuthentication cross-namespace Secret read with KEDA_RESTRICT_SECRET_ACCESS=true), and GHSA-3873-j865-m24m (operator-to-metrics-server gRPC trusted any system CA)</li><li>MySQL connectionString containing allowAllFiles=true is now rejected; the parameter must be removed</li><li>With restricted secret access, TriggerAuthentication outside the KEDA namespace referencing Secrets stops working; use ClusterTriggerAuthentication instead</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-16T10:14:37Z" title="16 Dec 2026">1 week ago</time>
@@ -322,18 +324,18 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-source-name="Argo CD"
          data-category="k8s"
          data-vendor="CNCF"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-15T18:09:44Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="argo cd cncf v3.5.13 v3.5.13 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.5.13 v3.5.13 gitops cd argo cd v3.5.13: patch release with security hardening and bug fixes on release-3.5 patch release v3.5.13 on the release-3.5 branch, published 2026-12-15 security-related fixes: badge svg text escaping, client-supplied argo cd headers no longer forwarded to extension backends, implicit bare git repositories refused, helm post-renderer refused in the kustomize helm wrapper behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the helm post-renderer is refused in the kustomize helm wrapper other fixes: argocd_gpg_enabled=false now skips all source integrity checks instead of only the first, negated namespaces apply to project destinations selected by name, maxupdate is enforced on the synced shortcut in progressive sync, podlogs stack overflow on cyclic parentrefs, and the azure workload identity option is hidden for oci repositories the notes list no cve identifiers; the merge branch name references ghsa patches">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -346,7 +348,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15</li><li>Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper</li><li>Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">1 week ago</time>
@@ -359,18 +362,18 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-source-name="Argo CD"
          data-category="k8s"
          data-vendor="CNCF"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-15T18:00:04Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="argo cd cncf v3.4.19 v3.4.19 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.4.19 v3.4.19 gitops cd argo cd v3.4.19 patch release: security hardening (ghsa patches), appset and project fixes, behavior tightening patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a ghsa patch branch but lists no cve ids security-relevant fixes: badge svg text escaping, stripping of client-supplied argo cd headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the helm post-renderer in the kustomize helm wrapper behavior fixes: maxupdate admission enforced on the synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name ui fix hides the azure workload identity option for oci repositories no deprecations announced in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -383,7 +386,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs</li><li>Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper</li><li>Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">1 week ago</time>
@@ -399,15 +403,15 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-risk="high"
          data-date="2026-12-15T17:59:32Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking"
-         data-search="argo cd cncf v3.6.7 v3.6.7 gitops cd">
+         data-flags="breaking security"
+         data-search="argo cd cncf v3.6.7 v3.6.7 gitops cd argo cd v3.6.7: security-related fixes for badge, extension headers, git bare repos, podlogs, and helm post-renderer patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits badge svg now escapes inserted text; extension proxy no longer forwards client-supplied argo cd headers to backends git now refuses implicit bare repositories; kustomize helm wrapper now refuses helm post-renderers podlogs no longer overflows the stack on cyclic parentrefs; ui hides azure workload identity for oci repositories argocd_gpg_enabled=false now only skips the first source integrity check, per the fix in commit 4cfa3114">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="argo-cd"
             aria-label="Pin Argo CD to My stack" title="Pin to My stack">★</button>
@@ -420,7 +424,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Quick Start Non-HA: HA: Release Signatures and Provenance All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications.…</p>
+  <ul class="card-tldr">
+<li>Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits</li><li>Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends</li><li>Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">1 week ago</time>
@@ -832,7 +837,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-10-28T00:00:00Z" title="28 Oct 2026">1 month ago</time>
+    <time datetime="2026-10-28T00:00:00Z" title="28 Oct 2026">2 months ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="../../r/kubernetes/v1.37.2/">Details &rarr;</a>
   </div>
@@ -1452,7 +1457,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 26 Dec 2026 ·
+      Updated 27 Dec 2026 ·
       31 releases from 7 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>
