@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/</guid>
       <pubDate>Mon, 14 Dec 2026 18:39:50 +0000</pubDate>
       <category>cloud</category>
-      <description>Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automa</description>
+      <description>Azure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.94.1</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.1/</guid>
       <pubDate>Mon, 07 Dec 2026 22:59:46 +0000</pubDate>
       <category>cloud</category>
-      <description>SHA256 hashes of the release artifacts</description>
+      <description>Azure CLI 2.94.1: notes list only SHA256 hashes of release artifacts, no changelog entries</description>
     </item>
     <item>
       <title>Azure Service Updates [In preview] Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</guid>
       <pubDate>Mon, 07 Dec 2026 17:34:29 +0000</pubDate>
       <category>cloud</category>
-      <description>Customers who meet the prerequisites can now open a support case with Databricks directly from their Azure Databricks workspace, using the Get support form. The feature is in Public Preview and is currently available in global Azure public regions only. T</description>
+      <description>Azure Databricks: support cases can now be opened directly from the workspace (Public Preview)</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.16.0</title>

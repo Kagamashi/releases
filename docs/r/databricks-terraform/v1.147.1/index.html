@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Databricks Terraform Provider v1.147.1">
-<meta property="og:description" content="Bug Fixes · Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the configuration does…">
+<meta property="og:description" content="Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/databricks-terraform--v1.147.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Databricks Terraform Provider v1.147.1** \u2014 09 Dec 2026\n\nBug Fixes \u00b7 Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/) \u00b7 [Original release notes](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1)", "plain": "Databricks Terraform Provider v1.147.1 - 09 Dec 2026\n\nBug Fixes \u00b7 Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/\nRelease notes: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1", "slack": "*Databricks Terraform Provider v1.147.1* \u2014 09 Dec 2026\nBug Fixes \u00b7 Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the\u2026\n\u003chttps://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/|Details\u003e \u00b7 \u003chttps://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1|Original release notes\u003e", "subject": "[Releases] Databricks Terraform Provider v1.147.1", "title": "Databricks Terraform Provider v1.147.1", "url": "https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks Terraform Provider v1.147.1** \u2014 09 Dec 2026\n\nDatabricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes\n\n- Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.\n- Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.\n- Also removes drift for an unset workload_size on served models and entities without a name.\n- No breaking changes, security fixes, or deprecations are listed in the notes.\n\n[Details](https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/) \u00b7 [Original release notes](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1)", "plain": "Databricks Terraform Provider v1.147.1 - 09 Dec 2026\n\nDatabricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes\n\n* Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.\n* Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.\n* Also removes drift for an unset workload_size on served models and entities without a name.\n* No breaking changes, security fixes, or deprecations are listed in the notes.\n\nImpact: Teams managing databricks_model_serving endpoints with Terraform should upgrade to v1.147.1 to stop false drift in replica, provisioned concurrency, and workload_size attributes, and confirm plans look clean after upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/\nRelease notes: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1", "slack": "*Databricks Terraform Provider v1.147.1* \u2014 09 Dec 2026\nDatabricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes\n\u2022 Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.\n\u2022 Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.\n\u2022 Also removes drift for an unset workload_size on served models and entities without a name.\n\u2022 No breaking changes, security fixes, or deprecations are listed in the notes.\n\u003chttps://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/|Details\u003e \u00b7 \u003chttps://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1|Original release notes\u003e", "subject": "[Releases] Databricks Terraform Provider v1.147.1", "title": "Databricks Terraform Provider v1.147.1", "url": "https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.</li><li>Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.</li><li>Also removes drift for an unset workload_size on served models and entities without a name.</li><li>No breaking changes, security fixes, or deprecations are listed in the notes.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams managing databricks_model_serving endpoints with Terraform should upgrade to v1.147.1 to stop false drift in replica, provisioned concurrency, and workload_size attributes, and confirm plans look clean after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration is required per the notes. Upgrade the provider and run terraform plan on existing databricks_model_serving resources; drift previously reported for the affected attributes should no longer appear.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h6>Bug Fixes</h6>
 <ul>

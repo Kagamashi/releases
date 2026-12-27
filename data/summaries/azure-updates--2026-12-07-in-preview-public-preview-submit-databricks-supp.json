@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-12-07-in-preview-public-preview-submit-databricks-supp",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:38Z",
+  "summary": {
+    "headline": "Azure Databricks: support cases can now be opened directly from the workspace (Public Preview)",
+    "tldr": [
+      "Public Preview: customers meeting prerequisites can open a Databricks support case from the Azure Databricks workspace via the Get support form",
+      "Available only in global Azure public regions",
+      "Notes are truncated; prerequisites and any further details are not stated in the excerpt"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration required. Check the source page for the prerequisites, which the excerpt does not list, before relying on the Get support form.",
+    "impact": "Teams running Azure Databricks in global Azure public regions can file support cases from the workspace if they meet the prerequisites; teams in other regions cannot use it yet.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

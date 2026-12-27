@@ -205,7 +205,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/airflow/3.4.1/</guid>
       <pubDate>Mon, 14 Dec 2026 12:49:14 +0000</pubDate>
       <category>data</category>
-      <description>We&#39;ve just released Apache Airflow 3.4.1 🎉 📦 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.1&#34; 🚏 Constraints: Significant Changes · Testing a connection uses either the stored connection or the one in the request, never…</description>
+      <description>Apache Airflow 3.4.1: connection test API changes, new Dag bundles permission, security and stability fixes</description>
     </item>
     <item>
       <title>Delta Lake v4.5.0</title>
@@ -213,7 +213,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/delta-lake/v4.5.0/</guid>
       <pubDate>Sat, 12 Dec 2026 02:14:20 +0000</pubDate>
       <category>data</category>
-      <description>We are excited to announce the release of Delta Lake 4.5.0. This release adds Apache Spark 4.3.0 support, introduces native Amazon S3 conditional writes for multi-driver concurrent commits, and upgrades Delta UniForm and Delta Sharing. Highlights · \[Spark\] Apache Spark 4.3.0 support (and Spark…</description>
+      <description>Delta Lake 4.5.0: Spark 4.3.0 support, Spark 4.0 removed, native S3 conditional writes, Iceberg 1.12.0</description>
     </item>
     <item>
       <title>Dagster 1.13.33</title>
@@ -221,7 +221,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.33/</guid>
       <pubDate>Thu, 10 Dec 2026 17:41:41 +0000</pubDate>
       <category>data</category>
-      <description>New · Improved the performance of asset backfill ticks and run submission, which now make fewer database queries per run. · Dagster no longer reloads a run from the database after most run status changes. (Thanks, @HynekBlaha!) · [dg] dg list components now lists the components from…</description>
+      <description>Dagster 1.13.33 (core) / 0.29.33 (libraries): performance, dbt and Fivetran fixes, no breaking changes</description>
     </item>
     <item>
       <title>Databricks CLI v1.31.0</title>
@@ -229,7 +229,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/</guid>
       <pubDate>Thu, 10 Dec 2026 09:52:57 +0000</pubDate>
       <category>data</category>
-      <description>CLI · databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links they installed. (#8358) · Fix auth token --host, auth logout and auth describe --host to match a profile whose host…</description>
+      <description>Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.147.1</title>
@@ -237,7 +237,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/</guid>
       <pubDate>Wed, 09 Dec 2026 10:11:51 +0000</pubDate>
       <category>data</category>
-      <description>Bug Fixes · Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the configuration does not set, and in an unset workload_size on served models and entities without a name.</description>
+      <description>Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.147.0</title>
@@ -245,7 +245,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.0/</guid>
       <pubDate>Wed, 09 Dec 2026 08:08:22 +0000</pubDate>
       <category>data</category>
-      <description>New Features and Improvements · Configure managed or external secret storage on databricks_schema with secret_storage. · Support GCP targets in the opt-in Plugin Framework implementation of databricks_mws_ncc_private_endpoint_rule. Set…</description>
+      <description>Databricks Terraform Provider v1.147.0: new scopes on tokens, GCP NCC PF rule opt-in, secret storage on schema, bug fixes</description>
     </item>
     <item>
       <title>Elasticsearch v9.6.0</title>
@@ -261,7 +261,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.32/</guid>
       <pubDate>Fri, 04 Dec 2026 20:32:34 +0000</pubDate>
       <category>data</category>
-      <description>Breaking Changes · [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new known_hosts_file, or the connection fails. Set no_host_key_check=True to accept hosts…</description>
+      <description>Dagster 1.13.32 (core) / 0.29.32 (libraries): SSH host key verification now on by default, plus dbt and Helm changes</description>
     </item>
     <item>
       <title>Databricks CLI v1.30.0</title>

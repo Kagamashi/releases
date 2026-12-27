@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "databricks-cli--v1.31.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:51Z",
+  "summary": {
+    "headline": "Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation",
+    "tldr": [
+      "SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.",
+      "Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.",
+      "`bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.",
+      "New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.",
+      "Go SDK updated to v0.209.0 and Go toolchain bumped to 1.27.5."
+    ],
+    "breaking": [
+      "SSH tunnel server started by `databricks ssh connect` negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients that offer none of the post-quantum hybrids must use `ecdh-sha2-nistp384`.",
+      "`bundle validate` rejects app `config.env` entries that have neither `value` nor `value_from`.",
+      "`bundle validate` rejects `job_runs` `lifecycle.triggers.on_value_change` set on a whole resource (`${resources.jobs.foo}`); previously this failed at plan time.",
+      "`bundle validate`, `plan` and `deploy` error on a job `table_update` trigger listing several tables without a condition; previously this failed at job creation."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, run `bundle validate` on bundles that set app `config.env`, `lifecycle.triggers.on_value_change` or job `table_update` triggers, and fix any new errors. If an SSH client offers no post-quantum hybrid key exchange, add `ecdh-sha2-nistp384` to its configuration before connecting. Apps with `lifecycle.started: true` are redeployed once after upgrade when files under `source_code_path` changed. `bundle deploy --select` and `bundle plan --select` now accept `*` patterns.",
+    "impact": "Teams using `databricks ssh connect` should verify their SSH clients still connect after the key-exchange restriction, and teams with bundles should run `bundle validate` to catch the new rejections before deploying.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineers",
+      "developers using `databricks ssh connect`"
+    ]
+  }
+}

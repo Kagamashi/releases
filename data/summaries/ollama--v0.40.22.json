@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "ollama--v0.40.22",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:45Z",
+  "summary": {
+    "headline": "Ollama v0.40.22: conversation paging to disk on MLX, DeepSeek V4.1 Flash support, stop-sequence and stream fixes",
+    "tldr": [
+      "MLX runtime now pages inactive conversations to disk and restores them, bounded to 24h expiry and up to 10% of filesystem with at least 5% disk kept free",
+      "DeepSeek V4.1 Flash (deepseek-v4.1-flash) supported locally on Apple hardware, requiring at least 300 GB VRAM (512G Mac Studio recommended)",
+      "MLX models now honor stop sequences, finishing with done reason stop",
+      "Go SDK and desktop app now report interrupted streams that end before done instead of showing truncated replies as complete",
+      "Added B300 (sm103) support to the Windows CUDA build, plus MLX and llama.cpp updates"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or required migrations are listed. Conversation paging is on by default; to change size, expiration, or location, or to disable it, see the FAQ entry 'how do I control the MLX conversation cache' (https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache). Be aware that paging writes to disk and can use up to 10% of the filesystem.",
+    "impact": "Teams running Ollama on MLX should check disk headroom, since conversation paging can use up to 10% of the filesystem and expires unused conversations after 24 hours; review the FAQ if you need to change or disable it.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "application developers using the Go SDK",
+      "macOS and Apple silicon users on MLX",
+      "Windows CUDA users"
+    ]
+  }
+}

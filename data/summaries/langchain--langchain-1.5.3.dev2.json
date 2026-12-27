@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "langchain--langchain-1.5.3.dev2",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:26Z",
+  "summary": {
+    "headline": "langchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support",
+    "tldr": [
+      "Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.",
+      "Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=\"auto\" was removed.",
+      "Requires langgraph 1.2.16 or newer (#41959).",
+      "Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).",
+      "Core BaseMessage now gets an id by default (#42073); OpenAI Responses tools send strict: false when strict is unset (#42311)."
+    ],
+    "breaking": [
+      "Minimum langgraph version raised to 1.2.16 (#41959); systems pinned to older langgraph will need upgrading.",
+      "Python 3.10 cleanup commit (#41860) suggests 3.10 is no longer supported; confirm your runtime version before upgrading."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Pin langgraph>=1.2.16 and confirm Python version. If you use Claude 4.5 model names, check the replacement models from #42053. If you use tool search, note that loading=\"auto\" was removed and retriever results are now SearchHit objects. This is a dev prerelease (1.5.3.dev2) on top of 1.5.2, so pin deliberately rather than taking it by default.",
+    "impact": "Teams on langchain 1.5.x using tool search or Claude 4.5 models should test this prerelease before adopting it, and verify langgraph and Python version compatibility first.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "ML/LLM application developers",
+      "teams using Anthropic, OpenAI or OpenRouter models"
+    ]
+  }
+}

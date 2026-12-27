@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/transformers/v5.27.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Transformers v5.27.1">
-<meta property="og:description" content="Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: · Keep the Inkling 2 Loop message gates&#39; down_proj out of quantization (#51740)…">
+<meta property="og:description" content="Transformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/transformers/v5.27.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/transformers--v5.27.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.27.1** \u2014 11 Dec 2026\n\nPatch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: \u00b7 Keep the Inkling 2 Loop message gates\u0027 down_proj out of\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/transformers/v5.27.1/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.27.1)", "plain": "Transformers v5.27.1 - 11 Dec 2026\n\nPatch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: \u00b7 Keep the Inkling 2 Loop message gates\u0027 down_proj out of\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/transformers/v5.27.1/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.27.1", "slack": "*Transformers v5.27.1* \u2014 11 Dec 2026\nPatch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: \u00b7 Keep the Inkling 2 Loop message gates\u0027 down_proj out of\u2026\n\u003chttps://kagamashi.github.io/releases/r/transformers/v5.27.1/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.27.1|Original release notes\u003e", "subject": "[Releases] Transformers v5.27.1", "title": "Transformers v5.27.1", "url": "https://kagamashi.github.io/releases/r/transformers/v5.27.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.27.1** \u2014 11 Dec 2026\n\nTransformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak\n\n- Inkling 2 Loop message gates\u0027 down_proj is excluded from quantization (#51740)\n- Inkling 2 relative bias and dynamic conv moved into named functions (#51374)\n- position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)\n- Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)\n\n[Details](https://kagamashi.github.io/releases/r/transformers/v5.27.1/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.27.1)", "plain": "Transformers v5.27.1 - 11 Dec 2026\n\nTransformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak\n\n* Inkling 2 Loop message gates\u0027 down_proj is excluded from quantization (#51740)\n* Inkling 2 relative bias and dynamic conv moved into named functions (#51374)\n* position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)\n* Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)\n\nImpact: Low-risk patch: if you use Inkling 2, gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, BioGPT, or Trainer with IterableDataset and gradient accumulation, validate outputs or training metrics after upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/transformers/v5.27.1/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.27.1", "slack": "*Transformers v5.27.1* \u2014 11 Dec 2026\nTransformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak\n\u2022 Inkling 2 Loop message gates\u0027 down_proj is excluded from quantization (#51740)\n\u2022 Inkling 2 relative bias and dynamic conv moved into named functions (#51374)\n\u2022 position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)\n\u2022 Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)\n\u003chttps://kagamashi.github.io/releases/r/transformers/v5.27.1/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.27.1|Original release notes\u003e", "subject": "[Releases] Transformers v5.27.1", "title": "Transformers v5.27.1", "url": "https://kagamashi.github.io/releases/r/transformers/v5.27.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Transformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Inkling 2 Loop message gates&#39; down_proj is excluded from quantization (#51740)</li><li>Inkling 2 relative bias and dynamic conv moved into named functions (#51374)</li><li>position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)</li><li>Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Low-risk patch: if you use Inkling 2, gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, BioGPT, or Trainer with IterableDataset and gradient accumulation, validate outputs or training metrics after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes or deprecations are listed. If you run gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM or BioGPT, the notes do not say what output differences to expect from the position_ids change, so re-check outputs for those models. If you train with IterableDataset and gradient accumulation, the Trainer gradient fix changes training behaviour, so compare loss curves against earlier runs.</p>      <p class="audience"><span class="chip chip-tag">ML engineers</span><span class="chip chip-tag">data engineers running Trainer with IterableDataset</span><span class="chip chip-tag">teams serving Inkling 2 or the listed model architectures</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h4>Patch release v5.27.1</h4>
 <p>This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below:</p>

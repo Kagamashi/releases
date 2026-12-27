@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-terraform--v1.147.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:01Z",
+  "summary": {
+    "headline": "Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes",
+    "tldr": [
+      "Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.",
+      "Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.",
+      "Also removes drift for an unset workload_size on served models and entities without a name.",
+      "No breaking changes, security fixes, or deprecations are listed in the notes."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required per the notes. Upgrade the provider and run terraform plan on existing databricks_model_serving resources; drift previously reported for the affected attributes should no longer appear.",
+    "impact": "Teams managing databricks_model_serving endpoints with Terraform should upgrade to v1.147.1 to stop false drift in replica, provisioned concurrency, and workload_size attributes, and confirm plans look clean after upgrading.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "kubernetes--v1.37.4",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:20Z",
+  "summary": {
+    "headline": "Kubernetes v1.37.4 patch release; notes contain no itemized changes, only a link to the CHANGELOG",
+    "tldr": [
+      "Kubernetes v1.37.4 was published 2026-12-09 as a patch release.",
+      "The release notes list no individual changes, fixes, or security items.",
+      "All details are in CHANGELOG-1.37.md, which also links the binary downloads.",
+      "Nothing in these notes is marked breaking, security-related, or deprecated."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes do not describe any upgrade steps. Read the v1.37.4 section of CHANGELOG-1.37.md (https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md) before upgrading, and check it for breaking changes or required migrations, since this summary cannot confirm their absence.",
+    "impact": "Before rolling out v1.37.4, review the CHANGELOG-1.37.md entry for this patch, because these release notes contain no itemized details to assess.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

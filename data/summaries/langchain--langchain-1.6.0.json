@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "langchain--langchain-1.6.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:39Z",
+  "summary": {
+    "headline": "LangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware",
+    "tldr": [
+      "Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)",
+      "Adds a native tool search mode (#42248)",
+      "Adds fallback_on parameter to ModelFallbackMiddleware (#42349)",
+      "Fixes jump_to=\"tools\" so only pending tool calls are run (#41023)",
+      "Bumps LangSmith and LangGraph SDK minimum versions in langchain-core (#42383)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Release notes do not list breaking changes or deprecations. Core dependency minimums for LangSmith and LangGraph SDK were raised (#42383), so check that your pinned versions still satisfy them. Review tool search and ModelFallbackMiddleware only if you use them; the notes do not describe migration steps.",
+    "impact": "Teams using LangChain middleware for tools or model fallback can adopt the new tool search and fallback_on options, and should confirm their LangSmith and LangGraph SDK versions meet the new minimums after upgrading from 1.5.3.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform engineers",
+      "application developers building LangChain agents"
+    ]
+  }
+}

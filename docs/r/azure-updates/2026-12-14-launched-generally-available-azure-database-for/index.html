@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Service Updates ">
-<meta property="og:description" content="Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike…">
+<meta property="og:description" content="Azure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/azure-updates--2026-12-14-launched-generally-available-azure-database-for.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 14 Dec 2026\n\nAzure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=580100)", "plain": "Azure Service Updates - 14 Dec 2026\n\nAzure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/\nRelease notes: https://azure.microsoft.com/updates?id=580100", "slack": "*Azure Service Updates* \u2014 14 Dec 2026\nAzure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your\u2026\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=580100|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 14 Dec 2026\n\nAzure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)\n\n- Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.\n- Autogrow lets storage expand as data grows without manual resizing or workload interruption.\n- Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated).\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=580100)", "plain": "Azure Service Updates - 14 Dec 2026\n\nAzure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)\n\n* Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.\n* Autogrow lets storage expand as data grows without manual resizing or workload interruption.\n* Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated).\n\nImpact: Teams running Azure Database for PostgreSQL on Premium SSD v2 can rely on autogrow instead of manual storage resizing; review the full announcement to confirm how to enable it and check the growth behaviour before relying on it.\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/\nRelease notes: https://azure.microsoft.com/updates?id=580100", "slack": "*Azure Service Updates* \u2014 14 Dec 2026\nAzure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)\n\u2022 Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.\n\u2022 Autogrow lets storage expand as data grows without manual resizing or workload interruption.\n\u2022 Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated).\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=580100|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-12-14-launched-generally-available-azure-database-for/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Azure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.</li><li>Autogrow lets storage expand as data grows without manual resizing or workload interruption.</li><li>Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated).</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Azure Database for PostgreSQL on Premium SSD v2 can rely on autogrow instead of manual storage resizing; review the full announcement to confirm how to enable it and check the growth behaviour before relying on it.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration or breaking change is described in the available notes. The release notes were truncated, so review the full entry at https://azure.microsoft.com/updates?id=580100 for configuration details such as how to enable autogrow and any limits.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose">Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automa</div>
   </details>

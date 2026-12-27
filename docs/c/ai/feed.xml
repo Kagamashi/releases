@@ -397,7 +397,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can still use each one for inference until its base model shuts down.</description>
+      <description>OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available</description>
     </item>
     <item>
       <title>OpenAI Release Notes Organization webhook management with Admin API keys</title>
@@ -405,7 +405,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
-      <description>Use an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server responded. The test can return success: true even if your server returned HTTP 500.</description>
+      <description>OpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)</description>
     </item>
   </channel>
 </rss>

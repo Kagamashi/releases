@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-15-organization-webhook-management-with-admin-api-k",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:09Z",
+  "summary": {
+    "headline": "OpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)",
+    "tldr": [
+      "Admin API keys can now list webhook event types available to an organization",
+      "Admin API keys can create webhook endpoints and send test events",
+      "Test event responses include status_code showing how the receiving server responded",
+      "A test can report success: true even when the server returned HTTP 500, so status_code must be checked"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required. Teams that use the new webhook test endpoint should check status_code in the response rather than relying on the success field, because success: true can coexist with an HTTP 500 from the receiving server.",
+    "impact": "Teams using Admin API keys can manage webhooks programmatically, but should verify status_code after each test event and not treat success: true as proof that their endpoint handled the event correctly.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "security"
+    ]
+  }
+}

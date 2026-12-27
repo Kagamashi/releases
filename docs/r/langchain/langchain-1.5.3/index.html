@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="LangChain langchain==1.5.3">
-<meta property="og:description" content="Changes since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends without a finish signal…">
+<meta property="og:description" content="LangChain langchain==1.5.3: requires langgraph&gt;=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/langchain--langchain-1.5.3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
 
     <h1>
       LangChain
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.5.3** \u2014 09 Dec 2026\n\nChanges since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3)", "plain": "LangChain langchain==1.5.3 - 09 Dec 2026\n\nChanges since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3", "slack": "*LangChain langchain==1.5.3* \u2014 09 Dec 2026\nChanges since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends\u2026\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.5.3", "title": "LangChain langchain==1.5.3", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.5.3** \u2014 09 Dec 2026\n\nLangChain langchain==1.5.3: requires langgraph\u003e=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models\n\n- Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)\n- Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)\n- Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)\n- Every BaseMessage now gets an id by default (#42073)\n\n**Breaking changes**\n- chore(langchain): require `langgraph` 1.2.16 or newer (#41959). Environments pinned to older langgraph will fail to resolve or install.\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3)", "plain": "LangChain langchain==1.5.3 - 09 Dec 2026\n\nLangChain langchain==1.5.3: requires langgraph\u003e=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models\n\n* Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)\n* Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)\n* Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)\n* Every BaseMessage now gets an id by default (#42073)\n\nImpact: Confirm your langgraph version satisfies the new 1.2.16 floor before upgrading, and watch for stream and MCP timeout behaviour changes in production.\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3", "slack": "*LangChain langchain==1.5.3* \u2014 09 Dec 2026\nLangChain langchain==1.5.3: requires langgraph\u003e=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models\n\u2022 Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)\n\u2022 Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)\n\u2022 Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)\n\u2022 Every BaseMessage now gets an id by default (#42073)\n:warning: Breaking: chore(langchain): require `langgraph` 1.2.16 or newer (#41959). Environments pinned to older langgraph will fail to resolve or install.\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.5.3", "title": "LangChain langchain==1.5.3", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">LangChain langchain==1.5.3: requires langgraph&gt;=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)</li><li>Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)</li><li>Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)</li><li>Every BaseMessage now gets an id by default (#42073)</li><li>Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053)</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>chore(langchain): require `langgraph` 1.2.16 or newer (#41959). Environments pinned to older langgraph will fail to resolve or install.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Confirm your langgraph version satisfies the new 1.2.16 floor before upgrading, and watch for stream and MCP timeout behaviour changes in production.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Check that your langgraph pin is at least 1.2.16 before upgrading. If you use Claude 4.5 models through the anthropic or openrouter integrations, confirm your model names still resolve after the replacement (#42053). Handle IncompleteStreamError if your code consumes streams. Note that the Python 3.10 removal cleanup (#41860) is listed without detail in the notes; verify your runtime Python version. Also check any tests or code that compare serialized message dumps, since messages now carry default ids and model dumps include anthropic_auth_token (#42251).</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">teams pinning langgraph</span><span class="chip chip-tag">teams using Anthropic or OpenRouter Claude models</span><span class="chip chip-tag">teams using MCP tools</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Changes since langchain==1.5.2</p>
 <p>release(langchain): 1.5.3 (#42354)<br>
@@ -156,7 +177,7 @@ chore(langchain): require <code>langgraph</code> 1.2.16 or newer (#41959)</p></d
       </li>
       <li>
         <a href="../../../r/langchain/langchain-1.5.3.dev2/">langchain==1.5.3.dev2</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-08T15:52:37Z">08 Dec 2026</time>
       </li>
     </ul>

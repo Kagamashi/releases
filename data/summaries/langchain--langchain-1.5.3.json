@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "langchain--langchain-1.5.3",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:10Z",
+  "summary": {
+    "headline": "LangChain langchain==1.5.3: requires langgraph>=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models",
+    "tldr": [
+      "Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)",
+      "Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)",
+      "Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)",
+      "Every BaseMessage now gets an id by default (#42073)",
+      "Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053)"
+    ],
+    "breaking": [
+      "chore(langchain): require `langgraph` 1.2.16 or newer (#41959). Environments pinned to older langgraph will fail to resolve or install."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Check that your langgraph pin is at least 1.2.16 before upgrading. If you use Claude 4.5 models through the anthropic or openrouter integrations, confirm your model names still resolve after the replacement (#42053). Handle IncompleteStreamError if your code consumes streams. Note that the Python 3.10 removal cleanup (#41860) is listed without detail in the notes; verify your runtime Python version. Also check any tests or code that compare serialized message dumps, since messages now carry default ids and model dumps include anthropic_auth_token (#42251).",
+    "impact": "Confirm your langgraph version satisfies the new 1.2.16 floor before upgrading, and watch for stream and MCP timeout behaviour changes in production.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "teams pinning langgraph",
+      "teams using Anthropic or OpenRouter Claude models",
+      "teams using MCP tools"
+    ]
+  }
+}

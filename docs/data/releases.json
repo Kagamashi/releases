@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T12:19:35Z",
+  "generated_at": "2026-12-27T18:39:53Z",
   "stats": {
     "total": 208,
     "last_30_days": 122,
-    "breaking_30_days": 22,
-    "security_30_days": 13,
+    "breaking_30_days": 28,
+    "security_30_days": 14,
     "sources": 37
   },
   "categories": [
@@ -4043,14 +4043,35 @@
       "compare_url": "",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available",
+        "tldr": [
+          "The self-serve fine-tuning API has shut down.",
+          "Creating fine-tuning jobs and retrieving job history no longer work.",
+          "Use GET /v1/models to list fine-tuned models your project can access.",
+          "Existing fine-tuned models still serve inference until their base model shuts down."
+        ],
+        "breaking": [
+          "Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Remove or replace any code that creates fine-tuning jobs or reads job history. To find fine-tuned models your project can still use, call GET /v1/models. Keep existing fine-tuned model IDs in use for inference, and track the shutdown date of each base model, since inference stops when that base model shuts down. The notes do not give a shutdown date for the base models.",
+        "impact": "Check for pipelines or scripts that call the fine-tuning job endpoints and move them to a different approach, and watch the base model shutdown dates for any fine-tuned models you still serve.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML engineers"
+        ]
+      }
     },
     {
       "id": "openai-release-notes--2026-12-15-organization-webhook-management-with-admin-api-k",
@@ -4081,7 +4102,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "OpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)",
+        "tldr": [
+          "Admin API keys can now list webhook event types available to an organization",
+          "Admin API keys can create webhook endpoints and send test events",
+          "Test event responses include status_code showing how the receiving server responded",
+          "A test can report success: true even when the server returned HTTP 500, so status_code must be checked"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required. Teams that use the new webhook test endpoint should check status_code in the response rather than relying on the success field, because success: true can coexist with an HTTP 500 from the receiving server.",
+        "impact": "Teams using Admin API keys can manage webhooks programmatically, but should verify status_code after each test event and not treat success: true as proof that their endpoint handled the event correctly.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "ollama--v0.40.23",
@@ -4110,7 +4150,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed",
+        "tldr": [
+          "Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities",
+          "Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release",
+          "Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images",
+          "Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete",
+          "Updated MLX and llama.cpp; new docs for audio transcription, Teams and API error codes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are listed in the notes. Plan disk space for the model downloads (about 7.2 GB, 2.6 GB and 35 GB for the default clef-2 tag). If you run clef-2, confirm your hardware is Apple silicon. If your code consumes GGUF output, note that truncated replies now raise an error rather than returning as complete; the notes do not describe the exact error form.",
+        "impact": "Teams using local models should check whether the new decision models fit their workloads and disk budget, and watch for errors from truncated GGUF replies in existing pipelines.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-12-14-launched-generally-available-azure-database-for",
@@ -4144,7 +4203,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)",
+        "tldr": [
+          "Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.",
+          "Autogrow lets storage expand as data grows without manual resizing or workload interruption.",
+          "Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated)."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or breaking change is described in the available notes. The release notes were truncated, so review the full entry at https://azure.microsoft.com/updates?id=580100 for configuration details such as how to enable autogrow and any limits.",
+        "impact": "Teams running Azure Database for PostgreSQL on Premium SSD v2 can rely on autogrow instead of manual storage resizing; review the full announcement to confirm how to enable it and check the growth behaviour before relying on it.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "airflow--3.4.1",
@@ -4166,14 +4242,53 @@
       "compare_url": "https://github.com/apache/airflow/compare/3.4.0...3.4.1",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Apache Airflow 3.4.1: connection test API changes, new Dag bundles permission, security and stability fixes",
+        "tldr": [
+          "POST /api/v2/connections/test now accepts only connection_id alone or a complete connection; partial or masked requests get a 422, and airflowctl 0.1.6 still sends the old form",
+          "Dag Bundles page and bundle APIs require a new Dag bundles permission, so users who can read Dags but lack it get a 403",
+          "HITL detail read endpoints now also require read permission on DagAccessEntity.TASK_INSTANCE",
+          "Several security fixes: logged-out tokens, _token cookie revocation, trigger argument encryption, Connection secret redaction, and multi-line secret log leaks",
+          "Rendered fields cleanup no longer removes older records during task execution; run airflow db clean periodically to keep the table bounded"
+        ],
+        "breaking": [
+          "Connection test endpoint POST /api/v2/connections/test: requests must be either only connection_id (tests the stored connection, 404 if missing) or a complete connection with every field present; partial requests or ones containing masked values (***) return 422; conn_type is no longer required (#76458)",
+          "Dag Bundles page and Dag bundle APIs require the new Dag bundles permission, returning 403 otherwise; default holders are op and admin (simple auth manager), Op and Admin (FAB), every role (Keycloak, SuperAdmin only in multi-team mode) (#76474)",
+          "HITL detail read endpoints (taskInstances/{task_id}/{map_index}/hitlDetails, its tries/{try_number} variant, and dagRuns/{dag_run_id}/hitlDetails) additionally require read permission on DagAccessEntity.TASK_INSTANCE, returning 403 otherwise, including on the UI Required Actions page (#77794)",
+          "Rendered fields cleanup now deletes only from the next num_dag_runs_to_retain_rendered_fields older Dag runs; records older than that are no longer removed during task execution (#77598)"
+        ],
+        "security": [
+          "Fix HITL detail endpoints permission model; read access now also requires Task Instance read permission (#77794)",
+          "Fix logged-out tokens being accepted again before the JWT leeway ends (#77793)",
+          "Revoke every _token cookie a browser sends on logout (#77796)",
+          "Authenticate with the _token cookie of the most specific path (#77959)",
+          "Encrypt trigger arguments stored in plaintext when the triggerer picks them up (#77472)",
+          "Redact Connection extra fields that providers declare as secrets (#73797)",
+          "Fix multi-line secrets leaking in logs formatted with pprint (#75651)",
+          "Mask the whole secret when one registered secret is a prefix of another, so short lines of a multi-line secret no longer leak (#76142)",
+          "Apply per-file authorization to Dag warning messages (#76457)",
+          "Fix the backfill list endpoint authorizing against the wrong Dag (#77795)",
+          "Check login redirect targets the way a browser reads them (#77797)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, check any scripts or tooling that call POST /api/v2/connections/test; airflowctl 0.1.6 gets a 422 from Airflow 3.4.1 until a matching airflowctl release, so use the UI or REST API meanwhile, and with a matching airflowctl pass only --connection-id to test a stored connection. Grant users who need the Dag Bundles page the Dag bundles permission (FAB custom roles need can read and menu access on Dag Bundles). Upgrade apache-airflow-providers-fab (minimum 3.10.2 is now enforced) and apache-airflow-providers-keycloak together with Airflow; multi-team Keycloak deployments must upgrade the Keycloak provider. When upgrading from Airflow 3.4.0 on Keycloak, re-run airflow keycloak-auth-manager create-team for each team to remove the Dag bundles menu entry. Grant TASK_INSTANCE read access on affected Dags to users who read HITL details. Run airflow db clean periodically to bound the rendered fields table.",
+        "impact": "Platform teams should check connection test callers, grant the new Dag bundles and TASK_INSTANCE permissions where needed, upgrade the FAB and Keycloak providers alongside Airflow, and schedule airflow db clean to keep rendered fields bounded.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "security",
+          "data engineers",
+          "API and airflowctl users",
+          "Keycloak and FAB auth administrators"
+        ]
+      }
     },
     {
       "id": "delta-lake--v4.5.0",
@@ -4202,7 +4317,44 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Delta Lake 4.5.0: Spark 4.3.0 support, Spark 4.0 removed, native S3 conditional writes, Iceberg 1.12.0",
+        "tldr": [
+          "Adds Spark 4.3.0 support; Spark 4.0 support removed; artifacts without a Spark suffix now target Spark 4.3.0",
+          "Native S3 conditional writes (put-if-absent) for multi-driver commits without DynamoDB, requires Hadoop 3.4.2+ with matching hadoop-aws; migrating existing S3 tables requires switching all writers together",
+          "UniForm upgrades to Apache Iceberg 1.12.0; delta-iceberg_2.13 supports Spark 4.1 only; delta-hudi_2.13 not published",
+          "Stricter checks now fail fast: invalid CHECK constraints, CDF reads across incompatible schema/partition changes, DROP COLUMNS on Liquid clustering struct; CHECK validation enforced by default",
+          "Preview DynamoDB commit coordinator removed; CREATE OR REPLACE TABLE now preserves comments"
+        ],
+        "breaking": [
+          "Spark 4.0 support removed and delta-hudi_2.13 not published in 4.5.0",
+          "Artifacts without a Spark version suffix now default to Spark 4.3.0 (use _4.1 or _4.2 artifacts for older Spark 4.x)",
+          "Requires Java 17+, Scala 2.13, and pyspark>=4.1.0,<=4.3.0",
+          "Do not run native S3 conditional-write clients concurrently with DynamoDB-coordinated writers or older Delta/S3A single-driver writers against the same S3 table; follow migration guide and switch all writers together",
+          "Preview DynamoDB commit coordinator removed; tables using it are no longer supported (standard delta-storage-s3-dynamodb writes unaffected)",
+          "Invalid CHECK constraint expressions fail on CREATE TABLE, ALTER TABLE, and writes",
+          "CREATE TABLE with explicit column list over existing Delta path fails if column order differs from the table",
+          "DROP COLUMNS fails if a dropped struct contains a Liquid clustering column",
+          "Internal In-Commit Timestamp enablement properties cannot be set manually",
+          "Batch CDF reads fail if the version range crosses incompatible schema or partition changes (e.g. tightening to NOT NULL, changing partition columns)",
+          "CREATE OR REPLACE TABLE keeps existing table and column comments unless new ones are specified (COMMENT '' clears)",
+          "Delta Sharing CDF queries without explicit responseFormat always negotiate with the server; remove stale spark.sql.delta.sharing.enableAutoResolveForCdf and spark.sql.delta.sharing.cdfStreamingAutoResolveResponseFormat configs",
+          "UniForm Iceberg snapshot IDs are generated independently and no longer match Delta table versions"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading: confirm Java 17+, Scala 2.13 and Spark 4.1-4.3; pin _4.1/_4.2/_4.3 artifacts explicitly rather than unsuffixed ones; remove stale Delta Sharing CDF configs; check for Spark 4.0 or delta-hudi dependencies. For S3 tables adopting native conditional writes, follow the migration guide and switch all writers together, since mixing with DynamoDB-coordinated or older single-driver writers is unsafe. Check for DynamoDB commit coordinator tables. Expect CHECK constraint, CDF schema/partition, and DROP COLUMNS queries that previously warned to now fail. Note that delta-iceberg_2.13 is not compatible with Spark 4.2 or 4.3. Notes do not give a migration timeline or removal dates for deprecated items.",
+        "impact": "Teams on Spark 4.0 must upgrade Spark or stay on an older Delta line; teams running S3 multi-driver writes should plan a coordinated writer cutover before enabling native conditional writes, and teams using UniForm with Spark 4.2/4.3 should not rely on delta-iceberg_2.13 yet.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "Spark and Flink job owners",
+          "teams using S3 multi-driver writes",
+          "teams using UniForm/Iceberg readers",
+          "Delta Sharing consumers"
+        ]
+      }
     },
     {
       "id": "transformers--v5.27.1",
@@ -4231,7 +4383,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Transformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak",
+        "tldr": [
+          "Inkling 2 Loop message gates' down_proj is excluded from quantization (#51740)",
+          "Inkling 2 relative bias and dynamic conv moved into named functions (#51374)",
+          "position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)",
+          "Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes or deprecations are listed. If you run gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM or BioGPT, the notes do not say what output differences to expect from the position_ids change, so re-check outputs for those models. If you train with IterableDataset and gradient accumulation, the Trainer gradient fix changes training behaviour, so compare loss curves against earlier runs.",
+        "impact": "Low-risk patch: if you use Inkling 2, gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, BioGPT, or Trainer with IterableDataset and gradient accumulation, validate outputs or training metrics after upgrading.",
+        "risk": "low",
+        "audience": [
+          "ML engineers",
+          "data engineers running Trainer with IterableDataset",
+          "teams serving Inkling 2 or the listed model architectures"
+        ]
+      }
     },
     {
       "id": "langchain--langchain-1.6.0",
@@ -4260,7 +4431,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "LangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware",
+        "tldr": [
+          "Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)",
+          "Adds a native tool search mode (#42248)",
+          "Adds fallback_on parameter to ModelFallbackMiddleware (#42349)",
+          "Fixes jump_to=\"tools\" so only pending tool calls are run (#41023)",
+          "Bumps LangSmith and LangGraph SDK minimum versions in langchain-core (#42383)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Release notes do not list breaking changes or deprecations. Core dependency minimums for LangSmith and LangGraph SDK were raised (#42383), so check that your pinned versions still satisfy them. Review tool search and ModelFallbackMiddleware only if you use them; the notes do not describe migration steps.",
+        "impact": "Teams using LangChain middleware for tools or model fallback can adopt the new tool search and fallback_on options, and should confirm their LangSmith and LangGraph SDK versions meet the new minimums after upgrading from 1.5.3.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform engineers",
+          "application developers building LangChain agents"
+        ]
+      }
     },
     {
       "id": "dagster--1.13.33",
@@ -4289,7 +4480,29 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Dagster 1.13.33 (core) / 0.29.33 (libraries): performance, dbt and Fivetran fixes, no breaking changes",
+        "tldr": [
+          "Asset backfill ticks and run submission make fewer database queries per run; runs are no longer reloaded from the DB after most status changes",
+          "New `priorityClassName` support for Deployments in the Dagster Helm chart",
+          "dagster-dbt: `build_dbt_asset_selection` and `build_schedule_from_dbt_selection` raise a descriptive error instead of `StopIteration` when a `@dbt_assets` selection matches no nodes",
+          "dagster-fivetran: fixed `UnboundLocalError` on connection-error retry exhaustion; 4xx non-retryable responses are no longer retried; `Retry-After` honored on 429",
+          "Dagster Plus UI: idle tabs poll code location status every 30s instead of 5s; fixed cached asset records being shared between deployments"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in these notes. Upgrading is low-effort. If you use dagster-fivetran, behavior changes: non-retryable 4xx responses now fail immediately instead of retrying, and 429 responses honor Retry-After. If you use dagster-dbt selection helpers with empty selections, you will now get a descriptive error instead of StopIteration. Note that the Helm chart now accepts priorityClassName, which is additive.",
+        "impact": "Low-risk patch: no action required. If you run Fivetran-backed assets, check retry behavior in your logs after upgrading, and if you use the Dagster Plus UI with multiple deployments, verify asset catalog records no longer cross between them.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "dagster-dbt users",
+          "dagster-fivetran users",
+          "Dagster Plus admins"
+        ]
+      }
     },
     {
       "id": "databricks-cli--v1.31.0",
@@ -4311,14 +4524,39 @@
       "compare_url": "https://github.com/databricks/cli/compare/v1.30.0...v1.31.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation",
+        "tldr": [
+          "SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.",
+          "Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.",
+          "`bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.",
+          "New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.",
+          "Go SDK updated to v0.209.0 and Go toolchain bumped to 1.27.5."
+        ],
+        "breaking": [
+          "SSH tunnel server started by `databricks ssh connect` negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients that offer none of the post-quantum hybrids must use `ecdh-sha2-nistp384`.",
+          "`bundle validate` rejects app `config.env` entries that have neither `value` nor `value_from`.",
+          "`bundle validate` rejects `job_runs` `lifecycle.triggers.on_value_change` set on a whole resource (`${resources.jobs.foo}`); previously this failed at plan time.",
+          "`bundle validate`, `plan` and `deploy` error on a job `table_update` trigger listing several tables without a condition; previously this failed at job creation."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, run `bundle validate` on bundles that set app `config.env`, `lifecycle.triggers.on_value_change` or job `table_update` triggers, and fix any new errors. If an SSH client offers no post-quantum hybrid key exchange, add `ecdh-sha2-nistp384` to its configuration before connecting. Apps with `lifecycle.started: true` are redeployed once after upgrade when files under `source_code_path` changed. `bundle deploy --select` and `bundle plan --select` now accept `*` patterns.",
+        "impact": "Teams using `databricks ssh connect` should verify their SSH clients still connect after the key-exchange restriction, and teams with bundles should run `bundle validate` to catch the new rejections before deploying.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineers",
+          "developers using `databricks ssh connect`"
+        ]
+      }
     },
     {
       "id": "argo-cd--v3.6.6",
@@ -4340,14 +4578,39 @@
       "compare_url": "https://github.com/argoproj/argo-cd/compare/v3.4.18...v3.6.6",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json",
+        "tldr": [
+          "Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas",
+          "Affected Applications fail manifest generation with 'external schema $ref resolution is not supported: <url>'",
+          "Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation",
+          "v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes",
+          "Bug fixes cover appset maxUpdate with negative values, Redis cache key and TTL handling, HPA transient metric failures, Azure ACR proxy auth, UI project handling, and project destination namespace negation"
+        ],
+        "breaking": [
+          "Helm no longer resolves external $refs (http://, https://, file://) in a chart's values.schema.json, including subcharts; same-document refs (#/...) are unaffected. Applications rendering such charts fail manifest generation with 'external schema $ref resolution is not supported: <url>'. See #31663."
+        ],
+        "security": [
+          "GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, find charts whose values.schema.json contains external $refs and either inline the referenced definitions into the chart schema or set spec.source.helm.skipSchemaValidation: true on affected Applications (this disables all values schema validation, not only external refs). Install with kubectl apply --server-side --force-conflicts from manifests/install.yaml or manifests/ha/install.yaml at v3.6.6. Read the upgrading docs if coming from a different minor version. Images are cosign-signed and SLSA Level 3 provenance is provided.",
+        "impact": "Before upgrading, scan Helm charts used by Applications for external $refs in values.schema.json and fix or set skipSchemaValidation, otherwise those Applications will fail to render.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "application teams running Helm charts with values schemas",
+          "security"
+        ]
+      }
     },
     {
       "id": "argo-cd--v3.4.18",
@@ -4376,7 +4639,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed",
+        "tldr": [
+          "v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)",
+          "Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)",
+          "Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps",
+          "Release notes list no breaking changes, security fixes, or deprecations"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Upgrading from a different minor version requires reading the upstream upgrading documentation. Install manifests are at manifests/install.yaml (non-HA) and manifests/ha/install.yaml (HA) for v3.4.18. No migration steps are listed in the notes.",
+        "impact": "Patch release for v3.4.x; teams on v3.4.16 or earlier should review the ApplicationSet maxUpdate and Azure ACR Helm proxy fixes, and do not expect v3.4.17 artifacts since none were published.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "GitOps operators running Argo CD 3.4.x",
+          "teams using ApplicationSets or Helm charts from Azure ACR"
+        ]
+      }
     },
     {
       "id": "databricks-terraform--v1.147.1",
@@ -4405,7 +4687,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes",
+        "tldr": [
+          "Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.",
+          "Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.",
+          "Also removes drift for an unset workload_size on served models and entities without a name.",
+          "No breaking changes, security fixes, or deprecations are listed in the notes."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required per the notes. Upgrade the provider and run terraform plan on existing databricks_model_serving resources; drift previously reported for the affected attributes should no longer appear.",
+        "impact": "Teams managing databricks_model_serving endpoints with Terraform should upgrade to v1.147.1 to stop false drift in replica, provisioned concurrency, and workload_size attributes, and confirm plans look clean after upgrading.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "databricks-terraform--v1.147.0",
@@ -4434,7 +4734,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.147.0: new scopes on tokens, GCP NCC PF rule opt-in, secret storage on schema, bug fixes",
+        "tldr": [
+          "Adds scopes, effective_scopes, disable_autoscoping to databricks_token and databricks_obo_token; provider replaces a token when workspace-reported scopes change outside Terraform",
+          "Adds secret_storage to databricks_schema (managed or external)",
+          "databricks_mws_ncc_private_endpoint_rule gains GCP support in the opt-in Plugin Framework implementation via DATABRICKS_TF_ENABLED_PF_RESOURCES; default SDKv2 unchanged",
+          "databricks_permissions gains serverless_compute_id, default_serverless_compute, compute_policy_id, default_compute_policy",
+          "Bug fixes in databricks_sql_table column quoting and plan error messages, databricks_global_init_script updates with enabled=false or position=0, and exporter error handling"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations listed. If opting an existing SDKv2-managed GCP databricks_mws_ncc_private_endpoint_rule into the Plugin Framework implementation, expect a one-time in-place update setting omitted all_vpc_sc_services and service_attachment to null; no API request is sent and the rule is not replaced. Note that token resources will be replaced if workspace-reported scopes change outside Terraform.",
+        "impact": "Teams managing databricks_token or databricks_obo_token should review the new scopes behaviour, since out-of-band scope changes will trigger token replacement; GCP NCC users wanting the new support must opt in explicitly and expect the one-time null update.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "langchain--langchain-1.5.3",
@@ -4456,14 +4776,38 @@
       "compare_url": "https://github.com/langchain-ai/langchain/compare/langchain==1.5.3.dev2...langchain==1.5.3",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "LangChain langchain==1.5.3: requires langgraph>=1.2.16, adds MCP call timeouts and message ids, replaces retiring Claude 4.5 models",
+        "tldr": [
+          "Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)",
+          "Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)",
+          "Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)",
+          "Every BaseMessage now gets an id by default (#42073)",
+          "Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053)"
+        ],
+        "breaking": [
+          "chore(langchain): require `langgraph` 1.2.16 or newer (#41959). Environments pinned to older langgraph will fail to resolve or install."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Check that your langgraph pin is at least 1.2.16 before upgrading. If you use Claude 4.5 models through the anthropic or openrouter integrations, confirm your model names still resolve after the replacement (#42053). Handle IncompleteStreamError if your code consumes streams. Note that the Python 3.10 removal cleanup (#41860) is listed without detail in the notes; verify your runtime Python version. Also check any tests or code that compare serialized message dumps, since messages now carry default ids and model dumps include anthropic_auth_token (#42251).",
+        "impact": "Confirm your langgraph version satisfies the new 1.2.16 floor before upgrading, and watch for stream and MCP timeout behaviour changes in production.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "teams pinning langgraph",
+          "teams using Anthropic or OpenRouter Claude models",
+          "teams using MCP tools"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.35.12",
@@ -4492,7 +4836,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kubernetes v1.35.12 patch release; notes list no specific changes and point to the CHANGELOG",
+        "tldr": [
+          "Kubernetes v1.35.12 was published 2026-12-09 as a patch release on the 1.35 line.",
+          "The release notes contain no itemised features, fixes, breaking changes, or security advisories.",
+          "Detailed changes are only available in the linked CHANGELOG-1.35.md and the kubernetes-announce mailing list.",
+          "Binary downloads are also linked from the CHANGELOG."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes do not describe any upgrade steps. Read CHANGELOG-1.35.md for v1.35.12 before rolling out, and check the changelog for any component or config changes that affect your clusters.",
+        "impact": "Teams running Kubernetes 1.35 should review the v1.35.12 CHANGELOG for fixes that apply to their clusters and plan a patch upgrade within their normal maintenance window.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "cluster operators",
+          "data engineers running Kubernetes workloads"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.36.8",
@@ -4521,7 +4884,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kubernetes v1.36.8 patch release; notes contain no itemised changes beyond a link to the CHANGELOG",
+        "tldr": [
+          "Kubernetes v1.36.8 published 2026-12-09 as a patch release on the v1.36 line",
+          "Release notes body contains no itemised features, fixes, or API changes",
+          "Detailed changes are only available in the linked CHANGELOG-1.36.md",
+          "No breaking changes, security fixes, or deprecations are stated in these notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes provide no upgrade steps. Review CHANGELOG-1.36.md (https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.36.md) before upgrading to confirm there are no changes affecting your clusters.",
+        "impact": "Teams running v1.36 should read the CHANGELOG-1.36.md entries for v1.36.8 before rolling out, since these notes alone do not reveal whether any fixes or changes apply to your clusters.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.37.4",
@@ -4550,7 +4931,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kubernetes v1.37.4 patch release; notes contain no itemized changes, only a link to the CHANGELOG",
+        "tldr": [
+          "Kubernetes v1.37.4 was published 2026-12-09 as a patch release.",
+          "The release notes list no individual changes, fixes, or security items.",
+          "All details are in CHANGELOG-1.37.md, which also links the binary downloads.",
+          "Nothing in these notes is marked breaking, security-related, or deprecated."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes do not describe any upgrade steps. Read the v1.37.4 section of CHANGELOG-1.37.md (https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md) before upgrading, and check it for breaking changes or required migrations, since this summary cannot confirm their absence.",
+        "impact": "Before rolling out v1.37.4, review the CHANGELOG-1.37.md entry for this patch, because these release notes contain no itemized details to assess.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "langchain--langchain-1.5.3.dev2",
@@ -4572,14 +4971,38 @@
       "compare_url": "https://github.com/langchain-ai/langchain/compare/langchain==1.5.3.dev1...langchain==1.5.3.dev2",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "langchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support",
+        "tldr": [
+          "Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.",
+          "Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=\"auto\" was removed.",
+          "Requires langgraph 1.2.16 or newer (#41959).",
+          "Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).",
+          "Core BaseMessage now gets an id by default (#42073); OpenAI Responses tools send strict: false when strict is unset (#42311)."
+        ],
+        "breaking": [
+          "Minimum langgraph version raised to 1.2.16 (#41959); systems pinned to older langgraph will need upgrading.",
+          "Python 3.10 cleanup commit (#41860) suggests 3.10 is no longer supported; confirm your runtime version before upgrading."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Pin langgraph>=1.2.16 and confirm Python version. If you use Claude 4.5 model names, check the replacement models from #42053. If you use tool search, note that loading=\"auto\" was removed and retriever results are now SearchHit objects. This is a dev prerelease (1.5.3.dev2) on top of 1.5.2, so pin deliberately rather than taking it by default.",
+        "impact": "Teams on langchain 1.5.x using tool search or Claude 4.5 models should test this prerelease before adopting it, and verify langgraph and Python version compatibility first.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "ML/LLM application developers",
+          "teams using Anthropic, OpenAI or OpenRouter models"
+        ]
+      }
     },
     {
       "id": "vllm--v0.35.0",
@@ -4608,7 +5031,47 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "vLLM v0.35.0: Python 3.14 and CUDA 13.2 default, ROCm 10.1, new models, and removals of Mamba1, DBRX and lm-format-enforcer",
+        "tldr": [
+          "Default Docker/Python build moves to Python 3.14 and CUDA 13.2.1 (FlashInfer 0.7.6.post1); ROCm images move to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4",
+          "Breaking removals: Mamba1 models/kernels, lm-format-enforcer structured-outputs backend, --mamba-cache-mode, --log-config-file, --disable-cascade-attn, and several models (DBRX, TeleChat2/3, TeleFLM, OpenPangu-VL, JinaEmbeddingsV5Model)",
+          "Embedding and lm_head LoRA is now opt-in via --lora-enable-vocab-modules (#69354)",
+          "Security: 24 security PRs, including CUDA int64 pointer widening, an auth middleware --root-path bypass fix, and PyNvVideoCodec >= 2.2.4 FFmpeg CVE fixes",
+          "Legacy grpc_server, api_server, run_batch and the TorchAO quantization backend are deprecated for removal in v0.37.0"
+        ],
+        "breaking": [
+          "Mamba1 models and kernels removed (#68177)",
+          "lm-format-enforcer structured-outputs backend removed (#69564)",
+          "Flags removed: --mamba-cache-mode (#63830), --log-config-file and indexer_tp_shard_min_rows (#67679), --disable-cascade-attn (#68789)",
+          "Models removed: DBRX (#70133), TeleChat2/3 (#67035), TeleFLM (#69929), OpenPangu-VL (#67632), JinaEmbeddingsV5Model (#70800)",
+          "Embedding and lm_head LoRA now opt-in via --lora-enable-vocab-modules (#69354)",
+          "Default Python for release Docker images moves from 3.12 to 3.14 (#68457)",
+          "Default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 (#55387, #70075, #71868)"
+        ],
+        "security": [
+          "24 security PRs in total, including int64 pointer widening in CUDA kernels (#53131)",
+          "Auth middleware --root-path bypass fix (#52794)",
+          "PyNvVideoCodec >= 2.2.4 required for FFmpeg CVE fixes (#68991)",
+          "Pre-decode checks for embedding zip archives and video frames (#67316, #67314)",
+          "Per-prompt media preprocessing and tokenization bounds (#69098, #67348, #53473, #68904, #69939)",
+          "Sentence Transformers module path containment (#61430)"
+        ],
+        "deprecations": [
+          "Legacy grpc_server, api_server and run_batch deprecated for removal in v0.37.0 (#66688)",
+          "TorchAO quantization backend deprecated for removal in v0.37.0 (#69066)"
+        ],
+        "upgrade_notes": "Before upgrading, check for use of removed flags (--mamba-cache-mode, --log-config-file, --disable-cascade-attn), the lm-format-enforcer backend, and Mamba1, DBRX, TeleChat2/3, TeleFLM, OpenPangu-VL or JinaEmbeddingsV5 models. If you rely on embedding or lm_head LoRA, add --lora-enable-vocab-modules. Confirm your base images and environments can run Python 3.14 and CUDA 13.2.1, and for ROCm use the rocm101 wheels or ROCm 10.1 images. Replace legacy grpc_server, api_server and run_batch entrypoints and TorchAO quantization before v0.37.0. Default changes include copy-engine PP transport on NVLink, flashinfer_nvlink_one_sided all2all on Blackwell and Rubin, and direct weight reload (VLLM_RELOAD_MODE=auto), so validate performance and behaviour after upgrade.",
+        "impact": "Teams running vLLM should audit for removed flags, models and the lm-format-enforcer backend, confirm Python 3.14 and CUDA 13.2 compatibility of their images, apply the security fixes (especially the auth --root-path bypass and PyNvVideoCodec upgrade), and plan migration off legacy entrypoints before v0.37.0.",
+        "risk": "high",
+        "audience": [
+          "platform",
+          "data engineers",
+          "ML infrastructure",
+          "security",
+          "ROCm and NVIDIA GPU operators"
+        ]
+      }
     },
     {
       "id": "azure-cli--azure-cli-2.94.1",
@@ -4637,7 +5100,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure CLI 2.94.1: notes list only SHA256 hashes of release artifacts, no changelog entries",
+        "tldr": [
+          "Published 2026-12-07 as azure-cli-2.94.1; the notes contain no feature, fix, or API change entries",
+          "Only content is SHA256 hashes for six artifacts: Linux arm64 and x86_64 tarballs, macOS arm64 and x86_64 tarballs, Windows x64 MSI and ZIP",
+          "No breaking changes, security fixes (CVEs), or deprecations are stated in the notes",
+          "The notes link to the Azure docs release-notes page, which was not included here, so the actual changes are unverified"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Verify downloaded artifacts against the SHA256 hashes in the notes before installing. Check the linked docs release-notes page (MicrosoftDocs/azure-docs-cli, docs-ref-conceptual/Latest-version/release-notes-azure-cli.md) for the actual changelog before upgrading production automation.",
+        "impact": "Nothing in these notes requires a change to running systems; verify the artifact hashes if you install 2.94.1 and read the linked changelog for the real contents before rolling it out.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers running Azure CLI in pipelines or scripts"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-12-07-in-preview-public-preview-submit-databricks-supp",
@@ -4671,7 +5152,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Databricks: support cases can now be opened directly from the workspace (Public Preview)",
+        "tldr": [
+          "Public Preview: customers meeting prerequisites can open a Databricks support case from the Azure Databricks workspace via the Get support form",
+          "Available only in global Azure public regions",
+          "Notes are truncated; prerequisites and any further details are not stated in the excerpt"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required. Check the source page for the prerequisites, which the excerpt does not list, before relying on the Get support form.",
+        "impact": "Teams running Azure Databricks in global Azure public regions can file support cases from the workspace if they meet the prerequisites; teams in other regions cannot use it yet.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "transformers--v5.27.0",
@@ -4700,7 +5198,33 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Transformers v5.27.0: adds Cohere ASR v2, four breaking changes (Granite docling naming, Flash Attention mask error, Experts auto default, CB cache sizing), no CVEs",
+        "tldr": [
+          "Adds Cohere ASR v2 speech recognition model (2.15B and 0.45B nano sizes, 14 languages, word-level timestamps)",
+          "Four breaking changes flagged: Granite docling v2 naming (#51383), Flash Attention now raises when it would silently drop a mask overlay (#51564), Experts 'auto' implementation default now picks batched_mm or grouped_mm on every forward (#51523), and [CB] cache sizing via measured forward passes (#51031)",
+          "Kernels: restores MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614); fixes hub kernel init with integer device_map indices (#51810, #51748)",
+          "Multiple bugfixes for offload (Qwen4-Exp, Qwen4 MoE, Molmo3), OpenVINO export for WeatherNext2, table-question-answering batch_size > 1, and V-JEPA 2 frame count",
+          "No security fixes or deprecations listed in the notes"
+        ],
+        "breaking": [
+          "Granite docling v2 naming change (#51383) by @nassarofficial",
+          "Flash Attention now raises when it would silently drop a mask overlay (#51564)",
+          "Experts: 'auto' implementation, the default, now picks batched_mm or grouped_mm on every forward (#51523)",
+          "[CB] Measure forward passes to size the cache (#51031)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Review the four breaking changes before upgrading: check any code using Granite docling v2 model names, any Flash Attention usage where attention masks may be dropped (it now raises instead), any MoE models relying on the Experts 'auto' default (behaviour now selects batched_mm or grouped_mm per forward), and continuous batching (CB) cache sizing. The notes do not give specific migration steps for these changes; consult the PRs or docs linked in the release.",
+        "impact": "Teams running Transformers should test MoE/Experts models, Flash Attention with masks, Granite docling v2 references, and continuous batching workloads before upgrading, since these defaults and error behaviours changed.",
+        "risk": "high",
+        "audience": [
+          "ML platform engineers",
+          "data engineers running inference or fine-tuning",
+          "teams using MoE models (GPT-OSS, Qwen4 MoE)",
+          "teams using continuous batching or Flash Attention"
+        ]
+      }
     },
     {
       "id": "elasticsearch--v9.6.0",
@@ -4758,7 +5282,29 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Ollama v0.40.22: conversation paging to disk on MLX, DeepSeek V4.1 Flash support, stop-sequence and stream fixes",
+        "tldr": [
+          "MLX runtime now pages inactive conversations to disk and restores them, bounded to 24h expiry and up to 10% of filesystem with at least 5% disk kept free",
+          "DeepSeek V4.1 Flash (deepseek-v4.1-flash) supported locally on Apple hardware, requiring at least 300 GB VRAM (512G Mac Studio recommended)",
+          "MLX models now honor stop sequences, finishing with done reason stop",
+          "Go SDK and desktop app now report interrupted streams that end before done instead of showing truncated replies as complete",
+          "Added B300 (sm103) support to the Windows CUDA build, plus MLX and llama.cpp updates"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or required migrations are listed. Conversation paging is on by default; to change size, expiration, or location, or to disable it, see the FAQ entry 'how do I control the MLX conversation cache' (https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache). Be aware that paging writes to disk and can use up to 10% of the filesystem.",
+        "impact": "Teams running Ollama on MLX should check disk headroom, since conversation paging can use up to 10% of the filesystem and expires unused conversations after 24 hours; review the FAQ if you need to change or disable it.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "application developers using the Go SDK",
+          "macOS and Apple silicon users on MLX",
+          "Windows CUDA users"
+        ]
+      }
     },
     {
       "id": "dagster--1.13.32",
@@ -4787,7 +5333,46 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Dagster 1.13.32 (core) / 0.29.32 (libraries): SSH host key verification now on by default, plus dbt and Helm changes",
+        "tldr": [
+          "dagster-ssh: SSHResource and ssh_resource now verify host keys by default (no_host_key_check defaults to False); dagster-ssh requires paramiko 2.12+",
+          "DuckDB, Snowflake and BigQuery I/O managers now validate SQL identifiers and reject aliases, expressions and Snowflake semi-structured paths in columns",
+          "dagster-dbt gains dbt_executable setting, Python 3.14 support, and Fusion beta; GitPython dependency removed (git CLI now required for remote projects)",
+          "Helm chart default images changed (postgres:14.25, busybox:1.37.0); bundled PostgreSQL may need text index reindexing due to collation mismatch",
+          "Fivetran: deprecation warning when disable_schedule_on_trigger is unset; default will change from True to False"
+        ],
+        "breaking": [
+          "[dagster-ssh] SSHResource and ssh_resource default no_host_key_check changed from True to False; hosts must be in known_hosts (or new known_hosts_file) or connections fail. Set no_host_key_check=True to restore previous behavior. get_tunnel also verifies host keys.",
+          "[dagster-ssh] dagster-ssh now requires paramiko 2.12 or later.",
+          "[dagster-dbt] @dbt_assets raises DagsterInvalidDefinitionError at definition time when distinct dbt tests map to the same asset check; give each colliding test a unique name.",
+          "[dagster-dbt] @dbt_assets and DbtProjectComponent raise DagsterInvalidDefinitionError when the translator returns more than one distinct partitions definition.",
+          "[dagster-dbt] With dbt Fusion, @dbt_assets raises an error when selector is combined with select or exclude.",
+          "[dagster-dbt] With dbt Fusion, a failing dbt list during @dbt_assets selection evaluation now raises instead of loading with no assets.",
+          "[dagster-dbt] dagster-dbt no longer depends on GitPython; remote dbt projects are shallow-cloned with the git CLI, which must be on PATH. Default clone timeout is 30 minutes, configurable via DAGSTER_DBT_GIT_CLONE_TIMEOUT_SECONDS.",
+          "[dagster-dbt] dagster-dbt now depends on sqlglot[c]>=29 instead of sqlglot[rs].",
+          "[dagster-dbt] DbtCliResource now honors DBT_PROFILE and DBT_TARGET environment variables when building the adapter for metadata fetches; explicit profile and target config still takes precedence.",
+          "[dagster-sling] fetch_row_count() skips the row count with a warning when the table name is not a plain or backtick-quoted identifier.",
+          "[dagster-ssh] SSHResource without username connects as the current OS user; without password, key_file or key_string it uses IdentityFile from ~/.ssh/config. Both previously raised DagsterInvalidInvocationError.",
+          "[DuckDB, Snowflake, BigQuery I/O managers; BigQuery and Snowflake fetch_last_updated_timestamps; Snowflake dbt project component] Schema, table, database and column names are validated and raise DagsterInvariantViolationError if not plain or dialect-quoted identifiers. columns entries that are aliases (a AS b), expressions (count(*)), Snowflake semi-structured paths (v:path) or dotted names on Snowflake are no longer accepted. Outputs with a columns key in definition metadata are checked before writing.",
+          "[helm] User code deployments now apply grpc, httpGet and tcpSocket handlers on readinessProbe, livenessProbe and startupProbe instead of replacing them with the default exec probe.",
+          "[helm] Default PostgreSQL image is now postgres:14.25 and busybox is now busybox:1.37.0; chart no longer uses bitnami/minideb. An existing bundled PostgreSQL may report a collation version mismatch; reindex text indexes on persisted databases."
+        ],
+        "security": [],
+        "deprecations": [
+          "[dagster-fivetran] FivetranWorkspace and FivetranResource emit a deprecation warning when disable_schedule_on_trigger is unset. The default will change from True to False in a future release; set it explicitly to keep current behavior. No removal date given.",
+          "[dagster-dbt] sqlglot[rs] is deprecated and replaced by sqlglot[c] (dagster-dbt change; no removal date given)."
+        ],
+        "upgrade_notes": "Before upgrading, audit SSH resources: if connecting to hosts not in known_hosts, set no_host_key_check=True explicitly or add the hosts to known_hosts; ensure paramiko >= 2.12. Check Snowflake/BigQuery/DuckDB I/O manager columns for aliases, expressions or semi-structured paths, which are now rejected. Ensure git CLI is on PATH for remote dbt projects. Check @dbt_assets for duplicate test-to-check mappings and multiple partitions definitions, and for selector combined with select/exclude under Fusion. Set disable_schedule_on_trigger explicitly for Fivetran. Plan a PostgreSQL text index reindex if using the bundled Helm database. Set DAGSTER_DBT_GIT_CLONE_TIMEOUT_SECONDS if the 30-minute default clone timeout is inadequate.",
+        "impact": "Teams using dagster-ssh should verify host keys are present in known_hosts or set no_host_key_check=True before upgrading, otherwise SSH connections will fail; teams using dbt, I/O managers, Fivetran or the Helm chart should review the listed breaking changes and deprecations and plan the PostgreSQL reindex if applicable.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "dbt users",
+          "Helm/Kubernetes operators"
+        ]
+      }
     },
     {
       "id": "transformers--v5.26.0",

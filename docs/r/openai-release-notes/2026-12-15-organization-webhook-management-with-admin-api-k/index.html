@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="OpenAI Release Notes ">
-<meta property="og:description" content="Use an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server responded. The test can…">
+<meta property="og:description" content="OpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/openai-release-notes--2026-12-15-organization-webhook-management-with-admin-api-k.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 15 Dec 2026\n\nUse an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261215-APIP-678)", "plain": "OpenAI Release Notes - 15 Dec 2026\n\nUse an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/\nRelease notes: https://openai.com/products/release-notes#CL-20261215-APIP-678", "slack": "*OpenAI Release Notes* \u2014 15 Dec 2026\nUse an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server\u2026\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261215-APIP-678|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 15 Dec 2026\n\nOpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)\n\n- Admin API keys can now list webhook event types available to an organization\n- Admin API keys can create webhook endpoints and send test events\n- Test event responses include status_code showing how the receiving server responded\n- A test can report success: true even when the server returned HTTP 500, so status_code must be checked\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261215-APIP-678)", "plain": "OpenAI Release Notes - 15 Dec 2026\n\nOpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)\n\n* Admin API keys can now list webhook event types available to an organization\n* Admin API keys can create webhook endpoints and send test events\n* Test event responses include status_code showing how the receiving server responded\n* A test can report success: true even when the server returned HTTP 500, so status_code must be checked\n\nImpact: Teams using Admin API keys can manage webhooks programmatically, but should verify status_code after each test event and not treat success: true as proof that their endpoint handled the event correctly.\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/\nRelease notes: https://openai.com/products/release-notes#CL-20261215-APIP-678", "slack": "*OpenAI Release Notes* \u2014 15 Dec 2026\nOpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)\n\u2022 Admin API keys can now list webhook event types available to an organization\n\u2022 Admin API keys can create webhook endpoints and send test events\n\u2022 Test event responses include status_code showing how the receiving server responded\n\u2022 A test can report success: true even when the server returned HTTP 500, so status_code must be checked\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261215-APIP-678|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI adds organization webhook management via Admin API keys (list event types, create endpoints, send test events)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Admin API keys can now list webhook event types available to an organization</li><li>Admin API keys can create webhook endpoints and send test events</li><li>Test event responses include status_code showing how the receiving server responded</li><li>A test can report success: true even when the server returned HTTP 500, so status_code must be checked</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using Admin API keys can manage webhooks programmatically, but should verify status_code after each test event and not treat success: true as proof that their endpoint handled the event correctly.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration is required. Teams that use the new webhook test endpoint should check status_code in the response rather than relying on the success field, because success: true can coexist with an HTTP 500 from the receiving server.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Use an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server responded. The test can return success: true even if your server returned HTTP 500.</p></div>
   </details>

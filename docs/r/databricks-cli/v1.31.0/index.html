@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Databricks CLI v1.31.0">
-<meta property="og:description" content="CLI · databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links they installed.…">
+<meta property="og:description" content="Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/databricks-cli--v1.31.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
 
     <h1>
       Databricks CLI
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.31.0** \u2014 10 Dec 2026\n\nCLI \u00b7 databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.31.0)", "plain": "Databricks CLI v1.31.0 - 10 Dec 2026\n\nCLI \u00b7 databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.31.0", "slack": "*Databricks CLI v1.31.0* \u2014 10 Dec 2026\nCLI \u00b7 databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links\u2026\n\u003chttps://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.31.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.31.0", "title": "Databricks CLI v1.31.0", "url": "https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.31.0** \u2014 10 Dec 2026\n\nDatabricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation\n\n- SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.\n- Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.\n- `bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.\n- New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.\n\n**Breaking changes**\n- SSH tunnel server started by `databricks ssh connect` negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients that offer none of the post-quantum hybrids must use `ecdh-sha2-nistp384`.\n- `bundle validate` rejects app `config.env` entries that have neither `value` nor `value_from`.\n- `bundle validate` rejects `job_runs` `lifecycle.triggers.on_value_change` set on a whole resource (`${resources.jobs.foo}`); previously this failed at plan time.\n\n[Details](https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.31.0)", "plain": "Databricks CLI v1.31.0 - 10 Dec 2026\n\nDatabricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation\n\n* SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.\n* Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.\n* `bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.\n* New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.\n\nImpact: Teams using `databricks ssh connect` should verify their SSH clients still connect after the key-exchange restriction, and teams with bundles should run `bundle validate` to catch the new rejections before deploying.\n\nDetails: https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.31.0", "slack": "*Databricks CLI v1.31.0* \u2014 10 Dec 2026\nDatabricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation\n\u2022 SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.\n\u2022 Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.\n\u2022 `bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.\n\u2022 New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.\n:warning: Breaking: SSH tunnel server started by `databricks ssh connect` negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients that offer none of the post-quantum hybrids must use `ecdh-sha2-nistp384`.\n:warning: Breaking: `bundle validate` rejects app `config.env` entries that have neither `value` nor `value_from`.\n\u003chttps://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.31.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.31.0", "title": "Databricks CLI v1.31.0", "url": "https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle validation</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.</li><li>Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.</li><li>`bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.</li><li>New `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; HIGH and PREEMPTABLE GPU Pool priorities in `air run`.</li><li>Go SDK updated to v0.209.0 and Go toolchain bumped to 1.27.5.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>SSH tunnel server started by `databricks ssh connect` negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients that offer none of the post-quantum hybrids must use `ecdh-sha2-nistp384`.</li><li>`bundle validate` rejects app `config.env` entries that have neither `value` nor `value_from`.</li><li>`bundle validate` rejects `job_runs` `lifecycle.triggers.on_value_change` set on a whole resource (`${resources.jobs.foo}`); previously this failed at plan time.</li><li>`bundle validate`, `plan` and `deploy` error on a job `table_update` trigger listing several tables without a condition; previously this failed at job creation.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using `databricks ssh connect` should verify their SSH clients still connect after the key-exchange restriction, and teams with bundles should run `bundle validate` to catch the new rejections before deploying.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, run `bundle validate` on bundles that set app `config.env`, `lifecycle.triggers.on_value_change` or job `table_update` triggers, and fix any new errors. If an SSH client offers no post-quantum hybrid key exchange, add `ecdh-sha2-nistp384` to its configuration before connecting. Apps with `lifecycle.started: true` are redeployed once after upgrade when files under `source_code_path` changed. `bundle deploy --select` and `bundle plan --select` now accept `*` patterns.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">developers using `databricks ssh connect`</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h6>CLI</h6>
 <ul>

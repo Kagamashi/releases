@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-12-14-launched-generally-available-azure-database-for",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:16Z",
+  "summary": {
+    "headline": "Azure Database for PostgreSQL adds storage autogrow for Premium SSD v2 (GA)",
+    "tldr": [
+      "Storage autogrow for Premium SSD v2 is now generally available in Azure Database for PostgreSQL.",
+      "Autogrow lets storage expand as data grows without manual resizing or workload interruption.",
+      "Unlike Premium SSD, Premium SSD v2 autogrow does not double capacity on each automatic expansion (per the excerpt; full details truncated)."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or breaking change is described in the available notes. The release notes were truncated, so review the full entry at https://azure.microsoft.com/updates?id=580100 for configuration details such as how to enable autogrow and any limits.",
+    "impact": "Teams running Azure Database for PostgreSQL on Premium SSD v2 can rely on autogrow instead of manual storage resizing; review the full announcement to confirm how to enable it and check the growth behaviour before relying on it.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

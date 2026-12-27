@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="LangChain langchain==1.5.3.dev2">
-<meta property="og:description" content="Changes since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge…">
+<meta property="og:description" content="langchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/langchain--langchain-1.5.3.dev2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">framework</span><span class="chip chip-tag">python</span>    </div>
 
     <h1>
       LangChain
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.5.3.dev2** \u2014 08 Dec 2026\n\nChanges since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2)", "plain": "LangChain langchain==1.5.3.dev2 - 08 Dec 2026\n\nChanges since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2", "slack": "*LangChain langchain==1.5.3.dev2* \u2014 08 Dec 2026\nChanges since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge\u2026\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.5.3.dev2", "title": "LangChain langchain==1.5.3.dev2", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.5.3.dev2** \u2014 08 Dec 2026\n\nlangchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support\n\n- Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.\n- Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=\"auto\" was removed.\n- Requires langgraph 1.2.16 or newer (#41959).\n- Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).\n\n**Breaking changes**\n- Minimum langgraph version raised to 1.2.16 (#41959); systems pinned to older langgraph will need upgrading.\n- Python 3.10 cleanup commit (#41860) suggests 3.10 is no longer supported; confirm your runtime version before upgrading.\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2)", "plain": "LangChain langchain==1.5.3.dev2 - 08 Dec 2026\n\nlangchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support\n\n* Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.\n* Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=\"auto\" was removed.\n* Requires langgraph 1.2.16 or newer (#41959).\n* Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).\n\nImpact: Teams on langchain 1.5.x using tool search or Claude 4.5 models should test this prerelease before adopting it, and verify langgraph and Python version compatibility first.\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2", "slack": "*LangChain langchain==1.5.3.dev2* \u2014 08 Dec 2026\nlangchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support\n\u2022 Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.\n\u2022 Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=\"auto\" was removed.\n\u2022 Requires langgraph 1.2.16 or newer (#41959).\n\u2022 Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).\n:warning: Breaking: Minimum langgraph version raised to 1.2.16 (#41959); systems pinned to older langgraph will need upgrading.\n:warning: Breaking: Python 3.10 cleanup commit (#41860) suggests 3.10 is no longer supported; confirm your runtime version before upgrading.\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.5.3.dev2", "title": "LangChain langchain==1.5.3.dev2", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.5.3.dev2/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">langchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops Python 3.10 support</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.</li><li>Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=&#34;auto&#34; was removed.</li><li>Requires langgraph 1.2.16 or newer (#41959).</li><li>Replaces retiring Claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053).</li><li>Core BaseMessage now gets an id by default (#42073); OpenAI Responses tools send strict: false when strict is unset (#42311).</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Minimum langgraph version raised to 1.2.16 (#41959); systems pinned to older langgraph will need upgrading.</li><li>Python 3.10 cleanup commit (#41860) suggests 3.10 is no longer supported; confirm your runtime version before upgrading.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams on langchain 1.5.x using tool search or Claude 4.5 models should test this prerelease before adopting it, and verify langgraph and Python version compatibility first.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Pin langgraph&gt;=1.2.16 and confirm Python version. If you use Claude 4.5 model names, check the replacement models from #42053. If you use tool search, note that loading=&#34;auto&#34; was removed and retriever results are now SearchHit objects. This is a dev prerelease (1.5.3.dev2) on top of 1.5.2, so pin deliberately rather than taking it by default.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">ML/LLM application developers</span><span class="chip chip-tag">teams using Anthropic, OpenAI or OpenRouter models</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Changes since langchain==1.5.2</p>
 <p>release(langchain): 1.5.3.dev2<br>
@@ -216,7 +237,7 @@ chore(langchain): require <code>langgraph</code> 1.2.16 or newer (#41959)</p></d
       </li>
       <li>
         <a href="../../../r/langchain/langchain-1.5.3/">langchain==1.5.3</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-09T02:15:57Z">09 Dec 2026</time>
       </li>
     </ul>

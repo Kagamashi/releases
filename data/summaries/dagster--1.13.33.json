@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "dagster--1.13.33",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:43Z",
+  "summary": {
+    "headline": "Dagster 1.13.33 (core) / 0.29.33 (libraries): performance, dbt and Fivetran fixes, no breaking changes",
+    "tldr": [
+      "Asset backfill ticks and run submission make fewer database queries per run; runs are no longer reloaded from the DB after most status changes",
+      "New `priorityClassName` support for Deployments in the Dagster Helm chart",
+      "dagster-dbt: `build_dbt_asset_selection` and `build_schedule_from_dbt_selection` raise a descriptive error instead of `StopIteration` when a `@dbt_assets` selection matches no nodes",
+      "dagster-fivetran: fixed `UnboundLocalError` on connection-error retry exhaustion; 4xx non-retryable responses are no longer retried; `Retry-After` honored on 429",
+      "Dagster Plus UI: idle tabs poll code location status every 30s instead of 5s; fixed cached asset records being shared between deployments"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in these notes. Upgrading is low-effort. If you use dagster-fivetran, behavior changes: non-retryable 4xx responses now fail immediately instead of retrying, and 429 responses honor Retry-After. If you use dagster-dbt selection helpers with empty selections, you will now get a descriptive error instead of StopIteration. Note that the Helm chart now accepts priorityClassName, which is additive.",
+    "impact": "Low-risk patch: no action required. If you run Fivetran-backed assets, check retry behavior in your logs after upgrading, and if you use the Dagster Plus UI with multiple deployments, verify asset catalog records no longer cross between them.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "dagster-dbt users",
+      "dagster-fivetran users",
+      "Dagster Plus admins"
+    ]
+  }
+}

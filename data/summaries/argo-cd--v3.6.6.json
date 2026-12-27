@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "argo-cd--v3.6.6",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:56Z",
+  "summary": {
+    "headline": "Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json",
+    "tldr": [
+      "Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas",
+      "Affected Applications fail manifest generation with 'external schema $ref resolution is not supported: <url>'",
+      "Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation",
+      "v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes",
+      "Bug fixes cover appset maxUpdate with negative values, Redis cache key and TTL handling, HPA transient metric failures, Azure ACR proxy auth, UI project handling, and project destination namespace negation"
+    ],
+    "breaking": [
+      "Helm no longer resolves external $refs (http://, https://, file://) in a chart's values.schema.json, including subcharts; same-document refs (#/...) are unaffected. Applications rendering such charts fail manifest generation with 'external schema $ref resolution is not supported: <url>'. See #31663."
+    ],
+    "security": [
+      "GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, find charts whose values.schema.json contains external $refs and either inline the referenced definitions into the chart schema or set spec.source.helm.skipSchemaValidation: true on affected Applications (this disables all values schema validation, not only external refs). Install with kubectl apply --server-side --force-conflicts from manifests/install.yaml or manifests/ha/install.yaml at v3.6.6. Read the upgrading docs if coming from a different minor version. Images are cosign-signed and SLSA Level 3 provenance is provided.",
+    "impact": "Before upgrading, scan Helm charts used by Applications for external $refs in values.schema.json and fix or set skipSchemaValidation, otherwise those Applications will fail to render.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "application teams running Helm charts with values schemas",
+      "security"
+    ]
+  }
+}

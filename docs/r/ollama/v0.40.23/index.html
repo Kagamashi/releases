@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/ollama/v0.40.23/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Ollama v0.40.23">
-<meta property="og:description" content="Nemotron 3.5 Decision 8B NVIDIA&#39;s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA&#39;s first open decision model. It takes text and returns choices, yes/no probabilities and…">
+<meta property="og:description" content="Ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/ollama/v0.40.23/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/ollama--v0.40.23.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.23** \u2014 14 Dec 2026\n\nNemotron 3.5 Decision 8B NVIDIA\u0027s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA\u0027s first open decision model. It takes text and returns choices, yes/no\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.23/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.23)", "plain": "Ollama v0.40.23 - 14 Dec 2026\n\nNemotron 3.5 Decision 8B NVIDIA\u0027s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA\u0027s first open decision model. It takes text and returns choices, yes/no\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.23/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.23", "slack": "*Ollama v0.40.23* \u2014 14 Dec 2026\nNemotron 3.5 Decision 8B NVIDIA\u0027s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA\u0027s first open decision model. It takes text and returns choices, yes/no\u2026\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.23/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.23|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.23", "title": "Ollama v0.40.23", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.23/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Ollama v0.40.23** \u2014 14 Dec 2026\n\nOllama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed\n\n- Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities\n- Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release\n- Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images\n- Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete\n\n[Details](https://kagamashi.github.io/releases/r/ollama/v0.40.23/) \u00b7 [Original release notes](https://github.com/ollama/ollama/releases/tag/v0.40.23)", "plain": "Ollama v0.40.23 - 14 Dec 2026\n\nOllama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed\n\n* Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities\n* Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release\n* Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images\n* Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete\n\nImpact: Teams using local models should check whether the new decision models fit their workloads and disk budget, and watch for errors from truncated GGUF replies in existing pipelines.\n\nDetails: https://kagamashi.github.io/releases/r/ollama/v0.40.23/\nRelease notes: https://github.com/ollama/ollama/releases/tag/v0.40.23", "slack": "*Ollama v0.40.23* \u2014 14 Dec 2026\nOllama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed\n\u2022 Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities\n\u2022 Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release\n\u2022 Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images\n\u2022 Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete\n\u003chttps://kagamashi.github.io/releases/r/ollama/v0.40.23/|Details\u003e \u00b7 \u003chttps://github.com/ollama/ollama/releases/tag/v0.40.23|Original release notes\u003e", "subject": "[Releases] Ollama v0.40.23", "title": "Ollama v0.40.23", "url": "https://kagamashi.github.io/releases/r/ollama/v0.40.23/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities</li><li>Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release</li><li>Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images</li><li>Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete</li><li>Updated MLX and llama.cpp; new docs for audio transcription, Teams and API error codes</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using local models should check whether the new decision models fit their workloads and disk budget, and watch for errors from truncated GGUF replies in existing pipelines.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are listed in the notes. Plan disk space for the model downloads (about 7.2 GB, 2.6 GB and 35 GB for the default clef-2 tag). If you run clef-2, confirm your hardware is Apple silicon. If your code consumes GGUF output, note that truncated replies now raise an error rather than returning as complete; the notes do not describe the exact error form.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>Nemotron 3.5 Decision 8B</h5>
 <p>NVIDIA's <a target="_blank" rel="noopener nofollow ugc" href="https://ollama.com/library/nemotron-3.5-decision" rel="nofollow">nemotron-3.5-decision</a> is now supported locally in Ollama. It is NVIDIA's first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions you supply. It is a 7.2 GB download.</p>

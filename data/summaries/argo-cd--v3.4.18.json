@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "argo-cd--v3.4.18",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:59Z",
+  "summary": {
+    "headline": "Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed",
+    "tldr": [
+      "v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)",
+      "Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)",
+      "Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps",
+      "Release notes list no breaking changes, security fixes, or deprecations"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Upgrading from a different minor version requires reading the upstream upgrading documentation. Install manifests are at manifests/install.yaml (non-HA) and manifests/ha/install.yaml (HA) for v3.4.18. No migration steps are listed in the notes.",
+    "impact": "Patch release for v3.4.x; teams on v3.4.16 or earlier should review the ApplicationSet maxUpdate and Azure ACR Helm proxy fixes, and do not expect v3.4.17 artifacts since none were published.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "GitOps operators running Argo CD 3.4.x",
+      "teams using ApplicationSets or Helm charts from Azure ACR"
+    ]
+  }
+}

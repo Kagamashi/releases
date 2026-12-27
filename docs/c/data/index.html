@@ -79,11 +79,11 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>11</dd>
+        <dd>13</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
-        <dd>4</dd>
+        <dd>5</dd>
       </div>
       <div class="stat">
         <dt>Sources tracked</dt>
@@ -204,7 +204,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve</li><li>bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.33.0/">Details &rarr;</a>
   </div>
@@ -242,7 +242,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T13:28:47Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T13:28:47Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="../../r/elasticsearch/v8.19.27/">Details &rarr;</a>
   </div>
@@ -280,7 +280,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Breaking: removes release_notes and revision attributes from databricks_lakewatch_content_library_rule and databricks_lakewatch_content_library_rules data sources</li><li>New: per-trigger job parameter values via triggers.overrides.job_parameters in databricks_job, plus Power BI incremental refresh config and columns</li><li>New: knowledge page resource and data sources, and health check and event recovery queue attributes for databricks_lakewatch_datasource(s)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-terraform/v1.149.0/">Details &rarr;</a>
   </div>
@@ -318,7 +318,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T12:57:13Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T12:57:13Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="../../r/elasticsearch/v9.5.9/">Details &rarr;</a>
   </div>
@@ -1066,18 +1066,18 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-source-name="Apache Airflow"
          data-category="data"
          data-vendor="Apache"
-         data-risk="medium"
+         data-risk="high"
          data-date="2026-12-14T12:49:14Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="deprecation"
-         data-search="apache airflow apache 3.4.1 apache airflow 3.4.1 orchestration python">
+         data-flags="breaking security deprecation"
+         data-search="apache airflow apache 3.4.1 apache airflow 3.4.1 orchestration python apache airflow 3.4.1: connection test api changes, new dag bundles permission, security and stability fixes post /api/v2/connections/test now accepts only connection_id alone or a complete connection; partial or masked requests get a 422, and airflowctl 0.1.6 still sends the old form dag bundles page and bundle apis require a new dag bundles permission, so users who can read dags but lack it get a 403 hitl detail read endpoints now also require read permission on dagaccessentity.task_instance several security fixes: logged-out tokens, _token cookie revocation, trigger argument encryption, connection secret redaction, and multi-line secret log leaks rendered fields cleanup no longer removes older records during task execution; run airflow db clean periodically to keep the table bounded">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airflow"
             aria-label="Pin Apache Airflow to My stack" title="Pin to My stack">★</button>
@@ -1091,7 +1091,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Apache Airflow 3.4.1</p>
 
-  <p class="card-excerpt">We&#39;ve just released Apache Airflow 3.4.1 🎉 📦 PyPI: https://pypi.org/project/apache-airflow/3.4.1/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.1&#34; 🚏 Constraints: Significant Changes · Testing…</p>
+  <ul class="card-tldr">
+<li>POST /api/v2/connections/test now accepts only connection_id alone or a complete connection; partial or masked requests get a 422, and airflowctl 0.1.6 still sends the old form</li><li>Dag Bundles page and bundle APIs require a new Dag bundles permission, so users who can read Dags but lack it get a 403</li><li>HITL detail read endpoints now also require read permission on DagAccessEntity.TASK_INSTANCE</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-14T12:49:14Z" title="14 Dec 2026">1 week ago</time>
@@ -1108,7 +1109,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-12T02:14:20Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="delta lake delta v4.5.0 delta lake 4.5.0 table-format lakehouse">
+         data-search="delta lake delta v4.5.0 delta lake 4.5.0 table-format lakehouse delta lake 4.5.0: spark 4.3.0 support, spark 4.0 removed, native s3 conditional writes, iceberg 1.12.0 adds spark 4.3.0 support; spark 4.0 support removed; artifacts without a spark suffix now target spark 4.3.0 native s3 conditional writes (put-if-absent) for multi-driver commits without dynamodb, requires hadoop 3.4.2+ with matching hadoop-aws; migrating existing s3 tables requires switching all writers together uniform upgrades to apache iceberg 1.12.0; delta-iceberg_2.13 supports spark 4.1 only; delta-hudi_2.13 not published stricter checks now fail fast: invalid check constraints, cdf reads across incompatible schema/partition changes, drop columns on liquid clustering struct; check validation enforced by default preview dynamodb commit coordinator removed; create or replace table now preserves comments">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1129,7 +1130,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Delta Lake 4.5.0</p>
 
-  <p class="card-excerpt">We are excited to announce the release of Delta Lake 4.5.0. This release adds Apache Spark 4.3.0 support, introduces native Amazon S3 conditional writes for multi-driver concurrent commits, and upgrades Delta UniForm…</p>
+  <ul class="card-tldr">
+<li>Adds Spark 4.3.0 support; Spark 4.0 support removed; artifacts without a Spark suffix now target Spark 4.3.0</li><li>Native S3 conditional writes (put-if-absent) for multi-driver commits without DynamoDB, requires Hadoop 3.4.2+ with matching hadoop-aws; migrating existing S3 tables requires switching all writers together</li><li>UniForm upgrades to Apache Iceberg 1.12.0; delta-iceberg_2.13 supports Spark 4.1 only; delta-hudi_2.13 not published</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-12T02:14:20Z" title="12 Dec 2026">2 weeks ago</time>
@@ -1146,7 +1148,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-10T17:41:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="dagster dagster labs 1.13.33 1.13.33 (core) / 0.29.33 (libraries) orchestration python">
+         data-search="dagster dagster labs 1.13.33 1.13.33 (core) / 0.29.33 (libraries) orchestration python dagster 1.13.33 (core) / 0.29.33 (libraries): performance, dbt and fivetran fixes, no breaking changes asset backfill ticks and run submission make fewer database queries per run; runs are no longer reloaded from the db after most status changes new `priorityclassname` support for deployments in the dagster helm chart dagster-dbt: `build_dbt_asset_selection` and `build_schedule_from_dbt_selection` raise a descriptive error instead of `stopiteration` when a `@dbt_assets` selection matches no nodes dagster-fivetran: fixed `unboundlocalerror` on connection-error retry exhaustion; 4xx non-retryable responses are no longer retried; `retry-after` honored on 429 dagster plus ui: idle tabs poll code location status every 30s instead of 5s; fixed cached asset records being shared between deployments">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1167,7 +1169,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">1.13.33 (core) / 0.29.33 (libraries)</p>
 
-  <p class="card-excerpt">New · Improved the performance of asset backfill ticks and run submission, which now make fewer database queries per run. · Dagster no longer reloads a run from the database after most run status changes. (Thanks,…</p>
+  <ul class="card-tldr">
+<li>Asset backfill ticks and run submission make fewer database queries per run; runs are no longer reloaded from the DB after most status changes</li><li>New `priorityClassName` support for Deployments in the Dagster Helm chart</li><li>dagster-dbt: `build_dbt_asset_selection` and `build_schedule_from_dbt_selection` raise a descriptive error instead of `StopIteration` when a `@dbt_assets` selection matches no nodes</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-10T17:41:41Z" title="10 Dec 2026">2 weeks ago</time>
@@ -1180,18 +1183,18 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-source-name="Databricks CLI"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-10T09:52:57Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="databricks cli databricks v1.31.0 v1.31.0 cli asset-bundles">
+         data-flags="breaking"
+         data-search="databricks cli databricks v1.31.0 v1.31.0 cli asset-bundles databricks cli v1.31.0: ssh tunnel key exchange restricted; stricter bundle validation ssh tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`. bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource. `bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition. new `databricks sandbox create` flags `--cpu`, `--memory-mib` and `--persistence-enabled`; new `databricks air recap2026` command; high and preemptable gpu pool priorities in `air run`. go sdk updated to v0.209.0 and go toolchain bumped to 1.27.5.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-cli"
             aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
@@ -1204,7 +1207,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   </h3>
 
 
-  <p class="card-excerpt">CLI · databricks aitools list, update and uninstall also find skill links in ~/.codex/skills and ~/.copilot/skills when CODEX_HOME or COPILOT_HOME is set, and remove only links they installed. (#8358) · Fix auth token…</p>
+  <ul class="card-tldr">
+<li>SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.</li><li>Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.</li><li>`bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-10T09:52:57Z" title="10 Dec 2026">2 weeks ago</time>
@@ -1221,7 +1225,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-09T10:11:51Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="databricks terraform provider databricks v1.147.1 v1.147.1 terraform iac">
+         data-search="databricks terraform provider databricks v1.147.1 v1.147.1 terraform iac databricks terraform provider v1.147.1: fixes spurious drift in databricks_model_serving replica and workload_size attributes patch release v1.147.1 of the databricks terraform provider, published 2026-12-09. single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set. also removes drift for an unset workload_size on served models and entities without a name. no breaking changes, security fixes, or deprecations are listed in the notes.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1241,7 +1245,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Bug Fixes · Stop databricks_model_serving from showing drift in min_replicas, max_replicas, min_provisioned_concurrency, and max_provisioned_concurrency for the sizing unit the configuration does not set, and in an…</p>
+  <ul class="card-tldr">
+<li>Patch release v1.147.1 of the Databricks Terraform Provider, published 2026-12-09.</li><li>Single bug fix in databricks_model_serving: no more drift reported for min/max_replicas and min/max_provisioned_concurrency on the sizing unit the configuration does not set.</li><li>Also removes drift for an unset workload_size on served models and entities without a name.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-09T10:11:51Z" title="09 Dec 2026">2 weeks ago</time>
@@ -1258,7 +1263,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-09T08:08:22Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="databricks terraform provider databricks v1.147.0 v1.147.0 terraform iac">
+         data-search="databricks terraform provider databricks v1.147.0 v1.147.0 terraform iac databricks terraform provider v1.147.0: new scopes on tokens, gcp ncc pf rule opt-in, secret storage on schema, bug fixes adds scopes, effective_scopes, disable_autoscoping to databricks_token and databricks_obo_token; provider replaces a token when workspace-reported scopes change outside terraform adds secret_storage to databricks_schema (managed or external) databricks_mws_ncc_private_endpoint_rule gains gcp support in the opt-in plugin framework implementation via databricks_tf_enabled_pf_resources; default sdkv2 unchanged databricks_permissions gains serverless_compute_id, default_serverless_compute, compute_policy_id, default_compute_policy bug fixes in databricks_sql_table column quoting and plan error messages, databricks_global_init_script updates with enabled=false or position=0, and exporter error handling">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1278,7 +1283,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   </h3>
 
 
-  <p class="card-excerpt">New Features and Improvements · Configure managed or external secret storage on databricks_schema with secret_storage. · Support GCP targets in the opt-in Plugin Framework implementation of…</p>
+  <ul class="card-tldr">
+<li>Adds scopes, effective_scopes, disable_autoscoping to databricks_token and databricks_obo_token; provider replaces a token when workspace-reported scopes change outside Terraform</li><li>Adds secret_storage to databricks_schema (managed or external)</li><li>databricks_mws_ncc_private_endpoint_rule gains GCP support in the opt-in Plugin Framework implementation via DATABRICKS_TF_ENABLED_PF_RESOURCES; default SDKv2 unchanged</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-09T08:08:22Z" title="09 Dec 2026">2 weeks ago</time>
@@ -1333,7 +1339,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-12-04T20:32:34Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="dagster dagster labs 1.13.32 1.13.32 (core) / 0.29.32 (libraries) orchestration python">
+         data-search="dagster dagster labs 1.13.32 1.13.32 (core) / 0.29.32 (libraries) orchestration python dagster 1.13.32 (core) / 0.29.32 (libraries): ssh host key verification now on by default, plus dbt and helm changes dagster-ssh: sshresource and ssh_resource now verify host keys by default (no_host_key_check defaults to false); dagster-ssh requires paramiko 2.12+ duckdb, snowflake and bigquery i/o managers now validate sql identifiers and reject aliases, expressions and snowflake semi-structured paths in columns dagster-dbt gains dbt_executable setting, python 3.14 support, and fusion beta; gitpython dependency removed (git cli now required for remote projects) helm chart default images changed (postgres:14.25, busybox:1.37.0); bundled postgresql may need text index reindexing due to collation mismatch fivetran: deprecation warning when disable_schedule_on_trigger is unset; default will change from true to false">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -1354,7 +1360,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">1.13.32 (core) / 0.29.32 (libraries)</p>
 
-  <p class="card-excerpt">Breaking Changes · [dagster-ssh] SSHResource and ssh_resource now verify host keys by default: no_host_key_check defaults to False. Hosts must be listed in /etc/ssh/ssh_known_hosts, ~/.ssh/known_hosts or the new…</p>
+  <ul class="card-tldr">
+<li>dagster-ssh: SSHResource and ssh_resource now verify host keys by default (no_host_key_check defaults to False); dagster-ssh requires paramiko 2.12+</li><li>DuckDB, Snowflake and BigQuery I/O managers now validate SQL identifiers and reject aliases, expressions and Snowflake semi-structured paths in columns</li><li>dagster-dbt gains dbt_executable setting, Python 3.14 support, and Fusion beta; GitPython dependency removed (git CLI now required for remote projects)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-04T20:32:34Z" title="04 Dec 2026">3 weeks ago</time>
@@ -2295,7 +2302,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">This is a bug fix release for various issues discovered after we released v1.5.5 What&#39;s Changed · Use relative includes in unity build sources for cache reuse by @NiclasHaderer in…</p>
 
   <div class="card-meta">
-    <time datetime="2026-09-28T13:35:11Z" title="28 Sep 2026">2 months ago</time>
+    <time datetime="2026-09-28T13:35:11Z" title="28 Sep 2026">3 months ago</time>
     <span class="card-vendor">DuckDB</span>
     <a class="card-permalink" href="../../r/duckdb/v1.5.6/">Details &rarr;</a>
   </div>

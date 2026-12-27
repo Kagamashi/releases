@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "databricks-terraform--v1.147.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:04Z",
+  "summary": {
+    "headline": "Databricks Terraform Provider v1.147.0: new scopes on tokens, GCP NCC PF rule opt-in, secret storage on schema, bug fixes",
+    "tldr": [
+      "Adds scopes, effective_scopes, disable_autoscoping to databricks_token and databricks_obo_token; provider replaces a token when workspace-reported scopes change outside Terraform",
+      "Adds secret_storage to databricks_schema (managed or external)",
+      "databricks_mws_ncc_private_endpoint_rule gains GCP support in the opt-in Plugin Framework implementation via DATABRICKS_TF_ENABLED_PF_RESOURCES; default SDKv2 unchanged",
+      "databricks_permissions gains serverless_compute_id, default_serverless_compute, compute_policy_id, default_compute_policy",
+      "Bug fixes in databricks_sql_table column quoting and plan error messages, databricks_global_init_script updates with enabled=false or position=0, and exporter error handling"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or deprecations listed. If opting an existing SDKv2-managed GCP databricks_mws_ncc_private_endpoint_rule into the Plugin Framework implementation, expect a one-time in-place update setting omitted all_vpc_sc_services and service_attachment to null; no API request is sent and the rule is not replaced. Note that token resources will be replaced if workspace-reported scopes change outside Terraform.",
+    "impact": "Teams managing databricks_token or databricks_obo_token should review the new scopes behaviour, since out-of-band scope changes will trigger token replacement; GCP NCC users wanting the new support must opt in explicitly and expect the one-time null update.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers",
+      "security"
+    ]
+  }
+}

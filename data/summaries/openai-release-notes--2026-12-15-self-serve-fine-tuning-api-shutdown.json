@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "openai-release-notes--2026-12-15-self-serve-fine-tuning-api-shutdown",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:07Z",
+  "summary": {
+    "headline": "OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available",
+    "tldr": [
+      "The self-serve fine-tuning API has shut down.",
+      "Creating fine-tuning jobs and retrieving job history no longer work.",
+      "Use GET /v1/models to list fine-tuned models your project can access.",
+      "Existing fine-tuned models still serve inference until their base model shuts down."
+    ],
+    "breaking": [
+      "Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Remove or replace any code that creates fine-tuning jobs or reads job history. To find fine-tuned models your project can still use, call GET /v1/models. Keep existing fine-tuned model IDs in use for inference, and track the shutdown date of each base model, since inference stops when that base model shuts down. The notes do not give a shutdown date for the base models.",
+    "impact": "Check for pipelines or scripts that call the fine-tuning job endpoints and move them to a different approach, and watch the base model shutdown dates for any fine-tuned models you still serve.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "ML engineers"
+    ]
+  }
+}

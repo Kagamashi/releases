@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="LangChain langchain==1.6.0">
-<meta property="og:description" content="Changes since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode (#42248)…">
+<meta property="og:description" content="LangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/langchain--langchain-1.6.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.6.0** \u2014 10 Dec 2026\n\nChanges since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0)", "plain": "LangChain langchain==1.6.0 - 10 Dec 2026\n\nChanges since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0", "slack": "*LangChain langchain==1.6.0* \u2014 10 Dec 2026\nChanges since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode\u2026\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.6.0", "title": "LangChain langchain==1.6.0", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**LangChain langchain==1.6.0** \u2014 10 Dec 2026\n\nLangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware\n\n- Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)\n- Adds a native tool search mode (#42248)\n- Adds fallback_on parameter to ModelFallbackMiddleware (#42349)\n- Fixes jump_to=\"tools\" so only pending tool calls are run (#41023)\n\n[Details](https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/) \u00b7 [Original release notes](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0)", "plain": "LangChain langchain==1.6.0 - 10 Dec 2026\n\nLangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware\n\n* Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)\n* Adds a native tool search mode (#42248)\n* Adds fallback_on parameter to ModelFallbackMiddleware (#42349)\n* Fixes jump_to=\"tools\" so only pending tool calls are run (#41023)\n\nImpact: Teams using LangChain middleware for tools or model fallback can adopt the new tool search and fallback_on options, and should confirm their LangSmith and LangGraph SDK versions meet the new minimums after upgrading from 1.5.3.\n\nDetails: https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/\nRelease notes: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0", "slack": "*LangChain langchain==1.6.0* \u2014 10 Dec 2026\nLangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware\n\u2022 Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)\n\u2022 Adds a native tool search mode (#42248)\n\u2022 Adds fallback_on parameter to ModelFallbackMiddleware (#42349)\n\u2022 Fixes jump_to=\"tools\" so only pending tool calls are run (#41023)\n\u003chttps://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/|Details\u003e \u00b7 \u003chttps://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0|Original release notes\u003e", "subject": "[Releases] LangChain langchain==1.6.0", "title": "LangChain langchain==1.6.0", "url": "https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">LangChain 1.6.0 adds client-side tool search middleware and fallback_on for ModelFallbackMiddleware</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)</li><li>Adds a native tool search mode (#42248)</li><li>Adds fallback_on parameter to ModelFallbackMiddleware (#42349)</li><li>Fixes jump_to=&#34;tools&#34; so only pending tool calls are run (#41023)</li><li>Bumps LangSmith and LangGraph SDK minimum versions in langchain-core (#42383)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using LangChain middleware for tools or model fallback can adopt the new tool search and fallback_on options, and should confirm their LangSmith and LangGraph SDK versions meet the new minimums after upgrading from 1.5.3.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Release notes do not list breaking changes or deprecations. Core dependency minimums for LangSmith and LangGraph SDK were raised (#42383), so check that your pinned versions still satisfy them. Review tool search and ModelFallbackMiddleware only if you use them; the notes do not describe migration steps.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">application developers building LangChain agents</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>Changes since langchain==1.5.3</p>
 <p>release(langchain): 1.6.0 (#42378)<br>
@@ -147,12 +164,12 @@ feat(langchain): add <code>fallback_on</code> to <code>ModelFallbackMiddleware</
       </li>
       <li>
         <a href="../../../r/langchain/langchain-1.5.3/">langchain==1.5.3</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-09T02:15:57Z">09 Dec 2026</time>
       </li>
       <li>
         <a href="../../../r/langchain/langchain-1.5.3.dev2/">langchain==1.5.3.dev2</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-12-08T15:52:37Z">08 Dec 2026</time>
       </li>
     </ul>

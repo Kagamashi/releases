@@ -79,7 +79,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>7</dd>
+        <dd>10</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -503,7 +503,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T17:09:39Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T17:09:39Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/">Details &rarr;</a>
   </div>
@@ -540,7 +540,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T16:35:11Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T16:35:11Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/">Details &rarr;</a>
   </div>
@@ -577,7 +577,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/">Details &rarr;</a>
   </div>
@@ -615,7 +615,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <p class="card-excerpt">Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="../../r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/">Details &rarr;</a>
   </div>
@@ -1103,7 +1103,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T18:29:11Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T18:29:11Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/">Details &rarr;</a>
   </div>
@@ -1140,7 +1140,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T18:27:51Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T18:27:51Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="../../r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/">Details &rarr;</a>
   </div>
@@ -1955,18 +1955,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="OpenAI Release Notes"
          data-category="ai"
          data-vendor="OpenAI"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-15T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="openai release notes openai self-serve fine-tuning api shutdown gpt llm api api_platform">
+         data-flags="breaking"
+         data-search="openai release notes openai self-serve fine-tuning api shutdown gpt llm api api_platform openai self-serve fine-tuning api shut down: job creation and job history no longer available the self-serve fine-tuning api has shut down. creating fine-tuning jobs and retrieving job history no longer work. use get /v1/models to list fine-tuned models your project can access. existing fine-tuned models still serve inference until their base model shuts down.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="openai-release-notes"
             aria-label="Pin OpenAI Release Notes to My stack" title="Pin to My stack">★</button>
@@ -1980,7 +1980,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Self-serve fine-tuning API shutdown</p>
 
-  <p class="card-excerpt">The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can still use each one for inference until its…</p>
+  <ul class="card-tldr">
+<li>The self-serve fine-tuning API has shut down.</li><li>Creating fine-tuning jobs and retrieving job history no longer work.</li><li>Use GET /v1/models to list fine-tuned models your project can access.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T00:00:00Z" title="15 Dec 2026">1 week ago</time>
@@ -1997,7 +1998,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-15T00:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="openai release notes openai organization webhook management with admin api keys gpt llm api api_platform">
+         data-search="openai release notes openai organization webhook management with admin api keys gpt llm api api_platform openai adds organization webhook management via admin api keys (list event types, create endpoints, send test events) admin api keys can now list webhook event types available to an organization admin api keys can create webhook endpoints and send test events test event responses include status_code showing how the receiving server responded a test can report success: true even when the server returned http 500, so status_code must be checked">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2018,7 +2019,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Organization webhook management with Admin API keys</p>
 
-  <p class="card-excerpt">Use an Admin API key to list the webhook event types available to your organization, create an endpoint, and send a test event. Check status_code to see how your server responded. The test can return success: true even…</p>
+  <ul class="card-tldr">
+<li>Admin API keys can now list webhook event types available to an organization</li><li>Admin API keys can create webhook endpoints and send test events</li><li>Test event responses include status_code showing how the receiving server responded</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-15T00:00:00Z" title="15 Dec 2026">1 week ago</time>
@@ -2035,7 +2037,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-14T20:48:44Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.23 v0.40.23 inference local">
+         data-search="ollama ollama v0.40.23 v0.40.23 inference local ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed adds nvidia nemotron-3.5-decision (8b, 7.2 gb download) for text-based choices and yes/no probabilities adds cloudflare clef-2, a multimodal decision model on qwen4-35b-a3b (default tag 35 gb), supported on apple silicon only in this release adds semantic router labs d3.1-nano (2.2b, 2.6 gb) for multiple-choice, yes/no and rating questions over text and images faster qwen4, qwen3.8 flash next, qwen 3.6 and qwen 3.5 on apple silicon; gguf replies cut off now report an error instead of appearing complete updated mlx and llama.cpp; new docs for audio transcription, teams and api error codes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2055,7 +2057,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Nemotron 3.5 Decision 8B NVIDIA&#39;s nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA&#39;s first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions…</p>
+  <ul class="card-tldr">
+<li>Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities</li><li>Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release</li><li>Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-14T20:48:44Z" title="14 Dec 2026">1 week ago</time>
@@ -2072,7 +2075,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-11T15:38:15Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="transformers hugging face v5.27.1 patch release v5.27.1 library python">
+         data-search="transformers hugging face v5.27.1 patch release v5.27.1 library python transformers v5.27.1: patch fixing inkling 2 quantization and attention masks, plus trainer gradient leak inkling 2 loop message gates&#39; down_proj is excluded from quantization (#51740) inkling 2 relative bias and dynamic conv moved into named functions (#51374) position_ids are now passed to attention masks for gpt-oss, afmoe, granitemoehybrid, opt, xglm and biogpt (#51756) trainer no longer leaks gradients across epochs with iterabledataset and gradient accumulation (#51449)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2093,7 +2096,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Patch release v5.27.1</p>
 
-  <p class="card-excerpt">Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: · Keep the Inkling 2 Loop message gates&#39; down_proj out of quantization (#51740) by @qgallouedec ·…</p>
+  <ul class="card-tldr">
+<li>Inkling 2 Loop message gates&#39; down_proj is excluded from quantization (#51740)</li><li>Inkling 2 relative bias and dynamic conv moved into named functions (#51374)</li><li>position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-11T15:38:15Z" title="11 Dec 2026">2 weeks ago</time>
@@ -2110,7 +2114,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-10T21:20:06Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="langchain langchain langchain==1.6.0 langchain==1.6.0 framework python">
+         data-search="langchain langchain langchain==1.6.0 langchain==1.6.0 framework python langchain 1.6.0 adds client-side tool search middleware and fallback_on for modelfallbackmiddleware adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in toolsearchmiddleware (#42213) adds a native tool search mode (#42248) adds fallback_on parameter to modelfallbackmiddleware (#42349) fixes jump_to=&#34;tools&#34; so only pending tool calls are run (#41023) bumps langsmith and langgraph sdk minimum versions in langchain-core (#42383)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2130,7 +2134,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.5.3 release(langchain): 1.6.0 (#42378) chore(core): bump LangSmith and LangGraph SDK minimums (#42383) feat(langchain): add native tool search mode (#42248) feat(langchain): search tools…</p>
+  <ul class="card-tldr">
+<li>Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)</li><li>Adds a native tool search mode (#42248)</li><li>Adds fallback_on parameter to ModelFallbackMiddleware (#42349)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-10T21:20:06Z" title="10 Dec 2026">2 weeks ago</time>
@@ -2143,18 +2148,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="LangChain"
          data-category="ai"
          data-vendor="LangChain"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-09T02:15:57Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="langchain langchain langchain==1.5.3 langchain==1.5.3 framework python">
+         data-flags="breaking"
+         data-search="langchain langchain langchain==1.5.3 langchain==1.5.3 framework python langchain langchain==1.5.3: requires langgraph&gt;=1.2.16, adds mcp call timeouts and message ids, replaces retiring claude 4.5 models raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353) adds incompletestreamerror in langchain-core when a stream ends without a finish signal (#42321) adds timeouts for stalled mcp calls in langchain; timed-out calls return failures to the model (#42249) every basemessage now gets an id by default (#42073) replaces retiring claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="langchain"
             aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
@@ -2167,7 +2172,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.5.2 release(langchain): 1.5.3 (#42354) chore(langchain): allow langgraph 1.3 (#42353) feat(core): raise IncompleteStreamError when a stream ends without a finish signal (#42321)…</p>
+  <ul class="card-tldr">
+<li>Raises the minimum langgraph requirement to 1.2.16 (#41959); langgraph 1.3 is now allowed (#42353)</li><li>Adds IncompleteStreamError in langchain-core when a stream ends without a finish signal (#42321)</li><li>Adds timeouts for stalled MCP calls in langchain; timed-out calls return failures to the model (#42249)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-09T02:15:57Z" title="09 Dec 2026">2 weeks ago</time>
@@ -2180,18 +2186,18 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-source-name="LangChain"
          data-category="ai"
          data-vendor="LangChain"
-         data-risk="low"
+         data-risk="high"
          data-date="2026-12-08T15:52:37Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="langchain langchain langchain==1.5.3.dev2 langchain==1.5.3.dev2 framework python">
+         data-flags="breaking"
+         data-search="langchain langchain langchain==1.5.3.dev2 langchain==1.5.3.dev2 framework python langchain 1.5.3.dev2: adds tool search middleware, raises langgraph floor to 1.2.16, drops python 3.10 support adds client-side toolsearchmiddleware with native and automatic modes, scored bm25 and embedding retrievers, score_threshold on embeddingtoolretriever, and a prepare_request hook. tool retrievers now return searchhit objects; search-only and dispatch loading modes were added, and loading=&#34;auto&#34; was removed. requires langgraph 1.2.16 or newer (#41959). replaces retiring claude 4.5 models in core, langchain, langchain-classic, anthropic and openrouter (#42053). core basemessage now gets an id by default (#42073); openai responses tools send strict: false when strict is unset (#42311).">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
         AI &amp; Models
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="langchain"
             aria-label="Pin LangChain to My stack" title="Pin to My stack">★</button>
@@ -2204,7 +2210,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Changes since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge byhow/langchain/tool-search-4-search-only into…</p>
+  <ul class="card-tldr">
+<li>Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.</li><li>Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=&#34;auto&#34; was removed.</li><li>Requires langgraph 1.2.16 or newer (#41959).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-08T15:52:37Z" title="08 Dec 2026">2 weeks ago</time>
@@ -2221,7 +2228,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-08T11:07:57Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking security deprecation"
-         data-search="vllm vllm v0.35.0 v0.35.0 inference serving">
+         data-search="vllm vllm v0.35.0 v0.35.0 inference serving vllm v0.35.0: python 3.14 and cuda 13.2 default, rocm 10.1, new models, and removals of mamba1, dbrx and lm-format-enforcer default docker/python build moves to python 3.14 and cuda 13.2.1 (flashinfer 0.7.6.post1); rocm images move to rocm 10.1 with aiter v0.1.30.post2 and mori v1.2.4 breaking removals: mamba1 models/kernels, lm-format-enforcer structured-outputs backend, --mamba-cache-mode, --log-config-file, --disable-cascade-attn, and several models (dbrx, telechat2/3, teleflm, openpangu-vl, jinaembeddingsv5model) embedding and lm_head lora is now opt-in via --lora-enable-vocab-modules (#69354) security: 24 security prs, including cuda int64 pointer widening, an auth middleware --root-path bypass fix, and pynvvideocodec &gt;= 2.2.4 ffmpeg cve fixes legacy grpc_server, api_server, run_batch and the torchao quantization backend are deprecated for removal in v0.37.0">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2241,7 +2248,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">This release features 1709 commits from 571 contributors (193 new)! · New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA…</p>
+  <ul class="card-tldr">
+<li>Default Docker/Python build moves to Python 3.14 and CUDA 13.2.1 (FlashInfer 0.7.6.post1); ROCm images move to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4</li><li>Breaking removals: Mamba1 models/kernels, lm-format-enforcer structured-outputs backend, --mamba-cache-mode, --log-config-file, --disable-cascade-attn, and several models (DBRX, TeleChat2/3, TeleFLM, OpenPangu-VL, JinaEmbeddingsV5Model)</li><li>Embedding and lm_head LoRA is now opt-in via --lora-enable-vocab-modules (#69354)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-08T11:07:57Z" title="08 Dec 2026">2 weeks ago</time>
@@ -2258,7 +2266,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-07T17:05:26Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="transformers hugging face v5.27.0 release v5.27.0 library python">
+         data-search="transformers hugging face v5.27.0 release v5.27.0 library python transformers v5.27.0: adds cohere asr v2, four breaking changes (granite docling naming, flash attention mask error, experts auto default, cb cache sizing), no cves adds cohere asr v2 speech recognition model (2.15b and 0.45b nano sizes, 14 languages, word-level timestamps) four breaking changes flagged: granite docling v2 naming (#51383), flash attention now raises when it would silently drop a mask overlay (#51564), experts &#39;auto&#39; implementation default now picks batched_mm or grouped_mm on every forward (#51523), and [cb] cache sizing via measured forward passes (#51031) kernels: restores megablocks moe kernel for mxfp4 gpt-oss on cpu and xpu (#51614); fixes hub kernel init with integer device_map indices (#51810, #51748) multiple bugfixes for offload (qwen4-exp, qwen4 moe, molmo3), openvino export for weathernext2, table-question-answering batch_size &gt; 1, and v-jepa 2 frame count no security fixes or deprecations listed in the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2279,7 +2287,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 
   <p class="card-title">Release v5.27.0</p>
 
-  <p class="card-excerpt">Release v5.27.0 New Model additions Cohere ASR v2 &lt;img width=&#34;1920&#34; height=&#34;1080&#34; alt=&#34;image&#34; src=&#34; /&gt; Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR.…</p>
+  <ul class="card-tldr">
+<li>Adds Cohere ASR v2 speech recognition model (2.15B and 0.45B nano sizes, 14 languages, word-level timestamps)</li><li>Four breaking changes flagged: Granite docling v2 naming (#51383), Flash Attention now raises when it would silently drop a mask overlay (#51564), Experts &#39;auto&#39; implementation default now picks batched_mm or grouped_mm on every forward (#51523), and [CB] cache sizing via measured forward passes (#51031)</li><li>Kernels: restores MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614); fixes hub kernel init with integer device_map indices (#51810, #51748)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-07T17:05:26Z" title="07 Dec 2026">2 weeks ago</time>
@@ -2296,7 +2305,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
          data-date="2026-12-05T16:41:42Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="ollama ollama v0.40.22 v0.40.22 inference local">
+         data-search="ollama ollama v0.40.22 v0.40.22 inference local ollama v0.40.22: conversation paging to disk on mlx, deepseek v4.1 flash support, stop-sequence and stream fixes mlx runtime now pages inactive conversations to disk and restores them, bounded to 24h expiry and up to 10% of filesystem with at least 5% disk kept free deepseek v4.1 flash (deepseek-v4.1-flash) supported locally on apple hardware, requiring at least 300 gb vram (512g mac studio recommended) mlx models now honor stop sequences, finishing with done reason stop go sdk and desktop app now report interrupted streams that end before done instead of showing truncated replies as complete added b300 (sm103) support to the windows cuda build, plus mlx and llama.cpp updates">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -2316,7 +2325,8 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   </h3>
 
 
-  <p class="card-excerpt">Conversation paging Ollama&#39;s MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama…</p>
+  <ul class="card-tldr">
+<li>MLX runtime now pages inactive conversations to disk and restores them, bounded to 24h expiry and up to 10% of filesystem with at least 5% disk kept free</li><li>DeepSeek V4.1 Flash (deepseek-v4.1-flash) supported locally on Apple hardware, requiring at least 300 GB VRAM (512G Mac Studio recommended)</li><li>MLX models now honor stop sequences, finishing with done reason stop</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-05T16:41:42Z" title="05 Dec 2026">3 weeks ago</time>

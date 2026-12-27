@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Argo CD v3.4.18">
-<meta property="og:description" content="[!NOTE] v3.4.17 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub release exist for…">
+<meta property="og:description" content="Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/argo-cd--v3.4.18.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.4.18** \u2014 09 Dec 2026\n\n[!NOTE] v3.4.17 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.4.18)", "plain": "Argo CD v3.4.18 - 09 Dec 2026\n\n[!NOTE] v3.4.17 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.4.18", "slack": "*Argo CD v3.4.18* \u2014 09 Dec 2026\n[!NOTE] v3.4.17 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.4.18/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.4.18|Original release notes\u003e", "subject": "[Releases] Argo CD v3.4.18", "title": "Argo CD v3.4.18", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.4.18** \u2014 09 Dec 2026\n\nArgo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed\n\n- v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)\n- Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)\n- Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps\n- Release notes list no breaking changes, security fixes, or deprecations\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.4.18)", "plain": "Argo CD v3.4.18 - 09 Dec 2026\n\nArgo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed\n\n* v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)\n* Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)\n* Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps\n* Release notes list no breaking changes, security fixes, or deprecations\n\nImpact: Patch release for v3.4.x; teams on v3.4.16 or earlier should review the ApplicationSet maxUpdate and Azure ACR Helm proxy fixes, and do not expect v3.4.17 artifacts since none were published.\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.4.18", "slack": "*Argo CD v3.4.18* \u2014 09 Dec 2026\nArgo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed\n\u2022 v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)\n\u2022 Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)\n\u2022 Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps\n\u2022 Release notes list no breaking changes, security fixes, or deprecations\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.4.18/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.4.18|Original release notes\u003e", "subject": "[Releases] Argo CD v3.4.18", "title": "Argo CD v3.4.18", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>v3.4.18 is the next release after v3.4.16; v3.4.17 was tagged but never published (failed build missing linux/ppc64le base image)</li><li>Bug fixes: negative maxUpdate admitted for ApplicationSets (#31558); diff cache skipped after Unknown sync status (#28722); configured proxy used for Azure ACR workload identity Helm auth (#29675)</li><li>Dependency updates: golang pinned to 1.26.12 with ppc64le digest, kustomize v5.8.3, ubuntu:26.04 digest bumps</li><li>Release notes list no breaking changes, security fixes, or deprecations</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Patch release for v3.4.x; teams on v3.4.16 or earlier should review the ApplicationSet maxUpdate and Azure ACR Helm proxy fixes, and do not expect v3.4.17 artifacts since none were published.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Upgrading from a different minor version requires reading the upstream upgrading documentation. Install manifests are at manifests/install.yaml (non-HA) and manifests/ha/install.yaml (HA) for v3.4.18. No migration steps are listed in the notes.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">GitOps operators running Argo CD 3.4.x</span><span class="chip chip-tag">teams using ApplicationSets or Helm charts from Azure ACR</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><blockquote>
 <p>[!NOTE]<br>

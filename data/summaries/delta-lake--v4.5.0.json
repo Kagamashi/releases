@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "delta-lake--v4.5.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:32Z",
+  "summary": {
+    "headline": "Delta Lake 4.5.0: Spark 4.3.0 support, Spark 4.0 removed, native S3 conditional writes, Iceberg 1.12.0",
+    "tldr": [
+      "Adds Spark 4.3.0 support; Spark 4.0 support removed; artifacts without a Spark suffix now target Spark 4.3.0",
+      "Native S3 conditional writes (put-if-absent) for multi-driver commits without DynamoDB, requires Hadoop 3.4.2+ with matching hadoop-aws; migrating existing S3 tables requires switching all writers together",
+      "UniForm upgrades to Apache Iceberg 1.12.0; delta-iceberg_2.13 supports Spark 4.1 only; delta-hudi_2.13 not published",
+      "Stricter checks now fail fast: invalid CHECK constraints, CDF reads across incompatible schema/partition changes, DROP COLUMNS on Liquid clustering struct; CHECK validation enforced by default",
+      "Preview DynamoDB commit coordinator removed; CREATE OR REPLACE TABLE now preserves comments"
+    ],
+    "breaking": [
+      "Spark 4.0 support removed and delta-hudi_2.13 not published in 4.5.0",
+      "Artifacts without a Spark version suffix now default to Spark 4.3.0 (use _4.1 or _4.2 artifacts for older Spark 4.x)",
+      "Requires Java 17+, Scala 2.13, and pyspark>=4.1.0,<=4.3.0",
+      "Do not run native S3 conditional-write clients concurrently with DynamoDB-coordinated writers or older Delta/S3A single-driver writers against the same S3 table; follow migration guide and switch all writers together",
+      "Preview DynamoDB commit coordinator removed; tables using it are no longer supported (standard delta-storage-s3-dynamodb writes unaffected)",
+      "Invalid CHECK constraint expressions fail on CREATE TABLE, ALTER TABLE, and writes",
+      "CREATE TABLE with explicit column list over existing Delta path fails if column order differs from the table",
+      "DROP COLUMNS fails if a dropped struct contains a Liquid clustering column",
+      "Internal In-Commit Timestamp enablement properties cannot be set manually",
+      "Batch CDF reads fail if the version range crosses incompatible schema or partition changes (e.g. tightening to NOT NULL, changing partition columns)",
+      "CREATE OR REPLACE TABLE keeps existing table and column comments unless new ones are specified (COMMENT '' clears)",
+      "Delta Sharing CDF queries without explicit responseFormat always negotiate with the server; remove stale spark.sql.delta.sharing.enableAutoResolveForCdf and spark.sql.delta.sharing.cdfStreamingAutoResolveResponseFormat configs",
+      "UniForm Iceberg snapshot IDs are generated independently and no longer match Delta table versions"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading: confirm Java 17+, Scala 2.13 and Spark 4.1-4.3; pin _4.1/_4.2/_4.3 artifacts explicitly rather than unsuffixed ones; remove stale Delta Sharing CDF configs; check for Spark 4.0 or delta-hudi dependencies. For S3 tables adopting native conditional writes, follow the migration guide and switch all writers together, since mixing with DynamoDB-coordinated or older single-driver writers is unsafe. Check for DynamoDB commit coordinator tables. Expect CHECK constraint, CDF schema/partition, and DROP COLUMNS queries that previously warned to now fail. Note that delta-iceberg_2.13 is not compatible with Spark 4.2 or 4.3. Notes do not give a migration timeline or removal dates for deprecated items.",
+    "impact": "Teams on Spark 4.0 must upgrade Spark or stay on an older Delta line; teams running S3 multi-driver writes should plan a coordinated writer cutover before enabling native conditional writes, and teams using UniForm with Spark 4.2/4.3 should not rely on delta-iceberg_2.13 yet.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineering",
+      "Spark and Flink job owners",
+      "teams using S3 multi-driver writes",
+      "teams using UniForm/Iceberg readers",
+      "Delta Sharing consumers"
+    ]
+  }
+}

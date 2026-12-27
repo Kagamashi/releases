@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "kubernetes--v1.35.12",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:39:14Z",
+  "summary": {
+    "headline": "Kubernetes v1.35.12 patch release; notes list no specific changes and point to the CHANGELOG",
+    "tldr": [
+      "Kubernetes v1.35.12 was published 2026-12-09 as a patch release on the 1.35 line.",
+      "The release notes contain no itemised features, fixes, breaking changes, or security advisories.",
+      "Detailed changes are only available in the linked CHANGELOG-1.35.md and the kubernetes-announce mailing list.",
+      "Binary downloads are also linked from the CHANGELOG."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes do not describe any upgrade steps. Read CHANGELOG-1.35.md for v1.35.12 before rolling out, and check the changelog for any component or config changes that affect your clusters.",
+    "impact": "Teams running Kubernetes 1.35 should review the v1.35.12 CHANGELOG for fixes that apply to their clusters and plan a patch upgrade within their normal maintenance window.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "cluster operators",
+      "data engineers running Kubernetes workloads"
+    ]
+  }
+}

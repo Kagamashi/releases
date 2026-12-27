@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Argo CD v3.6.6">
-<meta property="og:description" content="[!NOTE] v3.6.5 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub release exist for v3.6.5.…">
+<meta property="og:description" content="Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/argo-cd--v3.6.6.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">gitops</span><span class="chip chip-tag">cd</span>    </div>
 
     <h1>
       Argo CD
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.6.6** \u2014 10 Dec 2026\n\n[!NOTE] v3.6.5 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.6)", "plain": "Argo CD v3.6.6 - 10 Dec 2026\n\n[!NOTE] v3.6.5 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.6.6", "slack": "*Argo CD v3.6.6* \u2014 10 Dec 2026\n[!NOTE] v3.6.5 was tagged but never published: its release build failed because a pinned Go base image was missing the linux/ppc64le platform. No images, binaries or GitHub\u2026\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.6.6/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.6.6|Original release notes\u003e", "subject": "[Releases] Argo CD v3.6.6", "title": "Argo CD v3.6.6", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Argo CD v3.6.6** \u2014 10 Dec 2026\n\nArgo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json\n\n- Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas\n- Affected Applications fail manifest generation with \u0027external schema $ref resolution is not supported: \u003curl\u003e\u0027\n- Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation\n- v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes\n\n**Breaking changes**\n- Helm no longer resolves external $refs (http://, https://, file://) in a chart\u0027s values.schema.json, including subcharts; same-document refs (#/...) are unaffected. Applications rendering such charts fail manifest generation with \u0027external schema $ref resolution is not supported: \u003curl\u003e\u0027. See #31663.\n\n**Security**\n- GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)\n\n[Details](https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/) \u00b7 [Original release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.6)", "plain": "Argo CD v3.6.6 - 10 Dec 2026\n\nArgo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json\n\n* Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas\n* Affected Applications fail manifest generation with \u0027external schema $ref resolution is not supported: \u003curl\u003e\u0027\n* Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation\n* v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes\n\nImpact: Before upgrading, scan Helm charts used by Applications for external $refs in values.schema.json and fix or set skipSchemaValidation, otherwise those Applications will fail to render.\n\nDetails: https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/\nRelease notes: https://github.com/argoproj/argo-cd/releases/tag/v3.6.6", "slack": "*Argo CD v3.6.6* \u2014 10 Dec 2026\nArgo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json\n\u2022 Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas\n\u2022 Affected Applications fail manifest generation with \u0027external schema $ref resolution is not supported: \u003curl\u003e\u0027\n\u2022 Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation\n\u2022 v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes\n:warning: Breaking: Helm no longer resolves external $refs (http://, https://, file://) in a chart\u0027s values.schema.json, including subcharts; same-document refs (#/...) are unaffected. Applications rendering such charts fail manifest generation with \u0027external schema $ref resolution is not supported: \u003curl\u003e\u0027. See #31663.\n:lock: Security: GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)\n\u003chttps://kagamashi.github.io/releases/r/argo-cd/v3.6.6/|Details\u003e \u00b7 \u003chttps://github.com/argoproj/argo-cd/releases/tag/v3.6.6|Original release notes\u003e", "subject": "[Releases] Argo CD v3.6.6", "title": "Argo CD v3.6.6", "url": "https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Bundles Helm 4.3.2 to 4.3.3 for GHSA-93vf-7wpc-3qjq; Helm now rejects every http://, https:// and file:// $ref in values.schema.json, including subchart schemas</li><li>Affected Applications fail manifest generation with &#39;external schema $ref resolution is not supported: &lt;url&gt;&#39;</li><li>Workaround: add the referenced definitions to the chart schema, or set spec.source.helm.skipSchemaValidation: true on the Application, which disables all values schema validation</li><li>v3.6.5 was never published (ppc64le base image issue), so v3.6.6 is the first release after v3.6.4 and carries the planned 3.6.5 changes</li><li>Bug fixes cover appset maxUpdate with negative values, Redis cache key and TTL handling, HPA transient metric failures, Azure ACR proxy auth, UI project handling, and project destination namespace negation</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Helm no longer resolves external $refs (http://, https://, file://) in a chart&#39;s values.schema.json, including subcharts; same-document refs (#/...) are unaffected. Applications rendering such charts fail manifest generation with &#39;external schema $ref resolution is not supported: &lt;url&gt;&#39;. See #31663.</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Before upgrading, scan Helm charts used by Applications for external $refs in values.schema.json and fix or set skipSchemaValidation, otherwise those Applications will fail to render.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, find charts whose values.schema.json contains external $refs and either inline the referenced definitions into the chart schema or set spec.source.helm.skipSchemaValidation: true on affected Applications (this disables all values schema validation, not only external refs). Install with kubectl apply --server-side --force-conflicts from manifests/install.yaml or manifests/ha/install.yaml at v3.6.6. Read the upgrading docs if coming from a different minor version. Images are cosign-signed and SLSA Level 3 provenance is provided.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">application teams running Helm charts with values schemas</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><blockquote>
 <p>[!NOTE]<br>

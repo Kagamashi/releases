@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "transformers--v5.27.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:36Z",
+  "summary": {
+    "headline": "Transformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, plus Trainer gradient leak",
+    "tldr": [
+      "Inkling 2 Loop message gates' down_proj is excluded from quantization (#51740)",
+      "Inkling 2 relative bias and dynamic conv moved into named functions (#51374)",
+      "position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)",
+      "Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes or deprecations are listed. If you run gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM or BioGPT, the notes do not say what output differences to expect from the position_ids change, so re-check outputs for those models. If you train with IterableDataset and gradient accumulation, the Trainer gradient fix changes training behaviour, so compare loss curves against earlier runs.",
+    "impact": "Low-risk patch: if you use Inkling 2, gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, BioGPT, or Trainer with IterableDataset and gradient accumulation, validate outputs or training metrics after upgrading.",
+    "risk": "low",
+    "audience": [
+      "ML engineers",
+      "data engineers running Trainer with IterableDataset",
+      "teams serving Inkling 2 or the listed model architectures"
+    ]
+  }
+}

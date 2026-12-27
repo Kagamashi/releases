@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="OpenAI Release Notes ">
-<meta property="og:description" content="The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can still use each one for…">
+<meta property="og:description" content="OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/openai-release-notes--2026-12-15-self-serve-fine-tuning-api-shutdown.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">gpt</span><span class="chip chip-tag">llm</span><span class="chip chip-tag">api</span><span class="chip chip-tag">api_platform</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">gpt</span><span class="chip chip-tag">llm</span><span class="chip chip-tag">api</span><span class="chip chip-tag">api_platform</span>    </div>
 
     <h1>
       OpenAI Release Notes
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 15 Dec 2026\n\nThe self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261215-APIP-676)", "plain": "OpenAI Release Notes - 15 Dec 2026\n\nThe self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/\nRelease notes: https://openai.com/products/release-notes#CL-20261215-APIP-676", "slack": "*OpenAI Release Notes* \u2014 15 Dec 2026\nThe self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can\u2026\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261215-APIP-676|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Release Notes** \u2014 15 Dec 2026\n\nOpenAI self-serve fine-tuning API shut down: job creation and job history no longer available\n\n- The self-serve fine-tuning API has shut down.\n- Creating fine-tuning jobs and retrieving job history no longer work.\n- Use GET /v1/models to list fine-tuned models your project can access.\n- Existing fine-tuned models still serve inference until their base model shuts down.\n\n**Breaking changes**\n- Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available.\n\n[Details](https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/) \u00b7 [Original release notes](https://openai.com/products/release-notes#CL-20261215-APIP-676)", "plain": "OpenAI Release Notes - 15 Dec 2026\n\nOpenAI self-serve fine-tuning API shut down: job creation and job history no longer available\n\n* The self-serve fine-tuning API has shut down.\n* Creating fine-tuning jobs and retrieving job history no longer work.\n* Use GET /v1/models to list fine-tuned models your project can access.\n* Existing fine-tuned models still serve inference until their base model shuts down.\n\nImpact: Check for pipelines or scripts that call the fine-tuning job endpoints and move them to a different approach, and watch the base model shutdown dates for any fine-tuned models you still serve.\n\nDetails: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/\nRelease notes: https://openai.com/products/release-notes#CL-20261215-APIP-676", "slack": "*OpenAI Release Notes* \u2014 15 Dec 2026\nOpenAI self-serve fine-tuning API shut down: job creation and job history no longer available\n\u2022 The self-serve fine-tuning API has shut down.\n\u2022 Creating fine-tuning jobs and retrieving job history no longer work.\n\u2022 Use GET /v1/models to list fine-tuned models your project can access.\n\u2022 Existing fine-tuned models still serve inference until their base model shuts down.\n:warning: Breaking: Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available.\n\u003chttps://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/|Details\u003e \u00b7 \u003chttps://openai.com/products/release-notes#CL-20261215-APIP-676|Original release notes\u003e", "subject": "[Releases] OpenAI Release Notes", "title": "OpenAI Release Notes", "url": "https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>The self-serve fine-tuning API has shut down.</li><li>Creating fine-tuning jobs and retrieving job history no longer work.</li><li>Use GET /v1/models to list fine-tuned models your project can access.</li><li>Existing fine-tuned models still serve inference until their base model shuts down.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Check for pipelines or scripts that call the fine-tuning job endpoints and move them to a different approach, and watch the base model shutdown dates for any fine-tuned models you still serve.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Remove or replace any code that creates fine-tuning jobs or reads job history. To find fine-tuned models your project can still use, call GET /v1/models. Keep existing fine-tuned model IDs in use for inference, and track the shutdown date of each base model, since inference stops when that base model shuts down. The notes do not give a shutdown date for the base models.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">ML engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Use GET /v1/models to find fine-tuned models your project can access. You can still use each one for inference until its base model shuts down.</p></div>
   </details>

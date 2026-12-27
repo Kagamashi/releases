@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "ollama--v0.40.23",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-27T18:38:14Z",
+  "summary": {
+    "headline": "Ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models; no breaking changes or security fixes listed",
+    "tldr": [
+      "Adds NVIDIA nemotron-3.5-decision (8B, 7.2 GB download) for text-based choices and yes/no probabilities",
+      "Adds Cloudflare clef-2, a multimodal decision model on Qwen4-35B-A3B (default tag 35 GB), supported on Apple silicon only in this release",
+      "Adds Semantic Router Labs d3.1-nano (2.2B, 2.6 GB) for multiple-choice, yes/no and rating questions over text and images",
+      "Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon; GGUF replies cut off now report an error instead of appearing complete",
+      "Updated MLX and llama.cpp; new docs for audio transcription, Teams and API error codes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are listed in the notes. Plan disk space for the model downloads (about 7.2 GB, 2.6 GB and 35 GB for the default clef-2 tag). If you run clef-2, confirm your hardware is Apple silicon. If your code consumes GGUF output, note that truncated replies now raise an error rather than returning as complete; the notes do not describe the exact error form.",
+    "impact": "Teams using local models should check whether the new decision models fit their workloads and disk budget, and watch for errors from truncated GGUF replies in existing pipelines.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}
