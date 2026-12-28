@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform/v1.16.7/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform v1.16.7">
-<meta property="og:description" content="1.16.7 (October 22, 2026) BUG FIXES: · command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: · Terraform is now built with Go 1.26.10, which no longer trusts…">
+<meta property="og:description" content="Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform/v1.16.7/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform--v1.16.7.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.16.7** \u2014 22 Oct 2026\n\n1.16.7 (October 22, 2026) BUG FIXES: \u00b7 command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: \u00b7 Terraform is now built with Go 1.26.10, which no\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.16.7/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.16.7)", "plain": "Terraform v1.16.7 - 22 Oct 2026\n\n1.16.7 (October 22, 2026) BUG FIXES: \u00b7 command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: \u00b7 Terraform is now built with Go 1.26.10, which no\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.16.7/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.16.7", "slack": "*Terraform v1.16.7* \u2014 22 Oct 2026\n1.16.7 (October 22, 2026) BUG FIXES: \u00b7 command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: \u00b7 Terraform is now built with Go 1.26.10, which no\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.16.7/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.16.7|Original release notes\u003e", "subject": "[Releases] Terraform v1.16.7", "title": "Terraform v1.16.7", "url": "https://kagamashi.github.io/releases/r/terraform/v1.16.7/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.16.7** \u2014 22 Oct 2026\n\nTerraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943\n\n- Fixes a panic in command/test when testing schemas with deprecated values (#39406)\n- Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs\n- Addresses CVE-2026-111943 via the Go toolchain update (#39417)\n- No breaking changes or deprecations listed\n\n**Security**\n- CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.16.7/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.16.7)", "plain": "Terraform v1.16.7 - 22 Oct 2026\n\nTerraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943\n\n* Fixes a panic in command/test when testing schemas with deprecated values (#39406)\n* Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs\n* Addresses CVE-2026-111943 via the Go toolchain update (#39417)\n* No breaking changes or deprecations listed\n\nImpact: Upgrade to v1.16.7 to get the CVE-2026-111943 fix and the command/test panic fix, and check whether any certificates your Terraform workflows rely on chain to the affected eMudhra intermediate CAs, since they will no longer be trusted.\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.16.7/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.16.7", "slack": "*Terraform v1.16.7* \u2014 22 Oct 2026\nTerraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943\n\u2022 Fixes a panic in command/test when testing schemas with deprecated values (#39406)\n\u2022 Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs\n\u2022 Addresses CVE-2026-111943 via the Go toolchain update (#39417)\n\u2022 No breaking changes or deprecations listed\n:lock: Security: CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.16.7/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.16.7|Original release notes\u003e", "subject": "[Releases] Terraform v1.16.7", "title": "Terraform v1.16.7", "url": "https://kagamashi.github.io/releases/r/terraform/v1.16.7/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Fixes a panic in command/test when testing schemas with deprecated values (#39406)</li><li>Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs</li><li>Addresses CVE-2026-111943 via the Go toolchain update (#39417)</li><li>No breaking changes or deprecations listed</li></ul>
+    </div>
+
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade to v1.16.7 to get the CVE-2026-111943 fix and the command/test panic fix, and check whether any certificates your Terraform workflows rely on chain to the affected eMudhra intermediate CAs, since they will no longer be trusted.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Upgrade to v1.16.7 to pick up the Go 1.26.10 toolchain and the CVE-2026-111943 fix. Because the binary no longer trusts certificates issued through the affected eMudhra intermediate CAs, check whether any providers, modules, or endpoints you depend on use such certificates. The notes do not list other migration steps.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">security</span><span class="chip chip-tag">infrastructure-as-code maintainers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>1.16.7 (October 22, 2026)</h5>
 <p>BUG FIXES:</p>

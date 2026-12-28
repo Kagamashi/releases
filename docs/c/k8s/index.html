@@ -747,7 +747,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-11-15T23:50:50Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="keda cncf v2.21.1 v2.21.1 autoscaling">
+         data-search="keda cncf v2.21.1 v2.21.1 autoscaling keda v2.21.1: patch release with scaler and hpa fixes, go toolchain and dependency updates patch release v2.21.1 of keda, published 2026-11-15 fixes: hpa management now limited to hpas owned by the scaledobject (#8374) scaler fixes: arangodb honours connectionlimit, splunk observability honours trigger metrictype, influxdb surfaces query errors, mysql closes sql.db on failed initial ping improvements: skip unchanged streamed metric specs (#8306); go toolchain updated to v1.27.3 dependency updates retaining kubernetes 1.36 and distroless base image digest bump">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -767,7 +767,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">We are happy to release KEDA 2.21.1 🎉 Improvements · e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) · 3b98b80 : Dependencies: Update Go toolchain to v1.27.3 (release/v2.21)…</p>
+  <ul class="card-tldr">
+<li>Patch release v2.21.1 of KEDA, published 2026-11-15</li><li>Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)</li><li>Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-15T23:50:50Z" title="15 Nov 2026">1 month ago</time>
@@ -894,7 +895,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-10-08T11:49:11Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="kustomize kubernetes sigs v5.8.3 kustomize/v5.8.3 manifests config">
+         data-search="kustomize kubernetes sigs v5.8.3 kustomize/v5.8.3 manifests config kustomize v5.8.3: dependency cleanup and go 1.27 bump, no functional changes removes dependencies and compressed blobs that blocked bumping kustomize inside kubectl no functional changes to kustomize per release notes bumps build toolchain to go 1.27 and updates kube-openapi (#6310) updates kyaml, cmd/config and api modules to v0.21.3 (#6318, #6320, #6321)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -915,7 +916,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
 
   <p class="card-title">kustomize/v5.8.3</p>
 
-  <p class="card-excerpt">This release eliminates dependencies and compressed blobs that were an issue when bumping kustomize-in-kubectl. No functional changes in kustomize. chore 6310: chore: bump to Go 1.27 and latest kube-openapi 6318:…</p>
+  <ul class="card-tldr">
+<li>Removes dependencies and compressed blobs that blocked bumping kustomize inside kubectl</li><li>No functional changes to kustomize per release notes</li><li>Bumps build toolchain to Go 1.27 and updates kube-openapi (#6310)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-10-08T11:49:11Z" title="08 Oct 2026">2 months ago</time>

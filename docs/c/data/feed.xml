@@ -5,8 +5,16 @@
     <link>https://kagamashi.github.io/releases/c/data/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://kagamashi.github.io/releases/c/data/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Azure Databricks Cross-workspace access is now generally available</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Azure Databricks: cross-workspace access for serverless workloads now generally available</description>
+    </item>
     <item>
       <title>Azure Databricks Zerobus Ingest persistent streams are in Beta</title>
       <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</link>
@@ -14,6 +22,14 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)</description>
+    </item>
+    <item>
+      <title>Azure Databricks Upcoming upgrade from Beta cross-workspace settings</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release</description>
     </item>
     <item>
       <title>Databricks CLI v1.33.0</title>
@@ -142,22 +158,6 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Azure Databricks adds account-level control over external email notification recipients (Beta)</description>
-    </item>
-    <item>
-      <title>Azure Databricks Custom Model Serving is now available in southafricanorth</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region</description>
-    </item>
-    <item>
-      <title>Azure Databricks Lakehouse//RT uses Java regular expression semantics (Public Preview)</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)</description>
     </item>
     <item>
       <title>Dagster 1.13.35</title>
@@ -325,7 +325,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/duckdb/v2.0.1/</guid>
       <pubDate>Fri, 20 Nov 2026 13:34:16 +0000</pubDate>
       <category>data</category>
-      <description>This is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What&#39;s Changed · Merge Rust extension CI groups by @smvv in https://github.com/duckdb/duckdb/pull/27600 · Print the profiler&#39;s trailing blank line through the…</description>
+      <description>DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI</description>
     </item>
     <item>
       <title>Dagster 1.13.31</title>
@@ -333,7 +333,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.31/</guid>
       <pubDate>Thu, 19 Nov 2026 22:35:08 +0000</pubDate>
       <category>data</category>
-      <description>Breaking Changes · The dagster Claude Code plugin no longer reads the DAGSTER_CLOUD_MCP_URL environment variable, so setting it no longer points the Dagster+ MCP server at the EU region. Organizations in the EU region must add the EU server directly, or the plugin connects to the US server and…</description>
+      <description>Dagster 1.13.31 (core) / 0.29.31 (libraries): one breaking change for EU Dagster+ MCP users, UI and ECS agent performance fixes</description>
     </item>
     <item>
       <title>dbt Core v1.12.7</title>
@@ -341,7 +341,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/</guid>
       <pubDate>Thu, 12 Nov 2026 09:53:01 +0000</pubDate>
       <category>data</category>
-      <description>dbt-core 1.12.7 - November 12, 2026 Features · Extend RunResult with the state_decision_id attribute (#0) Fixes · Fall back to per-source freshness checks when batch metadata freshness computation fails, instead of skipping every selected source now that skip_nodes_if_on_run_start_fails defaults…</description>
+      <description>dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change</description>
     </item>
     <item>
       <title>Apache Airflow 3.4.0</title>
@@ -349,7 +349,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/airflow/3.4.0/</guid>
       <pubDate>Fri, 06 Nov 2026 13:08:22 +0000</pubDate>
       <category>data</category>
-      <description>📦 PyPI: https://pypi.org/project/apache-airflow/3.4.0/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.4.0&#34; 🚏 Constraints: Significant Changes Task Loops (#73005, #74222, #74275, #74345) Airflow 3.4.0 introduces Task Loops (AIP-111): a decorated task group can be repeated a…</description>
+      <description>Apache Airflow 3.4.0 released: task loops, non-Python Dag importers, psycopg3 default, and several breaking API/config changes</description>
     </item>
     <item>
       <title>dbt Core v1.11.17</title>
@@ -357,7 +357,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/</guid>
       <pubDate>Fri, 06 Nov 2026 07:07:47 +0000</pubDate>
       <category>data</category>
-      <description>dbt-core 1.11.17 - November 06, 2026 Fixes · Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of redirecting repositories keep working with libcurl 7.81.0-1ubuntu1.30 and later (#16861) · Fix dbt deps failing with…</description>
+      <description>dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation</description>
     </item>
     <item>
       <title>dbt Core v2.0.11</title>
@@ -365,7 +365,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/</guid>
       <pubDate>Tue, 03 Nov 2026 09:23:42 +0000</pubDate>
       <category>data</category>
-      <description>2.0.11 Released November 03, 2026 Features · Add support for BigQuery query reservation configuration at model and connection levels (#15486) · Report whether each node ran remotely, locally, or on Lake Compute in anonymous usage telemetry. · Show a determinate progress bar for the parse phase in…</description>
+      <description>dbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix</description>
     </item>
     <item>
       <title>Elasticsearch v9.5.6</title>
@@ -397,7 +397,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/polars/py-2.1.0/</guid>
       <pubDate>Sun, 25 Oct 2026 18:24:39 +0000</pubDate>
       <category>data</category>
-      <description>💥 Breaking changes · Disallow mixed string \&lt;=&gt; numeric arithmetic in eager (#30071) 🚀 Performance improvements · Limit the memory of buckets sorted ahead in the sort flush (#30297) · Make file readers wait for spills while over the memory budget (#30296) · Count unspilled frames in the memory…</description>
+      <description>Polars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements</description>
     </item>
     <item>
       <title>Apache Spark v4.2.1</title>

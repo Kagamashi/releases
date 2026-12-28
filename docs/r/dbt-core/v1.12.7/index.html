@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="dbt Core v1.12.7">
-<meta property="og:description" content="dbt-core 1.12.7 - November 12, 2026 Features · Extend RunResult with the state_decision_id attribute (#0) Fixes · Fall back to per-source freshness checks when batch metadata freshness computation…">
+<meta property="og:description" content="dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dbt-core--v1.12.7.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.7** \u2014 12 Nov 2026\n\ndbt-core 1.12.7 - November 12, 2026 Features \u00b7 Extend RunResult with the state_decision_id attribute (#0) Fixes \u00b7 Fall back to per-source freshness checks when batch metadata\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.7)", "plain": "dbt Core v1.12.7 - 12 Nov 2026\n\ndbt-core 1.12.7 - November 12, 2026 Features \u00b7 Extend RunResult with the state_decision_id attribute (#0) Fixes \u00b7 Fall back to per-source freshness checks when batch metadata\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.7", "slack": "*dbt Core v1.12.7* \u2014 12 Nov 2026\ndbt-core 1.12.7 - November 12, 2026 Features \u00b7 Extend RunResult with the state_decision_id attribute (#0) Fixes \u00b7 Fall back to per-source freshness checks when batch metadata\u2026\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.12.7/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.7|Original release notes\u003e", "subject": "[Releases] dbt Core v1.12.7", "title": "dbt Core v1.12.7", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.7** \u2014 12 Nov 2026\n\ndbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change\n\n- Adds state_decision_id attribute to RunResult.\n- Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).\n- --cache-selected-only is now honored by compile, show and docs generate, not only run.\n- dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.7)", "plain": "dbt Core v1.12.7 - 12 Nov 2026\n\ndbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change\n\n* Adds state_decision_id attribute to RunResult.\n* Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).\n* --cache-selected-only is now honored by compile, show and docs generate, not only run.\n* dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.\n\nImpact: Teams using dbt deps with git packages, source freshness checks, or state/defer workflows should verify behavior after upgrading; no required migrations are listed.\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.7", "slack": "*dbt Core v1.12.7* \u2014 12 Nov 2026\ndbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change\n\u2022 Adds state_decision_id attribute to RunResult.\n\u2022 Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).\n\u2022 --cache-selected-only is now honored by compile, show and docs generate, not only run.\n\u2022 dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.12.7/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.7|Original release notes\u003e", "subject": "[Releases] dbt Core v1.12.7", "title": "dbt Core v1.12.7", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds state_decision_id attribute to RunResult.</li><li>Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).</li><li>--cache-selected-only is now honored by compile, show and docs generate, not only run.</li><li>dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.</li><li>New behavior flag builtin_macros_prefer_overrides (default false) controls macro override precedence for builtin macros.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using dbt deps with git packages, source freshness checks, or state/defer workflows should verify behavior after upgrading; no required migrations are listed.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or deprecations listed. If you use dbt deps with git packages that embed credentials in URLs, verify clones still succeed after upgrading, since credential handling changed. If you run freshness checks with skip_nodes_if_on_run_start_fails enabled, expect per-source fallback behavior rather than skipped sources when batch metadata fails. The new builtin_macros_prefer_overrides flag is off by default; enabling it changes which macro implementation is chosen for builtin macros.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>dbt-core 1.12.7 - November 12, 2026</h5>
 <h6>Features</h6>
@@ -180,7 +197,7 @@
       </li>
       <li>
         <a href="../../../r/dbt-core/v2.0.11/">v2.0.11</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-11-03T09:23:42Z">03 Nov 2026</time>
       </li>
     </ul>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="dbt Core v2.0.11">
-<meta property="og:description" content="2.0.11 Released November 03, 2026 Features · Add support for BigQuery query reservation configuration at model and connection levels (#15486) · Report whether each node ran remotely, locally, or on…">
+<meta property="og:description" content="dbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dbt-core--v2.0.11.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">transformation</span><span class="chip chip-tag">sql</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">transformation</span><span class="chip chip-tag">sql</span>    </div>
 
     <h1>
       dbt Core
@@ -104,16 +104,38 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v2.0.11** \u2014 03 Nov 2026\n\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n\n\n**Security**\n- Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)\n- Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs\n- Upgrade gix to 0.84.0 to address security advisories in the gix dependency family.\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v2.0.11)", "plain": "dbt Core v2.0.11 - 03 Nov 2026\n\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v2.0.11", "slack": "*dbt Core v2.0.11* \u2014 03 Nov 2026\n2.0.11 Released November 03, 2026 Features \u00b7 Add support for BigQuery query reservation configuration at model and connection levels (#15486) \u00b7 Report whether each node ran\u2026\n:lock: Security: Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)\n:lock: Security: Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v2.0.11/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v2.0.11|Original release notes\u003e", "subject": "[Releases] dbt Core v2.0.11", "title": "dbt Core v2.0.11", "url": "https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v2.0.11** \u2014 03 Nov 2026\n\ndbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix\n\n- Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables\n- Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns\n- Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating\n- Hardens Databricks logged-SQL credential redaction (security fix; the notes are truncated and give no detail)\n\n**Breaking changes**\n- DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER\n- DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR are renamed to DBT_ENGINE_GENERATE_INFO_SCHEMA and DBT_ENGINE_INFO_SCHEMA_DIR\n- flags: in installed packages\u0027 dbt_project.yml is ignored; project flags only apply from the root project\n\n**Security**\n- Harden Databricks logged-SQL credential redaction (notes are truncated; no further detail given)\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v2.0.11)", "plain": "dbt Core v2.0.11 - 03 Nov 2026\n\ndbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix\n\n* Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables\n* Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns\n* Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating\n* Hardens Databricks logged-SQL credential redaction (security fix; the notes are truncated and give no detail)\n\nImpact: Platform and data teams should update the renamed DBT_ENGINE_ env vars and the --state-mode flag, verify Snowflake seed and BigQuery Iceberg behavior changes, and apply the Databricks credential redaction fix.\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v2.0.11", "slack": "*dbt Core v2.0.11* \u2014 03 Nov 2026\ndbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix\n\u2022 Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables\n\u2022 Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns\n\u2022 Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating\n\u2022 Hardens Databricks logged-SQL credential redaction (security fix; the notes are truncated and give no detail)\n:warning: Breaking: DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER\n:warning: Breaking: DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR are renamed to DBT_ENGINE_GENERATE_INFO_SCHEMA and DBT_ENGINE_INFO_SCHEMA_DIR\n:lock: Security: Harden Databricks logged-SQL credential redaction (notes are truncated; no further detail given)\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v2.0.11/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v2.0.11|Original release notes\u003e", "subject": "[Releases] dbt Core v2.0.11", "title": "dbt Core v2.0.11", "url": "https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-security">
-        <h2>Security</h2>
-        <ul><li>Harden Databricks logged-SQL credential redaction: match credential and encryption clauses case-insensitively, redact every clause rather than only the first, and correctly handle option values containing commas, newlines, quotes or escaped quotes and keys containing dots. (#16053)</li><li>Checks and dbt show --info/--inline now run in a DuckDB database that can read only the project metadata: no other files, no network access, and no extension installs</li><li>Upgrade gix to 0.84.0 to address security advisories in the gix dependency family.</li><li>Update BigQuery and Spark ADBC driver builds to Go 1.26.10.</li><li>Update rustls-webpki to 0.103.16 and webpki-root-certs to 1.0.10 to reject distrusted certificate chains.</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">dbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables</li><li>Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns</li><li>Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating</li><li>Hardens Databricks logged-SQL credential redaction (security fix; the notes are truncated and give no detail)</li><li>Changes behavior in several places: flags: in installed packages&#39; dbt_project.yml is now ignored, and Snowflake seeds now honor the transient config</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER</li><li>DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR are renamed to DBT_ENGINE_GENERATE_INFO_SCHEMA and DBT_ENGINE_INFO_SCHEMA_DIR</li><li>flags: in installed packages&#39; dbt_project.yml is ignored; project flags only apply from the root project</li><li>Snowflake seeds now honor the transient config instead of silently creating a permanent table</li><li>BigQuery Iceberg tables using lakehouse_catalog no longer emit the &#39;with connection&#39; clause when use_catalogs_v2 is at its default</li><li>Adapter-specific config keys set on unsupported resource types emit a DeprecatedConfigKey warning; in dbt_project.yml such keys are dropped</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Harden Databricks logged-SQL credential redaction (notes are truncated; no further detail given)</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>--run-cache-mode CLI flag is deprecated in favor of --state-mode; it still works with a warning until removed in a future release (no removal date given)</li><li>DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER (no date given)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Platform and data teams should update the renamed DBT_ENGINE_ env vars and the --state-mode flag, verify Snowflake seed and BigQuery Iceberg behavior changes, and apply the Databricks credential redaction fix.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Update CLI and env var usage: switch --run-cache-mode to --state-mode, and rename DBT_AI_PROVIDER, DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR to their DBT_ENGINE_ names. Check whether any installed package sets flags: in its dbt_project.yml, since that is now ignored. Review Snowflake seed tables for transient config and BigQuery Iceberg lakehouse_catalog tables, and consider full-refreshing Databricks models when adopting mixed-case relation propagation.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

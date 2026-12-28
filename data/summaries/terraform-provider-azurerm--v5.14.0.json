@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "terraform-provider-azurerm--v5.14.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:46Z",
+  "summary": {
+    "headline": "terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties",
+    "tldr": [
+      "New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)",
+      "azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings",
+      "azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)",
+      "Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)",
+      "Bug fixes: container app environment GPU workload profiles, cost management scheduled action email_address_sender marked O+C"
+    ],
+    "breaking": [
+      "azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Review azurerm_role_assignment plans after upgrading since name generation changed to deterministic (#32446). Note that azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed (#33361), and azurerm_eventgrid_partner_configuration requires at least one of partner_name or partner_registration_id per partner_authorization block (#33770). Also note the Go toolchain was bumped to 1.26.11 (#33843).",
+    "impact": "Platform teams using azurerm_role_assignment should run a plan after upgrading to confirm the deterministic name change does not produce unexpected replacements, and teams using azurerm_eventgrid_partner_configuration should verify their partner_authorization blocks set one of the two partner properties.",
+    "risk": "medium",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "infrastructure as code maintainers"
+    ]
+  }
+}

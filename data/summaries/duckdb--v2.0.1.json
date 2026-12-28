@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "duckdb--v2.0.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:28Z",
+  "summary": {
+    "headline": "DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI",
+    "tldr": [
+      "Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.",
+      "Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.",
+      "Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.",
+      "Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.",
+      "Secrets now redact refresh_info in safe mode, and CREATE EXTENSION REPOSITORY <host> is introduced; a revert of refusing CREATE SECRET when enable_external_access is false is also included."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or deprecations are listed in the release notes. Review the full changelog at https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1 if you use C API loadable extensions, since PR #29057 changes them to export only the entrypoint, and if you rely on secret refresh_info output, since PR #28679 redacts it in safe mode. The announcement is at https://duckdb.org/2026/11/20/announcing-duckdb-201.html.",
+    "impact": "Teams running v2.0.0 should plan to upgrade to v2.0.1 as a routine bugfix, and verify any C API loadable extensions and secret-handling or Parquet/Iceberg workloads in staging first.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "extension authors"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "azure-cli--azure-cli-2.93.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:42Z",
+  "summary": {
+    "headline": "Azure CLI 2.93.0 released: only SHA256 artifact hashes listed in the notes, no change details",
+    "tldr": [
+      "Azure CLI 2.93.0 published 2026-11-15.",
+      "Release notes contain only a link to the docs-ref-conceptual release notes and a list of SHA256 hashes for Linux, macOS, and Windows artifacts.",
+      "No features, fixes, breaking changes, security advisories, or deprecations are described in the provided notes.",
+      "Verify downloaded artifacts against the listed SHA256 hashes before installing."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes give no upgrade steps. Verify artifact checksums (linux-arm64, linux-x86_64, macos-arm64, macos-x86_64, x64.msi, x64.zip, and the generic .msi) and consult the linked release notes for the actual changes before upgrading.",
+    "impact": "Teams running Azure CLI should verify downloaded artifacts against the published SHA256 hashes and review the linked full release notes for the actual changes before upgrading, since this summary contains no change details.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineering"
+    ]
+  }
+}

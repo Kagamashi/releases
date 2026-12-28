@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-23-launched-public-preview-style-and-instruction-co",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:22Z",
+  "summary": {
+    "headline": "Azure Speech HD V3 voices gain style and instruction control in public preview",
+    "tldr": [
+      "Azure Speech in Foundry Tools now offers style and instruction control for HD V3 voices, in public preview.",
+      "Supported controls shape voice delivery for voice agents, narration, and other speech experiences.",
+      "The notes do not list specific control names, parameters, or API changes.",
+      "No breaking changes, security fixes, or deprecations are announced."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required per the notes. Preview status means the feature is not covered by production SLAs. Consult the linked documentation (https://azure.microsoft.com/updates?id=581353) for the supported controls and how to use them.",
+    "impact": "Teams using Azure Speech HD V3 voices can evaluate style and instruction controls for voice agents or narration, but should treat the feature as preview and avoid depending on it in production until it is generally available.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform engineering",
+      "voice and speech application developers"
+    ]
+  }
+}

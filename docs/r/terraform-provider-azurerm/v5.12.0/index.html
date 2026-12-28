@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform Provider AzureRM v5.12.0">
-<meta property="og:description" content="5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk…">
+<meta property="og:description" content="terraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform-provider-azurerm--v5.12.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureRM v5.12.0** \u2014 29 Oct 2026\n\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0)", "plain": "Terraform Provider AzureRM v5.12.0 - 29 Oct 2026\n\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/\nRelease notes: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0", "slack": "*Terraform Provider AzureRM v5.12.0* \u2014 29 Oct 2026\n5.12.0 (October 29, 2026) FEATURES: \u00b7 New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: \u00b7 dependencies: datadog - update API version to 2025-06-11 (#33098) \u00b7\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureRM v5.12.0", "title": "Terraform Provider AzureRM v5.12.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureRM v5.12.0** \u2014 29 Oct 2026\n\nterraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes\n\n- New data source azurerm_relay_namespace (#33656)\n- New accepted values: azure-durabletask-scheduler for custom_rule_type in azurerm_container_app_job and azurerm_container_app\n- azurerm_mssql_managed_database gains cross-region/recovery restore via recover_database_id; azurerm_postgresql_flexible_server gains ads_v6 SKUs and ds_v6 sizes\n- Dependency updates including go-azure-sdk v0.20261027.1151402, datadog API version 2025-06-11, and golang.org/x/* modules\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0)", "plain": "Terraform Provider AzureRM v5.12.0 - 29 Oct 2026\n\nterraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes\n\n* New data source azurerm_relay_namespace (#33656)\n* New accepted values: azure-durabletask-scheduler for custom_rule_type in azurerm_container_app_job and azurerm_container_app\n* azurerm_mssql_managed_database gains cross-region/recovery restore via recover_database_id; azurerm_postgresql_flexible_server gains ads_v6 SKUs and ds_v6 sizes\n* Dependency updates including go-azure-sdk v0.20261027.1151402, datadog API version 2025-06-11, and golang.org/x/* modules\n\nImpact: No action is required for existing configurations; teams using azurerm_api_management_diagnostic with sampling_percentage = 0 or azurerm_logic_app_standard with removed app_settings should benefit from the bug fixes, and platform teams may want to verify the golang.org/x dependency updates in any internal tooling pinned to this provider.\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/\nRelease notes: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0", "slack": "*Terraform Provider AzureRM v5.12.0* \u2014 29 Oct 2026\nterraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes\n\u2022 New data source azurerm_relay_namespace (#33656)\n\u2022 New accepted values: azure-durabletask-scheduler for custom_rule_type in azurerm_container_app_job and azurerm_container_app\n\u2022 azurerm_mssql_managed_database gains cross-region/recovery restore via recover_database_id; azurerm_postgresql_flexible_server gains ads_v6 SKUs and ds_v6 sizes\n\u2022 Dependency updates including go-azure-sdk v0.20261027.1151402, datadog API version 2025-06-11, and golang.org/x/* modules\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureRM v5.12.0", "title": "Terraform Provider AzureRM v5.12.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">terraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>New data source azurerm_relay_namespace (#33656)</li><li>New accepted values: azure-durabletask-scheduler for custom_rule_type in azurerm_container_app_job and azurerm_container_app</li><li>azurerm_mssql_managed_database gains cross-region/recovery restore via recover_database_id; azurerm_postgresql_flexible_server gains ads_v6 SKUs and ds_v6 sizes</li><li>Dependency updates including go-azure-sdk v0.20261027.1151402, datadog API version 2025-06-11, and golang.org/x/* modules</li><li>Bug fixes for azurerm_ip_group listing, azurerm_api_management_diagnostic sampling_percentage of 0, azurerm_lb_backend_address_pool_address refresh, and azurerm_logic_app_standard app_settings deletion</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>No action is required for existing configurations; teams using azurerm_api_management_diagnostic with sampling_percentage = 0 or azurerm_logic_app_standard with removed app_settings should benefit from the bug fixes, and platform teams may want to verify the golang.org/x dependency updates in any internal tooling pinned to this provider.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or deprecations are listed in these notes. Upgrading is a minor version bump; review the new azurerm_mssql_managed_database recover_database_id and azurerm_application_insights_standard_web_test ignore_status_code properties only if you plan to use them.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>5.12.0 (October 29, 2026)</h5>
 <p>FEATURES:</p>
@@ -161,12 +178,12 @@
       </li>
       <li>
         <a href="../../../r/terraform-provider-azurerm/v5.14.0/">v5.14.0</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
         <time datetime="2026-11-13T16:47:27Z">13 Nov 2026</time>
       </li>
       <li>
         <a href="../../../r/terraform-provider-azurerm/v5.13.0/">v5.13.0</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-11-05T20:00:39Z">05 Nov 2026</time>
       </li>
     </ul>

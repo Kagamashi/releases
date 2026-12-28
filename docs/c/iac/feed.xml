@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.2/</guid>
       <pubDate>Wed, 11 Nov 2026 11:56:51 +0000</pubDate>
       <category>iac</category>
-      <description>1.17.2 (November 11, 2026) ENHANCEMENTS: · query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: · Providers referencing a managed resource with detroy=false can cause a cycle (#39507) · init: Fix repeated…</description>
+      <description>Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)</description>
     </item>
     <item>
       <title>Terraform v1.17.1</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.1/</guid>
       <pubDate>Wed, 28 Oct 2026 18:02:22 +0000</pubDate>
       <category>iac</category>
-      <description>1.17.1 (October 28, 2026) BUG FIXES: · fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) · Always evaluate module policies during destroy plan (#39455) · stacks: report every policy result for a replaced resource instead…</description>
+      <description>Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)</description>
     </item>
     <item>
       <title>Terraform v1.16.7</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.16.7/</guid>
       <pubDate>Thu, 22 Oct 2026 09:30:19 +0000</pubDate>
       <category>iac</category>
-      <description>1.16.7 (October 22, 2026) BUG FIXES: · command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: · Terraform is now built with Go 1.26.10, which no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs (CVE-2026-111943) (#39417)</description>
+      <description>Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943</description>
     </item>
     <item>
       <title>Terraform v1.17.0</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.0/</guid>
       <pubDate>Wed, 21 Oct 2026 17:32:54 +0000</pubDate>
       <category>iac</category>
-      <description>1.17.0 (October 21, 2026) NEW FEATURES: · Terraform now supports variables and locals in provider requirements (#39153) · A new -minimal-refresh planning option has been added, which will only refresh resources that have proposed changes. (#35290) · policy: Terraform Policy is now generally…</description>
+      <description>Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)</description>
     </item>
   </channel>
 </rss>

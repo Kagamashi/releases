@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform/v1.17.2/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform v1.17.2">
-<meta property="og:description" content="1.17.2 (November 11, 2026) ENHANCEMENTS: · query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: · Providers…">
+<meta property="og:description" content="Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform/v1.17.2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform--v1.17.2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.2** \u2014 11 Nov 2026\n\n1.17.2 (November 11, 2026) ENHANCEMENTS: \u00b7 query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: \u00b7\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.2/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.2)", "plain": "Terraform v1.17.2 - 11 Nov 2026\n\n1.17.2 (November 11, 2026) ENHANCEMENTS: \u00b7 query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.2/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.2", "slack": "*Terraform v1.17.2* \u2014 11 Nov 2026\n1.17.2 (November 11, 2026) ENHANCEMENTS: \u00b7 query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: \u00b7\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.2/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.2|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.2", "title": "Terraform v1.17.2", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.2** \u2014 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n- Patch release published 2026-11-11 with no breaking changes or security fixes listed\n- Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n- Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n- Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.2/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.2)", "plain": "Terraform v1.17.2 - 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n* Patch release published 2026-11-11 with no breaking changes or security fixes listed\n* Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n* Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n* Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\nImpact: Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.2/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.2", "slack": "*Terraform v1.17.2* \u2014 11 Nov 2026\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\u2022 Patch release published 2026-11-11 with no breaking changes or security fixes listed\n\u2022 Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n\u2022 Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n\u2022 Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.2/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.2|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.2", "title": "Terraform v1.17.2", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.2/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release published 2026-11-11 with no breaking changes or security fixes listed</li><li>Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)</li><li>Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)</li><li>Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps or breaking changes are listed in the release notes. Teams on v1.17.x can upgrade as a patch update; if you use providers that reference a resource with destroy=false, check that the cycle described in #39507 no longer occurs after upgrading.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>1.17.2 (November 11, 2026)</h5>
 <p>ENHANCEMENTS:</p>

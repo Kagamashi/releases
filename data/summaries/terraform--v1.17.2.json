@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "terraform--v1.17.2",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:51Z",
+  "summary": {
+    "headline": "Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)",
+    "tldr": [
+      "Patch release published 2026-11-11 with no breaking changes or security fixes listed",
+      "Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)",
+      "Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)",
+      "Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps or breaking changes are listed in the release notes. Teams on v1.17.x can upgrade as a patch update; if you use providers that reference a resource with destroy=false, check that the cycle described in #39507 no longer occurs after upgrading.",
+    "impact": "Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers"
+    ]
+  }
+}

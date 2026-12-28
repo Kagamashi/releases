@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "keda--v2.21.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:40Z",
+  "summary": {
+    "headline": "KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates",
+    "tldr": [
+      "Patch release v2.21.1 of KEDA, published 2026-11-15",
+      "Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)",
+      "Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping",
+      "Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3",
+      "Dependency updates retaining Kubernetes 1.36 and distroless base image digest bump"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or migrations listed in the release notes. Teams using the InfluxDB scaler may now see query errors that were previously masked as empty results, so check alerting on those triggers. Teams using the ArangoDB scaler should note that connections are now limited to connectionLimit. Teams relying on the HPA behaviour should verify that KEDA only manages HPAs it owns.",
+    "impact": "Upgrade to v2.21.1 for the HPA ownership and scaler fixes; watch InfluxDB and ArangoDB triggers for changed behaviour after the upgrade.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

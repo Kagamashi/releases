@@ -5,8 +5,16 @@
     <link>https://kagamashi.github.io/releases/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:21:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://kagamashi.github.io/releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Azure Databricks Cross-workspace access is now generally available</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Azure Databricks: cross-workspace access for serverless workloads now generally available</description>
+    </item>
     <item>
       <title>vLLM v0.36.0</title>
       <link>https://kagamashi.github.io/releases/r/vllm/v0.36.0/</link>
@@ -62,6 +70,14 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)</description>
+    </item>
+    <item>
+      <title>Azure Databricks Upcoming upgrade from Beta cross-workspace settings</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.75.0</title>
@@ -366,22 +382,6 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Azure Databricks adds account-level control over external email notification recipients (Beta)</description>
-    </item>
-    <item>
-      <title>Azure Databricks Custom Model Serving is now available in southafricanorth</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region</description>
-    </item>
-    <item>
-      <title>Azure Databricks Lakehouse//RT uses Java regular expression semantics (Public Preview)</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)</description>
     </item>
     <item>
       <title>OpenAI Release Notes GPT-6.2 Cyber in the Responses API</title>

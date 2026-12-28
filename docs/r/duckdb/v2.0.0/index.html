@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/duckdb/v2.0.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="DuckDB v2.0.0">
-<meta property="og:description" content="This release of DuckDB is named &#34;Cyanoptera&#34; after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog post: What&#39;s Changed ·…">
+<meta property="og:description" content="DuckDB v2.0.0 &#34;Cyanoptera&#34; released: delim joins become CTEs by default, implicit identifier string conversion deprecated">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/duckdb/v2.0.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/duckdb--v2.0.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">olap</span><span class="chip chip-tag">embedded</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">olap</span><span class="chip chip-tag">embedded</span>    </div>
 
     <h1>
       DuckDB
@@ -105,11 +105,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.0** \u2014 21 Oct 2026\n\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v2.0.0/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.0)", "plain": "DuckDB v2.0.0 - 21 Oct 2026\n\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v2.0.0/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.0", "slack": "*DuckDB v2.0.0* \u2014 21 Oct 2026\nThis release of DuckDB is named \"Cyanoptera\" after Spatula Cyanoptera, a species of duck found in western North and South America. Please also refer to the announcement blog\u2026\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.0", "title": "DuckDB v2.0.0", "url": "https://kagamashi.github.io/releases/r/duckdb/v2.0.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.0** \u2014 21 Oct 2026\n\nDuckDB v2.0.0 \"Cyanoptera\" released: delim joins become CTEs by default, implicit identifier string conversion deprecated\n\n- Major version bump to v2.0.0 (\"Cyanoptera\"), published 2026-10-21.\n- Delim joins are now rewritten as CTEs by default (Step 6 of the CTE rewrite work), a changed default that can change query plans.\n- Implicit conversion of identifier strings to table-function arguments is deprecated; the notes give no removal date.\n- Aggregate state export extended to lists, sort keys, quantile/median/mad, string_agg, approx_top_k and approx_quantile; ordered aggregates reworked on the list infrastructure.\n\n**Breaking changes**\n- Delim joins are now implemented as CTEs by default (\"Step 6: Flip the switch and have delim join as CTEs by default\"); plans and possibly results of joins that previously used delim joins may change.\n- Regex operators were changed to match PostgreSQL behaviour (\"Make regex operators match PostgreSQL behaviour\"); queries relying on previous regex semantics may return different results.\n- regexp_replace now raises an error on invalid replacement strings (\"raise error on invalid regexp_replace replacement strings\"); queries that previously passed silently may now fail.\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v2.0.0/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.0)", "plain": "DuckDB v2.0.0 - 21 Oct 2026\n\nDuckDB v2.0.0 \"Cyanoptera\" released: delim joins become CTEs by default, implicit identifier string conversion deprecated\n\n* Major version bump to v2.0.0 (\"Cyanoptera\"), published 2026-10-21.\n* Delim joins are now rewritten as CTEs by default (Step 6 of the CTE rewrite work), a changed default that can change query plans.\n* Implicit conversion of identifier strings to table-function arguments is deprecated; the notes give no removal date.\n* Aggregate state export extended to lists, sort keys, quantile/median/mad, string_agg, approx_top_k and approx_quantile; ordered aggregates reworked on the list infrastructure.\n\nImpact: Run your workload test suite against v2.0.0 before upgrading, focusing on joins (delim join plans), regex and regexp_replace results, and table-function calls that rely on string-to-identifier conversion, which is now deprecated.\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v2.0.0/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.0", "slack": "*DuckDB v2.0.0* \u2014 21 Oct 2026\nDuckDB v2.0.0 \"Cyanoptera\" released: delim joins become CTEs by default, implicit identifier string conversion deprecated\n\u2022 Major version bump to v2.0.0 (\"Cyanoptera\"), published 2026-10-21.\n\u2022 Delim joins are now rewritten as CTEs by default (Step 6 of the CTE rewrite work), a changed default that can change query plans.\n\u2022 Implicit conversion of identifier strings to table-function arguments is deprecated; the notes give no removal date.\n\u2022 Aggregate state export extended to lists, sort keys, quantile/median/mad, string_agg, approx_top_k and approx_quantile; ordered aggregates reworked on the list infrastructure.\n:warning: Breaking: Delim joins are now implemented as CTEs by default (\"Step 6: Flip the switch and have delim join as CTEs by default\"); plans and possibly results of joins that previously used delim joins may change.\n:warning: Breaking: Regex operators were changed to match PostgreSQL behaviour (\"Make regex operators match PostgreSQL behaviour\"); queries relying on previous regex semantics may return different results.\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.0", "title": "DuckDB v2.0.0", "url": "https://kagamashi.github.io/releases/r/duckdb/v2.0.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">DuckDB v2.0.0 &#34;Cyanoptera&#34; released: delim joins become CTEs by default, implicit identifier string conversion deprecated</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Major version bump to v2.0.0 (&#34;Cyanoptera&#34;), published 2026-10-21.</li><li>Delim joins are now rewritten as CTEs by default (Step 6 of the CTE rewrite work), a changed default that can change query plans.</li><li>Implicit conversion of identifier strings to table-function arguments is deprecated; the notes give no removal date.</li><li>Aggregate state export extended to lists, sort keys, quantile/median/mad, string_agg, approx_top_k and approx_quantile; ordered aggregates reworked on the list infrastructure.</li><li>Async Parquet writes and local-file async I/O added, plus Variant shredding and iterator work, a Spark dialect compatibility setting, and nested schema creation (WIP).</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Delim joins are now implemented as CTEs by default (&#34;Step 6: Flip the switch and have delim join as CTEs by default&#34;); plans and possibly results of joins that previously used delim joins may change.</li><li>Regex operators were changed to match PostgreSQL behaviour (&#34;Make regex operators match PostgreSQL behaviour&#34;); queries relying on previous regex semantics may return different results.</li><li>regexp_replace now raises an error on invalid replacement strings (&#34;raise error on invalid regexp_replace replacement strings&#34;); queries that previously passed silently may now fail.</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Implicit Table-Function Identifier String Conversion is deprecated (no retirement date given in the notes).</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Run your workload test suite against v2.0.0 before upgrading, focusing on joins (delim join plans), regex and regexp_replace results, and table-function calls that rely on string-to-identifier conversion, which is now deprecated.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> The notes provided are truncated and do not include the full list of changes or a migration guide. Before upgrading, review the announcement blog post linked in the notes (https://duckdb.org/2026/10/21/announcing-duckdb-200.html) and the full release page. Test joins that use delim join paths, regex operators and regexp_replace with replacement strings, and any table-function calls that pass identifiers as strings.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">anyone running DuckDB embedded or via the CLI in production or CI</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>This release of DuckDB is named "Cyanoptera" after Spatula Cyanoptera, a species of duck found in western North and South America.</p>
 <p>Please also refer to the announcement blog post: <a target="_blank" rel="noopener nofollow ugc" href="https://duckdb.org/2026/10/21/announcing-duckdb-200.html" rel="nofollow">https://duckdb.org/2026/10/21/announcing-duckdb-200.html</a></p>

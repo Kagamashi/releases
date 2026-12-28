@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "dagster--1.13.31",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:32Z",
+  "summary": {
+    "headline": "Dagster 1.13.31 (core) / 0.29.31 (libraries): one breaking change for EU Dagster+ MCP users, UI and ECS agent performance fixes",
+    "tldr": [
+      "Breaking: the dagster Claude Code plugin no longer reads DAGSTER_CLOUD_MCP_URL, so EU organizations must add the EU MCP server directly via claude mcp add",
+      "dg plus deploy configure and dg scaffold github-actions now generate workflows on ubuntu-24.04 instead of ubuntu-22.04",
+      "UI: faster asset and op graph layout, tighter node spacing, faster traversal selections like group:my_group+, faster asset catalog and run Gantt chart",
+      "Bugfixes: BigQuery and Snowflake I/O managers handle partition keys with apostrophes or backslashes; Snowflake dbt project component handles backslashes in values",
+      "Dagster Plus: ECS agent creates code servers in parallel and makes fewer ECS API calls; global search loads the user list on open instead of every page load"
+    ],
+    "breaking": [
+      "The dagster Claude Code plugin no longer reads the DAGSTER_CLOUD_MCP_URL environment variable; setting it no longer points the Dagster+ MCP server at the EU region. EU organizations must add the server directly with: claude mcp add --transport http dagster-plus https://mcp.agent.eu.dagster.cloud/mcp (otherwise the plugin connects to the US server and authentication fails)"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "If you use the dagster Claude Code plugin with an EU Dagster+ organization, stop relying on DAGSTER_CLOUD_MCP_URL and add the EU MCP server directly using the claude mcp add command above. Note that dg plus deploy configure and dg scaffold github-actions now generate workflows on ubuntu-24.04; review generated workflows if you pin or customize runner images. Asset graphs may lay out collapsed asset groups slightly differently.",
+    "impact": "Teams in the EU region using the dagster Claude Code plugin must reconfigure the MCP server now or authentication will fail; teams with generated GitHub Actions workflows should check the runner image change to ubuntu-24.04.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "Dagster+ EU region users",
+      "teams using dg CLI GitHub Actions scaffolding",
+      "teams running BigQuery, Snowflake, or ECS agent deployments"
+    ]
+  }
+}

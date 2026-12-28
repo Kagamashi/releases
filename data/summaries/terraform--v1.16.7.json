@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "terraform--v1.16.7",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:35:40Z",
+  "summary": {
+    "headline": "Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943",
+    "tldr": [
+      "Fixes a panic in command/test when testing schemas with deprecated values (#39406)",
+      "Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs",
+      "Addresses CVE-2026-111943 via the Go toolchain update (#39417)",
+      "No breaking changes or deprecations listed"
+    ],
+    "breaking": [],
+    "security": [
+      "CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Upgrade to v1.16.7 to pick up the Go 1.26.10 toolchain and the CVE-2026-111943 fix. Because the binary no longer trusts certificates issued through the affected eMudhra intermediate CAs, check whether any providers, modules, or endpoints you depend on use such certificates. The notes do not list other migration steps.",
+    "impact": "Upgrade to v1.16.7 to get the CVE-2026-111943 fix and the command/test panic fix, and check whether any certificates your Terraform workflows rely on chain to the affected eMudhra intermediate CAs, since they will no longer be trusted.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "security",
+      "infrastructure-as-code maintainers"
+    ]
+  }
+}

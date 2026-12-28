@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/polars/py-2.1.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Polars (Python) py-2.1.0">
-<meta property="og:description" content="💥 Breaking changes · Disallow mixed string \&lt;=&gt; numeric arithmetic in eager (#30071) 🚀 Performance improvements · Limit the memory of buckets sorted ahead in the sort flush (#30297) · Make file…">
+<meta property="og:description" content="Polars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/polars/py-2.1.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/polars--py-2.1.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,16 +105,30 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Polars (Python) py-2.1.0** \u2014 25 Oct 2026\n\n\ud83d\udca5 Breaking changes \u00b7 Disallow mixed string \\\u003c=\u003e numeric arithmetic in eager (#30071) \ud83d\ude80 Performance improvements \u00b7 Limit the memory of buckets sorted ahead in the sort flush\u2026\n\n\n**Breaking changes**\n- Disallow mixed string \\\u003c=\u003e numeric arithmetic in eager (#30071)\n\n[Details](https://kagamashi.github.io/releases/r/polars/py-2.1.0/) \u00b7 [Original release notes](https://github.com/pola-rs/polars/releases/tag/py-2.1.0)", "plain": "Polars (Python) py-2.1.0 - 25 Oct 2026\n\n\ud83d\udca5 Breaking changes \u00b7 Disallow mixed string \\\u003c=\u003e numeric arithmetic in eager (#30071) \ud83d\ude80 Performance improvements \u00b7 Limit the memory of buckets sorted ahead in the sort flush\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/polars/py-2.1.0/\nRelease notes: https://github.com/pola-rs/polars/releases/tag/py-2.1.0", "slack": "*Polars (Python) py-2.1.0* \u2014 25 Oct 2026\n\ud83d\udca5 Breaking changes \u00b7 Disallow mixed string \\\u003c=\u003e numeric arithmetic in eager (#30071) \ud83d\ude80 Performance improvements \u00b7 Limit the memory of buckets sorted ahead in the sort flush\u2026\n:warning: Breaking: Disallow mixed string \\\u003c=\u003e numeric arithmetic in eager (#30071)\n\u003chttps://kagamashi.github.io/releases/r/polars/py-2.1.0/|Details\u003e \u00b7 \u003chttps://github.com/pola-rs/polars/releases/tag/py-2.1.0|Original release notes\u003e", "subject": "[Releases] Polars (Python) py-2.1.0", "title": "Polars (Python) py-2.1.0", "url": "https://kagamashi.github.io/releases/r/polars/py-2.1.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Polars (Python) py-2.1.0** \u2014 25 Oct 2026\n\nPolars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements\n\n- Breaking: mixed string \u003c=\u003e numeric arithmetic is now disallowed in eager mode (#30071)\n- Breaking-adjacent: String operands in eager Series true division now raise (#30021), and Python 3.10 support is dropped (#29888)\n- Large batch of performance work: out-of-core/spill memory handling, Parquet decoding, joins, and sorts\n- New SQL features: CREATE TABLE, recursive CTEs, CURRENT_DATE/TIME/TIMESTAMP, ASOF join, read_csv/read_parquet/read_ipc/read_ndjson table functions\n\n**Breaking changes**\n- Disallow mixed string \u003c=\u003e numeric arithmetic in eager (#30071)\n- Raise on String operands in eager Series true division (#30021)\n- Drop support for Python 3.10; tests run on Python 3.15 (#29888)\n\n[Details](https://kagamashi.github.io/releases/r/polars/py-2.1.0/) \u00b7 [Original release notes](https://github.com/pola-rs/polars/releases/tag/py-2.1.0)", "plain": "Polars (Python) py-2.1.0 - 25 Oct 2026\n\nPolars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements\n\n* Breaking: mixed string \u003c=\u003e numeric arithmetic is now disallowed in eager mode (#30071)\n* Breaking-adjacent: String operands in eager Series true division now raise (#30021), and Python 3.10 support is dropped (#29888)\n* Large batch of performance work: out-of-core/spill memory handling, Parquet decoding, joins, and sorts\n* New SQL features: CREATE TABLE, recursive CTEs, CURRENT_DATE/TIME/TIMESTAMP, ASOF join, read_csv/read_parquet/read_ipc/read_ndjson table functions\n\nImpact: Run your eager string/numeric expressions and Python 3.10 environments through tests before upgrading, since mixed arithmetic and String true division now raise instead of silently coercing, and watch memory and out-of-core behaviour in large pipelines.\n\nDetails: https://kagamashi.github.io/releases/r/polars/py-2.1.0/\nRelease notes: https://github.com/pola-rs/polars/releases/tag/py-2.1.0", "slack": "*Polars (Python) py-2.1.0* \u2014 25 Oct 2026\nPolars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements\n\u2022 Breaking: mixed string \u003c=\u003e numeric arithmetic is now disallowed in eager mode (#30071)\n\u2022 Breaking-adjacent: String operands in eager Series true division now raise (#30021), and Python 3.10 support is dropped (#29888)\n\u2022 Large batch of performance work: out-of-core/spill memory handling, Parquet decoding, joins, and sorts\n\u2022 New SQL features: CREATE TABLE, recursive CTEs, CURRENT_DATE/TIME/TIMESTAMP, ASOF join, read_csv/read_parquet/read_ipc/read_ndjson table functions\n:warning: Breaking: Disallow mixed string \u003c=\u003e numeric arithmetic in eager (#30071)\n:warning: Breaking: Raise on String operands in eager Series true division (#30021)\n\u003chttps://kagamashi.github.io/releases/r/polars/py-2.1.0/|Details\u003e \u00b7 \u003chttps://github.com/pola-rs/polars/releases/tag/py-2.1.0|Original release notes\u003e", "subject": "[Releases] Polars (Python) py-2.1.0", "title": "Polars (Python) py-2.1.0", "url": "https://kagamashi.github.io/releases/r/polars/py-2.1.0/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-breaking">
-        <h2>Breaking changes</h2>
-        <ul><li>Disallow mixed string \&lt;=&gt; numeric arithmetic in eager (#30071)</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">Polars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Breaking: mixed string &lt;=&gt; numeric arithmetic is now disallowed in eager mode (#30071)</li><li>Breaking-adjacent: String operands in eager Series true division now raise (#30021), and Python 3.10 support is dropped (#29888)</li><li>Large batch of performance work: out-of-core/spill memory handling, Parquet decoding, joins, and sorts</li><li>New SQL features: CREATE TABLE, recursive CTEs, CURRENT_DATE/TIME/TIMESTAMP, ASOF join, read_csv/read_parquet/read_ipc/read_ndjson table functions</li><li>Iceberg additions: sink_iceberg overwrite_filter and create_if_not_exists, pl.delete_iceberg, register_catalog for SQLContext; also encrypted Parquet read/write</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Disallow mixed string &lt;=&gt; numeric arithmetic in eager (#30071)</li><li>Raise on String operands in eager Series true division (#30021)</li><li>Drop support for Python 3.10; tests run on Python 3.15 (#29888)</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Run your eager string/numeric expressions and Python 3.10 environments through tests before upgrading, since mixed arithmetic and String true division now raise instead of silently coercing, and watch memory and out-of-core behaviour in large pipelines.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Audit eager code for arithmetic mixing strings and numbers, and for true division on String Series, since these now raise. Confirm your runtime is on Python 3.11 or newer before upgrading. Review sinks and scans that depend on out-of-core spill behaviour or the new default spill compression level of 1 (#30237) and default prefetch fraction of 0.5 (#30292) if you tune memory. Note that Parquet dictionary and Categorical comparison behaviour changed (#29885).</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">python developers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

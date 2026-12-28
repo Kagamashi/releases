@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "vllm--v0.32.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:35:59Z",
+  "summary": {
+    "headline": "vLLM v0.32.0: new /v1/systemone endpoint, FP8 KV default for GLM-5.x on SM100, security fixes for three GHSAs, Python 3.10 dropped",
+    "tldr": [
+      "Adds POST /v1/systemone for choice/noul/score questions, served by default, plus hf tool and reasoning parsers that read the checkpoint's response_template",
+      "Security fixes for GHSA-4hhp-h66f-j5j7, GHSA-q97c-p368-75c4 and GHSA-frvg-qw88-hww9; CORS no longer allows all origins by default",
+      "Breaking: Python 3.10 dropped, transformers pinned to >=5.16.1,<5.20.0, cascade attention and mamba_cache_mode=\"all\" removed, Responses reasoning stream events renamed",
+      "GLM-5.x defaults to an FP8 KV cache on SM100, changing KV memory and throughput/TTFT behaviour",
+      "Model Runner V2 becomes default on ROCm with model-specific MRV1 exceptions removed"
+    ],
+    "breaking": [
+      "Python 3.10 dropped (#60402)",
+      "Default CORS origins restricted; use --allowed-origins to permit browser origins (#61009)",
+      "transformers>=5.16.1,<5.20.0 and tokenizers>=0.23.2 required (#57387, #59796)",
+      "torch.compile sequence parallelism and AsyncTP passes removed (#60517)",
+      "Cascade attention removed (#61126)",
+      "mamba_cache_mode=\"all\" removed (#58997)",
+      "max_tokens no longer reserved from the context window, so long prompts are no longer rejected (#57035)",
+      "Responses API reasoning stream events renamed (#59652)",
+      "Model Runner V2 is now the default on ROCm with model-specific MRV1 exceptions removed (#56360)",
+      "GLM-5.x defaults to FP8 KV cache on SM100 (#60140, #60281)"
+    ],
+    "security": [
+      "GHSA-4hhp-h66f-j5j7: chat template resource exhaustion fixed; templates validated statically and rendered under VLLM_CHAT_TEMPLATE_RENDER_TIMEOUT; user-supplied chat_template in Responses chat_template_kwargs rejected (#50300)",
+      "GHSA-q97c-p368-75c4: tokenizer max_token_id off-by-one fixed (#59491)",
+      "GHSA-frvg-qw88-hww9: P2P ZMQ peer sessions bounded by VLLM_P2P_MAX_PEERS (default 128), VLLM_P2P_HANDSHAKE_TIMEOUT_S (default 30) and VLLM_P2P_IDLE_TIMEOUT_S (default 300) (#51504)",
+      "CORS default no longer allows every origin in Python and Rust frontends (#61009)",
+      "Untrusted images limited to a raster-format allowlist (ALLOWED_IMAGE_FORMATS), denying EPS/PostScript and WMF (#60022)",
+      "Shared-memory multimodal cache handles are HMAC-signed and forged handles rejected (#59357)",
+      "Structured-output JSON schemas nested more than 64 levels return 400 (#60036)",
+      "Security dependency bumps: aiohttp>=3.14.3, pillow>=12.3.0, cryptography, urllib3, pyjwt and others (#59249, #59315, #59427)"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, confirm Python is 3.11 or newer, and pin transformers to >=5.16.1,<5.20.0 and tokenizers>=0.23.2. If browsers call the server cross-origin, set --allowed-origins explicitly since the default no longer allows all origins. Remove any use of cascade attention, mamba_cache_mode=\"all\", or torch.compile sequence parallelism/AsyncTP passes. Update clients that consume Responses API reasoning stream events for the renamed event names. Clients relying on long prompts being rejected when max_tokens is large will see different behaviour. On SM100 GLM-5.x, the FP8 KV cache default changes memory use and latency; set the KV cache dtype explicitly if you need the previous behaviour. Release notes do not specify the exact previous default setting for this, so verify against the PR. Docker images: vllm/vllm-openai:v0.32.0 (CUDA 13.0 default), plus cu129 and ubuntu2404 variants.",
+    "impact": "Platform teams running vLLM should check the Python version, transformers pin, and CORS configuration before upgrading, and should watch KV cache memory and latency on GLM-5.x SM100 deployments after the FP8 default change.",
+    "risk": "high",
+    "audience": [
+      "platform",
+      "data engineers",
+      "ML serving",
+      "security"
+    ]
+  }
+}

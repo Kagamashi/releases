@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "dbt-core--v1.11.17",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:35:00Z",
+  "summary": {
+    "headline": "dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation",
+    "tldr": [
+      "dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later",
+      "Fixes dbt deps failing with \"could not read Username\" for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard",
+      "JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests",
+      "No breaking changes, security fixes, or deprecations listed in these notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are listed in the release notes. Teams using dbt deps with git packages that embed credentials in the URL should verify installs after upgrading, particularly for redirecting repositories or subdirectory-based packages.",
+    "impact": "Teams that install git packages with credentials in the URL via dbt deps should upgrade and confirm their package installs still succeed, especially with redirecting repositories or subdirectory packages.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform engineering"
+    ]
+  }
+}

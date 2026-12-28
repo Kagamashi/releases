@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T15:02:28Z",
+  "generated_at": "2026-12-28T23:36:01Z",
   "stats": {
     "total": 208,
     "last_30_days": 122,
-    "breaking_30_days": 30,
+    "breaking_30_days": 29,
     "security_30_days": 14,
     "sources": 37
   },
@@ -495,6 +495,57 @@
   ],
   "releases": [
     {
+      "id": "databricks-azure--2026-12-28-cross-workspace-access-is-now-generally-availabl",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Cross-workspace access is now generally available",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#cross-workspace-access-is-now-generally-available",
+      "published_at": "2026-12-28T00:00:00Z",
+      "slug": "2026-12-28-cross-workspace-access-is-now-generally-availabl",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "security",
+        "networking"
+      ],
+      "body": "<p>Cross-workspace access for serverless workloads is now generally available. Account admins configure allow and deny rules between workspaces on the <strong>Cross-workspace</strong> tab of a network policy. Accounts that use the Beta cross-workspace settings keep them until an <a href=\"/azure/databricks/release-notes/whats-coming#cross-workspace-beta-upgrade\">upcoming upgrade</a>. See <a href=\"/azure/databricks/security/network/front-end/cross-workspace-access\">Cross-workspace access</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-28T23:33:54Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Azure Databricks: cross-workspace access for serverless workloads now generally available",
+        "tldr": [
+          "Cross-workspace access for serverless workloads is now generally available (GA).",
+          "Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.",
+          "Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).",
+          "No breaking changes, security fixes, or deprecations are listed in this entry."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Accounts on the Beta cross-workspace settings keep them until an upcoming upgrade; the notes do not say when that upgrade happens or what it changes. Review the Cross-workspace access documentation before that upgrade and plan network policy rules accordingly.",
+        "impact": "Account admins using serverless workloads across multiple workspaces can now manage allow and deny rules via network policy, but Beta-configured accounts should watch for the upcoming upgrade that will migrate their settings.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers",
+          "security"
+        ]
+      }
+    },
+    {
       "id": "vllm--v0.36.0",
       "source_id": "vllm",
       "source_name": "vLLM",
@@ -814,6 +865,58 @@
         "audience": [
           "data engineers",
           "platform"
+        ]
+      }
+    },
+    {
+      "id": "databricks-azure--2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Upcoming upgrade from Beta cross-workspace settings",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-upgrade-from-beta-cross-workspace-settings",
+      "published_at": "2026-12-23T00:00:00Z",
+      "slug": "2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "security",
+        "networking",
+        "whatscoming"
+      ],
+      "body": "<p>In an upcoming release, accounts that use the Beta cross-workspace settings move to the generally available version, which you configure on the <strong>Cross-workspace</strong> tab of a network policy. Existing Beta cross-workspace rules carry over automatically. See <a href=\"/azure/databricks/security/network/front-end/cross-workspace-access\">Cross-workspace access</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-28T23:33:54Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release",
+        "tldr": [
+          "Accounts using Beta cross-workspace settings will be moved to the generally available version in an upcoming release",
+          "GA configuration lives on the Cross-workspace tab of a network policy",
+          "Existing Beta cross-workspace rules carry over automatically",
+          "No removed APIs, required migrations, or security fixes are mentioned in the notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No action is described as required. Accounts using Beta cross-workspace settings should review their network policy Cross-workspace tab once the GA version is live to confirm carried-over rules match intent. Release date is not stated in the notes.",
+        "impact": "Teams using Beta cross-workspace network settings should expect an automatic migration to GA and verify their cross-workspace rules after the change lands.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers",
+          "security"
         ]
       }
     },
@@ -2388,107 +2491,6 @@
           "platform",
           "security",
           "data engineers"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-custom-model-serving-is-now-available-in-southaf",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Custom Model Serving is now available in southafricanorth",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#custom-model-serving-is-now-available-in-southafricanorth",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-custom-model-serving-is-now-available-in-southaf",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "machine learning",
-        "model serving"
-      ],
-      "body": "<p>You can now create Custom Model Serving endpoints with CPU serving in the <code>southafricanorth</code> region. See <a href=\"/azure/databricks/resources/feature-region-support#azure-model-serving\">Model serving features availability</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Custom Model Serving with CPU serving now available in Azure Databricks southafricanorth region",
-        "tldr": [
-          "Custom Model Serving endpoints can now be created in the southafricanorth region",
-          "Only CPU serving is mentioned in the notes; GPU availability is not stated",
-          "Feature availability reference: Model serving features availability page linked from the notes"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "No migration or configuration change is described. Teams in southafricanorth that want to host models can create CPU Custom Model Serving endpoints there; check the linked feature availability page for details beyond CPU serving.",
-        "impact": "Teams with workloads in southafricanorth can now deploy custom models to CPU serving endpoints locally; no action is required for other regions or existing deployments.",
-        "risk": "low",
-        "audience": [
-          "data engineers",
-          "platform"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-lakehouse-rt-uses-java-regular-expression-semant",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Lakehouse//RT uses Java regular expression semantics (Public Preview)",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakehousert-uses-java-regular-expression-semantics-public-preview",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-lakehouse-rt-uses-java-regular-expression-semant",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "data warehousing",
-        "sql"
-      ],
-      "body": "<p>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, to match Databricks SQL and Databricks Runtime. Lookarounds and backreferences now work, and some patterns and results change. This change is rolling out gradually. See <a href=\"/azure/databricks/compute/sql-warehouse/real-time#regular-expressions\">Regular expressions</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": true,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "high",
-      "summary": {
-        "headline": "Lakehouse//RT switches regex evaluation from RE2 to Java semantics (Public Preview, rolling out gradually)",
-        "tldr": [
-          "Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.",
-          "Lookarounds and backreferences now work in Lakehouse//RT.",
-          "Some regex patterns and their results change under Java semantics.",
-          "The change is in Public Preview and is rolling out gradually, so behaviour may differ between environments during rollout."
-        ],
-        "breaking": [
-          "Lakehouse//RT regular expressions move from RE2 to Java semantics; some patterns and results change."
-        ],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "Identify regular expressions used in Lakehouse//RT workloads and test them for changed matching results, since some patterns behave differently under Java semantics. Check the 'Regular expressions' documentation linked in the release notes for the specific differences. Expect behaviour to vary across environments until the rollout completes.",
-        "impact": "Teams running workloads on Lakehouse//RT should test regex-dependent pipelines and queries before the gradual rollout reaches their environment, because some patterns and results will change.",
-        "risk": "high",
-        "audience": [
-          "data engineers",
-          "platform engineering"
         ]
       }
     },
@@ -6760,7 +6762,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Speech HD V3 voices gain style and instruction control in public preview",
+        "tldr": [
+          "Azure Speech in Foundry Tools now offers style and instruction control for HD V3 voices, in public preview.",
+          "Supported controls shape voice delivery for voice agents, narration, and other speech experiences.",
+          "The notes do not list specific control names, parameters, or API changes.",
+          "No breaking changes, security fixes, or deprecations are announced."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required per the notes. Preview status means the feature is not covered by production SLAs. Consult the linked documentation (https://azure.microsoft.com/updates?id=581353) for the supported controls and how to use them.",
+        "impact": "Teams using Azure Speech HD V3 voices can evaluate style and instruction controls for voice agents or narration, but should treat the feature as preview and avoid depending on it in production until it is generally available.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "voice and speech application developers"
+        ]
+      }
     },
     {
       "id": "elasticsearch--v9.4.10",
@@ -6818,7 +6839,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI",
+        "tldr": [
+          "Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.",
+          "Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.",
+          "Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.",
+          "Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.",
+          "Secrets now redact refresh_info in safe mode, and CREATE EXTENSION REPOSITORY <host> is introduced; a revert of refusing CREATE SECRET when enable_external_access is false is also included."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations are listed in the release notes. Review the full changelog at https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1 if you use C API loadable extensions, since PR #29057 changes them to export only the entrypoint, and if you rely on secret refresh_info output, since PR #28679 redacts it in safe mode. The announcement is at https://duckdb.org/2026/11/20/announcing-duckdb-201.html.",
+        "impact": "Teams running v2.0.0 should plan to upgrade to v2.0.1 as a routine bugfix, and verify any C API loadable extensions and secret-handling or Parquet/Iceberg workloads in staging first.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "extension authors"
+        ]
+      }
     },
     {
       "id": "dagster--1.13.31",
@@ -6847,7 +6888,31 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Dagster 1.13.31 (core) / 0.29.31 (libraries): one breaking change for EU Dagster+ MCP users, UI and ECS agent performance fixes",
+        "tldr": [
+          "Breaking: the dagster Claude Code plugin no longer reads DAGSTER_CLOUD_MCP_URL, so EU organizations must add the EU MCP server directly via claude mcp add",
+          "dg plus deploy configure and dg scaffold github-actions now generate workflows on ubuntu-24.04 instead of ubuntu-22.04",
+          "UI: faster asset and op graph layout, tighter node spacing, faster traversal selections like group:my_group+, faster asset catalog and run Gantt chart",
+          "Bugfixes: BigQuery and Snowflake I/O managers handle partition keys with apostrophes or backslashes; Snowflake dbt project component handles backslashes in values",
+          "Dagster Plus: ECS agent creates code servers in parallel and makes fewer ECS API calls; global search loads the user list on open instead of every page load"
+        ],
+        "breaking": [
+          "The dagster Claude Code plugin no longer reads the DAGSTER_CLOUD_MCP_URL environment variable; setting it no longer points the Dagster+ MCP server at the EU region. EU organizations must add the server directly with: claude mcp add --transport http dagster-plus https://mcp.agent.eu.dagster.cloud/mcp (otherwise the plugin connects to the US server and authentication fails)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "If you use the dagster Claude Code plugin with an EU Dagster+ organization, stop relying on DAGSTER_CLOUD_MCP_URL and add the EU MCP server directly using the claude mcp add command above. Note that dg plus deploy configure and dg scaffold github-actions now generate workflows on ubuntu-24.04; review generated workflows if you pin or customize runner images. Asset graphs may lay out collapsed asset groups slightly differently.",
+        "impact": "Teams in the EU region using the dagster Claude Code plugin must reconfigure the MCP server now or authentication will fail; teams with generated GitHub Actions workflows should check the runner image change to ubuntu-24.04.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "Dagster+ EU region users",
+          "teams using dg CLI GitHub Actions scaffolding",
+          "teams running BigQuery, Snowflake, or ECS agent deployments"
+        ]
+      }
     },
     {
       "id": "vllm--v0.34.0",
@@ -6876,7 +6941,39 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "vLLM v0.34.0: extensible KV cache on by default, Model Runner V1 removed, block size 64, ROCm 7.2 images dropped",
+        "tldr": [
+          "Extensible KV cache is now on by default; sizes the cache from memory free after warmup. Most users should remove gpu_memory_utilization from configs.",
+          "Model Runner V1 removed; setting VLLM_USE_V2_MODEL_RUNNER=0 now fails at startup. Model Runner V2 is the only GPU runner.",
+          "Default --block-size changed from 16 to 64 (pass --block-size 16 to keep old behavior).",
+          "ROCm 7.2 artifacts dropped in favour of ROCm 10.0; huggingface_hub >= 2.0.0 now required.",
+          "QuTLASS/fp_quant and Marlin W4A8 removed; Keye-VL and Keye-VL-1.5 models removed."
+        ],
+        "breaking": [
+          "Model Runner V1 removed (#63373); VLLM_USE_V2_MODEL_RUNNER=0 now fails at startup. V1 logits processors must move to vllm.v1.worker.gpu.sample.logits_processor.",
+          "Default --block-size changed from 16 to 64 (#63231); ROCm paged attention still uses 16.",
+          "Extensible KV cache on by default and gpu_memory_utilization defaults to 1.0 (#56492); opt out with --gpu-memory-utilization 0.9 or --no-enable-extensible-kv-cache.",
+          "ROCm 7.2 artifacts dropped; -rocm72 images no longer published; use ROCm 10.0 (#61939).",
+          "huggingface_hub >= 2.0.0 required, also tokenizers >= 0.23.3 and timm >= 1.0.30 (#64779).",
+          "QuTLASS / fp_quant removed; fp_quant checkpoints no longer load (#65230).",
+          "Marlin W4A8 removed (#65542); use --quantization humming with VLLM_HUMMING_INPUT_QUANT_CONFIG instead of VLLM_MARLIN_INPUT_DTYPE.",
+          "Keye-VL and Keye-VL-1.5 models removed (#64287)."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Remove VLLM_USE_V2_MODEL_RUNNER=0 and port V1 logits processors. Decide on --block-size (64 default, 16 to keep old behavior). In most cases remove gpu_memory_utilization; keep it only to share a GPU with other processes or when extensible KV cache is disabled. Switch ROCm images/wheels to ROCm 10.0. Upgrade huggingface_hub, tokenizers and timm to the listed minimums. Replace Marlin W4A8 env var with humming config if used. Note the default CUDA image now includes AWS EFA userspace; the -efa image adds DeepEP.",
+        "impact": "Before upgrading, check for V1 runner env vars, block size assumptions, gpu_memory_utilization settings, ROCm 7.2 image references and dependency pins, and watch per-token decode latency (TPOT reported up 6-18% on some H200 models at concurrency 128) after the larger KV cache change.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "ML infrastructure",
+          "ROCm/AMD users",
+          "teams using quantization (fp_quant, Marlin W4A8)",
+          "teams running Keye-VL models"
+        ]
+      }
     },
     {
       "id": "keda--v2.21.1",
@@ -6904,7 +7001,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates",
+        "tldr": [
+          "Patch release v2.21.1 of KEDA, published 2026-11-15",
+          "Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)",
+          "Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping",
+          "Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3",
+          "Dependency updates retaining Kubernetes 1.36 and distroless base image digest bump"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or migrations listed in the release notes. Teams using the InfluxDB scaler may now see query errors that were previously masked as empty results, so check alerting on those triggers. Teams using the ArangoDB scaler should note that connections are now limited to connectionLimit. Teams relying on the HPA behaviour should verify that KEDA only manages HPAs it owns.",
+        "impact": "Upgrade to v2.21.1 for the HPA ownership and scaler fixes; watch InfluxDB and ArangoDB triggers for changed behaviour after the upgrade.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "azure-cli--azure-cli-2.93.0",
@@ -6933,7 +7049,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure CLI 2.93.0 released: only SHA256 artifact hashes listed in the notes, no change details",
+        "tldr": [
+          "Azure CLI 2.93.0 published 2026-11-15.",
+          "Release notes contain only a link to the docs-ref-conceptual release notes and a list of SHA256 hashes for Linux, macOS, and Windows artifacts.",
+          "No features, fixes, breaking changes, security advisories, or deprecations are described in the provided notes.",
+          "Verify downloaded artifacts against the listed SHA256 hashes before installing."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes give no upgrade steps. Verify artifact checksums (linux-arm64, linux-x86_64, macos-arm64, macos-x86_64, x64.msi, x64.zip, and the generic .msi) and consult the linked release notes for the actual changes before upgrading.",
+        "impact": "Teams running Azure CLI should verify downloaded artifacts against the published SHA256 hashes and review the linked full release notes for the actual changes before upgrading, since this summary contains no change details.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineering"
+        ]
+      }
     },
     {
       "id": "terraform-provider-azurerm--v5.14.0",
@@ -6955,14 +7089,36 @@
       "compare_url": "https://github.com/hashicorp/terraform-provider-azurerm/compare/v5.13.0...v5.14.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "medium",
+      "summary": {
+        "headline": "terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties",
+        "tldr": [
+          "New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)",
+          "azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings",
+          "azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)",
+          "Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)",
+          "Bug fixes: container app environment GPU workload profiles, cost management scheduled action email_address_sender marked O+C"
+        ],
+        "breaking": [
+          "azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Review azurerm_role_assignment plans after upgrading since name generation changed to deterministic (#32446). Note that azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed (#33361), and azurerm_eventgrid_partner_configuration requires at least one of partner_name or partner_registration_id per partner_authorization block (#33770). Also note the Go toolchain was bumped to 1.26.11 (#33843).",
+        "impact": "Platform teams using azurerm_role_assignment should run a plan after upgrading to confirm the deterministic name change does not produce unexpected replacements, and teams using azurerm_eventgrid_partner_configuration should verify their partner_authorization blocks set one of the two partner properties.",
+        "risk": "medium",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "infrastructure as code maintainers"
+        ]
+      }
     },
     {
       "id": "dbt-core--v1.12.7",
@@ -6991,7 +7147,26 @@
         "model": false
       },
       "risk": "medium",
-      "summary": null
+      "summary": {
+        "headline": "dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change",
+        "tldr": [
+          "Adds state_decision_id attribute to RunResult.",
+          "Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).",
+          "--cache-selected-only is now honored by compile, show and docs generate, not only run.",
+          "dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.",
+          "New behavior flag builtin_macros_prefer_overrides (default false) controls macro override precedence for builtin macros."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations listed. If you use dbt deps with git packages that embed credentials in URLs, verify clones still succeed after upgrading, since credential handling changed. If you run freshness checks with skip_nodes_if_on_run_start_fails enabled, expect per-source fallback behavior rather than skipped sources when batch metadata fails. The new builtin_macros_prefer_overrides flag is off by default; enabling it changes which macro implementation is chosen for builtin macros.",
+        "impact": "Teams using dbt deps with git packages, source freshness checks, or state/defer workflows should verify behavior after upgrading; no required migrations are listed.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "terraform--v1.17.2",
@@ -7020,7 +7195,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)",
+        "tldr": [
+          "Patch release published 2026-11-11 with no breaking changes or security fixes listed",
+          "Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)",
+          "Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)",
+          "Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps or breaking changes are listed in the release notes. Teams on v1.17.x can upgrade as a patch update; if you use providers that reference a resource with destroy=false, check that the cycle described in #39507 no longer occurs after upgrading.",
+        "impact": "Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "airflow--3.4.0",
@@ -7043,13 +7236,55 @@
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
         "breaking": true,
-        "security": false,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Apache Airflow 3.4.0 released: task loops, non-Python Dag importers, psycopg3 default, and several breaking API/config changes",
+        "tldr": [
+          "Adds Task Loops (AIP-111) via .loop() and experimental Dag Importer for TypeScript, Go, Java SDKs and YAML Dags",
+          "psycopg3 (postgresql+psycopg://) becomes default Postgres driver; bare postgresql:// URLs are rewritten, psycopg2/asyncpg require explicit extras",
+          "Asset-triggered Dags now create one run per event by default; set batch_asset_events=True to keep batching",
+          "Removed Dataset alias, validate_key now raises ValueError, teams names must be lowercase, and audit/reparse endpoints need new AccessViews",
+          "Clearing a task now discards task_state_store entries by default; heartbeat retry default changed from 3 to 30 and try_number semantics changed for up_for_retry"
+        ],
+        "breaking": [
+          "Removed deprecated Dataset alias from the airflow module; use Asset from airflow.sdk",
+          "validate_key in airflow.utils.helpers raises ValueError instead of AirflowException",
+          "airflow teams create/sync accept only lowercase names matching (?!.*__)[a-z0-9_-]{3,50}; db migrate lower-cases stored team names and refuses to run if names differ only by case",
+          "GET /eventLogs omits NULL dag_id rows for callers without AUDIT_LOGS_ALL; GET /eventLogs/{id} returns 403 for those rows",
+          "PUT /parseDagFile/{file_token} for files with no registered Dag returns 403 without REPARSE_ALL instead of 404",
+          "Removed --file-io option from airflow info; use shell redirection and pass --anonymize explicitly",
+          "POST /assets/{asset_id}/materialize now requires a JSON body; a missing body returns 422",
+          "[workers] max_failed_heartbeats default changed from 3 to 30; heartbeats no longer retried by execution_api_retries",
+          "Clearing a task instance now deletes its task_state_store rows unless keep_task_state=True is passed",
+          "When a task is up_for_retry, try_number identifies the upcoming try; the failed try is at try_number - 1 (API consumers must update)",
+          "Asset-triggered Dags default to one run per event; schedules relying on batched consumption need batch_asset_events=True",
+          "Default Postgres driver changed to psycopg3; psycopg2/asyncpg users must install extras and configure explicitly",
+          "Executor per-type attributes (queued_tasks, trigger_tasks, etc.) are shimmed with RemovedInAirflow4Warning; out-of-tree executors should implement trigger_workloads",
+          "Downgrading below 3.4.0 can be slow and may leave MySQL schema partly downgraded; take a backup first"
+        ],
+        "security": [
+          "Callbacks now redeem a single-use token via PATCH /execution/callbacks/{callback_id}/run before running; replayed messages for running or finished callbacks are refused"
+        ],
+        "deprecations": [
+          "Passing a numeric interval to DeadlineAlert is deprecated and emits RemovedInAirflow4Warning; use timedelta or VariableInterval",
+          "Executor attributes queued_tasks, queued_callbacks, supports_callbacks, trigger_tasks, order_queued_tasks_by_priority are shimmed and slated for removal in Airflow 4.0"
+        ],
+        "upgrade_notes": "Before upgrading, check Postgres driver config (psycopg3 default), asset-triggered Dag batching, and any external consumers of try_number, eventLogs, and parseDagFile. Review [workers] max_failed_heartbeats if set explicitly and [core] execute_tasks_new_python_interpreter if True (task processes now exec a fresh interpreter). Grant AUDIT_LOGS_ALL and REPARSE_ALL / All Audit Logs.can_read and All Reparses.can_read to roles that need them. Rename non-compliant team names before db migrate. Back up the metadata DB before any downgrade, especially on MySQL. Note the release notes text was truncated at the end of the TaskInstance try-number section.",
+        "impact": "Teams running Airflow should audit Postgres connection strings, asset-triggered Dag batching, API clients relying on try_number or eventLogs/parseDagFile responses, and team naming before upgrading, and plan a DB backup because downgrades are slow and risky.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security",
+          "API consumers",
+          "Airflow operators"
+        ]
+      }
     },
     {
       "id": "dbt-core--v1.11.17",
@@ -7078,7 +7313,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation",
+        "tldr": [
+          "dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later",
+          "Fixes dbt deps failing with \"could not read Username\" for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard",
+          "JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests",
+          "No breaking changes, security fixes, or deprecations listed in these notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are listed in the release notes. Teams using dbt deps with git packages that embed credentials in the URL should verify installs after upgrading, particularly for redirecting repositories or subdirectory-based packages.",
+        "impact": "Teams that install git packages with credentials in the URL via dbt deps should upgrade and confirm their package installs still succeed, especially with redirecting repositories or subdirectory packages.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform engineering"
+        ]
+      }
     },
     {
       "id": "terraform-provider-azurerm--v5.13.0",
@@ -7100,14 +7353,36 @@
       "compare_url": "https://github.com/hashicorp/terraform-provider-azurerm/compare/v5.12.0...v5.13.0",
       "first_seen_at": "2026-11-05T00:00:00Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "AzureRM v5.13.0: new Cosmos DB backup resource; netapp_volume unix_permissions default removed",
+        "tldr": [
+          "New resource and list resource azurerm_data_protection_backup_instance_cosmosdb_account (#33535)",
+          "Removed the default for azurerm_netapp_volume unix_permissions, which previously blocked SMB and dual-protocol NTFS volumes (#33766)",
+          "Added properties across compute, AKS, container apps, storage, NetApp AD and web apps, including azurerm_kubernetes_cluster key_management_service.key_vault_id and azurerm_storage_account smb_oauth_enabled",
+          "azurerm_kubernetes_cluster tag-only updates now use PATCH (UpdateTags) instead of PUT (CreateOrUpdate) (#33611)",
+          "Bug fixes for kusto trusted_external_tenants perpetual diff, mssql managed instance storage_iops, postgresql replica config deletion, and storage customer_managed_key compatibility"
+        ],
+        "breaking": [
+          "azurerm_netapp_volume: the default for unix_permissions has been removed, so configurations relying on that default will change behaviour (#33766)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Review any azurerm_netapp_volume configuration that omits unix_permissions and set it explicitly before upgrading, since the default no longer applies. Plan before apply to confirm no unexpected changes. Tag-only updates on azurerm_kubernetes_cluster now use PATCH, so check plans for changed reconcile behaviour.",
+        "impact": "Teams using azurerm_netapp_volume without an explicit unix_permissions should set it and review plans before upgrading; teams using Cosmos DB backup or AKS key management can adopt the new resource and properties.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "infrastructure-as-code maintainers",
+          "data engineers using NetApp or Cosmos DB"
+        ]
+      }
     },
     {
       "id": "argo-cd--v3.6.1",
@@ -7152,14 +7427,46 @@
       "compare_url": "https://github.com/dbt-labs/dbt-core/compare/v1.12.6...v2.0.11",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "dbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, Databricks credential redaction fix",
+        "tldr": [
+          "Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables",
+          "Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns",
+          "Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating",
+          "Hardens Databricks logged-SQL credential redaction (security fix; the notes are truncated and give no detail)",
+          "Changes behavior in several places: flags: in installed packages' dbt_project.yml is now ignored, and Snowflake seeds now honor the transient config"
+        ],
+        "breaking": [
+          "DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER",
+          "DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR are renamed to DBT_ENGINE_GENERATE_INFO_SCHEMA and DBT_ENGINE_INFO_SCHEMA_DIR",
+          "flags: in installed packages' dbt_project.yml is ignored; project flags only apply from the root project",
+          "Snowflake seeds now honor the transient config instead of silently creating a permanent table",
+          "BigQuery Iceberg tables using lakehouse_catalog no longer emit the 'with connection' clause when use_catalogs_v2 is at its default",
+          "Adapter-specific config keys set on unsupported resource types emit a DeprecatedConfigKey warning; in dbt_project.yml such keys are dropped"
+        ],
+        "security": [
+          "Harden Databricks logged-SQL credential redaction (notes are truncated; no further detail given)"
+        ],
+        "deprecations": [
+          "--run-cache-mode CLI flag is deprecated in favor of --state-mode; it still works with a warning until removed in a future release (no removal date given)",
+          "DBT_AI_PROVIDER is replaced by DBT_ENGINE_AI_PROVIDER (no date given)"
+        ],
+        "upgrade_notes": "Update CLI and env var usage: switch --run-cache-mode to --state-mode, and rename DBT_AI_PROVIDER, DBT_GENERATE_INFO_SCHEMA and DBT_INFO_SCHEMA_DIR to their DBT_ENGINE_ names. Check whether any installed package sets flags: in its dbt_project.yml, since that is now ignored. Review Snowflake seed tables for transient config and BigQuery Iceberg lakehouse_catalog tables, and consider full-refreshing Databricks models when adopting mixed-case relation propagation.",
+        "impact": "Platform and data teams should update the renamed DBT_ENGINE_ env vars and the --state-mode flag, verify Snowflake seed and BigQuery Iceberg behavior changes, and apply the Databricks credential redaction fix.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "azure-cli--azure-cli-2.92.0",
@@ -7188,7 +7495,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure CLI 2.92.0 released; notes list only SHA256 artifact hashes, no changelog details",
+        "tldr": [
+          "Azure CLI 2.92.0 was published 2026-11-03 with artifacts for Linux (arm64, x86_64), macOS (arm64, x86_64), and Windows (x64 MSI, x64 zip, and a generic MSI).",
+          "The release notes contain no feature, fix, or API changes; they only list SHA256 hashes and link to the external release notes document.",
+          "No breaking changes, security fixes, or deprecations are stated in the provided notes.",
+          "Verify downloaded artifacts against the published SHA256 hashes before installing into managed environments."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes provide no upgrade steps. Check the linked full release notes (MicrosoftDocs azure-docs-cli release-notes-azure-cli.md) for changes before upgrading. If installing from artifacts, compare each file's SHA256 with the published value: linux-arm64.tar.gz ef78aad8..., linux-x86_64.tar.gz b90a489e..., macos-arm64.tar.gz 6fb7d8d6..., macos-x86_64.tar.gz 75030452..., x64.msi adae8646..., x64.zip 2cbd2c10..., and the generic .msi 0d5f0250....",
+        "impact": "Platform teams pinning or distributing Azure CLI should verify artifact hashes and review the full linked release notes, since these notes alone cannot confirm behavioural changes.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineering",
+          "infrastructure automation owners"
+        ]
+      }
     },
     {
       "id": "vllm--v0.33.0rc3",
@@ -7211,13 +7537,52 @@
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
         "breaking": true,
-        "security": false,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "vLLM v0.33.0: CUDA 12.9 and Medusa/MLP speculator removed, Ray executor cleanup, security hardening",
+        "tldr": [
+          "CUDA 12.9 wheels and images are no longer published; CUDA 13.0 is the default, and ROCm 10.0 becomes the default ROCm image (ROCm 7.2 remains as -rocm72)",
+          "Medusa and the MLP speculator are removed, and the legacy Ray compiled-graph executor is gone (RayExecutorV2 is the only Ray executor)",
+          "Requests sent while generation is paused now return HTTP 503, and the NIXL connector requires NIXL 1.5 or newer",
+          "Upgrades to PyTorch 2.14.0, torchvision 0.29.0 and Triton 3.8.0; adds the vllm-openai:v0.33.0-efa image for AWS EFA",
+          "Security fixes cover per-request media byte budgets, speculators metadata path restrictions, certifi and CA refresh, and raised floors for aiohttp, Pillow, MCP and multidict"
+        ],
+        "breaking": [
+          "CUDA 12.9 wheels and the -cu129 / -cu129-ubuntu2404 images are no longer published (#62575); use the CUDA 13.0 artifacts",
+          "Medusa and the MLP speculator removed (#61701)",
+          "Legacy Ray compiled-graph executor removed (#61712, #62228); VLLM_USE_RAY_V2_EXECUTOR_BACKEND is gone and RayExecutorV2 is the only Ray executor",
+          "Requests sent while generation is paused return HTTP 503 (#51488)",
+          "NIXL connector needs NIXL 1.5 or newer (#61032)",
+          "kv_transfer_params and ec_transfer_params moved to the top level of render output (#61241)",
+          "LoRA on a model without LoRA support fails at validation (#61884)",
+          "RL weight-transfer API now uses ParamMeta, iter_full() and iter_local() (#63256)"
+        ],
+        "security": [
+          "Per-request budgets for downloaded and decoded media bytes (#61226)",
+          "Speculators checkpoint metadata can no longer reference local verifier paths (#61587)",
+          "certifi>=2026.10.19 and refreshed CA certificates (#62868)",
+          "Raised dependency floors for aiohttp, Pillow, MCP and multidict (#62835)"
+        ],
+        "deprecations": [
+          "--mamba-cache-mode is deprecated and has no effect (#60043)",
+          "--ir-op-priority is deprecated, with removal in v0.34.0 (#63371)",
+          "LM Format Enforcer structured-output backend is deprecated: opt-in in v0.34.0, removal in v0.35.0 (#63423)"
+        ],
+        "upgrade_notes": "Switch any CUDA 12.9 image or wheel pins to the default CUDA 13.0 artifacts. Remove Medusa or MLP speculator configs and any VLLM_USE_RAY_V2_EXECUTOR_BACKEND setting. Check clients for HTTP 503 during paused generation, and check code that reads kv_transfer_params from render output. Confirm NIXL is at 1.5 or newer before enabling the NIXL connector. Move any --mamba-cache-mode, --ir-op-priority or LM Format Enforcer usage off before v0.34.0 and v0.35.0. The source link points to the v0.33.0rc3 tag, and the release notes provided are truncated at the end, so verify final artifacts and the RL weight-transfer section against the published v0.33.0 release.",
+        "impact": "Before upgrading, audit CUDA 12.9 images, Medusa or MLP speculator and Ray executor configs, and clients that may see HTTP 503 while generation is paused, then pin NIXL to 1.5 or newer if you use the NIXL connector.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "ML infrastructure / inference serving",
+          "data engineering",
+          "security"
+        ]
+      }
     },
     {
       "id": "elasticsearch--v9.5.6",
@@ -7269,7 +7634,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "terraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes",
+        "tldr": [
+          "New data source azurerm_relay_namespace (#33656)",
+          "New accepted values: azure-durabletask-scheduler for custom_rule_type in azurerm_container_app_job and azurerm_container_app",
+          "azurerm_mssql_managed_database gains cross-region/recovery restore via recover_database_id; azurerm_postgresql_flexible_server gains ads_v6 SKUs and ds_v6 sizes",
+          "Dependency updates including go-azure-sdk v0.20261027.1151402, datadog API version 2025-06-11, and golang.org/x/* modules",
+          "Bug fixes for azurerm_ip_group listing, azurerm_api_management_diagnostic sampling_percentage of 0, azurerm_lb_backend_address_pool_address refresh, and azurerm_logic_app_standard app_settings deletion"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations are listed in these notes. Upgrading is a minor version bump; review the new azurerm_mssql_managed_database recover_database_id and azurerm_application_insights_standard_web_test ignore_status_code properties only if you plan to use them.",
+        "impact": "No action is required for existing configurations; teams using azurerm_api_management_diagnostic with sampling_percentage = 0 or azurerm_logic_app_standard with removed app_settings should benefit from the bug fixes, and platform teams may want to verify the golang.org/x dependency updates in any internal tooling pinned to this provider.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "terraform--v1.17.1",
@@ -7298,7 +7682,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)",
+        "tldr": [
+          "Patch release v1.17.1, published 2026-10-28, containing only bug fixes.",
+          "fmt: original file content is preserved if Terraform fails while writing the file (#39303).",
+          "Module policies are now always evaluated during destroy plans (#39455).",
+          "Stacks: every policy result for a replaced resource instance is reported, not just one (#39453)."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the notes. Teams using policy checks on destroy plans or Stacks replacements should expect policy results that previously were missing or partial.",
+        "impact": "Upgrade at your convenience; teams relying on module policies during destroy or on Stacks replacement policy output should verify their policy results after upgrading.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "infrastructure teams using Terraform policy",
+          "Terraform Stacks users"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.37.2",
@@ -7408,7 +7811,31 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Polars Python 2.1.0: breaking mixed string/numeric arithmetic change, many performance and SQL/Iceberg enhancements",
+        "tldr": [
+          "Breaking: mixed string <=> numeric arithmetic is now disallowed in eager mode (#30071)",
+          "Breaking-adjacent: String operands in eager Series true division now raise (#30021), and Python 3.10 support is dropped (#29888)",
+          "Large batch of performance work: out-of-core/spill memory handling, Parquet decoding, joins, and sorts",
+          "New SQL features: CREATE TABLE, recursive CTEs, CURRENT_DATE/TIME/TIMESTAMP, ASOF join, read_csv/read_parquet/read_ipc/read_ndjson table functions",
+          "Iceberg additions: sink_iceberg overwrite_filter and create_if_not_exists, pl.delete_iceberg, register_catalog for SQLContext; also encrypted Parquet read/write"
+        ],
+        "breaking": [
+          "Disallow mixed string <=> numeric arithmetic in eager (#30071)",
+          "Raise on String operands in eager Series true division (#30021)",
+          "Drop support for Python 3.10; tests run on Python 3.15 (#29888)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Audit eager code for arithmetic mixing strings and numbers, and for true division on String Series, since these now raise. Confirm your runtime is on Python 3.11 or newer before upgrading. Review sinks and scans that depend on out-of-core spill behaviour or the new default spill compression level of 1 (#30237) and default prefetch fraction of 0.5 (#30292) if you tune memory. Note that Parquet dictionary and Categorical comparison behaviour changed (#29885).",
+        "impact": "Run your eager string/numeric expressions and Python 3.10 environments through tests before upgrading, since mixed arithmetic and String true division now raise instead of silently coercing, and watch memory and out-of-core behaviour in large pipelines.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "python developers"
+        ]
+      }
     },
     {
       "id": "terraform--v1.16.7",
@@ -7437,7 +7864,28 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943",
+        "tldr": [
+          "Fixes a panic in command/test when testing schemas with deprecated values (#39406)",
+          "Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs",
+          "Addresses CVE-2026-111943 via the Go toolchain update (#39417)",
+          "No breaking changes or deprecations listed"
+        ],
+        "breaking": [],
+        "security": [
+          "CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Upgrade to v1.16.7 to pick up the Go 1.26.10 toolchain and the CVE-2026-111943 fix. Because the binary no longer trusts certificates issued through the affected eMudhra intermediate CAs, check whether any providers, modules, or endpoints you depend on use such certificates. The notes do not list other migration steps.",
+        "impact": "Upgrade to v1.16.7 to get the CVE-2026-111943 fix and the command/test panic fix, and check whether any certificates your Terraform workflows rely on chain to the affected eMudhra intermediate CAs, since they will no longer be trusted.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "security",
+          "infrastructure-as-code maintainers"
+        ]
+      }
     },
     {
       "id": "istio--1.31.3",
@@ -7510,14 +7958,39 @@
       "compare_url": "https://github.com/hashicorp/terraform/compare/v1.16.6...v1.17.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": true,
         "deprecation": false,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)",
+        "tldr": [
+          "Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.",
+          "New -minimal-refresh planning option refreshes only resources with proposed changes.",
+          "Provider requirements now accept variables and locals (#39153).",
+          "Built with Go 1.26.10, which stops trusting certificates from compromised eMudhra intermediate CAs (CVE-2026-111943).",
+          "log and pow functions now raise errors on +/- Infinity results instead of returning them, and terraform query -policies rejects non-directory paths."
+        ],
+        "breaking": [
+          "funcs: log and pow now raise errors when they return +/- Infinity (#39304); configurations that previously evaluated to Infinity may now fail.",
+          "query: terraform query -policies now rejects a path that is not a directory (#39238)."
+        ],
+        "security": [
+          "CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through compromised eMudhra intermediate CAs (#39417)."
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Review configurations that use log() or pow() for results that may be infinite, since these now error. Check any scripts that pass a non-directory path to terraform query -policies. Ephemeral resource renewal diagnostics may now surface warnings that were previously hidden. version JSON output adds a format_version field; consumers should parse it or use current hashicorp/terraform-json and terraform-exec.",
+        "impact": "Teams should test plans that use log() or pow() with possibly infinite results and update any terraform query -policies invocations that pass non-directory paths, and should rebuild or upgrade to pick up the eMudhra CA trust fix.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "duckdb--v2.0.0",
@@ -7539,14 +8012,40 @@
       "compare_url": "https://github.com/duckdb/duckdb/compare/v1.5.6...v2.0.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": true,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "DuckDB v2.0.0 \"Cyanoptera\" released: delim joins become CTEs by default, implicit identifier string conversion deprecated",
+        "tldr": [
+          "Major version bump to v2.0.0 (\"Cyanoptera\"), published 2026-10-21.",
+          "Delim joins are now rewritten as CTEs by default (Step 6 of the CTE rewrite work), a changed default that can change query plans.",
+          "Implicit conversion of identifier strings to table-function arguments is deprecated; the notes give no removal date.",
+          "Aggregate state export extended to lists, sort keys, quantile/median/mad, string_agg, approx_top_k and approx_quantile; ordered aggregates reworked on the list infrastructure.",
+          "Async Parquet writes and local-file async I/O added, plus Variant shredding and iterator work, a Spark dialect compatibility setting, and nested schema creation (WIP)."
+        ],
+        "breaking": [
+          "Delim joins are now implemented as CTEs by default (\"Step 6: Flip the switch and have delim join as CTEs by default\"); plans and possibly results of joins that previously used delim joins may change.",
+          "Regex operators were changed to match PostgreSQL behaviour (\"Make regex operators match PostgreSQL behaviour\"); queries relying on previous regex semantics may return different results.",
+          "regexp_replace now raises an error on invalid replacement strings (\"raise error on invalid regexp_replace replacement strings\"); queries that previously passed silently may now fail."
+        ],
+        "security": [],
+        "deprecations": [
+          "Implicit Table-Function Identifier String Conversion is deprecated (no retirement date given in the notes)."
+        ],
+        "upgrade_notes": "The notes provided are truncated and do not include the full list of changes or a migration guide. Before upgrading, review the announcement blog post linked in the notes (https://duckdb.org/2026/10/21/announcing-duckdb-200.html) and the full release page. Test joins that use delim join paths, regex operators and regexp_replace with replacement strings, and any table-function calls that pass identifiers as strings.",
+        "impact": "Run your workload test suite against v2.0.0 before upgrading, focusing on joins (delim join plans), regex and regexp_replace results, and table-function calls that rely on string-to-identifier conversion, which is now deprecated.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "anyone running DuckDB embedded or via the CLI in production or CI"
+        ]
+      }
     },
     {
       "id": "vllm--v0.32.0",
@@ -7575,7 +8074,48 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "vLLM v0.32.0: new /v1/systemone endpoint, FP8 KV default for GLM-5.x on SM100, security fixes for three GHSAs, Python 3.10 dropped",
+        "tldr": [
+          "Adds POST /v1/systemone for choice/noul/score questions, served by default, plus hf tool and reasoning parsers that read the checkpoint's response_template",
+          "Security fixes for GHSA-4hhp-h66f-j5j7, GHSA-q97c-p368-75c4 and GHSA-frvg-qw88-hww9; CORS no longer allows all origins by default",
+          "Breaking: Python 3.10 dropped, transformers pinned to >=5.16.1,<5.20.0, cascade attention and mamba_cache_mode=\"all\" removed, Responses reasoning stream events renamed",
+          "GLM-5.x defaults to an FP8 KV cache on SM100, changing KV memory and throughput/TTFT behaviour",
+          "Model Runner V2 becomes default on ROCm with model-specific MRV1 exceptions removed"
+        ],
+        "breaking": [
+          "Python 3.10 dropped (#60402)",
+          "Default CORS origins restricted; use --allowed-origins to permit browser origins (#61009)",
+          "transformers>=5.16.1,<5.20.0 and tokenizers>=0.23.2 required (#57387, #59796)",
+          "torch.compile sequence parallelism and AsyncTP passes removed (#60517)",
+          "Cascade attention removed (#61126)",
+          "mamba_cache_mode=\"all\" removed (#58997)",
+          "max_tokens no longer reserved from the context window, so long prompts are no longer rejected (#57035)",
+          "Responses API reasoning stream events renamed (#59652)",
+          "Model Runner V2 is now the default on ROCm with model-specific MRV1 exceptions removed (#56360)",
+          "GLM-5.x defaults to FP8 KV cache on SM100 (#60140, #60281)"
+        ],
+        "security": [
+          "GHSA-4hhp-h66f-j5j7: chat template resource exhaustion fixed; templates validated statically and rendered under VLLM_CHAT_TEMPLATE_RENDER_TIMEOUT; user-supplied chat_template in Responses chat_template_kwargs rejected (#50300)",
+          "GHSA-q97c-p368-75c4: tokenizer max_token_id off-by-one fixed (#59491)",
+          "GHSA-frvg-qw88-hww9: P2P ZMQ peer sessions bounded by VLLM_P2P_MAX_PEERS (default 128), VLLM_P2P_HANDSHAKE_TIMEOUT_S (default 30) and VLLM_P2P_IDLE_TIMEOUT_S (default 300) (#51504)",
+          "CORS default no longer allows every origin in Python and Rust frontends (#61009)",
+          "Untrusted images limited to a raster-format allowlist (ALLOWED_IMAGE_FORMATS), denying EPS/PostScript and WMF (#60022)",
+          "Shared-memory multimodal cache handles are HMAC-signed and forged handles rejected (#59357)",
+          "Structured-output JSON schemas nested more than 64 levels return 400 (#60036)",
+          "Security dependency bumps: aiohttp>=3.14.3, pillow>=12.3.0, cryptography, urllib3, pyjwt and others (#59249, #59315, #59427)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, confirm Python is 3.11 or newer, and pin transformers to >=5.16.1,<5.20.0 and tokenizers>=0.23.2. If browsers call the server cross-origin, set --allowed-origins explicitly since the default no longer allows all origins. Remove any use of cascade attention, mamba_cache_mode=\"all\", or torch.compile sequence parallelism/AsyncTP passes. Update clients that consume Responses API reasoning stream events for the renamed event names. Clients relying on long prompts being rejected when max_tokens is large will see different behaviour. On SM100 GLM-5.x, the FP8 KV cache default changes memory use and latency; set the KV cache dtype explicitly if you need the previous behaviour. Release notes do not specify the exact previous default setting for this, so verify against the PR. Docker images: vllm/vllm-openai:v0.32.0 (CUDA 13.0 default), plus cu129 and ubuntu2404 variants.",
+        "impact": "Platform teams running vLLM should check the Python version, transformers pin, and CORS configuration before upgrading, and should watch KV cache memory and latency on GLM-5.x SM100 deployments after the FP8 default change.",
+        "risk": "high",
+        "audience": [
+          "platform",
+          "data engineers",
+          "ML serving",
+          "security"
+        ]
+      }
     },
     {
       "id": "trino--484",
@@ -7662,7 +8202,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kustomize v5.8.3: dependency cleanup and Go 1.27 bump, no functional changes",
+        "tldr": [
+          "Removes dependencies and compressed blobs that blocked bumping kustomize inside kubectl",
+          "No functional changes to kustomize per release notes",
+          "Bumps build toolchain to Go 1.27 and updates kube-openapi (#6310)",
+          "Updates kyaml, cmd/config and api modules to v0.21.3 (#6318, #6320, #6321)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No functional changes are listed. The Go toolchain moves to 1.27, so teams building kustomize from source or pinning its Go version should confirm their build environment supports it.",
+        "impact": "Teams consuming the kustomize binary or the kyaml/api modules can upgrade without expected behavior changes; teams building from source should verify the Go 1.27 toolchain requirement.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "kustomize--kyaml-v0.21.3",

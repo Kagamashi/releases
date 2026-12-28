@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="dbt Core v1.11.17">
-<meta property="og:description" content="dbt-core 1.11.17 - November 06, 2026 Fixes · Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of redirecting…">
+<meta property="og:description" content="dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dbt-core--v1.11.17.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.11.17** \u2014 06 Nov 2026\n\ndbt-core 1.11.17 - November 06, 2026 Fixes \u00b7 Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.11.17)", "plain": "dbt Core v1.11.17 - 06 Nov 2026\n\ndbt-core 1.11.17 - November 06, 2026 Fixes \u00b7 Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.11.17", "slack": "*dbt Core v1.11.17* \u2014 06 Nov 2026\ndbt-core 1.11.17 - November 06, 2026 Fixes \u00b7 Supply credentials for dbt deps git packages through a git credential helper instead of embedding them in the clone URL, so clones of\u2026\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.11.17/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.11.17|Original release notes\u003e", "subject": "[Releases] dbt Core v1.11.17", "title": "dbt Core v1.11.17", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.11.17** \u2014 06 Nov 2026\n\ndbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation\n\n- dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later\n- Fixes dbt deps failing with \"could not read Username\" for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard\n- JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests\n- No breaking changes, security fixes, or deprecations listed in these notes\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.11.17)", "plain": "dbt Core v1.11.17 - 06 Nov 2026\n\ndbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation\n\n* dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later\n* Fixes dbt deps failing with \"could not read Username\" for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard\n* JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests\n* No breaking changes, security fixes, or deprecations listed in these notes\n\nImpact: Teams that install git packages with credentials in the URL via dbt deps should upgrade and confirm their package installs still succeed, especially with redirecting repositories or subdirectory packages.\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.11.17", "slack": "*dbt Core v1.11.17* \u2014 06 Nov 2026\ndbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation\n\u2022 dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later\n\u2022 Fixes dbt deps failing with \"could not read Username\" for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard\n\u2022 JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests\n\u2022 No breaking changes, security fixes, or deprecations listed in these notes\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.11.17/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.11.17|Original release notes\u003e", "subject": "[Releases] dbt Core v1.11.17", "title": "dbt Core v1.11.17", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data test JSON schema validation</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>dbt deps now passes git credentials through a git credential helper instead of embedding them in the clone URL (#16861), so redirecting repositories keep cloning with libcurl 7.81.0-1ubuntu1.30 and later</li><li>Fixes dbt deps failing with &#34;could not read Username&#34; for git packages using a subdirectory with credentials in the URL, by also supplying credentials to git reset --hard</li><li>JSON schema validation now recognizes supported dbt State configurations on snapshots and data tests</li><li>No breaking changes, security fixes, or deprecations listed in these notes</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams that install git packages with credentials in the URL via dbt deps should upgrade and confirm their package installs still succeed, especially with redirecting repositories or subdirectory packages.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are listed in the release notes. Teams using dbt deps with git packages that embed credentials in the URL should verify installs after upgrading, particularly for redirecting repositories or subdirectory-based packages.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineering</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>dbt-core 1.11.17 - November 06, 2026</h5>
 <h6>Fixes</h6>
@@ -154,7 +171,7 @@
       </li>
       <li>
         <a href="../../../r/dbt-core/v2.0.11/">v2.0.11</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-11-03T09:23:42Z">03 Nov 2026</time>
       </li>
     </ul>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform/v1.17.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform v1.17.0">
-<meta property="og:description" content="1.17.0 (October 21, 2026) NEW FEATURES: · Terraform now supports variables and locals in provider requirements (#39153) · A new -minimal-refresh planning option has been added, which will only…">
+<meta property="og:description" content="Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform/v1.17.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform--v1.17.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">IaC &amp; Platform</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">iac</span><span class="chip chip-tag">core</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">iac</span><span class="chip chip-tag">core</span>    </div>
 
     <h1>
       Terraform
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.0** \u2014 21 Oct 2026\n\n1.17.0 (October 21, 2026) NEW FEATURES: \u00b7 Terraform now supports variables and locals in provider requirements (#39153) \u00b7 A new -minimal-refresh planning option has been added,\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.0)", "plain": "Terraform v1.17.0 - 21 Oct 2026\n\n1.17.0 (October 21, 2026) NEW FEATURES: \u00b7 Terraform now supports variables and locals in provider requirements (#39153) \u00b7 A new -minimal-refresh planning option has been added,\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.0/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.0", "slack": "*Terraform v1.17.0* \u2014 21 Oct 2026\n1.17.0 (October 21, 2026) NEW FEATURES: \u00b7 Terraform now supports variables and locals in provider requirements (#39153) \u00b7 A new -minimal-refresh planning option has been added,\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.0|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.0", "title": "Terraform v1.17.0", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.0** \u2014 21 Oct 2026\n\nTerraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)\n\n- Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.\n- New -minimal-refresh planning option refreshes only resources with proposed changes.\n- Provider requirements now accept variables and locals (#39153).\n- Built with Go 1.26.10, which stops trusting certificates from compromised eMudhra intermediate CAs (CVE-2026-111943).\n\n**Breaking changes**\n- funcs: log and pow now raise errors when they return +/- Infinity (#39304); configurations that previously evaluated to Infinity may now fail.\n- query: terraform query -policies now rejects a path that is not a directory (#39238).\n\n**Security**\n- CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through compromised eMudhra intermediate CAs (#39417).\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.0)", "plain": "Terraform v1.17.0 - 21 Oct 2026\n\nTerraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)\n\n* Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.\n* New -minimal-refresh planning option refreshes only resources with proposed changes.\n* Provider requirements now accept variables and locals (#39153).\n* Built with Go 1.26.10, which stops trusting certificates from compromised eMudhra intermediate CAs (CVE-2026-111943).\n\nImpact: Teams should test plans that use log() or pow() with possibly infinite results and update any terraform query -policies invocations that pass non-directory paths, and should rebuild or upgrade to pick up the eMudhra CA trust fix.\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.0/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.0", "slack": "*Terraform v1.17.0* \u2014 21 Oct 2026\nTerraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)\n\u2022 Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.\n\u2022 New -minimal-refresh planning option refreshes only resources with proposed changes.\n\u2022 Provider requirements now accept variables and locals (#39153).\n\u2022 Built with Go 1.26.10, which stops trusting certificates from compromised eMudhra intermediate CAs (CVE-2026-111943).\n:warning: Breaking: funcs: log and pow now raise errors when they return +/- Infinity (#39304); configurations that previously evaluated to Infinity may now fail.\n:warning: Breaking: query: terraform query -policies now rejects a path that is not a directory (#39238).\n:lock: Security: CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through compromised eMudhra intermediate CAs (#39417).\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.0|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.0", "title": "Terraform v1.17.0", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.</li><li>New -minimal-refresh planning option refreshes only resources with proposed changes.</li><li>Provider requirements now accept variables and locals (#39153).</li><li>Built with Go 1.26.10, which stops trusting certificates from compromised eMudhra intermediate CAs (CVE-2026-111943).</li><li>log and pow functions now raise errors on +/- Infinity results instead of returning them, and terraform query -policies rejects non-directory paths.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>funcs: log and pow now raise errors when they return +/- Infinity (#39304); configurations that previously evaluated to Infinity may now fail.</li><li>query: terraform query -policies now rejects a path that is not a directory (#39238).</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through compromised eMudhra intermediate CAs (#39417).</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams should test plans that use log() or pow() with possibly infinite results and update any terraform query -policies invocations that pass non-directory paths, and should rebuild or upgrade to pick up the eMudhra CA trust fix.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Review configurations that use log() or pow() for results that may be infinite, since these now error. Check any scripts that pass a non-directory path to terraform query -policies. Ephemeral resource renewal diagnostics may now surface warnings that were previously hidden. version JSON output adds a format_version field; consumers should parse it or use current hashicorp/terraform-json and terraform-exec.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>1.17.0 (October 21, 2026)</h5>
 <p>NEW FEATURES:</p>

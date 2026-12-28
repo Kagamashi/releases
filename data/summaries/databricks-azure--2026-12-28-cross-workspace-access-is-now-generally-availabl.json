@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-28-cross-workspace-access-is-now-generally-availabl",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:18Z",
+  "summary": {
+    "headline": "Azure Databricks: cross-workspace access for serverless workloads now generally available",
+    "tldr": [
+      "Cross-workspace access for serverless workloads is now generally available (GA).",
+      "Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.",
+      "Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).",
+      "No breaking changes, security fixes, or deprecations are listed in this entry."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Accounts on the Beta cross-workspace settings keep them until an upcoming upgrade; the notes do not say when that upgrade happens or what it changes. Review the Cross-workspace access documentation before that upgrade and plan network policy rules accordingly.",
+    "impact": "Account admins using serverless workloads across multiple workspaces can now manage allow and deny rules via network policy, but Beta-configured accounts should watch for the upcoming upgrade that will migrate their settings.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers",
+      "security"
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/keda/v2.21.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="KEDA v2.21.1">
-<meta property="og:description" content="We are happy to release KEDA 2.21.1 🎉 Improvements · e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) · 3b98b80 : Dependencies: Update Go toolchain to…">
+<meta property="og:description" content="KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/keda/v2.21.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/keda--v2.21.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.21.1** \u2014 15 Nov 2026\n\nWe are happy to release KEDA 2.21.1 \ud83c\udf89 Improvements \u00b7 e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) \u00b7 3b98b80 : Dependencies: Update\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/keda/v2.21.1/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.21.1)", "plain": "KEDA v2.21.1 - 15 Nov 2026\n\nWe are happy to release KEDA 2.21.1 \ud83c\udf89 Improvements \u00b7 e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) \u00b7 3b98b80 : Dependencies: Update\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/keda/v2.21.1/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.21.1", "slack": "*KEDA v2.21.1* \u2014 15 Nov 2026\nWe are happy to release KEDA 2.21.1 \ud83c\udf89 Improvements \u00b7 e5db8ac : General: Skip unchanged streamed metric specs (#8306) (@keda-cherry-pick-bot[bot]) \u00b7 3b98b80 : Dependencies: Update\u2026\n\u003chttps://kagamashi.github.io/releases/r/keda/v2.21.1/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.21.1|Original release notes\u003e", "subject": "[Releases] KEDA v2.21.1", "title": "KEDA v2.21.1", "url": "https://kagamashi.github.io/releases/r/keda/v2.21.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.21.1** \u2014 15 Nov 2026\n\nKEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates\n\n- Patch release v2.21.1 of KEDA, published 2026-11-15\n- Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)\n- Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping\n- Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3\n\n[Details](https://kagamashi.github.io/releases/r/keda/v2.21.1/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.21.1)", "plain": "KEDA v2.21.1 - 15 Nov 2026\n\nKEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates\n\n* Patch release v2.21.1 of KEDA, published 2026-11-15\n* Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)\n* Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping\n* Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3\n\nImpact: Upgrade to v2.21.1 for the HPA ownership and scaler fixes; watch InfluxDB and ArangoDB triggers for changed behaviour after the upgrade.\n\nDetails: https://kagamashi.github.io/releases/r/keda/v2.21.1/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.21.1", "slack": "*KEDA v2.21.1* \u2014 15 Nov 2026\nKEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates\n\u2022 Patch release v2.21.1 of KEDA, published 2026-11-15\n\u2022 Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)\n\u2022 Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping\n\u2022 Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3\n\u003chttps://kagamashi.github.io/releases/r/keda/v2.21.1/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.21.1|Original release notes\u003e", "subject": "[Releases] KEDA v2.21.1", "title": "KEDA v2.21.1", "url": "https://kagamashi.github.io/releases/r/keda/v2.21.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release v2.21.1 of KEDA, published 2026-11-15</li><li>Fixes: HPA management now limited to HPAs owned by the ScaledObject (#8374)</li><li>Scaler fixes: ArangoDB honours connectionLimit, Splunk Observability honours trigger metricType, InfluxDB surfaces query errors, MySQL closes sql.DB on failed initial ping</li><li>Improvements: skip unchanged streamed metric specs (#8306); Go toolchain updated to v1.27.3</li><li>Dependency updates retaining Kubernetes 1.36 and distroless base image digest bump</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade to v2.21.1 for the HPA ownership and scaler fixes; watch InfluxDB and ArangoDB triggers for changed behaviour after the upgrade.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or migrations listed in the release notes. Teams using the InfluxDB scaler may now see query errors that were previously masked as empty results, so check alerting on those triggers. Teams using the ArangoDB scaler should note that connections are now limited to connectionLimit. Teams relying on the HPA behaviour should verify that KEDA only manages HPAs it owns.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>We are happy to release KEDA 2.21.1 🎉</p>
 <h5>Improvements</h5>

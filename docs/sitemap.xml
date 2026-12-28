@@ -7,6 +7,7 @@
   <url><loc>https://kagamashi.github.io/releases/c/cloud/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/c/k8s/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/c/iac/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/vllm/v0.36.0/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/ollama/v0.40.26/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/claude-code/v2.1.358/</loc><lastmod>2026-12-28</lastmod></url>
@@ -14,6 +15,7 @@
   <url><loc>https://kagamashi.github.io/releases/r/claude-code/v2.1.357/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/openai-python/v3.76.0/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/openai-python/v3.75.0/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/claude-code/v2.1.356/</loc><lastmod>2026-12-28</lastmod></url>
@@ -52,8 +54,6 @@
   <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/ollama/v0.40.25/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://kagamashi.github.io/releases/r/dagster/1.13.35/</loc><lastmod>2026-12-28</lastmod></url>

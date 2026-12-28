@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "dbt-core--v1.12.7",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:49Z",
+  "summary": {
+    "headline": "dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps credential change",
+    "tldr": [
+      "Adds state_decision_id attribute to RunResult.",
+      "Source freshness now falls back to per-source checks when batch metadata computation fails, instead of skipping all selected sources (relevant since skip_nodes_if_on_run_start_fails defaults to True).",
+      "--cache-selected-only is now honored by compile, show and docs generate, not only run.",
+      "dbt deps git packages now receive credentials via a git credential helper instead of the clone URL; fixes subdirectory installs and redirecting repos with newer libcurl.",
+      "New behavior flag builtin_macros_prefer_overrides (default false) controls macro override precedence for builtin macros."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or deprecations listed. If you use dbt deps with git packages that embed credentials in URLs, verify clones still succeed after upgrading, since credential handling changed. If you run freshness checks with skip_nodes_if_on_run_start_fails enabled, expect per-source fallback behavior rather than skipped sources when batch metadata fails. The new builtin_macros_prefer_overrides flag is off by default; enabling it changes which macro implementation is chosen for builtin macros.",
+    "impact": "Teams using dbt deps with git packages, source freshness checks, or state/defer workflows should verify behavior after upgrading; no required migrations are listed.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

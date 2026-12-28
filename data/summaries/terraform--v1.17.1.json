@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "terraform--v1.17.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:35:32Z",
+  "summary": {
+    "headline": "Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)",
+    "tldr": [
+      "Patch release v1.17.1, published 2026-10-28, containing only bug fixes.",
+      "fmt: original file content is preserved if Terraform fails while writing the file (#39303).",
+      "Module policies are now always evaluated during destroy plans (#39455).",
+      "Stacks: every policy result for a replaced resource instance is reported, not just one (#39453)."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the notes. Teams using policy checks on destroy plans or Stacks replacements should expect policy results that previously were missing or partial.",
+    "impact": "Upgrade at your convenience; teams relying on module policies during destroy or on Stacks replacement policy output should verify their policy results after upgrading.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "infrastructure teams using Terraform policy",
+      "Terraform Stacks users"
+    ]
+  }
+}

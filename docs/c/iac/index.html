@@ -180,7 +180,7 @@ Terraform, providers and platform tooling.    </p>
          data-date="2026-11-11T11:56:51Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="terraform hashicorp v1.17.2 v1.17.2 iac core">
+         data-search="terraform hashicorp v1.17.2 v1.17.2 iac core terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings) patch release published 2026-11-11 with no breaking changes or security fixes listed enhancement: reduced allocations and improved performance when generating configuration from large hcp terraform queries (#39470) bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507) bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">
@@ -200,7 +200,8 @@ Terraform, providers and platform tooling.    </p>
   </h3>
 
 
-  <p class="card-excerpt">1.17.2 (November 11, 2026) ENHANCEMENTS: · query: Improve performance and reduce allocations when generating configuration from large HCP Terraform queries. (#39470) BUG FIXES: · Providers referencing a managed…</p>
+  <ul class="card-tldr">
+<li>Patch release published 2026-11-11 with no breaking changes or security fixes listed</li><li>Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)</li><li>Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-11T11:56:51Z" title="11 Nov 2026">1 month ago</time>
@@ -218,7 +219,7 @@ Terraform, providers and platform tooling.    </p>
          data-date="2026-10-28T18:02:22Z"
          data-first-seen="2026-10-28T00:00:00Z"
          data-flags=""
-         data-search="terraform hashicorp v1.17.1 v1.17.1 iac core">
+         data-search="terraform hashicorp v1.17.1 v1.17.1 iac core terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, stacks policy reporting) patch release v1.17.1, published 2026-10-28, containing only bug fixes. fmt: original file content is preserved if terraform fails while writing the file (#39303). module policies are now always evaluated during destroy plans (#39455). stacks: every policy result for a replaced resource instance is reported, not just one (#39453).">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">
@@ -238,7 +239,8 @@ Terraform, providers and platform tooling.    </p>
   </h3>
 
 
-  <p class="card-excerpt">1.17.1 (October 28, 2026) BUG FIXES: · fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) · Always evaluate module policies during destroy plan…</p>
+  <ul class="card-tldr">
+<li>Patch release v1.17.1, published 2026-10-28, containing only bug fixes.</li><li>fmt: original file content is preserved if Terraform fails while writing the file (#39303).</li><li>Module policies are now always evaluated during destroy plans (#39455).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-10-28T18:02:22Z" title="28 Oct 2026">2 months ago</time>
@@ -255,7 +257,7 @@ Terraform, providers and platform tooling.    </p>
          data-date="2026-10-22T09:30:19Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="security deprecation"
-         data-search="terraform hashicorp v1.16.7 v1.16.7 iac core">
+         data-search="terraform hashicorp v1.16.7 v1.16.7 iac core terraform v1.16.7: panic fix in command/test and go 1.26.10 rebuild for cve-2026-111943 fixes a panic in command/test when testing schemas with deprecated values (#39406) rebuilt with go 1.26.10, which no longer trusts certificates issued through compromised emudhra intermediate cas addresses cve-2026-111943 via the go toolchain update (#39417) no breaking changes or deprecations listed">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">
@@ -275,7 +277,8 @@ Terraform, providers and platform tooling.    </p>
   </h3>
 
 
-  <p class="card-excerpt">1.16.7 (October 22, 2026) BUG FIXES: · command/test: Avoid panic when testing schema w/ deprecated values (#39406) NOTES: · Terraform is now built with Go 1.26.10, which no longer trusts certificates issued through a…</p>
+  <ul class="card-tldr">
+<li>Fixes a panic in command/test when testing schemas with deprecated values (#39406)</li><li>Rebuilt with Go 1.26.10, which no longer trusts certificates issued through compromised eMudhra intermediate CAs</li><li>Addresses CVE-2026-111943 via the Go toolchain update (#39417)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-10-22T09:30:19Z" title="22 Oct 2026">2 months ago</time>
@@ -291,15 +294,15 @@ Terraform, providers and platform tooling.    </p>
          data-risk="high"
          data-date="2026-10-21T17:32:54Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="security"
-         data-search="terraform hashicorp v1.17.0 v1.17.0 iac core">
+         data-flags="breaking security"
+         data-search="terraform hashicorp v1.17.0 v1.17.0 iac core terraform v1.17.0: policy ga, -minimal-refresh, and go 1.26.10 with emudhra ca distrust (cve-2026-111943) terraform policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks. new -minimal-refresh planning option refreshes only resources with proposed changes. provider requirements now accept variables and locals (#39153). built with go 1.26.10, which stops trusting certificates from compromised emudhra intermediate cas (cve-2026-111943). log and pow functions now raise errors on +/- infinity results instead of returning them, and terraform query -policies rejects non-directory paths.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">
         IaC &amp; Platform
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="terraform"
             aria-label="Pin Terraform to My stack" title="Pin to My stack">★</button>
@@ -312,7 +315,8 @@ Terraform, providers and platform tooling.    </p>
   </h3>
 
 
-  <p class="card-excerpt">1.17.0 (October 21, 2026) NEW FEATURES: · Terraform now supports variables and locals in provider requirements (#39153) · A new -minimal-refresh planning option has been added, which will only refresh resources that…</p>
+  <ul class="card-tldr">
+<li>Terraform Policy is generally available; -policies on plan, apply, and query no longer needs experimental flags, and query policies now evaluate resources discovered by list blocks.</li><li>New -minimal-refresh planning option refreshes only resources with proposed changes.</li><li>Provider requirements now accept variables and locals (#39153).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-10-21T17:32:54Z" title="21 Oct 2026">2 months ago</time>

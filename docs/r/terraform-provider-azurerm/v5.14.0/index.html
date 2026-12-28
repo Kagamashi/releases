@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform Provider AzureRM v5.14.0">
-<meta property="og:description" content="5.14.0 (November 13, 2026) FEATURES: · New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) · New Resource: azurerm_cognitive_account_project_connection_entra_id…">
+<meta property="og:description" content="terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform-provider-azurerm--v5.14.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">Cloud &amp; Azure</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">terraform</span><span class="chip chip-tag">azure</span>    </div>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">terraform</span><span class="chip chip-tag">azure</span>    </div>
 
     <h1>
       Terraform Provider AzureRM
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureRM v5.14.0** \u2014 13 Nov 2026\n\n5.14.0 (November 13, 2026) FEATURES: \u00b7 New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) \u00b7 New Resource:\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0)", "plain": "Terraform Provider AzureRM v5.14.0 - 13 Nov 2026\n\n5.14.0 (November 13, 2026) FEATURES: \u00b7 New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) \u00b7 New Resource:\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/\nRelease notes: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0", "slack": "*Terraform Provider AzureRM v5.14.0* \u2014 13 Nov 2026\n5.14.0 (November 13, 2026) FEATURES: \u00b7 New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) \u00b7 New Resource:\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureRM v5.14.0", "title": "Terraform Provider AzureRM v5.14.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureRM v5.14.0** \u2014 13 Nov 2026\n\nterraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties\n\n- New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)\n- azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings\n- azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)\n- Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)\n\n**Breaking changes**\n- azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0)", "plain": "Terraform Provider AzureRM v5.14.0 - 13 Nov 2026\n\nterraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties\n\n* New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)\n* azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings\n* azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)\n* Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)\n\nImpact: Platform teams using azurerm_role_assignment should run a plan after upgrading to confirm the deterministic name change does not produce unexpected replacements, and teams using azurerm_eventgrid_partner_configuration should verify their partner_authorization blocks set one of the two partner properties.\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/\nRelease notes: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0", "slack": "*Terraform Provider AzureRM v5.14.0* \u2014 13 Nov 2026\nterraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties\n\u2022 New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)\n\u2022 azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings\n\u2022 azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)\n\u2022 Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)\n:warning: Breaking: azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureRM v5.14.0", "title": "Terraform Provider AzureRM v5.14.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>New resource and list resource azurerm_cognitive_account_project_connection_entra_id (#32628)</li><li>azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed; omitted values preserve source/Azure-chosen settings</li><li>azurerm_role_assignment name is now deterministically generated to align with ARM, Bicep, and Azure CLI (#32446)</li><li>Key Vault secret, secrets data source and ephemeral resource migrated to go-azure-sdk (#32257)</li><li>Bug fixes: container app environment GPU workload profiles, cost management scheduled action email_address_sender marked O+C</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Platform teams using azurerm_role_assignment should run a plan after upgrading to confirm the deterministic name change does not produce unexpected replacements, and teams using azurerm_eventgrid_partner_configuration should verify their partner_authorization blocks set one of the two partner properties.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Review azurerm_role_assignment plans after upgrading since name generation changed to deterministic (#32446). Note that azurerm_mongo_cluster storage_size_in_gb and storage_type are now optional and computed (#33361), and azurerm_eventgrid_partner_configuration requires at least one of partner_name or partner_registration_id per partner_authorization block (#33770). Also note the Go toolchain was bumped to 1.26.11 (#33843).</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">infrastructure as code maintainers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>5.14.0 (November 13, 2026)</h5>
 <p>FEATURES:</p>
@@ -174,7 +195,7 @@
       </li>
       <li>
         <a href="../../../r/terraform-provider-azurerm/v5.13.0/">v5.13.0</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-11-05T20:00:39Z">05 Nov 2026</time>
       </li>
       <li>

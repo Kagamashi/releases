@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:34:20Z",
+  "summary": {
+    "headline": "Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release",
+    "tldr": [
+      "Accounts using Beta cross-workspace settings will be moved to the generally available version in an upcoming release",
+      "GA configuration lives on the Cross-workspace tab of a network policy",
+      "Existing Beta cross-workspace rules carry over automatically",
+      "No removed APIs, required migrations, or security fixes are mentioned in the notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No action is described as required. Accounts using Beta cross-workspace settings should review their network policy Cross-workspace tab once the GA version is live to confirm carried-over rules match intent. Release date is not stated in the notes.",
+    "impact": "Teams using Beta cross-workspace network settings should expect an automatic migration to GA and verify their cross-workspace rules after the change lands.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers",
+      "security"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "kustomize--v5.8.3",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T23:36:01Z",
+  "summary": {
+    "headline": "Kustomize v5.8.3: dependency cleanup and Go 1.27 bump, no functional changes",
+    "tldr": [
+      "Removes dependencies and compressed blobs that blocked bumping kustomize inside kubectl",
+      "No functional changes to kustomize per release notes",
+      "Bumps build toolchain to Go 1.27 and updates kube-openapi (#6310)",
+      "Updates kyaml, cmd/config and api modules to v0.21.3 (#6318, #6320, #6321)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No functional changes are listed. The Go toolchain moves to 1.27, so teams building kustomize from source or pinning its Go version should confirm their build environment supports it.",
+    "impact": "Teams consuming the kustomize binary or the kyaml/api modules can upgrade without expected behavior changes; teams building from source should verify the Go 1.27 toolchain requirement.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

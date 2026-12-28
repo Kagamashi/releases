@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform/v1.17.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform v1.17.1">
-<meta property="og:description" content="1.17.1 (October 28, 2026) BUG FIXES: · fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) · Always evaluate module policies…">
+<meta property="og:description" content="Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform/v1.17.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform--v1.17.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.1** \u2014 28 Oct 2026\n\n1.17.1 (October 28, 2026) BUG FIXES: \u00b7 fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) \u00b7 Always\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.1/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.1)", "plain": "Terraform v1.17.1 - 28 Oct 2026\n\n1.17.1 (October 28, 2026) BUG FIXES: \u00b7 fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) \u00b7 Always\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.1/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.1", "slack": "*Terraform v1.17.1* \u2014 28 Oct 2026\n1.17.1 (October 28, 2026) BUG FIXES: \u00b7 fmt: The original content of a file is now preserved if Terraform experiences an error writing to the original file. (#39303) \u00b7 Always\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.1/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.1|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.1", "title": "Terraform v1.17.1", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.1** \u2014 28 Oct 2026\n\nTerraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)\n\n- Patch release v1.17.1, published 2026-10-28, containing only bug fixes.\n- fmt: original file content is preserved if Terraform fails while writing the file (#39303).\n- Module policies are now always evaluated during destroy plans (#39455).\n- Stacks: every policy result for a replaced resource instance is reported, not just one (#39453).\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.1/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.1)", "plain": "Terraform v1.17.1 - 28 Oct 2026\n\nTerraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)\n\n* Patch release v1.17.1, published 2026-10-28, containing only bug fixes.\n* fmt: original file content is preserved if Terraform fails while writing the file (#39303).\n* Module policies are now always evaluated during destroy plans (#39455).\n* Stacks: every policy result for a replaced resource instance is reported, not just one (#39453).\n\nImpact: Upgrade at your convenience; teams relying on module policies during destroy or on Stacks replacement policy output should verify their policy results after upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.1/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.1", "slack": "*Terraform v1.17.1* \u2014 28 Oct 2026\nTerraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)\n\u2022 Patch release v1.17.1, published 2026-10-28, containing only bug fixes.\n\u2022 fmt: original file content is preserved if Terraform fails while writing the file (#39303).\n\u2022 Module policies are now always evaluated during destroy plans (#39455).\n\u2022 Stacks: every policy result for a replaced resource instance is reported, not just one (#39453).\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.1/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.1|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.1", "title": "Terraform v1.17.1", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release v1.17.1, published 2026-10-28, containing only bug fixes.</li><li>fmt: original file content is preserved if Terraform fails while writing the file (#39303).</li><li>Module policies are now always evaluated during destroy plans (#39455).</li><li>Stacks: every policy result for a replaced resource instance is reported, not just one (#39453).</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade at your convenience; teams relying on module policies during destroy or on Stacks replacement policy output should verify their policy results after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes, security fixes, or deprecations are listed in the notes. Teams using policy checks on destroy plans or Stacks replacements should expect policy results that previously were missing or partial.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">infrastructure teams using Terraform policy</span><span class="chip chip-tag">Terraform Stacks users</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>1.17.1 (October 28, 2026)</h5>
 <p>BUG FIXES:</p>

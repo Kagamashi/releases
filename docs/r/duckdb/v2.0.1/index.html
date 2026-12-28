@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/duckdb/v2.0.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="DuckDB v2.0.1">
-<meta property="og:description" content="This is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What&#39;s Changed · Merge Rust extension CI groups by @smvv in…">
+<meta property="og:description" content="DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/duckdb/v2.0.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/duckdb--v2.0.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.1** \u2014 20 Nov 2026\n\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v2.0.1/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.1)", "plain": "DuckDB v2.0.1 - 20 Nov 2026\n\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v2.0.1/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.1", "slack": "*DuckDB v2.0.1* \u2014 20 Nov 2026\nThis is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: What\u0027s Changed \u00b7 Merge Rust extension CI groups\u2026\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v2.0.1/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.1|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.1", "title": "DuckDB v2.0.1", "url": "https://kagamashi.github.io/releases/r/duckdb/v2.0.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v2.0.1** \u2014 20 Nov 2026\n\nDuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI\n\n- Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.\n- Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.\n- Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.\n- Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v2.0.1/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.1)", "plain": "DuckDB v2.0.1 - 20 Nov 2026\n\nDuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI\n\n* Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.\n* Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.\n* Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.\n* Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.\n\nImpact: Teams running v2.0.0 should plan to upgrade to v2.0.1 as a routine bugfix, and verify any C API loadable extensions and secret-handling or Parquet/Iceberg workloads in staging first.\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v2.0.1/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v2.0.1", "slack": "*DuckDB v2.0.1* \u2014 20 Nov 2026\nDuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI\n\u2022 Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.\n\u2022 Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.\n\u2022 Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.\n\u2022 Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v2.0.1/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v2.0.1|Original release notes\u003e", "subject": "[Releases] DuckDB v2.0.1", "title": "DuckDB v2.0.1", "url": "https://kagamashi.github.io/releases/r/duckdb/v2.0.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and CI</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release on the v2.0 line fixing issues found after v2.0.0; no breaking changes or security fixes are listed in the notes.</li><li>Parquet writer keeps column min/max in RETURN_STATS for row groups holding only NULLs, and adds a parquet_can_have_nan setting as the default for the can_have_nan option.</li><li>Adds casts from TIMESTAMPTZ_NS to TIMESTAMP and fixes ANY/ALL comparisons against ARRAY(SELECT ...) and appends of oversized chunks that need a cast.</li><li>Extension and dependency bumps include aws, azure, glue, iceberg, avro, vortex, httpfs (S3 throttling and per-file credentials), ducklake, Postgres/MySQL/SQLite, and the default extension list now includes glue and legacy_parser.</li><li>Secrets now redact refresh_info in safe mode, and CREATE EXTENSION REPOSITORY &lt;host&gt; is introduced; a revert of refusing CREATE SECRET when enable_external_access is false is also included.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running v2.0.0 should plan to upgrade to v2.0.1 as a routine bugfix, and verify any C API loadable extensions and secret-handling or Parquet/Iceberg workloads in staging first.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or deprecations are listed in the release notes. Review the full changelog at https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1 if you use C API loadable extensions, since PR #29057 changes them to export only the entrypoint, and if you rely on secret refresh_info output, since PR #28679 redacts it in safe mode. The announcement is at https://duckdb.org/2026/11/20/announcing-duckdb-201.html.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">extension authors</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>This is a bug fix release for various issues discovered after we released v2.0.0.</p>
 <p>Please also refer to the announcement blog post: <a target="_blank" rel="noopener nofollow ugc" href="https://duckdb.org/2026/11/20/announcing-duckdb-201.html" rel="nofollow">https://duckdb.org/2026/11/20/announcing-duckdb-201.html</a></p>
@@ -192,7 +209,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/duckdb/v2.0.0/">v2.0.0</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-10-21T12:49:12Z">21 Oct 2026</time>
       </li>
       <li>

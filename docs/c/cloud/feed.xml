@@ -157,7 +157,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/</guid>
       <pubDate>Mon, 23 Nov 2026 21:12:25 +0000</pubDate>
       <category>cloud</category>
-      <description>Azure Speech in Foundry Tools provides HD V3 voices with style and instruction control in public preview.Use supported controls to shape voice delivery for voice agents, narration, and other speech experiences.Learn more.</description>
+      <description>Azure Speech HD V3 voices gain style and instruction control in public preview</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.93.0</title>
@@ -165,7 +165,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.93.0/</guid>
       <pubDate>Sun, 15 Nov 2026 23:14:00 +0000</pubDate>
       <category>cloud</category>
-      <description>SHA256 hashes of the release artifacts</description>
+      <description>Azure CLI 2.93.0 released: only SHA256 artifact hashes listed in the notes, no change details</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.14.0</title>
@@ -173,7 +173,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/</guid>
       <pubDate>Fri, 13 Nov 2026 16:47:27 +0000</pubDate>
       <category>cloud</category>
-      <description>5.14.0 (November 13, 2026) FEATURES: · New List Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) · New Resource: azurerm_cognitive_account_project_connection_entra_id (#32628) ENHANCEMENTS: · dependencies: cdn - update API version to 2026-10-01 (#33752) · dependencies:…</description>
+      <description>terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Key Vault secret SDK migration, and several new AKS/VNet/PE properties</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.13.0</title>
@@ -181,7 +181,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.13.0/</guid>
       <pubDate>Thu, 05 Nov 2026 20:00:39 +0000</pubDate>
       <category>cloud</category>
-      <description>5.13.0 (November 5, 2026) FEATURES: · New List Resource: azurerm_automation_runtime_environment_package (#33742) · New List Resource: azurerm_data_protection_backup_instance_cosmosdb_account (#33535) · New Resource: azurerm_data_protection_backup_instance_cosmosdb_account (#33535) ENHANCEMENTS: ·…</description>
+      <description>AzureRM v5.13.0: new Cosmos DB backup resource; netapp_volume unix_permissions default removed</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.92.0</title>
@@ -189,7 +189,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.92.0/</guid>
       <pubDate>Tue, 03 Nov 2026 00:37:22 +0000</pubDate>
       <category>cloud</category>
-      <description>SHA256 hashes of the release artifacts</description>
+      <description>Azure CLI 2.92.0 released; notes list only SHA256 artifact hashes, no changelog details</description>
     </item>
     <item>
       <title>Terraform Provider AzureRM v5.12.0</title>
@@ -197,7 +197,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/</guid>
       <pubDate>Thu, 29 Oct 2026 14:59:45 +0000</pubDate>
       <category>cloud</category>
-      <description>5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk - update to v0.20261027.1151402 (#33734) · dependencies: golang.org/x/crypto - update to 0.58.0…</description>
+      <description>terraform-provider-azurerm v5.12.0: new relay namespace data source, dependency bumps, and several bug fixes</description>
     </item>
     <item>
       <title>Azure CLI azure-cli-2.91.0</title>
