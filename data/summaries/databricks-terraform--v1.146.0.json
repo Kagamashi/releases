@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "databricks-terraform--v1.146.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:31Z",
+  "summary": {
+    "headline": "Databricks Terraform Provider v1.146.0: breaking removal of connection secrets map, new write-only notification arguments, bug fixes",
+    "tldr": [
+      "Breaking: the `secrets` argument on Unity Catalog connections is removed; move entries into `options` as `{{secrets/...}}` references (#6211)",
+      "New write-only arguments on `databricks_notification_destination` (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo`, `integration_key_wo`) with `config_wo_version`, keeping secrets out of state",
+      "Import of workspace-level resources via account-level or unified-host provider now supported through import block `identity` (Terraform 1.12+)",
+      "Fixes: permanent plan diff for Microsoft Teams notification destinations; crashes on unknown enum values and on `databricks_sql_query` parameter blocks without a type now return errors",
+      "Exporter adds Lakewatch resources as dependencies of `databricks_catalog` (#6171)"
+    ],
+    "breaking": [
+      "`secrets` argument removed from connection resources; move each entry into `options` and wrap the secret name in `{{secrets/...}}` (#6211)",
+      "Import identity state written by this version cannot be read by older provider versions on Terraform 1.12 and 1.13 (`failed to decode identity`); downgrading requires `terraform apply -refresh-only` with the older provider on Terraform 1.14+, or removing and re-importing the resource"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading, replace every connection `secrets = { ... }` block with entries in `options` using `{{secrets/catalog.schema.name}}` values. If you use Terraform 1.12 or 1.13 with the import identity feature, do not downgrade the provider without first running `terraform apply -refresh-only` on Terraform 1.14+, or re-import affected resources with the older provider.",
+    "impact": "Update any Unity Catalog connection definitions that use the removed `secrets` argument before upgrading, and if you import workspace resources through an account-level or unified provider, plan for the state compatibility issue when downgrading on Terraform 1.12 or 1.13.",
+    "risk": "high",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "infrastructure as code maintainers"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:28Z",
+  "summary": {
+    "headline": "Azure Foundry IQ: IQ Retriever Zero enters public preview",
+    "tldr": [
+      "IQ Retriever Zero is now in public preview in Foundry IQ",
+      "Uses an iterative retrieval model that splits complex questions into focused searches",
+      "The model reviews results and searches again when needed, within a configured budget",
+      "Retrieved evidence is passed to the answering model"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or breaking change is described in the notes. The notes do not specify configuration names, flags, API surfaces, or budget settings, and they are truncated mid-sentence.",
+    "impact": "Teams using Foundry IQ for retrieval-augmented answers can evaluate IQ Retriever Zero in preview, noting that it is a preview feature and that the notes give no details on how the retrieval budget is configured or on its cost.",
+    "risk": "medium",
+    "audience": [
+      "data engineers",
+      "platform",
+      "AI/ML engineers"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "azure-cli--azure-cli-2.94.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:50Z",
+  "summary": {
+    "headline": "Azure CLI 2.94.0: notes list only artifact SHA256 hashes, no change details",
+    "tldr": [
+      "Release notes provided contain no feature, fix, or API changes; they cover only the title, a link to the docs release notes, and SHA256 hashes for the artifacts",
+      "Artifacts listed: Linux arm64 and x86_64 tarballs, macOS arm64 and x86_64 tarballs, x64 MSI and ZIP for Windows, and a generic MSI",
+      "No breaking changes, security fixes, or deprecations are stated in the provided text",
+      "The full changelog is at the linked MicrosoftDocs release-notes page, which was not included here"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Verify downloaded artifacts against the published SHA256 hashes before installing. Review the linked MicrosoftDocs release-notes page for the actual changes in 2.94.0, since they were not included in the provided notes.",
+    "impact": "If you install or pin Azure CLI 2.94.0, verify the artifact checksum and check the linked changelog for behaviour changes before rolling it out, because this summary cannot confirm any.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers"
+    ]
+  }
+}

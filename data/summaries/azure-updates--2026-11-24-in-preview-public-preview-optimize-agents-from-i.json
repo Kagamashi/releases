@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-24-in-preview-public-preview-optimize-agents-from-i",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:03Z",
+  "summary": {
+    "headline": "Azure Foundry Agent Service: optimize agents from insights now in public preview",
+    "tldr": [
+      "Public preview: optimization from insights in Foundry Agent Service, available in the Foundry portal",
+      "Starts from an eligible insight in a prompt-agent trace",
+      "Generates and evaluates candidate changes to agent instructions and function-calling tool descriptions",
+      "Release notes are truncated; no breaking changes, security fixes, or deprecations are listed in the available text"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps given in the available notes. The text is truncated, so check the full entry at https://azure.microsoft.com/updates?id=581483 for details, limits, and preview terms before relying on it.",
+    "impact": "Teams using prompt agents in Foundry Agent Service can try this preview to tune agent instructions and tool descriptions from trace insights, but should not depend on it in production while it is in preview.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "AI/ML application teams using Foundry Agent Service"
+    ]
+  }
+}

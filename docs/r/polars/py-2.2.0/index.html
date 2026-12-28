@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/polars/py-2.2.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Polars (Python) py-2.2.0">
-<meta property="og:description" content="🏆 Highlights · Out-of-core joins (#30679) 💥 Breaking changes · Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026) · Require scalar function arguments at plan time…">
+<meta property="og:description" content="Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/polars/py-2.2.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/polars--py-2.2.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,16 +105,30 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Polars (Python) py-2.2.0** \u2014 24 Nov 2026\n\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n\n\n**Breaking changes**\n- Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026)\n- Require scalar function arguments at plan time (#30914)\n- Make SQL DELETE change the registered table in a SQLContext (#30869)\n\n[Details](https://kagamashi.github.io/releases/r/polars/py-2.2.0/) \u00b7 [Original release notes](https://github.com/pola-rs/polars/releases/tag/py-2.2.0)", "plain": "Polars (Python) py-2.2.0 - 24 Nov 2026\n\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/polars/py-2.2.0/\nRelease notes: https://github.com/pola-rs/polars/releases/tag/py-2.2.0", "slack": "*Polars (Python) py-2.2.0* \u2014 24 Nov 2026\n\ud83c\udfc6 Highlights \u00b7 Out-of-core joins (#30679) \ud83d\udca5 Breaking changes \u00b7 Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026) \u00b7 Require scalar function\u2026\n:warning: Breaking: Add Expr.bin.find(\\_many), and return char offsets in Expr.str.find(\\_many) (#31026)\n:warning: Breaking: Require scalar function arguments at plan time (#30914)\n\u003chttps://kagamashi.github.io/releases/r/polars/py-2.2.0/|Details\u003e \u00b7 \u003chttps://github.com/pola-rs/polars/releases/tag/py-2.2.0|Original release notes\u003e", "subject": "[Releases] Polars (Python) py-2.2.0", "title": "Polars (Python) py-2.2.0", "url": "https://kagamashi.github.io/releases/r/polars/py-2.2.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Polars (Python) py-2.2.0** \u2014 24 Nov 2026\n\nPython Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE\n\n- Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads\n- Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)\n- Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)\n- Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions\n\n**Breaking changes**\n- Expr.str.find(_many) now return char offsets (#31026), and Expr.bin.find(_many) was added in the same change\n- Scalar function arguments are required at plan time (#30914)\n- SQL DELETE now changes the registered table in a SQLContext (#30869)\n\n[Details](https://kagamashi.github.io/releases/r/polars/py-2.2.0/) \u00b7 [Original release notes](https://github.com/pola-rs/polars/releases/tag/py-2.2.0)", "plain": "Polars (Python) py-2.2.0 - 24 Nov 2026\n\nPython Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE\n\n* Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads\n* Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)\n* Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)\n* Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions\n\nImpact: Teams using str.find/find_many or SQL DELETE on a SQLContext should verify behaviour after upgrading, since outputs and table state change; other changes are additive or performance-related.\n\nDetails: https://kagamashi.github.io/releases/r/polars/py-2.2.0/\nRelease notes: https://github.com/pola-rs/polars/releases/tag/py-2.2.0", "slack": "*Polars (Python) py-2.2.0* \u2014 24 Nov 2026\nPython Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE\n\u2022 Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads\n\u2022 Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)\n\u2022 Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)\n\u2022 Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions\n:warning: Breaking: Expr.str.find(_many) now return char offsets (#31026), and Expr.bin.find(_many) was added in the same change\n:warning: Breaking: Scalar function arguments are required at plan time (#30914)\n\u003chttps://kagamashi.github.io/releases/r/polars/py-2.2.0/|Details\u003e \u00b7 \u003chttps://github.com/pola-rs/polars/releases/tag/py-2.2.0|Original release notes\u003e", "subject": "[Releases] Polars (Python) py-2.2.0", "title": "Polars (Python) py-2.2.0", "url": "https://kagamashi.github.io/releases/r/polars/py-2.2.0/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-breaking">
-        <h2>Breaking changes</h2>
-        <ul><li>Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026)</li><li>Require scalar function arguments at plan time (#30914)</li><li>Make SQL DELETE change the registered table in a SQLContext (#30869)</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads</li><li>Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)</li><li>Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)</li><li>Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions</li><li>Security: no CVEs or security fixes listed in the notes</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Expr.str.find(_many) now return char offsets (#31026), and Expr.bin.find(_many) was added in the same change</li><li>Scalar function arguments are required at plan time (#30914)</li><li>SQL DELETE now changes the registered table in a SQLContext (#30869)</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using str.find/find_many or SQL DELETE on a SQLContext should verify behaviour after upgrading, since outputs and table state change; other changes are additive or performance-related.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Review any use of Expr.str.find/find_many for offset semantics, any SQLContext code relying on DELETE leaving the registered table unchanged, and any function calls passing non-scalar arguments. Test SQL workloads against the new behaviour before upgrading. Note that the release is a minor version bump (2.2.0) and no deprecations are announced in the notes.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">analytics engineers using SQL via Polars</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

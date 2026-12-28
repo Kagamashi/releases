@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "transformers--v5.25.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:46Z",
+  "summary": {
+    "headline": "Transformers v5.25.0: new models (Ergo, PI0.5, Ovis2.5, others), kernels now default, Molmo2 and ProcessorMixin breaking changes",
+    "tldr": [
+      "Kernels becomes a base dependency and use_kernels defaults to True in from_pretrained; pass use_kernels=False to restore previous behavior",
+      "Molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated",
+      "ProcessorMixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate",
+      "Tensor parallelism on MoE is deprecated, and legacy megablocksmoe and FalconMamba mamba_inner_fn kernels are removed",
+      "New model additions include Ergo, Kolibri1_1, MiniCPM5-15B-A2.5B, PI0.5, Param2Moe, LLaVA-OneVision-1.5, and Ovis2.5"
+    ],
+    "breaking": [
+      "Kernels enabled by default in from_pretrained (use_kernels=True); RoPE, RMSNorm, activations and Mamba/FLA may load Hub kernels automatically and require a compatible kernels release",
+      "Molmo2VideoProcessor samples frames like the Hub processor's sample_frames (e.g. 21 instead of 19 frames for a 9.72 s video at 25 fps); outputs may differ and cached results should be regenerated",
+      "Molmo2 image_token_pooling and video_token_pooling indices are now per item with no batch-global offset; code relying on offsets must be updated",
+      "ProcessorMixin sub-processor loading reworked to resolve from the nested processor dict; custom processors or remote code relying on old non-keyword arguments must migrate to keyword-based flow",
+      "Causal conv1d, Mamba scan and Mamba2 SSD steps in linear attention layers exposed as kernelizable seams"
+    ],
+    "security": [],
+    "deprecations": [
+      "Tensor parallelism on MoE deprecated ([EP/TP] Deprecate TP on MoE, #50897); no date given in notes",
+      "Non-keyword argument passing for sub-processor loading deprecated; no date given in notes"
+    ],
+    "upgrade_notes": "Run your test suite with the new default: kernels are now a base dependency installed by pip install transformers, and flash_attention_2 falls back to the Hub kernel if flash-attn is absent. If you need previous behavior, pass use_kernels=False. Regenerate cached Molmo2 video outputs and update any code relying on batch-global Molmo2 pooling offsets. Migrate custom processors and remote code to the keyword-based ProcessorMixin flow. Kernels integration also bumps minimum kernels version and moves the fla hub kernel to v3.",
+    "impact": "If you run Transformers in production, pin and test before upgrading: kernels now load by default via from_pretrained, so verify output and performance with use_kernels=False as a fallback, and regenerate Molmo2 video/cached results and migrate custom processor code.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "ML engineers running Molmo2 or custom processors",
+      "teams using tensor parallelism on MoE models"
+    ]
+  }
+}

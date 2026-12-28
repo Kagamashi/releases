@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-24-in-preview-public-preview-govern-mcp-tools-with",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:05Z",
+  "summary": {
+    "headline": "Foundry Agent Service adds public preview support for routing MCP tool traffic through your own AI Gateway or Azure API Management",
+    "tldr": [
+      "Microsoft Foundry Agent Service (public preview) can route MCP tool traffic through existing AI Gateway or Azure API Management endpoints",
+      "Configure the MCP route in the gateway first, then enter the gateway-routed endpoint in Foundry",
+      "Purpose is governance of MCP tool calls by the organization's own gateway",
+      "Release notes are truncated; no further configuration details, limits, or GA timing are given"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration required. To try it, create the MCP route in AI Gateway or Azure API Management first, then configure the gateway-routed endpoint in Foundry Agent Service. The notes are truncated, so check the source page for full steps and any prerequisites.",
+    "impact": "Teams using MCP tools in Foundry Agent Service can evaluate routing those calls through their existing gateway for central governance, but this is a preview feature, so don't rely on it for production without confirming GA status and support terms.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "AI/agent developers",
+      "security governance teams"
+    ]
+  }
+}

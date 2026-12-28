@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "dbt-core--v1.12.8",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:41Z",
+  "summary": {
+    "headline": "dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs",
+    "tldr": [
+      "Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys",
+      "Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)",
+      "Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)",
+      "Also recognizes function hooks and saved query export database configs (#16767)",
+      "No breaking changes, security fixes, or deprecations listed"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are listed in the release notes. Teams using the listed Databricks, BigQuery, Snowflake, function hook, or saved query export configs may have previously seen schema validation errors for these keys; upgrading should clear them. Review the source release notes for any details not captured here.",
+    "impact": "Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

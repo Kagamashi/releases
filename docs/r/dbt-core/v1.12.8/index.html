@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="dbt Core v1.12.8">
-<meta property="og:description" content="dbt-core 1.12.8 - December 02, 2026 Fixes · Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) · Recognize Databricks row_filter, persist_constraints,…">
+<meta property="og:description" content="dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dbt-core--v1.12.8.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.8** \u2014 02 Dec 2026\n\ndbt-core 1.12.8 - December 02, 2026 Fixes \u00b7 Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) \u00b7 Recognize Databricks row_filter,\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.8)", "plain": "dbt Core v1.12.8 - 02 Dec 2026\n\ndbt-core 1.12.8 - December 02, 2026 Fixes \u00b7 Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) \u00b7 Recognize Databricks row_filter,\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.8", "slack": "*dbt Core v1.12.8* \u2014 02 Dec 2026\ndbt-core 1.12.8 - December 02, 2026 Fixes \u00b7 Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) \u00b7 Recognize Databricks row_filter,\u2026\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.12.8/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.8|Original release notes\u003e", "subject": "[Releases] dbt Core v1.12.8", "title": "dbt Core v1.12.8", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.8** \u2014 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n- Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n- Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n- Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n- Also recognizes function hooks and saved query export database configs (#16767)\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.8)", "plain": "dbt Core v1.12.8 - 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n* Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n* Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n* Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n* Also recognizes function hooks and saved query export database configs (#16767)\n\nImpact: Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.8", "slack": "*dbt Core v1.12.8* \u2014 02 Dec 2026\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\u2022 Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n\u2022 Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n\u2022 Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n\u2022 Also recognizes function hooks and saved query export database configs (#16767)\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.12.8/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.8|Original release notes\u003e", "subject": "[Releases] dbt Core v1.12.8", "title": "dbt Core v1.12.8", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys</li><li>Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)</li><li>Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)</li><li>Also recognizes function hooks and saved query export database configs (#16767)</li><li>No breaking changes, security fixes, or deprecations listed</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are listed in the release notes. Teams using the listed Databricks, BigQuery, Snowflake, function hook, or saved query export configs may have previously seen schema validation errors for these keys; upgrading should clear them. Review the source release notes for any details not captured here.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>dbt-core 1.12.8 - December 02, 2026</h5>
 <h6>Fixes</h6>

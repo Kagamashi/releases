@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "dbt-core--v2.0.15",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:22Z",
+  "summary": {
+    "headline": "dbt Core v2.0.15: BigQuery dataset-location lookup change, secret masking expanded, zip crate CVE fixes",
+    "tldr": [
+      "Features: artifact source account lists may now be empty or omitted to include all accounts in the selected deployment.",
+      "BigQuery dataset location is now read via the BigQuery API instead of INFORMATION_SCHEMA.SCHEMATA, avoiding the INFORMATION_SCHEMA rate limit.",
+      "state:modified and state:modified.macros now select a model when only an adapter.dispatch implementation of a macro it calls changes.",
+      "All DBT_ENV_SECRET_* values are masked as ***** across all commands, including logs, IDE errors and telemetry; dbt deps no longer prints secrets in package URLs.",
+      "Zip crate bumped to 9.8.2 to fix CVE-2026-115905 through CVE-2026-115909; rustls-webpki 0.101.7 removed from the dbt binary."
+    ],
+    "breaking": [],
+    "security": [
+      "Bump zip crate to 9.8.2 to fix CVE-2026-115905, CVE-2026-115906, CVE-2026-115907, CVE-2026-115908 and CVE-2026-115909.",
+      "Removed rustls-webpki 0.101.7 from the dbt binary by disabling the legacy rustls feature of the AWS SDK crates.",
+      "dbt deps no longer prints secrets from package URLs (git token in rejected git URLs, tarball URL tokens in download errors, install progress and telemetry).",
+      "DBT_ENV_SECRET_* values are now masked as ***** in the output of every command, including log messages, IDE errors and exported telemetry."
+    ],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes listed. Note that secret masking now applies to all commands and telemetry, and short or common secret values (e.g. dev) may mask matching text in log messages and string fields. BigQuery Python models can opt into the Foundry driver via DBT_ADBC_BIGQUERY_USE_FOUNDRY=1; pooling_timeout is now passed as an int. Bumped drivers: BigQuery ADBC 0.21.0.dev+dbt0.21.25, bigquery_foundry 0.21.0.dev+dbt0.1.13, Snowflake ADBC 0.21.0.dev+dbt0.21.26.",
+    "impact": "Teams running dbt Core should upgrade to pick up the zip CVE fixes and secret masking, and watch for masked short secret values in logs and for changed state:modified selection behaviour when only dispatched macro implementations change.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "security"
+    ]
+  }
+}

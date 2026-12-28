@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-30-announcing-azure-file-sync-in-australia-central",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:54Z",
+  "summary": {
+    "headline": "Azure File Sync now available in six more Azure regions, including Australia Central and Austria East",
+    "tldr": [
+      "Azure File Sync is now available in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central",
+      "The service tiers data from on-premises Windows Servers to Azure Files for hybrid use and simplified migration",
+      "The notes are truncated and do not describe any configuration changes, breaking changes, or deprecations"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No upgrade action is described in the notes. The entry announces regional availability only.",
+    "impact": "Teams that want Azure File Sync in one of the newly listed regions can now deploy there; teams already running it need no action based on these notes.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

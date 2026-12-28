@@ -269,7 +269,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.30.0/</guid>
       <pubDate>Thu, 03 Dec 2026 15:14:44 +0000</pubDate>
       <category>data</category>
-      <description>CLI · Respect CODEX_HOME and COPILOT_HOME when installing skill files. Existing links in the default home may need cleanup after switching homes. (#8277) · databricks sync and bundle file sync no longer report a remote directory as deleted when it stays because it holds files that sync does not…</description>
+      <description>Databricks CLI v1.30.0: AI tools auto-update on first run, stricter api --json, bundle fixes</description>
     </item>
     <item>
       <title>dbt Core v2.0.15</title>
@@ -277,7 +277,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dbt-core/v2.0.15/</guid>
       <pubDate>Thu, 03 Dec 2026 09:55:57 +0000</pubDate>
       <category>data</category>
-      <description>2.0.15 Released December 03, 2026 Features · Allow empty or omitted artifact source account lists to include all accounts in the selected deployment. Fixes · BigQuery: read dataset location with the BigQuery API instead of INFORMATION_SCHEMA.SCHEMATA, so it no longer counts against the…</description>
+      <description>dbt Core v2.0.15: BigQuery dataset-location lookup change, secret masking expanded, zip crate CVE fixes</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.146.0</title>
@@ -285,7 +285,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.146.0/</guid>
       <pubDate>Wed, 02 Dec 2026 15:52:40 +0000</pubDate>
       <category>data</category>
-      <description>Breaking Changes · Replace the connection secrets map with inline Unity Catalog secret references in options (#6211). The secrets argument has been removed. Move each entry into the existing options map and wrap its secret name in {{secrets/...}}: New Features and Improvements · Added write-only…</description>
+      <description>Databricks Terraform Provider v1.146.0: breaking removal of connection secrets map, new write-only notification arguments, bug fixes</description>
     </item>
     <item>
       <title>Databricks CLI v1.29.0</title>
@@ -293,7 +293,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.29.0/</guid>
       <pubDate>Wed, 02 Dec 2026 12:57:09 +0000</pubDate>
       <category>data</category>
-      <description>Notable Changes · Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH session, by approving the login in a browser on another device. See docs/device-code-login.md. (#8069) CLI · Automatic…</description>
+      <description>Databricks CLI v1.29.0: device code login, AI tools install changes, sandbox command removals, bundle engine fixes</description>
     </item>
     <item>
       <title>dbt Core v1.12.8</title>
@@ -301,7 +301,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/</guid>
       <pubDate>Wed, 02 Dec 2026 09:30:41 +0000</pubDate>
       <category>data</category>
-      <description>dbt-core 1.12.8 - December 02, 2026 Fixes · Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) · Recognize Databricks row_filter, persist_constraints, environment_key and environment_dependencies, BigQuery enable_change_history, Snowflake snapshot table_format…</description>
+      <description>dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs</description>
     </item>
     <item>
       <title>Polars (Python) py-2.2.0</title>
@@ -309,7 +309,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/polars/py-2.2.0/</guid>
       <pubDate>Tue, 24 Nov 2026 18:19:22 +0000</pubDate>
       <category>data</category>
-      <description>🏆 Highlights · Out-of-core joins (#30679) 💥 Breaking changes · Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026) · Require scalar function arguments at plan time (#30914) · Make SQL DELETE change the registered table in a SQLContext (#30869) 🚀 Performance…</description>
+      <description>Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE</description>
     </item>
     <item>
       <title>Elasticsearch v9.4.10</title>

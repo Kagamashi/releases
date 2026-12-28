@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-24-in-preview-public-preview-cost-controls-for-mode",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:14Z",
+  "summary": {
+    "headline": "Foundry public preview adds cost controls: token/spend budgets that alert via Event Grid or block requests",
+    "tldr": [
+      "Public Preview (per title) of cost controls in Microsoft Foundry for model and agent spending.",
+      "A cost control sets a spending or token budget on a Foundry resource or project.",
+      "When usage reaches a threshold you set, it sends an alert through Azure Event Grid or blocks new requests.",
+      "The release notes are truncated; budget scope options and configuration details are not included."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or upgrade steps are given. The notes are truncated mid-sentence after 'You can apply a budget to', so consult the source (https://azure.microsoft.com/updates?id=581323) for configuration details before use.",
+    "impact": "If you run agents or model deployments in Foundry, evaluate whether budgets and Event Grid alerts fit your cost governance, and note that the blocking behaviour could halt requests once a threshold is hit; this is a preview feature, so do not rely on it for production controls without checking current documentation.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "FinOps",
+      "AI/agent platform teams"
+    ]
+  }
+}

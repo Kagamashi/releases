@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-24-in-preview-public-preview-azure-developer-cli-ex",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:10Z",
+  "summary": {
+    "headline": "Azure Developer CLI extension for Document Intelligence and Content Understanding enters public preview",
+    "tldr": [
+      "Public preview of an azd extension exposing 'azd ai cu' commands for Azure Document Intelligence and Content Understanding in Foundry Tools",
+      "Commands run document analysis from the Azure Developer CLI within Microsoft Foundry",
+      "Analysis results can be saved as Markdown or JSON",
+      "Release notes are truncated and give no command reference, version number, or GA date"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration required; this is a new preview extension. The notes are truncated before the getting-started steps, so consult the source page (https://azure.microsoft.com/updates?id=581318) or the extension documentation for install and usage details before relying on it.",
+    "impact": "Teams using Azure Developer CLI with Foundry document analysis can evaluate the 'azd ai cu' commands in non-production environments, since the feature is preview-only and its details are incomplete in these notes.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers"
+    ]
+  }
+}

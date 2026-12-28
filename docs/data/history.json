@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T18:39:53Z",
+  "generated_at": "2026-12-28T15:02:28Z",
   "releases": [
     {
       "id": "vllm--v0.36.0",
@@ -4909,7 +4909,30 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Transformers v5.26.0: new Qwen4, Qwen4 MoE, Molmo3, WeatherNext 2 and Liquid Codec models; two breaking-tagged refactors",
+        "tldr": [
+          "Adds model support: Qwen4 (Qwen4ForCausalLM, Qwen4ForConditionalGeneration), Qwen4 MoE, Molmo3, WeatherNext 2 (0.25° and 1° Mini checkpoints), and Liquid Codec (LFM3-Audio speech codec)",
+          "Breaking-tagged changes: RotaryEmbedding canonical parents and renaming (#50537), and Indexer refactor (#51202)",
+          "Kernels: moves to mamba-ssm v6 and flash-attn4 v2, which no longer need pip-installed einops; fixes sonic-moe revision/version",
+          "Attention fixes: deferred generate check for linear attention and encoder-decoder models; Flash Attention re-enabled for Gemma 4 E2B/E4B without bidirectional image attention",
+          "No security fixes or deprecations listed in these notes"
+        ],
+        "breaking": [
+          "RotaryEmbedding canonical parents and renaming (PR #50537, modular cleanup PR3); the notes do not detail the specific renamed symbols",
+          "Indexer refactor (PR #51202); the notes do not detail the changed APIs"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Review any code importing or subclassing RotaryEmbedding or the indexer components before upgrading, since both changes are tagged breaking but the notes give no migration steps. If you use mamba-ssm, flash-attn or sonic-moe via Hub kernels, check that your installed versions match the new v6/v2 requirements and that einops is no longer needed for flash-attn4. Note the fix in #51687 for export after the indexer refactor, and that OpenVINO 2026.5 export fixes are included (#51584, #51674).",
+        "impact": "Teams running Transformers should test any custom RotaryEmbedding or indexer code and kernel-dependent models (Qwen3.5/3.6/3.8, Gemma 4) before rolling out v5.26.0, since the notes flag breaking refactors without detailed migration guidance.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML engineers"
+        ]
+      }
     },
     {
       "id": "terraform-provider-azurerm--v5.16.0",
@@ -4938,7 +4961,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "terraform-provider-azurerm v5.16.0: new azurerm_machine_learning_registry resource, data source and list resource; no breaking changes or security fixes",
+        "tldr": [
+          "New azurerm_machine_learning_registry resource, data source, and list resource (#32613)",
+          "azurerm_data_factory gains github_configuration.last_commit_id (resource and data source) (#33950)",
+          "azurerm_public_ip_prefix gains edge_zone; azurerm_log_analytics_saved_search can now be updated in place (#33272, #33981)",
+          "azurerm_postgresql_flexible_server sku_name accepts additional Dsv5/Dasv5/Dsv6/Dasv6/Esv5/Easv5/Esv6/Easv6 and isolated SKUs (#33979)",
+          "Bug fix: azurerm_kubernetes_automatic_cluster parsing of lowercase system/none private_dns_zone_id (#33907)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migrations or breaking changes listed. Upgrading is a provider version bump; new resource and attributes are additive. Dependency updates include go-azure-sdk v0.20261120.1084759, go-azure-helpers v0.83.0 and terraform-plugin-sdk/v2 v2.41.1.",
+        "impact": "No mandatory action; teams using azurerm_kubernetes_automatic_cluster with lowercase private DNS zone values or wanting in-place saved search updates benefit from this release, and platform teams can pin or bump the provider version after normal testing.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "infrastructure as code maintainers"
+        ]
+      }
     },
     {
       "id": "databricks-cli--v1.30.0",
@@ -4960,14 +5003,42 @@
       "compare_url": "https://github.com/databricks/cli/compare/v1.29.0...v1.30.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Databricks CLI v1.30.0: AI tools auto-update on first run, stricter api --json, bundle fixes",
+        "tldr": [
+          "AI tools installed by an earlier CLI are now updated automatically on the first run of each new CLI version; disable with `databricks aitools auto-install disable` or `DATABRICKS_AITOOLS_AUTO_INSTALL=false`.",
+          "`databricks api` now rejects array and object fields in `--json` on GET, HEAD and DELETE, and only sends `Content-Type: application/json` with a request body.",
+          "`bundle validate --strict` now fails on duplicate YAML keys, which will become a hard error in a future release.",
+          "`databricks sync` and bundle file sync warn instead of reporting a remote directory as deleted when it holds untracked files.",
+          "Bundle fixes include `bundle run --restart` validating arguments before cancelling runs, and file sync no longer overwriting lock and state files when `workspace.state_path` is under `workspace.file_path`."
+        ],
+        "breaking": [
+          "Respecting `CODEX_HOME` and `COPILOT_HOME` when installing skill files: existing links in the default home may need cleanup after switching homes.",
+          "`databricks api`: `--json` on GET, HEAD and DELETE is added to the existing query string and rejects array and object fields; scripts relying on the previous behaviour may fail.",
+          "Automatic update of previously installed Databricks AI tools on the first run of CLI 1.30.0 and newer is on by default, a changed default that runs without an explicit install command."
+        ],
+        "security": [],
+        "deprecations": [
+          "Target-level `compute_id` deprecation warning is now reported only for the selected target (warning existed before; no removal date given).",
+          "Duplicate keys in bundle YAML files now emit a warning; a future release will make this an error (no date given). `bundle validate --strict` fails on the warning now."
+        ],
+        "upgrade_notes": "If you switch CODEX_HOME or COPILOT_HOME, clean up existing skill links in the default home. Review scripts using `databricks api` with `--json` on GET, HEAD or DELETE, since array and object fields are now rejected and Content-Type is only sent with a body. Decide whether to keep or disable AI tools auto-install (`databricks aitools auto-install disable` or `DATABRICKS_AITOOLS_AUTO_INSTALL=false`). Remove duplicate keys from bundle YAML files and run `bundle validate --strict` in CI.",
+        "impact": "Teams using the Databricks CLI or bundles should check scripts that call `databricks api` with `--json` on GET/HEAD/DELETE, clean up old skill links if changing CODEX_HOME, and remove duplicate YAML keys before they become errors.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "bundle authors",
+          "CI/CD owners"
+        ]
+      }
     },
     {
       "id": "dbt-core--v2.0.15",
@@ -4996,7 +5067,32 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "dbt Core v2.0.15: BigQuery dataset-location lookup change, secret masking expanded, zip crate CVE fixes",
+        "tldr": [
+          "Features: artifact source account lists may now be empty or omitted to include all accounts in the selected deployment.",
+          "BigQuery dataset location is now read via the BigQuery API instead of INFORMATION_SCHEMA.SCHEMATA, avoiding the INFORMATION_SCHEMA rate limit.",
+          "state:modified and state:modified.macros now select a model when only an adapter.dispatch implementation of a macro it calls changes.",
+          "All DBT_ENV_SECRET_* values are masked as ***** across all commands, including logs, IDE errors and telemetry; dbt deps no longer prints secrets in package URLs.",
+          "Zip crate bumped to 9.8.2 to fix CVE-2026-115905 through CVE-2026-115909; rustls-webpki 0.101.7 removed from the dbt binary."
+        ],
+        "breaking": [],
+        "security": [
+          "Bump zip crate to 9.8.2 to fix CVE-2026-115905, CVE-2026-115906, CVE-2026-115907, CVE-2026-115908 and CVE-2026-115909.",
+          "Removed rustls-webpki 0.101.7 from the dbt binary by disabling the legacy rustls feature of the AWS SDK crates.",
+          "dbt deps no longer prints secrets from package URLs (git token in rejected git URLs, tarball URL tokens in download errors, install progress and telemetry).",
+          "DBT_ENV_SECRET_* values are now masked as ***** in the output of every command, including log messages, IDE errors and exported telemetry."
+        ],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes listed. Note that secret masking now applies to all commands and telemetry, and short or common secret values (e.g. dev) may mask matching text in log messages and string fields. BigQuery Python models can opt into the Foundry driver via DBT_ADBC_BIGQUERY_USE_FOUNDRY=1; pooling_timeout is now passed as an int. Bumped drivers: BigQuery ADBC 0.21.0.dev+dbt0.21.25, bigquery_foundry 0.21.0.dev+dbt0.1.13, Snowflake ADBC 0.21.0.dev+dbt0.21.26.",
+        "impact": "Teams running dbt Core should upgrade to pick up the zip CVE fixes and secret masking, and watch for masked short secret values in logs and for changed state:modified selection behaviour when only dispatched macro implementations change.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "transformers--v5.25.1",
@@ -5025,7 +5121,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Transformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates",
+        "tldr": [
+          "Chat templates now honor tokenizer-configured control-token sanitization (#51599)",
+          "Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)",
+          "Fixes the default value of activate_past_recording (#51640)",
+          "Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes list no breaking changes, security fixes, or deprecations. Check the kernel dependency change: the move to mamba-ssm v6 and flash-attn4 v2 changes the versions your environment may pull in, so verify kernel-dependent models still load and run. If you use chat templates with control tokens, check output after upgrading, since sanitization behavior now follows tokenizer config. If you run Gemma 4 with tensor parallelism, this release fixes per-layer input handling.",
+        "impact": "Low-risk patch from v5.25.0; if you use kernel-backed models, Mamba or FlashAttention workloads, or chat templates with control tokens, validate them after upgrading.",
+        "risk": "low",
+        "audience": [
+          "ML platform engineers",
+          "data engineers running Transformers inference or training",
+          "teams using Gemma 4 with tensor parallelism"
+        ]
+      }
     },
     {
       "id": "databricks-terraform--v1.146.0",
@@ -5054,7 +5169,30 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.146.0: breaking removal of connection secrets map, new write-only notification arguments, bug fixes",
+        "tldr": [
+          "Breaking: the `secrets` argument on Unity Catalog connections is removed; move entries into `options` as `{{secrets/...}}` references (#6211)",
+          "New write-only arguments on `databricks_notification_destination` (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo`, `integration_key_wo`) with `config_wo_version`, keeping secrets out of state",
+          "Import of workspace-level resources via account-level or unified-host provider now supported through import block `identity` (Terraform 1.12+)",
+          "Fixes: permanent plan diff for Microsoft Teams notification destinations; crashes on unknown enum values and on `databricks_sql_query` parameter blocks without a type now return errors",
+          "Exporter adds Lakewatch resources as dependencies of `databricks_catalog` (#6171)"
+        ],
+        "breaking": [
+          "`secrets` argument removed from connection resources; move each entry into `options` and wrap the secret name in `{{secrets/...}}` (#6211)",
+          "Import identity state written by this version cannot be read by older provider versions on Terraform 1.12 and 1.13 (`failed to decode identity`); downgrading requires `terraform apply -refresh-only` with the older provider on Terraform 1.14+, or removing and re-importing the resource"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, replace every connection `secrets = { ... }` block with entries in `options` using `{{secrets/catalog.schema.name}}` values. If you use Terraform 1.12 or 1.13 with the import identity feature, do not downgrade the provider without first running `terraform apply -refresh-only` on Terraform 1.14+, or re-import affected resources with the older provider.",
+        "impact": "Update any Unity Catalog connection definitions that use the removed `secrets` argument before upgrading, and if you import workspace resources through an account-level or unified provider, plan for the state compatibility issue when downgrading on Terraform 1.12 or 1.13.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "infrastructure as code maintainers"
+        ]
+      }
     },
     {
       "id": "istio--1.32.1",
@@ -5139,7 +5277,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Terraform v1.17.3: patch release with dependency bumps and Go 1.26.11 build upgrade",
+        "tldr": [
+          "Patch release v1.17.3 published 2026-12-02",
+          "Dependency bumps included (PR #39564)",
+          "Terraform binary now built with Go 1.26.11 (PR #39540)",
+          "No breaking changes, security fixes, or deprecations listed in the notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are described in the release notes. Standard patch upgrade from v1.17.x should apply.",
+        "impact": "Teams running Terraform v1.17.x can upgrade as a routine patch; the only observable change is the underlying Go toolchain and dependency versions, so validate plans in a non-production workspace first if you pin tooling closely.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "infrastructure as code maintainers"
+        ]
+      }
     },
     {
       "id": "databricks-cli--v1.29.0",
@@ -5161,14 +5317,42 @@
       "compare_url": "https://github.com/databricks/cli/compare/v1.28.0...v1.29.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Databricks CLI v1.29.0: device code login, AI tools install changes, sandbox command removals, bundle engine fixes",
+        "tldr": [
+          "Adds `databricks auth login --use-device-code` for logging in from machines without a browser (headless servers, SSH sessions).",
+          "Removes `databricks sandbox register` and `sandbox ssh-key`; `sandbox ssh` and `sandbox ssh-setup` replace them. Sandbox lifecycle commands now use the public Sandbox SDK, which changes native JSON output field names.",
+          "Changes `--idle-timeout 0` on sandbox to disable auto-stop; use `--no-autostop=false` to reset to the 10-minute default.",
+          "Changes AI tools auto-install behaviour: skill directories are no longer moved aside silently, Codex skills install into project scope, and `aitools` lookups no longer depend on the GitHub API.",
+          "Bundles: deployment history is now recorded by default for enrolled workspaces (opt out with `experimental.deployment_history: false`), plus numerous direct-engine fixes and the new `genie_agents` resource."
+        ],
+        "breaking": [
+          "`databricks sandbox register` and `databricks sandbox ssh-key` are removed; use `sandbox ssh` or `sandbox ssh-setup`.",
+          "Sandbox lifecycle commands use the public Sandbox SDK; native SDK JSON output requires scripts using previous field names to migrate.",
+          "`--idle-timeout 0` on `databricks sandbox` now disables auto-stop (previously it did not); use `--no-autostop=false` to restore the 10-minute default.",
+          "`databricks aitools` lookups of the latest skills release now read a version file on the skills host instead of the GitHub API; a `DATABRICKS_SKILLS_BASE_URL` mirror must serve `main/metaplugin/version.meta.json` and answer HEAD for each release's `manifest.json`.",
+          "`databricks ssh connect` now fails if a reused secret scope is not Databricks-backed or its ACL grants access to principals other than the current user with MANAGE.",
+          "Bundle deployments with the default deployment history enabled now record history for enrolled workspaces unless opted out with `experimental.deployment_history: false`."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Scripts that call sandbox commands must be updated to the new JSON field names and to `sandbox ssh` or `sandbox ssh-setup` instead of the removed commands. Review any use of `--idle-timeout 0`. If you use a DATABRICKS_SKILLS_BASE_URL mirror for AI tools, ensure it serves the required version file and HEAD responses. Bundles that run `deploy --plan` from a fresh checkout will now delete remote files removed from the bundle.",
+        "impact": "Teams using sandbox scripts or the ssh-key/register commands must migrate before upgrading, and teams with skills mirrors or ssh connect secret scopes should verify them; use device code login for headless hosts.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML/AI Runtime users",
+          "security"
+        ]
+      }
     },
     {
       "id": "dbt-core--v1.12.8",
@@ -5197,7 +5381,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs",
+        "tldr": [
+          "Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys",
+          "Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)",
+          "Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)",
+          "Also recognizes function hooks and saved query export database configs (#16767)",
+          "No breaking changes, security fixes, or deprecations listed"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are listed in the release notes. Teams using the listed Databricks, BigQuery, Snowflake, function hook, or saved query export configs may have previously seen schema validation errors for these keys; upgrading should clear them. Review the source release notes for any details not captured here.",
+        "impact": "Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "transformers--v5.25.0",
@@ -5226,7 +5429,37 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Transformers v5.25.0: new models (Ergo, PI0.5, Ovis2.5, others), kernels now default, Molmo2 and ProcessorMixin breaking changes",
+        "tldr": [
+          "Kernels becomes a base dependency and use_kernels defaults to True in from_pretrained; pass use_kernels=False to restore previous behavior",
+          "Molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated",
+          "ProcessorMixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate",
+          "Tensor parallelism on MoE is deprecated, and legacy megablocksmoe and FalconMamba mamba_inner_fn kernels are removed",
+          "New model additions include Ergo, Kolibri1_1, MiniCPM5-15B-A2.5B, PI0.5, Param2Moe, LLaVA-OneVision-1.5, and Ovis2.5"
+        ],
+        "breaking": [
+          "Kernels enabled by default in from_pretrained (use_kernels=True); RoPE, RMSNorm, activations and Mamba/FLA may load Hub kernels automatically and require a compatible kernels release",
+          "Molmo2VideoProcessor samples frames like the Hub processor's sample_frames (e.g. 21 instead of 19 frames for a 9.72 s video at 25 fps); outputs may differ and cached results should be regenerated",
+          "Molmo2 image_token_pooling and video_token_pooling indices are now per item with no batch-global offset; code relying on offsets must be updated",
+          "ProcessorMixin sub-processor loading reworked to resolve from the nested processor dict; custom processors or remote code relying on old non-keyword arguments must migrate to keyword-based flow",
+          "Causal conv1d, Mamba scan and Mamba2 SSD steps in linear attention layers exposed as kernelizable seams"
+        ],
+        "security": [],
+        "deprecations": [
+          "Tensor parallelism on MoE deprecated ([EP/TP] Deprecate TP on MoE, #50897); no date given in notes",
+          "Non-keyword argument passing for sub-processor loading deprecated; no date given in notes"
+        ],
+        "upgrade_notes": "Run your test suite with the new default: kernels are now a base dependency installed by pip install transformers, and flash_attention_2 falls back to the Hub kernel if flash-attn is absent. If you need previous behavior, pass use_kernels=False. Regenerate cached Molmo2 video outputs and update any code relying on batch-global Molmo2 pooling offsets. Migrate custom processors and remote code to the keyword-based ProcessorMixin flow. Kernels integration also bumps minimum kernels version and moves the fla hub kernel to v3.",
+        "impact": "If you run Transformers in production, pin and test before upgrading: kernels now load by default via from_pretrained, so verify output and performance with use_kernels=False as a fallback, and regenerate Molmo2 video/cached results and migrate custom processor code.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "ML engineers running Molmo2 or custom processors",
+          "teams using tensor parallelism on MoE models"
+        ]
+      }
     },
     {
       "id": "azure-cli--azure-cli-2.94.0",
@@ -5255,7 +5488,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure CLI 2.94.0: notes list only artifact SHA256 hashes, no change details",
+        "tldr": [
+          "Release notes provided contain no feature, fix, or API changes; they cover only the title, a link to the docs release notes, and SHA256 hashes for the artifacts",
+          "Artifacts listed: Linux arm64 and x86_64 tarballs, macOS arm64 and x86_64 tarballs, x64 MSI and ZIP for Windows, and a generic MSI",
+          "No breaking changes, security fixes, or deprecations are stated in the provided text",
+          "The full changelog is at the linked MicrosoftDocs release-notes page, which was not included here"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Verify downloaded artifacts against the published SHA256 hashes before installing. Review the linked MicrosoftDocs release-notes page for the actual changes in 2.94.0, since they were not included in the provided notes.",
+        "impact": "If you install or pin Azure CLI 2.94.0, verify the artifact checksum and check the linked changelog for behaviour changes before rolling it out, because this summary cannot confirm any.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-30-in-preview-public-preview-ipv6-support-for-azure",
@@ -5289,7 +5540,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Storage adds IPv6 support in public preview across all public regions",
+        "tldr": [
+          "Azure Storage now supports IPv6 in public preview in all public Azure regions",
+          "Dedicated IPv6 endpoints can be published for storage accounts",
+          "IPv6-capable clients can connect natively without translation gateways or proxies",
+          "Notes are truncated; no GA date, flags, or configuration steps are given"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is required. The notes do not describe configuration steps, required flags, or GA timing, and are truncated mid-sentence; consult the source at https://azure.microsoft.com/updates?id=582247 for details.",
+        "impact": "Teams with IPv6-only clients or networks can evaluate dedicated IPv6 storage endpoints in preview; preview features should not be relied on for production workloads without confirming GA status.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers",
+          "network engineering"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-30-announcing-azure-file-sync-in-australia-central",
@@ -5321,7 +5591,24 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure File Sync now available in six more Azure regions, including Australia Central and Austria East",
+        "tldr": [
+          "Azure File Sync is now available in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central",
+          "The service tiers data from on-premises Windows Servers to Azure Files for hybrid use and simplified migration",
+          "The notes are truncated and do not describe any configuration changes, breaking changes, or deprecations"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No upgrade action is described in the notes. The entry announces regional availability only.",
+        "impact": "Teams that want Azure File Sync in one of the newly listed regions can now deploy there; teams already running it need no action based on these notes.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "kubernetes--v1.35.11",
@@ -5350,7 +5637,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Kubernetes v1.35.11 released; notes contain no itemised changes, only links to the CHANGELOG",
+        "tldr": [
+          "Kubernetes v1.35.11 published 2026-11-25 with no itemised changes in the release notes themselves",
+          "Release notes point to CHANGELOG-1.35.md for details, which were not included in the provided text",
+          "No breaking changes, security fixes, or deprecations are stated in the notes",
+          "Binary downloads are linked from the CHANGELOG"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The notes give no upgrade instructions. Review CHANGELOG-1.35.md (linked from the release page) for the actual changes, including any patch-level fixes, before upgrading.",
+        "impact": "Teams running Kubernetes 1.35.x should read the linked CHANGELOG-1.35.md for v1.35.11 contents before rolling out, since this summary cannot confirm any changes.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "polars--py-2.2.0",
@@ -5379,7 +5684,31 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE",
+        "tldr": [
+          "Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads",
+          "Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)",
+          "Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)",
+          "Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions",
+          "Security: no CVEs or security fixes listed in the notes"
+        ],
+        "breaking": [
+          "Expr.str.find(_many) now return char offsets (#31026), and Expr.bin.find(_many) was added in the same change",
+          "Scalar function arguments are required at plan time (#30914)",
+          "SQL DELETE now changes the registered table in a SQLContext (#30869)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Review any use of Expr.str.find/find_many for offset semantics, any SQLContext code relying on DELETE leaving the registered table unchanged, and any function calls passing non-scalar arguments. Test SQL workloads against the new behaviour before upgrading. Note that the release is a minor version bump (2.2.0) and no deprecations are announced in the notes.",
+        "impact": "Teams using str.find/find_many or SQL DELETE on a SQLContext should verify behaviour after upgrading, since outputs and table state change; other changes are additive or performance-related.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "analytics engineers using SQL via Polars"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-in-preview-public-preview-optimize-agents-from-i",
@@ -5413,7 +5742,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Foundry Agent Service: optimize agents from insights now in public preview",
+        "tldr": [
+          "Public preview: optimization from insights in Foundry Agent Service, available in the Foundry portal",
+          "Starts from an eligible insight in a prompt-agent trace",
+          "Generates and evaluates candidate changes to agent instructions and function-calling tool descriptions",
+          "Release notes are truncated; no breaking changes, security fixes, or deprecations are listed in the available text"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps given in the available notes. The text is truncated, so check the full entry at https://azure.microsoft.com/updates?id=581483 for details, limits, and preview terms before relying on it.",
+        "impact": "Teams using prompt agents in Foundry Agent Service can try this preview to tune agent instructions and tool descriptions from trace insights, but should not depend on it in production while it is in preview.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "AI/ML application teams using Foundry Agent Service"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-in-preview-public-preview-govern-mcp-tools-with",
@@ -5447,7 +5795,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Foundry Agent Service adds public preview support for routing MCP tool traffic through your own AI Gateway or Azure API Management",
+        "tldr": [
+          "Microsoft Foundry Agent Service (public preview) can route MCP tool traffic through existing AI Gateway or Azure API Management endpoints",
+          "Configure the MCP route in the gateway first, then enter the gateway-routed endpoint in Foundry",
+          "Purpose is governance of MCP tool calls by the organization's own gateway",
+          "Release notes are truncated; no further configuration details, limits, or GA timing are given"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required. To try it, create the MCP route in AI Gateway or Azure API Management first, then configure the gateway-routed endpoint in Foundry Agent Service. The notes are truncated, so check the source page for full steps and any prerequisites.",
+        "impact": "Teams using MCP tools in Foundry Agent Service can evaluate routing those calls through their existing gateway for central governance, but this is a preview feature, so don't rely on it for production without confirming GA status and support terms.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "AI/agent developers",
+          "security governance teams"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-launched-generally-available-use-azure-storage-p",
@@ -5481,7 +5848,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access",
+        "tldr": [
+          "Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.",
+          "Once configured, search apps and AI agents return only content each user is authorized to access.",
+          "Notes say this reduces the need to create separate access-control copies (text truncated in source).",
+          "Feature is generally available as of the 2026-11-24 changelog entry."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Source notes are truncated and do not specify configuration steps, supported permission types, or prerequisites. Consult the linked Azure update (https://azure.microsoft.com/updates?id=581303) and Azure AI Search documentation before enabling.",
+        "impact": "Teams using Azure AI Search or Foundry IQ with content in Azure Storage should evaluate whether to enable storage-based permission trimming for search results and verify per-user access behaviour in testing.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "security"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-in-preview-public-preview-azure-developer-cli-ex",
@@ -5515,7 +5901,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Developer CLI extension for Document Intelligence and Content Understanding enters public preview",
+        "tldr": [
+          "Public preview of an azd extension exposing 'azd ai cu' commands for Azure Document Intelligence and Content Understanding in Foundry Tools",
+          "Commands run document analysis from the Azure Developer CLI within Microsoft Foundry",
+          "Analysis results can be saved as Markdown or JSON",
+          "Release notes are truncated and give no command reference, version number, or GA date"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration required; this is a new preview extension. The notes are truncated before the getting-started steps, so consult the source page (https://azure.microsoft.com/updates?id=581318) or the extension documentation for install and usage details before relying on it.",
+        "impact": "Teams using Azure Developer CLI with Foundry document analysis can evaluate the 'azd ai cu' commands in non-production environments, since the feature is preview-only and its details are incomplete in these notes.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-in-preview-public-preview-cost-controls-for-mode",
@@ -5549,7 +5953,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Foundry public preview adds cost controls: token/spend budgets that alert via Event Grid or block requests",
+        "tldr": [
+          "Public Preview (per title) of cost controls in Microsoft Foundry for model and agent spending.",
+          "A cost control sets a spending or token budget on a Foundry resource or project.",
+          "When usage reaches a threshold you set, it sends an alert through Azure Event Grid or blocks new requests.",
+          "The release notes are truncated; budget scope options and configuration details are not included."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or upgrade steps are given. The notes are truncated mid-sentence after 'You can apply a budget to', so consult the source (https://azure.microsoft.com/updates?id=581323) for configuration details before use.",
+        "impact": "If you run agents or model deployments in Foundry, evaluate whether budgets and Event Grid alerts fit your cost governance, and note that the blocking behaviour could halt requests once a threshold is hit; this is a preview feature, so do not rely on it for production controls without checking current documentation.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers",
+          "FinOps",
+          "AI/agent platform teams"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-24-in-preview-public-preview-central-governance-of",
@@ -5583,7 +6007,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)",
+        "tldr": [
+          "Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service",
+          "Agent authors attach a compliant egress policy before creating an agent version",
+          "The egress policy controls outbound requests from hosted agents",
+          "Feature is in preview, so it is not covered by production SLAs"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is described in the notes. Teams using hosted agents in Foundry Agent Service may want to review how outbound destinations are governed once this preview is available; the notes do not specify configuration steps, policy names, or the rollout region or date.",
+        "impact": "Platform teams using Foundry Agent Service hosted agents can evaluate Azure Policy-based egress control for outbound domains, but since this is a preview the notes give no details on GA timing or on whether existing agents need an egress policy attached before creating new versions.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "security",
+          "data engineers using Foundry Agent Service"
+        ]
+      }
     },
     {
       "id": "terraform-provider-azurerm--v5.15.0",
@@ -5612,7 +6055,27 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Terraform AzureRM provider v5.15.0: new CDN Front Door, HorizonDB, and Search resources; .NET 11.0 support",
+        "tldr": [
+          "Adds new resources: azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, azurerm_horizondb_firewall_rule, and azurerm_search_service_datasource_blob",
+          "Adds list resources for azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, and azurerm_horizondb_firewall_rule",
+          "Adds dotnet_version 11.0 (v11.0 on Windows) for web apps, function apps, and their slots",
+          "Adds Burstable v2 SKUs to azurerm_postgresql_flexible_server sku_name and F0, F4096, F8192 to azurerm_fabric_capacity sku.name",
+          "Updates go-azure-sdk to v0.20261116.1144656 and postgresql API version to 2026-10-01"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes, security fixes, or deprecations are listed in the release notes. All changes are additive, so no migration is indicated.",
+        "impact": "Teams using the AzureRM provider can upgrade without code changes, and should only review the new resources, SKUs, or .NET 11.0 option if they plan to use them.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "infrastructure as code maintainers",
+          "data engineers using PostgreSQL flexible server or Search"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-23-in-preview-public-preview-enterprise-knowledge-g",
@@ -5646,7 +6109,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Foundry IQ adds Enterprise Knowledge Graph as a knowledge source (public preview)",
+        "tldr": [
+          "Foundry IQ gains Enterprise Knowledge Graph as a new knowledge source type, now in public preview",
+          "Indexing extracts entities and relationships from unstructured content",
+          "Extraction is guided by an ontology supplied by the user",
+          "Intended for agent questions that depend on relationships across content",
+          "Release notes are truncated; no details on availability, pricing, limits, or GA timing are given"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or configuration steps are given in the notes. The notes are truncated mid-sentence, so the full announcement at https://azure.microsoft.com/updates?id=581333 should be read before acting on it.",
+        "impact": "Teams using Foundry IQ can evaluate Enterprise Knowledge Graph as a knowledge source for relationship-heavy questions, but as a preview feature it should not be relied on in production without checking the full announcement for limits and support terms.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "AI/agent platform teams"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-23-in-preview-public-preview-updated-guardrails-exp",
@@ -5680,7 +6162,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure Foundry Guardrails updated experience enters public preview",
+        "tldr": [
+          "Microsoft Foundry Guardrails public preview: updated experience for configuring runtime safety controls on agents",
+          "Controls supported: classifiers, deterministic rules, and LLM-based judges",
+          "When an administrator policy requires controls for a project, Guardrails surfaces those required controls",
+          "Release notes are truncated; no version numbers, dates, API changes, or migration steps are given"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No upgrade steps are given in the source notes. The notes are truncated mid-sentence, so the full announcement should be checked at https://azure.microsoft.com/updates?id=581338 before acting.",
+        "impact": "Teams using Microsoft Foundry agents should review the preview Guardrails experience if they plan to adopt runtime safety controls, and check whether their administrator policies require specific controls for their projects.",
+        "risk": "low",
+        "audience": [
+          "platform engineering",
+          "data engineers building Foundry agents",
+          "security and compliance teams"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-23-in-preview-public-preview-iq-retriever-zero-in-f",
@@ -5713,8 +6214,27 @@
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "medium",
+      "summary": {
+        "headline": "Azure Foundry IQ: IQ Retriever Zero enters public preview",
+        "tldr": [
+          "IQ Retriever Zero is now in public preview in Foundry IQ",
+          "Uses an iterative retrieval model that splits complex questions into focused searches",
+          "The model reviews results and searches again when needed, within a configured budget",
+          "Retrieved evidence is passed to the answering model"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration or breaking change is described in the notes. The notes do not specify configuration names, flags, API surfaces, or budget settings, and they are truncated mid-sentence.",
+        "impact": "Teams using Foundry IQ for retrieval-augmented answers can evaluate IQ Retriever Zero in preview, noting that it is a preview feature and that the notes give no details on how the retrieval budget is configured or on its cost.",
+        "risk": "medium",
+        "audience": [
+          "data engineers",
+          "platform",
+          "AI/ML engineers"
+        ]
+      }
     },
     {
       "id": "azure-updates--2026-11-23-launched-public-preview-style-and-instruction-co",

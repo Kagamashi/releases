@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/transformers/v5.25.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Transformers v5.25.1">
-<meta property="og:description" content="Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: · Honor tokenizer-configured control-token sanitization in chat templates…">
+<meta property="og:description" content="Transformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/transformers/v5.25.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/transformers--v5.25.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.25.1** \u2014 02 Dec 2026\n\nPatch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: \u00b7 Honor tokenizer-configured control-token sanitization in\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/transformers/v5.25.1/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.25.1)", "plain": "Transformers v5.25.1 - 02 Dec 2026\n\nPatch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: \u00b7 Honor tokenizer-configured control-token sanitization in\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/transformers/v5.25.1/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.25.1", "slack": "*Transformers v5.25.1* \u2014 02 Dec 2026\nPatch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: \u00b7 Honor tokenizer-configured control-token sanitization in\u2026\n\u003chttps://kagamashi.github.io/releases/r/transformers/v5.25.1/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.25.1|Original release notes\u003e", "subject": "[Releases] Transformers v5.25.1", "title": "Transformers v5.25.1", "url": "https://kagamashi.github.io/releases/r/transformers/v5.25.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Transformers v5.25.1** \u2014 02 Dec 2026\n\nTransformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates\n\n- Chat templates now honor tokenizer-configured control-token sanitization (#51599)\n- Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)\n- Fixes the default value of activate_past_recording (#51640)\n- Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)\n\n[Details](https://kagamashi.github.io/releases/r/transformers/v5.25.1/) \u00b7 [Original release notes](https://github.com/huggingface/transformers/releases/tag/v5.25.1)", "plain": "Transformers v5.25.1 - 02 Dec 2026\n\nTransformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates\n\n* Chat templates now honor tokenizer-configured control-token sanitization (#51599)\n* Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)\n* Fixes the default value of activate_past_recording (#51640)\n* Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)\n\nImpact: Low-risk patch from v5.25.0; if you use kernel-backed models, Mamba or FlashAttention workloads, or chat templates with control tokens, validate them after upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/transformers/v5.25.1/\nRelease notes: https://github.com/huggingface/transformers/releases/tag/v5.25.1", "slack": "*Transformers v5.25.1* \u2014 02 Dec 2026\nTransformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates\n\u2022 Chat templates now honor tokenizer-configured control-token sanitization (#51599)\n\u2022 Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)\n\u2022 Fixes the default value of activate_past_recording (#51640)\n\u2022 Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)\n\u003chttps://kagamashi.github.io/releases/r/transformers/v5.25.1/|Details\u003e \u00b7 \u003chttps://github.com/huggingface/transformers/releases/tag/v5.25.1|Original release notes\u003e", "subject": "[Releases] Transformers v5.25.1", "title": "Transformers v5.25.1", "url": "https://kagamashi.github.io/releases/r/transformers/v5.25.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Transformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Chat templates now honor tokenizer-configured control-token sanitization (#51599)</li><li>Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)</li><li>Fixes the default value of activate_past_recording (#51640)</li><li>Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Low-risk patch from v5.25.0; if you use kernel-backed models, Mamba or FlashAttention workloads, or chat templates with control tokens, validate them after upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> The notes list no breaking changes, security fixes, or deprecations. Check the kernel dependency change: the move to mamba-ssm v6 and flash-attn4 v2 changes the versions your environment may pull in, so verify kernel-dependent models still load and run. If you use chat templates with control tokens, check output after upgrading, since sanitization behavior now follows tokenizer config. If you run Gemma 4 with tensor parallelism, this release fixes per-layer input handling.</p>      <p class="audience"><span class="chip chip-tag">ML platform engineers</span><span class="chip chip-tag">data engineers running Transformers inference or training</span><span class="chip chip-tag">teams using Gemma 4 with tensor parallelism</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h4>Patch release v5.25.1</h4>
 <p>A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below:</p>

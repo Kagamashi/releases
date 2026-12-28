@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "transformers--v5.25.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:27Z",
+  "summary": {
+    "headline": "Transformers v5.25.1 patch: chat-template tokenizer fix, Gemma 4 tensor-parallel fix, kernel updates",
+    "tldr": [
+      "Chat templates now honor tokenizer-configured control-token sanitization (#51599)",
+      "Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)",
+      "Fixes the default value of activate_past_recording (#51640)",
+      "Kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes list no breaking changes, security fixes, or deprecations. Check the kernel dependency change: the move to mamba-ssm v6 and flash-attn4 v2 changes the versions your environment may pull in, so verify kernel-dependent models still load and run. If you use chat templates with control tokens, check output after upgrading, since sanitization behavior now follows tokenizer config. If you run Gemma 4 with tensor parallelism, this release fixes per-layer input handling.",
+    "impact": "Low-risk patch from v5.25.0; if you use kernel-backed models, Mamba or FlashAttention workloads, or chat templates with control tokens, validate them after upgrading.",
+    "risk": "low",
+    "audience": [
+      "ML platform engineers",
+      "data engineers running Transformers inference or training",
+      "teams using Gemma 4 with tensor parallelism"
+    ]
+  }
+}

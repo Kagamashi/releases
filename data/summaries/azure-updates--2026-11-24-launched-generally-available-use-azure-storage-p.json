@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-24-launched-generally-available-use-azure-storage-p",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:08Z",
+  "summary": {
+    "headline": "Azure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access",
+    "tldr": [
+      "Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.",
+      "Once configured, search apps and AI agents return only content each user is authorized to access.",
+      "Notes say this reduces the need to create separate access-control copies (text truncated in source).",
+      "Feature is generally available as of the 2026-11-24 changelog entry."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Source notes are truncated and do not specify configuration steps, supported permission types, or prerequisites. Consult the linked Azure update (https://azure.microsoft.com/updates?id=581303) and Azure AI Search documentation before enabling.",
+    "impact": "Teams using Azure AI Search or Foundry IQ with content in Azure Storage should evaluate whether to enable storage-based permission trimming for search results and verify per-user access behaviour in testing.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers",
+      "security"
+    ]
+  }
+}

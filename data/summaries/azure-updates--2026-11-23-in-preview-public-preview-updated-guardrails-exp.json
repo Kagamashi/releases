@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-23-in-preview-public-preview-updated-guardrails-exp",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:26Z",
+  "summary": {
+    "headline": "Azure Foundry Guardrails updated experience enters public preview",
+    "tldr": [
+      "Microsoft Foundry Guardrails public preview: updated experience for configuring runtime safety controls on agents",
+      "Controls supported: classifiers, deterministic rules, and LLM-based judges",
+      "When an administrator policy requires controls for a project, Guardrails surfaces those required controls",
+      "Release notes are truncated; no version numbers, dates, API changes, or migration steps are given"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No upgrade steps are given in the source notes. The notes are truncated mid-sentence, so the full announcement should be checked at https://azure.microsoft.com/updates?id=581338 before acting.",
+    "impact": "Teams using Microsoft Foundry agents should review the preview Guardrails experience if they plan to adopt runtime safety controls, and check whether their administrator policies require specific controls for their projects.",
+    "risk": "low",
+    "audience": [
+      "platform engineering",
+      "data engineers building Foundry agents",
+      "security and compliance teams"
+    ]
+  }
+}

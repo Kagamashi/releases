@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "terraform-provider-azurerm--v5.16.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:11Z",
+  "summary": {
+    "headline": "terraform-provider-azurerm v5.16.0: new azurerm_machine_learning_registry resource, data source and list resource; no breaking changes or security fixes",
+    "tldr": [
+      "New azurerm_machine_learning_registry resource, data source, and list resource (#32613)",
+      "azurerm_data_factory gains github_configuration.last_commit_id (resource and data source) (#33950)",
+      "azurerm_public_ip_prefix gains edge_zone; azurerm_log_analytics_saved_search can now be updated in place (#33272, #33981)",
+      "azurerm_postgresql_flexible_server sku_name accepts additional Dsv5/Dasv5/Dsv6/Dasv6/Esv5/Easv5/Esv6/Easv6 and isolated SKUs (#33979)",
+      "Bug fix: azurerm_kubernetes_automatic_cluster parsing of lowercase system/none private_dns_zone_id (#33907)"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migrations or breaking changes listed. Upgrading is a provider version bump; new resource and attributes are additive. Dependency updates include go-azure-sdk v0.20261120.1084759, go-azure-helpers v0.83.0 and terraform-plugin-sdk/v2 v2.41.1.",
+    "impact": "No mandatory action; teams using azurerm_kubernetes_automatic_cluster with lowercase private DNS zone values or wanting in-place saved search updates benefit from this release, and platform teams can pin or bump the provider version after normal testing.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "infrastructure as code maintainers"
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Service Updates ">
-<meta property="og:description" content="Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI agents return content…">
+<meta property="og:description" content="Azure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/azure-updates--2026-11-24-launched-generally-available-use-azure-storage-p.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 24 Nov 2026\n\nAzure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=581303)", "plain": "Azure Service Updates - 24 Nov 2026\n\nAzure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/\nRelease notes: https://azure.microsoft.com/updates?id=581303", "slack": "*Azure Service Updates* \u2014 24 Nov 2026\nAzure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI\u2026\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=581303|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 24 Nov 2026\n\nAzure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access\n\n- Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.\n- Once configured, search apps and AI agents return only content each user is authorized to access.\n- Notes say this reduces the need to create separate access-control copies (text truncated in source).\n- Feature is generally available as of the 2026-11-24 changelog entry.\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=581303)", "plain": "Azure Service Updates - 24 Nov 2026\n\nAzure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access\n\n* Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.\n* Once configured, search apps and AI agents return only content each user is authorized to access.\n* Notes say this reduces the need to create separate access-control copies (text truncated in source).\n* Feature is generally available as of the 2026-11-24 changelog entry.\n\nImpact: Teams using Azure AI Search or Foundry IQ with content in Azure Storage should evaluate whether to enable storage-based permission trimming for search results and verify per-user access behaviour in testing.\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/\nRelease notes: https://azure.microsoft.com/updates?id=581303", "slack": "*Azure Service Updates* \u2014 24 Nov 2026\nAzure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access\n\u2022 Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.\n\u2022 Once configured, search apps and AI agents return only content each user is authorized to access.\n\u2022 Notes say this reduces the need to create separate access-control copies (text truncated in source).\n\u2022 Feature is generally available as of the 2026-11-24 changelog entry.\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=581303|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Azure AI Search and Foundry IQ now GA: use Azure Storage permissions to control search result access</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.</li><li>Once configured, search apps and AI agents return only content each user is authorized to access.</li><li>Notes say this reduces the need to create separate access-control copies (text truncated in source).</li><li>Feature is generally available as of the 2026-11-24 changelog entry.</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using Azure AI Search or Foundry IQ with content in Azure Storage should evaluate whether to enable storage-based permission trimming for search results and verify per-user access behaviour in testing.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Source notes are truncated and do not specify configuration steps, supported permission types, or prerequisites. Consult the linked Azure update (https://azure.microsoft.com/updates?id=581303) and Azure AI Search documentation before enabling.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose">Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI agents return content based on each user's access. This reduces the need to cre</div>
   </details>

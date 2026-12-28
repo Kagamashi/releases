@@ -79,7 +79,7 @@ What shipped, what breaks, what you need to do about it.    </p>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>28</dd>
+        <dd>30</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -165,7 +165,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU</li><li>Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)</li><li>Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">3 days ago</time>
     <span class="card-vendor">vLLM</span>
     <a class="card-permalink" href="r/vllm/v0.36.0/">Details &rarr;</a>
   </div>
@@ -203,7 +203,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Tool calling is more reliable with Muse Glimmer 1.0 and 1.5 (#20728, #20855)</li><li>MLX runner keeps the prompt cache when a client edits a reply before sending it back, speeding up Claude Code (#20855)</li><li>Long streaming responses through the OpenAI-compatible Responses API are faster (#20733)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-24T04:43:37Z" title="24 Dec 2026">4 days ago</time>
     <span class="card-vendor">Ollama</span>
     <a class="card-permalink" href="r/ollama/v0.40.26/">Details &rarr;</a>
   </div>
@@ -240,7 +240,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-24T03:55:01Z" title="24 Dec 2026">4 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.358/">Details &rarr;</a>
   </div>
@@ -278,7 +278,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.76.1 is a patch release with one bug fix, published 2026-12-23.</li><li>The fix removes source fields from project rate limits (api, PR #4549, commit bd0b6f5).</li><li>The notes do not name the removed fields or the exact models affected.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-23T03:12:19Z" title="23 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.76.1/">Details &rarr;</a>
   </div>
@@ -315,7 +315,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-23T03:05:04Z" title="23 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.357/">Details &rarr;</a>
   </div>
@@ -353,7 +353,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.76.0 released 2026-12-23 (compare v3.75.0...v3.76.0)</li><li>Single feature: api surfaces which project rate limits inherit organization defaults (#4547, commit 11629a3)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-23T00:37:11Z" title="23 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.76.0/">Details &rarr;</a>
   </div>
@@ -392,7 +392,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Zerobus Ingest in Lakeflow Connect now offers persistent streams, currently in Beta</li><li>Persistent streams support exactly-once semantics</li><li>Clients can resume ingestion after a failure</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-23T00:00:00Z" title="23 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/">Details &rarr;</a>
   </div>
@@ -430,7 +430,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).</li><li>Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.</li><li>Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.75.0/">Details &rarr;</a>
   </div>
@@ -468,7 +468,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T19:20:00Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T19:20:00Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/">Details &rarr;</a>
   </div>
@@ -505,7 +505,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T18:45:18Z" title="22 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-22T18:45:18Z" title="22 Dec 2026">5 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.356/">Details &rarr;</a>
   </div>
@@ -654,7 +654,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/">Details &rarr;</a>
   </div>
@@ -692,7 +692,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/">Details &rarr;</a>
   </div>
@@ -730,7 +730,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T13:28:47Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T13:28:47Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="r/elasticsearch/v8.19.27/">Details &rarr;</a>
   </div>
@@ -768,7 +768,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Breaking: removes release_notes and revision attributes from databricks_lakewatch_content_library_rule and databricks_lakewatch_content_library_rules data sources</li><li>New: per-trigger job parameter values via triggers.overrides.job_parameters in databricks_job, plus Power BI incremental refresh config and columns</li><li>New: knowledge page resource and data sources, and health check and event recovery queue attributes for databricks_lakewatch_datasource(s)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T13:00:19Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-terraform/v1.149.0/">Details &rarr;</a>
   </div>
@@ -806,7 +806,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T12:57:13Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T12:57:13Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="r/elasticsearch/v9.5.9/">Details &rarr;</a>
   </div>
@@ -843,7 +843,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T05:55:45Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.355/">Details &rarr;</a>
   </div>
@@ -882,7 +882,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Lakewatch can send alerts and system errors to Microsoft Teams and PagerDuty</li><li>Configure in Lakewatch Settings &gt; Alerts by setting Alert destination to Databricks notification destination</li><li>Choose a Microsoft Teams or PagerDuty notification destination</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/">Details &rarr;</a>
   </div>
@@ -921,7 +921,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>AI Functions Asynchronous API is now generally available (Databricks / Azure Databricks, December 2026 changelog)</li><li>Supports ai_decide in addition to existing AI functions</li><li>Intended for batch workloads run from external applications and orchestrators</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/">Details &rarr;</a>
   </div>
@@ -960,7 +960,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027.</li><li>DeepSeek V4.1 Flash (1214) is the recommended replacement.</li><li>Migration guidance is in the &#39;Legacy, deprecated, and retired models&#39; documentation.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/">Details &rarr;</a>
   </div>
@@ -999,7 +999,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Oracle integrated change data capture connector in Lakeflow Connect is now generally available</li><li>Reads Oracle changes via LogMiner and applies them to Unity Catalog tables in a single pipeline</li><li>No breaking changes, security fixes, or deprecations are listed in this entry</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/">Details &rarr;</a>
   </div>
@@ -1038,7 +1038,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account admins can set RestrictWorkspaceAdmins at the account level, applying it to every workspace in the account</li><li>The account-level setting also covers workspaces created later</li><li>The setting can prevent workspace admins from creating domains (Public Preview)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/">Details &rarr;</a>
   </div>
@@ -1077,7 +1077,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account-level notification recipient controls (approved email domains, allow/block individual recipients) are currently Beta and apply only to accounts with the Notification Recipient Admin Controls preview on</li><li>From January 4, 2027, the Allowed email domains and Email recipients sections appear on the account console Notifications tab even with the preview off, for review</li><li>On February 1, 2027, the controls become generally available and apply to every account</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/">Details &rarr;</a>
   </div>
@@ -1116,7 +1116,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Starting January 31, 2027, the AI Functions Asynchronous API stops accepting the text row key for ai_classify and ai_extract</li><li>The path row key for ai_parse_document is also no longer accepted after that date</li><li>Migration: rename text or path to content in the body of each JSONL input line, e.g. {&#34;text&#34;: &#34;...&#34;} becomes {&#34;content&#34;: &#34;...&#34;}</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/">Details &rarr;</a>
   </div>
@@ -1155,7 +1155,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>ChatGPT for Financial Services now includes Grata company data, LSEG I/B/E/S analyst estimates, and expanded Fiscal.ai fund coverage</li><li>Grata covers middle-market company profiles, industry classifications, ownership, revenue estimates, and M&amp;A</li><li>LSEG I/B/E/S provides consensus estimates for nine financial metrics, compared against the past five years of estimates</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/">Details &rarr;</a>
   </div>
@@ -1194,7 +1194,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Company Screeners build shortlists by industry, revenue growth, and operating margins, with follow-up questions cited to financial disclosures</li><li>Email with ChatGPT: forward emails and attachments and receive a response in your inbox, e.g. side-by-side comparison of two term sheet versions</li><li>Updated financial search index covers regulatory filings, earnings call transcripts, and investor presentations, including footnotes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/">Details &rarr;</a>
   </div>
@@ -1233,7 +1233,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Your dot can now follow along in meetings and transcribe them, with everyone&#39;s permission</li><li>It uses the computer&#39;s audio and does not join the meeting as a participant</li><li>Users can privately message dot during a meeting to ask questions about what was agreed</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-22T00:00:00Z" title="22 Dec 2026">6 days ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/">Details &rarr;</a>
   </div>
@@ -1270,7 +1270,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T21:46:37Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T21:46:37Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/">Details &rarr;</a>
   </div>
@@ -1307,7 +1307,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:54:13Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:54:13Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/">Details &rarr;</a>
   </div>
@@ -1344,7 +1344,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:38:38Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:38:38Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/">Details &rarr;</a>
   </div>
@@ -1381,7 +1381,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:25:48Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:25:48Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/">Details &rarr;</a>
   </div>
@@ -1418,7 +1418,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:20:46Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:20:46Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/">Details &rarr;</a>
   </div>
@@ -1455,7 +1455,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:20:38Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:20:38Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/">Details &rarr;</a>
   </div>
@@ -1492,7 +1492,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-21T20:20:30Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T20:20:30Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/">Details &rarr;</a>
   </div>
@@ -1530,7 +1530,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Opus 5.6 (claude-opus-5-6) and Sonnet 5.6 (claude-sonnet-5-6) are added and become the default Opus and Sonnet on most plans and providers.</li><li>Enterprise plans get 5.6 off by default until an admin enables it; the default stays on Opus 5.5 there for now.</li><li>Defaults change on Microsoft Foundry (Sonnet 5.6), Bedrock, Vertex and Claude Platform on AWS; without quota or deployments, requests can fail or hang unless env vars pin the models.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T19:35:06Z" title="21 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-21T19:35:06Z" title="21 Dec 2026">6 days ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.354/">Details &rarr;</a>
   </div>
@@ -1642,7 +1642,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release on top of langchain==1.7.0 with no breaking changes or deprecations listed in the notes.</li><li>PIIMiddleware now detects IPv6 addresses (#42521).</li><li>PIIMiddleware now checks new and edited user messages, not only earlier ones (#42519).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T06:50:01Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">LangChain</span>
     <a class="card-permalink" href="r/langchain/langchain-1.7.1/">Details &rarr;</a>
   </div>
@@ -1681,7 +1681,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip</li><li>Tag can be applied to a table, column, schema, or catalog</li><li>Skipped tables and columns are not scanned or classified</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">Details &rarr;</a>
   </div>
@@ -1720,7 +1720,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Lakewatch Cribl unwrapping now accepts the Text input format</li><li>Applies to Cribl records whose _raw value is a single line of text</li><li>Fields are extracted per line with a text-extraction parser</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/">Details &rarr;</a>
   </div>
@@ -1759,7 +1759,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Run history tab of Lakewatch cloud storage and existing-table datasources gains a Stats column</li><li>Stats column opens a Run Stats panel for a single datasource run</li><li>Panel shows rows and bytes read and written, a trend across the run&#39;s writes, and parsed rows per parser</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/">Details &rarr;</a>
   </div>
@@ -1798,7 +1798,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Managed Adobe Analytics connector is now in Beta in Lakeflow Connect</li><li>Enabled by workspace admins on the Previews page</li><li>Ingests custom Adobe Analytics reports via Reporting API 2.0</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/">Details &rarr;</a>
   </div>
@@ -1837,7 +1837,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications</li><li>Configured on the Notifications tab of the account console settings</li><li>Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/">Details &rarr;</a>
   </div>
@@ -1876,7 +1876,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Custom Model Serving endpoints can now be created in the southafricanorth region</li><li>Only CPU serving is mentioned in the notes; GPU availability is not stated</li><li>Feature availability reference: Model serving features availability page linked from the notes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-custom-model-serving-is-now-available-in-southaf/">Details &rarr;</a>
   </div>
@@ -1915,7 +1915,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Lakehouse//RT now evaluates regular expressions with Java semantics instead of RE2, matching Databricks SQL and Databricks Runtime.</li><li>Lookarounds and backreferences now work in Lakehouse//RT.</li><li>Some regex patterns and their results change under Java semantics.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-21-lakehouse-rt-uses-java-regular-expression-semant/">Details &rarr;</a>
   </div>
@@ -1954,7 +1954,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>GPT-6.2 Cyber is now available through the Responses API to organizations that have been approved for it</li><li>Intended use: investigating vulnerabilities in code and binaries and verifying patches</li><li>Access is gated by organization approval, not open to all API users</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/">Details &rarr;</a>
   </div>
@@ -3408,7 +3408,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>POST /api/v2/connections/test now accepts only connection_id alone or a complete connection; partial or masked requests get a 422, and airflowctl 0.1.6 still sends the old form</li><li>Dag Bundles page and bundle APIs require a new Dag bundles permission, so users who can read Dags but lack it get a 403</li><li>HITL detail read endpoints now also require read permission on DagAccessEntity.TASK_INSTANCE</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-14T12:49:14Z" title="14 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-14T12:49:14Z" title="14 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Apache</span>
     <a class="card-permalink" href="r/airflow/3.4.1/">Details &rarr;</a>
   </div>
@@ -4136,7 +4136,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-07T13:38:27Z" title="07 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-07T13:38:27Z" title="07 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="r/elasticsearch/v9.6.0/">Details &rarr;</a>
   </div>
@@ -4227,7 +4227,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-04T02:09:29Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="transformers hugging face v5.26.0 release v5.26.0 library python">
+         data-search="transformers hugging face v5.26.0 release v5.26.0 library python transformers v5.26.0: new qwen4, qwen4 moe, molmo3, weathernext 2 and liquid codec models; two breaking-tagged refactors adds model support: qwen4 (qwen4forcausallm, qwen4forconditionalgeneration), qwen4 moe, molmo3, weathernext 2 (0.25° and 1° mini checkpoints), and liquid codec (lfm3-audio speech codec) breaking-tagged changes: rotaryembedding canonical parents and renaming (#50537), and indexer refactor (#51202) kernels: moves to mamba-ssm v6 and flash-attn4 v2, which no longer need pip-installed einops; fixes sonic-moe revision/version attention fixes: deferred generate check for linear attention and encoder-decoder models; flash attention re-enabled for gemma 4 e2b/e4b without bidirectional image attention no security fixes or deprecations listed in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -4248,7 +4248,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Release v5.26.0</p>
 
-  <p class="card-excerpt">New Model additions Qwen4 &lt;img width=&#34;4096&#34; height=&#34;2731&#34; alt=&#34;image&#34; src=&#34; /&gt; Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward…</p>
+  <ul class="card-tldr">
+<li>Adds model support: Qwen4 (Qwen4ForCausalLM, Qwen4ForConditionalGeneration), Qwen4 MoE, Molmo3, WeatherNext 2 (0.25° and 1° Mini checkpoints), and Liquid Codec (LFM3-Audio speech codec)</li><li>Breaking-tagged changes: RotaryEmbedding canonical parents and renaming (#50537), and Indexer refactor (#51202)</li><li>Kernels: moves to mamba-ssm v6 and flash-attn4 v2, which no longer need pip-installed einops; fixes sonic-moe revision/version</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-04T02:09:29Z" title="04 Dec 2026">3 weeks ago</time>
@@ -4265,7 +4266,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-03T17:09:09Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="terraform provider azurerm hashicorp v5.16.0 v5.16.0 terraform azure">
+         data-search="terraform provider azurerm hashicorp v5.16.0 v5.16.0 terraform azure terraform-provider-azurerm v5.16.0: new azurerm_machine_learning_registry resource, data source and list resource; no breaking changes or security fixes new azurerm_machine_learning_registry resource, data source, and list resource (#32613) azurerm_data_factory gains github_configuration.last_commit_id (resource and data source) (#33950) azurerm_public_ip_prefix gains edge_zone; azurerm_log_analytics_saved_search can now be updated in place (#33272, #33981) azurerm_postgresql_flexible_server sku_name accepts additional dsv5/dasv5/dsv6/dasv6/esv5/easv5/esv6/easv6 and isolated skus (#33979) bug fix: azurerm_kubernetes_automatic_cluster parsing of lowercase system/none private_dns_zone_id (#33907)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4285,7 +4286,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">5.16.0 (December 3, 2026) FEATURES: · New Data Source: azurerm_machine_learning_registry (#32613) · New List Resource: azurerm_machine_learning_registry (#32613) · New Resource: azurerm_machine_learning_registry…</p>
+  <ul class="card-tldr">
+<li>New azurerm_machine_learning_registry resource, data source, and list resource (#32613)</li><li>azurerm_data_factory gains github_configuration.last_commit_id (resource and data source) (#33950)</li><li>azurerm_public_ip_prefix gains edge_zone; azurerm_log_analytics_saved_search can now be updated in place (#33272, #33981)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-03T17:09:09Z" title="03 Dec 2026">3 weeks ago</time>
@@ -4298,18 +4300,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Databricks CLI"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="medium"
+         data-risk="high"
          data-date="2026-12-03T15:14:44Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="deprecation"
-         data-search="databricks cli databricks v1.30.0 v1.30.0 cli asset-bundles">
+         data-flags="breaking deprecation"
+         data-search="databricks cli databricks v1.30.0 v1.30.0 cli asset-bundles databricks cli v1.30.0: ai tools auto-update on first run, stricter api --json, bundle fixes ai tools installed by an earlier cli are now updated automatically on the first run of each new cli version; disable with `databricks aitools auto-install disable` or `databricks_aitools_auto_install=false`. `databricks api` now rejects array and object fields in `--json` on get, head and delete, and only sends `content-type: application/json` with a request body. `bundle validate --strict` now fails on duplicate yaml keys, which will become a hard error in a future release. `databricks sync` and bundle file sync warn instead of reporting a remote directory as deleted when it holds untracked files. bundle fixes include `bundle run --restart` validating arguments before cancelling runs, and file sync no longer overwriting lock and state files when `workspace.state_path` is under `workspace.file_path`.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-cli"
             aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
@@ -4322,7 +4324,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">CLI · Respect CODEX_HOME and COPILOT_HOME when installing skill files. Existing links in the default home may need cleanup after switching homes. (#8277) · databricks sync and bundle file sync no longer report a remote…</p>
+  <ul class="card-tldr">
+<li>AI tools installed by an earlier CLI are now updated automatically on the first run of each new CLI version; disable with `databricks aitools auto-install disable` or `DATABRICKS_AITOOLS_AUTO_INSTALL=false`.</li><li>`databricks api` now rejects array and object fields in `--json` on GET, HEAD and DELETE, and only sends `Content-Type: application/json` with a request body.</li><li>`bundle validate --strict` now fails on duplicate YAML keys, which will become a hard error in a future release.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-03T15:14:44Z" title="03 Dec 2026">3 weeks ago</time>
@@ -4339,7 +4342,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-03T09:55:57Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="security"
-         data-search="dbt core dbt labs v2.0.15 v2.0.15 transformation sql">
+         data-search="dbt core dbt labs v2.0.15 v2.0.15 transformation sql dbt core v2.0.15: bigquery dataset-location lookup change, secret masking expanded, zip crate cve fixes features: artifact source account lists may now be empty or omitted to include all accounts in the selected deployment. bigquery dataset location is now read via the bigquery api instead of information_schema.schemata, avoiding the information_schema rate limit. state:modified and state:modified.macros now select a model when only an adapter.dispatch implementation of a macro it calls changes. all dbt_env_secret_* values are masked as ***** across all commands, including logs, ide errors and telemetry; dbt deps no longer prints secrets in package urls. zip crate bumped to 9.8.2 to fix cve-2026-115905 through cve-2026-115909; rustls-webpki 0.101.7 removed from the dbt binary.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -4359,7 +4362,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">2.0.15 Released December 03, 2026 Features · Allow empty or omitted artifact source account lists to include all accounts in the selected deployment. Fixes · BigQuery: read dataset location with the BigQuery API…</p>
+  <ul class="card-tldr">
+<li>Features: artifact source account lists may now be empty or omitted to include all accounts in the selected deployment.</li><li>BigQuery dataset location is now read via the BigQuery API instead of INFORMATION_SCHEMA.SCHEMATA, avoiding the INFORMATION_SCHEMA rate limit.</li><li>state:modified and state:modified.macros now select a model when only an adapter.dispatch implementation of a macro it calls changes.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-03T09:55:57Z" title="03 Dec 2026">3 weeks ago</time>
@@ -4376,7 +4380,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-02T17:30:34Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="transformers hugging face v5.25.1 patch release v5.25.1 library python">
+         data-search="transformers hugging face v5.25.1 patch release v5.25.1 library python transformers v5.25.1 patch: chat-template tokenizer fix, gemma 4 tensor-parallel fix, kernel updates chat templates now honor tokenizer-configured control-token sanitization (#51599) fixes gemma 4 per-layer inputs under tensor parallelism (#51566) fixes the default value of activate_past_recording (#51640) kernels now use mamba-ssm v6 and flash-attn4 v2 (#51587), plus kernel compat adjustments (#51621)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -4397,7 +4401,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Patch release v5.25.1</p>
 
-  <p class="card-excerpt">Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: · Honor tokenizer-configured control-token sanitization in chat templates (#51599) by @younggyoseo…</p>
+  <ul class="card-tldr">
+<li>Chat templates now honor tokenizer-configured control-token sanitization (#51599)</li><li>Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)</li><li>Fixes the default value of activate_past_recording (#51640)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-02T17:30:34Z" title="02 Dec 2026">3 weeks ago</time>
@@ -4414,7 +4419,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-02T15:52:40Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="databricks terraform provider databricks v1.146.0 v1.146.0 terraform iac">
+         data-search="databricks terraform provider databricks v1.146.0 v1.146.0 terraform iac databricks terraform provider v1.146.0: breaking removal of connection secrets map, new write-only notification arguments, bug fixes breaking: the `secrets` argument on unity catalog connections is removed; move entries into `options` as `{{secrets/...}}` references (#6211) new write-only arguments on `databricks_notification_destination` (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo`, `integration_key_wo`) with `config_wo_version`, keeping secrets out of state import of workspace-level resources via account-level or unified-host provider now supported through import block `identity` (terraform 1.12+) fixes: permanent plan diff for microsoft teams notification destinations; crashes on unknown enum values and on `databricks_sql_query` parameter blocks without a type now return errors exporter adds lakewatch resources as dependencies of `databricks_catalog` (#6171)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -4434,7 +4439,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Breaking Changes · Replace the connection secrets map with inline Unity Catalog secret references in options (#6211). The secrets argument has been removed. Move each entry into the existing options map and wrap its…</p>
+  <ul class="card-tldr">
+<li>Breaking: the `secrets` argument on Unity Catalog connections is removed; move entries into `options` as `{{secrets/...}}` references (#6211)</li><li>New write-only arguments on `databricks_notification_destination` (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo`, `integration_key_wo`) with `config_wo_version`, keeping secrets out of state</li><li>Import of workspace-level resources via account-level or unified-host provider now supported through import block `identity` (Terraform 1.12+)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-02T15:52:40Z" title="02 Dec 2026">3 weeks ago</time>
@@ -4527,7 +4533,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-02T13:43:10Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="terraform hashicorp v1.17.3 v1.17.3 iac core">
+         data-search="terraform hashicorp v1.17.3 v1.17.3 iac core terraform v1.17.3: patch release with dependency bumps and go 1.26.11 build upgrade patch release v1.17.3 published 2026-12-02 dependency bumps included (pr #39564) terraform binary now built with go 1.26.11 (pr #39540) no breaking changes, security fixes, or deprecations listed in the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #f59e0b">
@@ -4547,7 +4553,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">1.17.3 (December 2, 2026) NOTES: This patch release contains dependency bumps (#39564) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 (#39540).</p>
+  <ul class="card-tldr">
+<li>Patch release v1.17.3 published 2026-12-02</li><li>Dependency bumps included (PR #39564)</li><li>Terraform binary now built with Go 1.26.11 (PR #39540)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-02T13:43:10Z" title="02 Dec 2026">3 weeks ago</time>
@@ -4560,18 +4567,18 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Databricks CLI"
          data-category="data"
          data-vendor="Databricks"
-         data-risk="medium"
+         data-risk="high"
          data-date="2026-12-02T12:57:09Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="deprecation"
-         data-search="databricks cli databricks v1.29.0 v1.29.0 cli asset-bundles">
+         data-flags="breaking deprecation"
+         data-search="databricks cli databricks v1.29.0 v1.29.0 cli asset-bundles databricks cli v1.29.0: device code login, ai tools install changes, sandbox command removals, bundle engine fixes adds `databricks auth login --use-device-code` for logging in from machines without a browser (headless servers, ssh sessions). removes `databricks sandbox register` and `sandbox ssh-key`; `sandbox ssh` and `sandbox ssh-setup` replace them. sandbox lifecycle commands now use the public sandbox sdk, which changes native json output field names. changes `--idle-timeout 0` on sandbox to disable auto-stop; use `--no-autostop=false` to reset to the 10-minute default. changes ai tools auto-install behaviour: skill directories are no longer moved aside silently, codex skills install into project scope, and `aitools` lookups no longer depend on the github api. bundles: deployment history is now recorded by default for enrolled workspaces (opt out with `experimental.deployment_history: false`), plus numerous direct-engine fixes and the new `genie_agents` resource.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="databricks-cli"
             aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
@@ -4584,7 +4591,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Notable Changes · Introduce device code login: databricks auth login --use-device-code logs in from a machine that cannot open a browser, such as a headless server or an SSH session, by approving the login in a browser…</p>
+  <ul class="card-tldr">
+<li>Adds `databricks auth login --use-device-code` for logging in from machines without a browser (headless servers, SSH sessions).</li><li>Removes `databricks sandbox register` and `sandbox ssh-key`; `sandbox ssh` and `sandbox ssh-setup` replace them. Sandbox lifecycle commands now use the public Sandbox SDK, which changes native JSON output field names.</li><li>Changes `--idle-timeout 0` on sandbox to disable auto-stop; use `--no-autostop=false` to reset to the 10-minute default.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-02T12:57:09Z" title="02 Dec 2026">3 weeks ago</time>
@@ -4601,7 +4609,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-02T09:30:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="dbt core dbt labs v1.12.8 dbt v1.12.8 transformation sql">
+         data-search="dbt core dbt labs v1.12.8 dbt v1.12.8 transformation sql dbt core v1.12.8: json schema validation fixes for databricks, bigquery, snowflake and other adapter configs patch release dated 2026-12-02 with two fixes, both in json schema validation of config keys recognizes databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767) recognizes bigquery enable_change_history and snowflake snapshot table_format and iceberg_version configs (#16767) also recognizes function hooks and saved query export database configs (#16767) no breaking changes, security fixes, or deprecations listed">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -4622,7 +4630,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">dbt v1.12.8</p>
 
-  <p class="card-excerpt">dbt-core 1.12.8 - December 02, 2026 Fixes · Recognize Databricks merge_actions_explicit config in JSON schema validation (#16834) · Recognize Databricks row_filter, persist_constraints, environment_key and…</p>
+  <ul class="card-tldr">
+<li>Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys</li><li>Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)</li><li>Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-02T09:30:41Z" title="02 Dec 2026">3 weeks ago</time>
@@ -4639,7 +4648,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-12-01T18:05:19Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="transformers hugging face v5.25.0 release v5.25.0 library python">
+         data-search="transformers hugging face v5.25.0 release v5.25.0 library python transformers v5.25.0: new models (ergo, pi0.5, ovis2.5, others), kernels now default, molmo2 and processormixin breaking changes kernels becomes a base dependency and use_kernels defaults to true in from_pretrained; pass use_kernels=false to restore previous behavior molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated processormixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate tensor parallelism on moe is deprecated, and legacy megablocksmoe and falconmamba mamba_inner_fn kernels are removed new model additions include ergo, kolibri1_1, minicpm5-15b-a2.5b, pi0.5, param2moe, llava-onevision-1.5, and ovis2.5">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -4660,7 +4669,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Release v5.25.0</p>
 
-  <p class="card-excerpt">Release v5.25.0 New Model additions Ergo &lt;img width=&#34;1436&#34; height=&#34;772&#34; alt=&#34;image&#34; src=&#34; /&gt; Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle…</p>
+  <ul class="card-tldr">
+<li>Kernels becomes a base dependency and use_kernels defaults to True in from_pretrained; pass use_kernels=False to restore previous behavior</li><li>Molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated</li><li>ProcessorMixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">3 weeks ago</time>
@@ -4678,7 +4688,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-30T23:33:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure cli microsoft azure-cli-2.94.0 azure cli 2.94.0 cli azure">
+         data-search="azure cli microsoft azure-cli-2.94.0 azure cli 2.94.0 cli azure azure cli 2.94.0: notes list only artifact sha256 hashes, no change details release notes provided contain no feature, fix, or api changes; they cover only the title, a link to the docs release notes, and sha256 hashes for the artifacts artifacts listed: linux arm64 and x86_64 tarballs, macos arm64 and x86_64 tarballs, x64 msi and zip for windows, and a generic msi no breaking changes, security fixes, or deprecations are stated in the provided text the full changelog is at the linked microsoftdocs release-notes page, which was not included here">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4699,7 +4709,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Azure CLI 2.94.0</p>
 
-  <p class="card-excerpt">SHA256 hashes of the release artifacts</p>
+  <ul class="card-tldr">
+<li>Release notes provided contain no feature, fix, or API changes; they cover only the title, a link to the docs release notes, and SHA256 hashes for the artifacts</li><li>Artifacts listed: Linux arm64 and x86_64 tarballs, macOS arm64 and x86_64 tarballs, x64 MSI and ZIP for Windows, and a generic MSI</li><li>No breaking changes, security fixes, or deprecations are stated in the provided text</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-30T23:33:41Z" title="30 Nov 2026">3 weeks ago</time>
@@ -4716,7 +4727,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-30T19:57:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: ipv6 support for azure storage azure platform in preview storage azure blob storage azure files features">
+         data-search="azure service updates microsoft [in preview] public preview: ipv6 support for azure storage azure platform in preview storage azure blob storage azure files features azure storage adds ipv6 support in public preview across all public regions azure storage now supports ipv6 in public preview in all public azure regions dedicated ipv6 endpoints can be published for storage accounts ipv6-capable clients can connect natively without translation gateways or proxies notes are truncated; no ga date, flags, or configuration steps are given">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4737,7 +4748,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: IPv6 support for Azure Storage</p>
 
-  <p class="card-excerpt">Azure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications and devices can connect natively without…</p>
+  <ul class="card-tldr">
+<li>Azure Storage now supports IPv6 in public preview in all public Azure regions</li><li>Dedicated IPv6 endpoints can be published for storage accounts</li><li>IPv6-capable clients can connect natively without translation gateways or proxies</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-30T19:57:41Z" title="30 Nov 2026">3 weeks ago</time>
@@ -4754,7 +4766,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-30T17:41:29Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft announcing: azure file sync in australia central, australia central 2, austria east, chile central, denmark east and mexico central azure platform storage azure files announcement">
+         data-search="azure service updates microsoft announcing: azure file sync in australia central, australia central 2, austria east, chile central, denmark east and mexico central azure platform storage azure files announcement azure file sync now available in six more azure regions, including australia central and austria east azure file sync is now available in australia central, australia central 2, austria east, chile central, denmark east and mexico central the service tiers data from on-premises windows servers to azure files for hybrid use and simplified migration the notes are truncated and do not describe any configuration changes, breaking changes, or deprecations">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4775,7 +4787,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central</p>
 
-  <p class="card-excerpt">Azure File Sync enables seamless tiering of data from on-premises Windows Servers to Azure Files for hybrid use cases and simplified migration. It also enables you to leverage the performance, flexibility and…</p>
+  <ul class="card-tldr">
+<li>Azure File Sync is now available in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central</li><li>The service tiers data from on-premises Windows Servers to Azure Files for hybrid use and simplified migration</li><li>The notes are truncated and do not describe any configuration changes, breaking changes, or deprecations</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-30T17:41:29Z" title="30 Nov 2026">3 weeks ago</time>
@@ -4792,7 +4805,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-25T14:57:49Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="kubernetes cncf v1.35.11 v1.35.11 orchestration core">
+         data-search="kubernetes cncf v1.35.11 v1.35.11 orchestration core kubernetes v1.35.11 released; notes contain no itemised changes, only links to the changelog kubernetes v1.35.11 published 2026-11-25 with no itemised changes in the release notes themselves release notes point to changelog-1.35.md for details, which were not included in the provided text no breaking changes, security fixes, or deprecations are stated in the notes binary downloads are linked from the changelog">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -4812,7 +4825,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</p>
+  <ul class="card-tldr">
+<li>Kubernetes v1.35.11 published 2026-11-25 with no itemised changes in the release notes themselves</li><li>Release notes point to CHANGELOG-1.35.md for details, which were not included in the provided text</li><li>No breaking changes, security fixes, or deprecations are stated in the notes</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-25T14:57:49Z" title="25 Nov 2026">1 month ago</time>
@@ -4829,7 +4843,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T18:19:22Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="polars (python) polars py-2.2.0 python polars 2.2.0 dataframes python">
+         data-search="polars (python) polars py-2.2.0 python polars 2.2.0 dataframes python python polars 2.2.0: out-of-core joins, many sql and iceberg additions, breaking changes to str.find and sql delete highlight: out-of-core joins (#30679); many performance work items in joins, group-by, parquet and cloud reads breaking: expr.str.find(_many) now returns char offsets; expr.bin.find(_many) added; scalar function arguments required at plan time (#30914) breaking: sql delete now changes the registered table in a sqlcontext (#30869) large sql expansion: iceberg insert/update/delete/merge, copy, query parameters, macros, pivot/unpivot, lateral, many new functions security: no cves or security fixes listed in the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -4850,7 +4864,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Python Polars 2.2.0</p>
 
-  <p class="card-excerpt">🏆 Highlights · Out-of-core joins (#30679) 💥 Breaking changes · Add Expr.bin.find(\_many), and return char offsets in Expr.str.find(\_many) (#31026) · Require scalar function arguments at plan time (#30914) · Make SQL…</p>
+  <ul class="card-tldr">
+<li>Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads</li><li>Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)</li><li>Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T18:19:22Z" title="24 Nov 2026">1 month ago</time>
@@ -4867,7 +4882,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:52:07Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: optimize agents from insights in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: optimize agents from insights in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure foundry agent service: optimize agents from insights now in public preview public preview: optimization from insights in foundry agent service, available in the foundry portal starts from an eligible insight in a prompt-agent trace generates and evaluates candidate changes to agent instructions and function-calling tool descriptions release notes are truncated; no breaking changes, security fixes, or deprecations are listed in the available text">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4888,7 +4903,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Optimize agents from insights in Foundry Agent Service</p>
 
-  <p class="card-excerpt">Optimization from insights is in public preview in Foundry Agent Service. In the Foundry portal, start from an eligible insight in a prompt-agent trace to generate and evaluate candidate changes to the agent&#39;s…</p>
+  <ul class="card-tldr">
+<li>Public preview: optimization from insights in Foundry Agent Service, available in the Foundry portal</li><li>Starts from an eligible insight in a prompt-agent trace</li><li>Generates and evaluates candidate changes to agent instructions and function-calling tool descriptions</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:52:07Z" title="24 Nov 2026">1 month ago</time>
@@ -4905,7 +4921,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:50:47Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: govern mcp tools with your own gateway in microsoft foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: govern mcp tools with your own gateway in microsoft foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite foundry agent service adds public preview support for routing mcp tool traffic through your own ai gateway or azure api management microsoft foundry agent service (public preview) can route mcp tool traffic through existing ai gateway or azure api management endpoints configure the mcp route in the gateway first, then enter the gateway-routed endpoint in foundry purpose is governance of mcp tool calls by the organization&#39;s own gateway release notes are truncated; no further configuration details, limits, or ga timing are given">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4926,7 +4942,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Govern MCP tools with your own gateway in Microsoft Foundry Agent Service</p>
 
-  <p class="card-excerpt">In public preview, Microsoft Foundry Agent Service lets you route MCP tool traffic through existing AI Gateway or Azure API Management endpoints that your organization manages. Configure the MCP route in the gateway…</p>
+  <ul class="card-tldr">
+<li>Microsoft Foundry Agent Service (public preview) can route MCP tool traffic through existing AI Gateway or Azure API Management endpoints</li><li>Configure the MCP route in the gateway first, then enter the gateway-routed endpoint in Foundry</li><li>Purpose is governance of MCP tool calls by the organization&#39;s own gateway</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:50:47Z" title="24 Nov 2026">1 month ago</time>
@@ -4943,7 +4960,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:49:39Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [launched] generally available: use azure storage permissions in azure ai search and foundry iq azure platform launched ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [launched] generally available: use azure storage permissions in azure ai search and foundry iq azure platform launched ai + machine learning microsoft foundry features microsoft ignite azure ai search and foundry iq now ga: use azure storage permissions to control search result access azure ai search and foundry iq (microsoft foundry) can now enforce supported azure storage permissions on search results. once configured, search apps and ai agents return only content each user is authorized to access. notes say this reduces the need to create separate access-control copies (text truncated in source). feature is generally available as of the 2026-11-24 changelog entry.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -4964,7 +4981,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ</p>
 
-  <p class="card-excerpt">Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI agents return content based on each user&#39;s…</p>
+  <ul class="card-tldr">
+<li>Azure AI Search and Foundry IQ (Microsoft Foundry) can now enforce supported Azure Storage permissions on search results.</li><li>Once configured, search apps and AI agents return only content each user is authorized to access.</li><li>Notes say this reduces the need to create separate access-control copies (text truncated in source).</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:49:39Z" title="24 Nov 2026">1 month ago</time>
@@ -4981,7 +4999,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:45:59Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: azure developer cli extension for azure document intelligence and content understanding in foundry tools azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: azure developer cli extension for azure document intelligence and content understanding in foundry tools azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure developer cli extension for document intelligence and content understanding enters public preview public preview of an azd extension exposing &#39;azd ai cu&#39; commands for azure document intelligence and content understanding in foundry tools commands run document analysis from the azure developer cli within microsoft foundry analysis results can be saved as markdown or json release notes are truncated and give no command reference, version number, or ga date">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5002,7 +5020,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools</p>
 
-  <p class="card-excerpt">Within Microsoft Foundry, use azd ai cu commands to analyze documents with Azure Document Intelligence and Content Understanding in Foundry Tools. The extension for Azure Developer CLI (azd) can save analysis results…</p>
+  <ul class="card-tldr">
+<li>Public preview of an azd extension exposing &#39;azd ai cu&#39; commands for Azure Document Intelligence and Content Understanding in Foundry Tools</li><li>Commands run document analysis from the Azure Developer CLI within Microsoft Foundry</li><li>Analysis results can be saved as Markdown or JSON</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:45:59Z" title="24 Nov 2026">1 month ago</time>
@@ -5019,7 +5038,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:43:40Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: cost controls for model and agent spending in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: cost controls for model and agent spending in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite foundry public preview adds cost controls: token/spend budgets that alert via event grid or block requests public preview (per title) of cost controls in microsoft foundry for model and agent spending. a cost control sets a spending or token budget on a foundry resource or project. when usage reaches a threshold you set, it sends an alert through azure event grid or blocks new requests. the release notes are truncated; budget scope options and configuration details are not included.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5040,7 +5059,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Cost controls for model and agent spending in Microsoft Foundry</p>
 
-  <p class="card-excerpt">Within Microsoft Foundry, cost controls set a spending or token budget for a Foundry resource or project. When usage reaches a threshold that you set, a cost control sends an alert through Azure Event Grid or blocks…</p>
+  <ul class="card-tldr">
+<li>Public Preview (per title) of cost controls in Microsoft Foundry for model and agent spending.</li><li>A cost control sets a spending or token budget on a Foundry resource or project.</li><li>When usage reaches a threshold you set, it sends an alert through Azure Event Grid or blocks new requests.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:43:40Z" title="24 Nov 2026">1 month ago</time>
@@ -5057,7 +5077,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T16:42:20Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: central governance of hosted-agent outbound domains in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: central governance of hosted-agent outbound domains in foundry agent service azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure foundry agent service adds azure policy governance of hosted-agent outbound domains (public preview) public preview: administrators can use azure policy to govern outbound destinations for hosted agents in foundry agent service agent authors attach a compliant egress policy before creating an agent version the egress policy controls outbound requests from hosted agents feature is in preview, so it is not covered by production slas">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5078,7 +5098,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service</p>
 
-  <p class="card-excerpt">Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy before creating an agent version. The egress…</p>
+  <ul class="card-tldr">
+<li>Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service</li><li>Agent authors attach a compliant egress policy before creating an agent version</li><li>The egress policy controls outbound requests from hosted agents</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T16:42:20Z" title="24 Nov 2026">1 month ago</time>
@@ -5095,7 +5116,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-24T00:29:13Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="terraform provider azurerm hashicorp v5.15.0 v5.15.0 terraform azure">
+         data-search="terraform provider azurerm hashicorp v5.15.0 v5.15.0 terraform azure terraform azurerm provider v5.15.0: new cdn front door, horizondb, and search resources; .net 11.0 support adds new resources: azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, azurerm_horizondb_firewall_rule, and azurerm_search_service_datasource_blob adds list resources for azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, and azurerm_horizondb_firewall_rule adds dotnet_version 11.0 (v11.0 on windows) for web apps, function apps, and their slots adds burstable v2 skus to azurerm_postgresql_flexible_server sku_name and f0, f4096, f8192 to azurerm_fabric_capacity sku.name updates go-azure-sdk to v0.20261116.1144656 and postgresql api version to 2026-10-01">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5115,7 +5136,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">5.15.0 (November 23, 2026) FEATURES: · New List Resource: azurerm_cdn_frontdoor_edge_action (#33825) · New List Resource: azurerm_data_protection_backup_vault_resource_guard_association (#32416) · New List Resource:…</p>
+  <ul class="card-tldr">
+<li>Adds new resources: azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, azurerm_horizondb_firewall_rule, and azurerm_search_service_datasource_blob</li><li>Adds list resources for azurerm_cdn_frontdoor_edge_action, azurerm_data_protection_backup_vault_resource_guard_association, azurerm_horizondb_cluster, and azurerm_horizondb_firewall_rule</li><li>Adds dotnet_version 11.0 (v11.0 on Windows) for web apps, function apps, and their slots</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-24T00:29:13Z" title="24 Nov 2026">1 month ago</time>
@@ -5132,7 +5154,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-23T21:16:32Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: enterprise knowledge graph in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: enterprise knowledge graph in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure foundry iq adds enterprise knowledge graph as a knowledge source (public preview) foundry iq gains enterprise knowledge graph as a new knowledge source type, now in public preview indexing extracts entities and relationships from unstructured content extraction is guided by an ontology supplied by the user intended for agent questions that depend on relationships across content release notes are truncated; no details on availability, pricing, limits, or ga timing are given">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5153,7 +5175,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Enterprise Knowledge Graph in Foundry IQ</p>
 
-  <p class="card-excerpt">Foundry IQ adds Enterprise Knowledge Graph as a knowledge source for questions that depend on relationships across your content.During indexing, it extracts entities and relationships from unstructured content, guided…</p>
+  <ul class="card-tldr">
+<li>Foundry IQ gains Enterprise Knowledge Graph as a new knowledge source type, now in public preview</li><li>Indexing extracts entities and relationships from unstructured content</li><li>Extraction is guided by an ontology supplied by the user</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-23T21:16:32Z" title="23 Nov 2026">1 month ago</time>
@@ -5170,7 +5193,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-11-23T21:15:04Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: updated guardrails experience in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: updated guardrails experience in microsoft foundry azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure foundry guardrails updated experience enters public preview microsoft foundry guardrails public preview: updated experience for configuring runtime safety controls on agents controls supported: classifiers, deterministic rules, and llm-based judges when an administrator policy requires controls for a project, guardrails surfaces those required controls release notes are truncated; no version numbers, dates, api changes, or migration steps are given">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -5191,7 +5214,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: Updated Guardrails experience in Microsoft Foundry</p>
 
-  <p class="card-excerpt">In Microsoft Foundry, Guardrails helps developers configure runtime safety controls for agents, including classifiers, deterministic rules, and LLM-based judges.When an administrator policy requires controls for a…</p>
+  <ul class="card-tldr">
+<li>Microsoft Foundry Guardrails public preview: updated experience for configuring runtime safety controls on agents</li><li>Controls supported: classifiers, deterministic rules, and LLM-based judges</li><li>When an administrator policy requires controls for a project, Guardrails surfaces those required controls</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-23T21:15:04Z" title="23 Nov 2026">1 month ago</time>
@@ -5204,17 +5228,17 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-source-name="Azure Service Updates"
          data-category="cloud"
          data-vendor="Microsoft"
-         data-risk="low"
+         data-risk="medium"
          data-date="2026-11-23T21:13:44Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="azure service updates microsoft [in preview] public preview: iq retriever zero in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite">
+         data-search="azure service updates microsoft [in preview] public preview: iq retriever zero in foundry iq azure platform in preview ai + machine learning microsoft foundry features microsoft ignite azure foundry iq: iq retriever zero enters public preview iq retriever zero is now in public preview in foundry iq uses an iterative retrieval model that splits complex questions into focused searches the model reviews results and searches again when needed, within a configured budget retrieved evidence is passed to the answering model">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
         Cloud &amp; Azure
       </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
       <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="azure-updates"
@@ -5229,7 +5253,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">[In preview] Public Preview: IQ Retriever Zero in Foundry IQ</p>
 
-  <p class="card-excerpt">Foundry IQ can use an iterative retrieval model to break complex questions into focused searches. The model reviews search results and searches again when needed, within a configured budget, then passes the retrieved…</p>
+  <ul class="card-tldr">
+<li>IQ Retriever Zero is now in public preview in Foundry IQ</li><li>Uses an iterative retrieval model that splits complex questions into focused searches</li><li>The model reviews results and searches again when needed, within a configured budget</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-11-23T21:13:44Z" title="23 Nov 2026">1 month ago</time>
@@ -5945,7 +5970,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">5.12.0 (October 29, 2026) FEATURES: · New Data Source: azurerm_relay_namespace (#33656) ENHANCEMENTS: · dependencies: datadog - update API version to 2025-06-11 (#33098) · dependencies: go-azure-sdk - update to…</p>
 
   <div class="card-meta">
-    <time datetime="2026-10-29T14:59:45Z" title="29 Oct 2026">1 month ago</time>
+    <time datetime="2026-10-29T14:59:45Z" title="29 Oct 2026">2 months ago</time>
     <span class="card-vendor">HashiCorp</span>
     <a class="card-permalink" href="r/terraform-provider-azurerm/v5.12.0/">Details &rarr;</a>
   </div>
@@ -7178,7 +7203,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on ScaledObject mirroring the…</p>
 
   <div class="card-meta">
-    <time datetime="2026-07-31T08:14:38Z" title="31 Jul 2026">4 months ago</time>
+    <time datetime="2026-07-31T08:14:38Z" title="31 Jul 2026">5 months ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="r/keda/v2.20.2/">Details &rarr;</a>
   </div>
@@ -8182,7 +8207,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 27 Dec 2026 ·
+      Updated 28 Dec 2026 ·
       208 releases from 37 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "transformers--v5.26.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:08Z",
+  "summary": {
+    "headline": "Transformers v5.26.0: new Qwen4, Qwen4 MoE, Molmo3, WeatherNext 2 and Liquid Codec models; two breaking-tagged refactors",
+    "tldr": [
+      "Adds model support: Qwen4 (Qwen4ForCausalLM, Qwen4ForConditionalGeneration), Qwen4 MoE, Molmo3, WeatherNext 2 (0.25° and 1° Mini checkpoints), and Liquid Codec (LFM3-Audio speech codec)",
+      "Breaking-tagged changes: RotaryEmbedding canonical parents and renaming (#50537), and Indexer refactor (#51202)",
+      "Kernels: moves to mamba-ssm v6 and flash-attn4 v2, which no longer need pip-installed einops; fixes sonic-moe revision/version",
+      "Attention fixes: deferred generate check for linear attention and encoder-decoder models; Flash Attention re-enabled for Gemma 4 E2B/E4B without bidirectional image attention",
+      "No security fixes or deprecations listed in these notes"
+    ],
+    "breaking": [
+      "RotaryEmbedding canonical parents and renaming (PR #50537, modular cleanup PR3); the notes do not detail the specific renamed symbols",
+      "Indexer refactor (PR #51202); the notes do not detail the changed APIs"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Review any code importing or subclassing RotaryEmbedding or the indexer components before upgrading, since both changes are tagged breaking but the notes give no migration steps. If you use mamba-ssm, flash-attn or sonic-moe via Hub kernels, check that your installed versions match the new v6/v2 requirements and that einops is no longer needed for flash-attn4. Note the fix in #51687 for export after the indexer refactor, and that OpenVINO 2026.5 export fixes are included (#51584, #51674).",
+    "impact": "Teams running Transformers should test any custom RotaryEmbedding or indexer code and kernel-dependent models (Qwen3.5/3.6/3.8, Gemma 4) before rolling out v5.26.0, since the notes flag breaking refactors without detailed migration guidance.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "ML engineers"
+    ]
+  }
+}

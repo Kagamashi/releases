@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "polars--py-2.2.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:01Z",
+  "summary": {
+    "headline": "Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking changes to str.find and SQL DELETE",
+    "tldr": [
+      "Highlight: out-of-core joins (#30679); many performance work items in joins, group-by, Parquet and cloud reads",
+      "Breaking: Expr.str.find(_many) now returns char offsets; Expr.bin.find(_many) added; scalar function arguments required at plan time (#30914)",
+      "Breaking: SQL DELETE now changes the registered table in a SQLContext (#30869)",
+      "Large SQL expansion: Iceberg INSERT/UPDATE/DELETE/MERGE, COPY, query parameters, macros, PIVOT/UNPIVOT, LATERAL, many new functions",
+      "Security: no CVEs or security fixes listed in the notes"
+    ],
+    "breaking": [
+      "Expr.str.find(_many) now return char offsets (#31026), and Expr.bin.find(_many) was added in the same change",
+      "Scalar function arguments are required at plan time (#30914)",
+      "SQL DELETE now changes the registered table in a SQLContext (#30869)"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Review any use of Expr.str.find/find_many for offset semantics, any SQLContext code relying on DELETE leaving the registered table unchanged, and any function calls passing non-scalar arguments. Test SQL workloads against the new behaviour before upgrading. Note that the release is a minor version bump (2.2.0) and no deprecations are announced in the notes.",
+    "impact": "Teams using str.find/find_many or SQL DELETE on a SQLContext should verify behaviour after upgrading, since outputs and table state change; other changes are additive or performance-related.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "analytics engineers using SQL via Polars"
+    ]
+  }
+}

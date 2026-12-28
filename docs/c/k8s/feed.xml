@@ -133,7 +133,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/</guid>
       <pubDate>Wed, 25 Nov 2026 14:57:49 +0000</pubDate>
       <category>k8s</category>
-      <description>See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.</description>
+      <description>Kubernetes v1.35.11 released; notes contain no itemised changes, only links to the CHANGELOG</description>
     </item>
     <item>
       <title>KEDA v2.21.1</title>

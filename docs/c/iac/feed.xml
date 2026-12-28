@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.3/</guid>
       <pubDate>Wed, 02 Dec 2026 13:43:10 +0000</pubDate>
       <category>iac</category>
-      <description>1.17.3 (December 2, 2026) NOTES: This patch release contains dependency bumps (#39564) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 (#39540).</description>
+      <description>Terraform v1.17.3: patch release with dependency bumps and Go 1.26.11 build upgrade</description>
     </item>
     <item>
       <title>Terraform v1.17.2</title>

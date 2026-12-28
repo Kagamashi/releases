@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "azure-updates--2026-11-23-in-preview-public-preview-enterprise-knowledge-g",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:02:23Z",
+  "summary": {
+    "headline": "Azure Foundry IQ adds Enterprise Knowledge Graph as a knowledge source (public preview)",
+    "tldr": [
+      "Foundry IQ gains Enterprise Knowledge Graph as a new knowledge source type, now in public preview",
+      "Indexing extracts entities and relationships from unstructured content",
+      "Extraction is guided by an ontology supplied by the user",
+      "Intended for agent questions that depend on relationships across content",
+      "Release notes are truncated; no details on availability, pricing, limits, or GA timing are given"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration or configuration steps are given in the notes. The notes are truncated mid-sentence, so the full announcement at https://azure.microsoft.com/updates?id=581333 should be read before acting on it.",
+    "impact": "Teams using Foundry IQ can evaluate Enterprise Knowledge Graph as a knowledge source for relationship-heavy questions, but as a preview feature it should not be relied on in production without checking the full announcement for limits and support terms.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "AI/agent platform teams"
+    ]
+  }
+}

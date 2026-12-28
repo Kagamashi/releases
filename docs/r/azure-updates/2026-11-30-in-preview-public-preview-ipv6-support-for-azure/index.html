@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Service Updates ">
-<meta property="og:description" content="Azure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications and devices can…">
+<meta property="og:description" content="Azure Storage adds IPv6 support in public preview across all public regions">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/azure-updates--2026-11-30-in-preview-public-preview-ipv6-support-for-azure.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 30 Nov 2026\n\nAzure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=582247)", "plain": "Azure Service Updates - 30 Nov 2026\n\nAzure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/\nRelease notes: https://azure.microsoft.com/updates?id=582247", "slack": "*Azure Service Updates* \u2014 30 Nov 2026\nAzure Storage now supports IPv6 in public preview in all public Azure regions. You can publish dedicated IPv6 endpoints for your storage accounts, so IPv6-capable applications\u2026\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=582247|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 30 Nov 2026\n\nAzure Storage adds IPv6 support in public preview across all public regions\n\n- Azure Storage now supports IPv6 in public preview in all public Azure regions\n- Dedicated IPv6 endpoints can be published for storage accounts\n- IPv6-capable clients can connect natively without translation gateways or proxies\n- Notes are truncated; no GA date, flags, or configuration steps are given\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=582247)", "plain": "Azure Service Updates - 30 Nov 2026\n\nAzure Storage adds IPv6 support in public preview across all public regions\n\n* Azure Storage now supports IPv6 in public preview in all public Azure regions\n* Dedicated IPv6 endpoints can be published for storage accounts\n* IPv6-capable clients can connect natively without translation gateways or proxies\n* Notes are truncated; no GA date, flags, or configuration steps are given\n\nImpact: Teams with IPv6-only clients or networks can evaluate dedicated IPv6 storage endpoints in preview; preview features should not be relied on for production workloads without confirming GA status.\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/\nRelease notes: https://azure.microsoft.com/updates?id=582247", "slack": "*Azure Service Updates* \u2014 30 Nov 2026\nAzure Storage adds IPv6 support in public preview across all public regions\n\u2022 Azure Storage now supports IPv6 in public preview in all public Azure regions\n\u2022 Dedicated IPv6 endpoints can be published for storage accounts\n\u2022 IPv6-capable clients can connect natively without translation gateways or proxies\n\u2022 Notes are truncated; no GA date, flags, or configuration steps are given\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=582247|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Azure Storage adds IPv6 support in public preview across all public regions</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Azure Storage now supports IPv6 in public preview in all public Azure regions</li><li>Dedicated IPv6 endpoints can be published for storage accounts</li><li>IPv6-capable clients can connect natively without translation gateways or proxies</li><li>Notes are truncated; no GA date, flags, or configuration steps are given</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams with IPv6-only clients or networks can evaluate dedicated IPv6 storage endpoints in preview; preview features should not be relied on for production workloads without confirming GA status.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration is required. The notes do not describe configuration steps, required flags, or GA timing, and are truncated mid-sentence; consult the source at https://azure.microsoft.com/updates?id=582247 for details.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">network engineering</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose">Azure
 Storage now supports IPv6 in public preview in all public Azure regions. You

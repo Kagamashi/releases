@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "kubernetes--v1.35.11",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:57Z",
+  "summary": {
+    "headline": "Kubernetes v1.35.11 released; notes contain no itemised changes, only links to the CHANGELOG",
+    "tldr": [
+      "Kubernetes v1.35.11 published 2026-11-25 with no itemised changes in the release notes themselves",
+      "Release notes point to CHANGELOG-1.35.md for details, which were not included in the provided text",
+      "No breaking changes, security fixes, or deprecations are stated in the notes",
+      "Binary downloads are linked from the CHANGELOG"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "The notes give no upgrade instructions. Review CHANGELOG-1.35.md (linked from the release page) for the actual changes, including any patch-level fixes, before upgrading.",
+    "impact": "Teams running Kubernetes 1.35.x should read the linked CHANGELOG-1.35.md for v1.35.11 contents before rolling out, since this summary cannot confirm any changes.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

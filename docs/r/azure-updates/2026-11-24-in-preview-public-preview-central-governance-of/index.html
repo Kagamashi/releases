@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Azure Service Updates ">
-<meta property="og:description" content="Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy before creating an agent…">
+<meta property="og:description" content="Azure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/azure-updates--2026-11-24-in-preview-public-preview-central-governance-of.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 24 Nov 2026\n\nAdministrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=581328)", "plain": "Azure Service Updates - 24 Nov 2026\n\nAdministrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/\nRelease notes: https://azure.microsoft.com/updates?id=581328", "slack": "*Azure Service Updates* \u2014 24 Nov 2026\nAdministrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy\u2026\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=581328|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Service Updates** \u2014 24 Nov 2026\n\nAzure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)\n\n- Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service\n- Agent authors attach a compliant egress policy before creating an agent version\n- The egress policy controls outbound requests from hosted agents\n- Feature is in preview, so it is not covered by production SLAs\n\n[Details](https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/) \u00b7 [Original release notes](https://azure.microsoft.com/updates?id=581328)", "plain": "Azure Service Updates - 24 Nov 2026\n\nAzure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)\n\n* Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service\n* Agent authors attach a compliant egress policy before creating an agent version\n* The egress policy controls outbound requests from hosted agents\n* Feature is in preview, so it is not covered by production SLAs\n\nImpact: Platform teams using Foundry Agent Service hosted agents can evaluate Azure Policy-based egress control for outbound domains, but since this is a preview the notes give no details on GA timing or on whether existing agents need an egress policy attached before creating new versions.\n\nDetails: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/\nRelease notes: https://azure.microsoft.com/updates?id=581328", "slack": "*Azure Service Updates* \u2014 24 Nov 2026\nAzure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)\n\u2022 Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service\n\u2022 Agent authors attach a compliant egress policy before creating an agent version\n\u2022 The egress policy controls outbound requests from hosted agents\n\u2022 Feature is in preview, so it is not covered by production SLAs\n\u003chttps://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/|Details\u003e \u00b7 \u003chttps://azure.microsoft.com/updates?id=581328|Original release notes\u003e", "subject": "[Releases] Azure Service Updates", "title": "Azure Service Updates", "url": "https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Azure Foundry Agent Service adds Azure Policy governance of hosted-agent outbound domains (Public Preview)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Public Preview: administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service</li><li>Agent authors attach a compliant egress policy before creating an agent version</li><li>The egress policy controls outbound requests from hosted agents</li><li>Feature is in preview, so it is not covered by production SLAs</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Platform teams using Foundry Agent Service hosted agents can evaluate Azure Policy-based egress control for outbound domains, but since this is a preview the notes give no details on GA timing or on whether existing agents need an egress policy attached before creating new versions.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration is described in the notes. Teams using hosted agents in Foundry Agent Service may want to review how outbound destinations are governed once this preview is available; the notes do not specify configuration steps, policy names, or the rollout region or date.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span><span class="chip chip-tag">data engineers using Foundry Agent Service</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose">Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service. Agent authors configure and attach a compliant egress policy before creating an agent version. The egress policy then controls outbound request</div>
   </details>

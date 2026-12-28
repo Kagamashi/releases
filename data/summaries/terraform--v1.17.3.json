@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "terraform--v1.17.3",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-28T15:01:33Z",
+  "summary": {
+    "headline": "Terraform v1.17.3: patch release with dependency bumps and Go 1.26.11 build upgrade",
+    "tldr": [
+      "Patch release v1.17.3 published 2026-12-02",
+      "Dependency bumps included (PR #39564)",
+      "Terraform binary now built with Go 1.26.11 (PR #39540)",
+      "No breaking changes, security fixes, or deprecations listed in the notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are described in the release notes. Standard patch upgrade from v1.17.x should apply.",
+    "impact": "Teams running Terraform v1.17.x can upgrade as a routine patch; the only observable change is the underlying Go toolchain and dependency versions, so validate plans in a non-production workspace first if you pin tooling closely.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "infrastructure as code maintainers"
+    ]
+  }
+}
