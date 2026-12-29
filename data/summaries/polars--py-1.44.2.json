@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "polars--py-1.44.2",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:28Z",
+  "summary": {
+    "headline": "Polars (Python) py-1.44.2: maintenance backport release, no user-facing changes listed",
+    "tldr": [
+      "Python Polars 1.44.2 is a patch release published 2026-09-09.",
+      "The only listed change is a backport of 1.44.2 (#29216) under Other improvements.",
+      "No breaking changes, security fixes, or deprecations are mentioned in the notes.",
+      "The notes do not describe specific features, APIs, or fixes beyond the backport entry."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are given in the release notes. Review the linked PR #29216 and the full changelog on GitHub if you need details on the backported changes.",
+    "impact": "Low-risk patch: upgrading to py-1.44.2 should not require code changes based on these notes, but check the linked PR if your pipelines depend on the specific backported behaviour.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

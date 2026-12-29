@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "airflow-helm-chart--1.22.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:11:19Z",
+  "summary": {
+    "headline": "Airflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added",
+    "tldr": [
+      "Minimum Helm version is now 3.19.0 (#66970)",
+      "Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)",
+      "New enableServiceLinks support; default will become false in Chart 2.0 (#67447)",
+      "New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar",
+      "Multiple bug fixes across RBAC, lifecycle hooks, NetworkPolicies, KEDA triggerer, and template rendering"
+    ],
+    "breaking": [
+      "Minimum supported Helm version raised to 3.19.0 (#66970)",
+      "Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)"
+    ],
+    "security": [],
+    "deprecations": [
+      "enableServiceLinks default will become false in Chart 2.0. Services relying on the injected service environment variables must set enableServiceLinks: true explicitly or migrate to DNS-based service lookups (#67447)"
+    ],
+    "upgrade_notes": "Upgrade Helm to at least 3.19.0 before upgrading the chart. Review the new default image (3.2.2) and pin the previous image tag if needed. If workloads rely on Kubernetes service environment variables, set enableServiceLinks: true explicitly now, since the default changes in Chart 2.0. The Airflow 3 migration guide has expanded Helm chart upgrade tasks (#66118).",
+    "impact": "Teams running this chart must upgrade Helm to 3.19.0 or later and check whether their workloads depend on Kubernetes service environment variables before the Chart 2.0 default change.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "Helm chart maintainers"
+    ]
+  }
+}

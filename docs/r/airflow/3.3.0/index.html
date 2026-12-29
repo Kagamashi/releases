@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/airflow/3.3.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Apache Airflow 3.3.0">
-<meta property="og:description" content="📦 PyPI: https://pypi.org/project/apache-airflow/3.3.0/ 📚 Docs: 🛠 Release Notes: 🐳 Docker Image: &#34;docker pull apache/airflow:3.3.0&#34; 🚏 Constraints: Significant Changes Asset Partitioning (#64571,…">
+<meta property="og:description" content="Apache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/airflow/3.3.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/airflow--3.3.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">orchestration</span><span class="chip chip-tag">python</span>    </div>
 
     <h1>
       Apache Airflow
@@ -105,11 +105,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Apache Airflow 3.3.0** \u2014 06 Jul 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.0\" \ud83d\ude8f Constraints: Significant Changes Asset\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/airflow/3.3.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/3.3.0)", "plain": "Apache Airflow 3.3.0 - 06 Jul 2026\n\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.0\" \ud83d\ude8f Constraints: Significant Changes Asset\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/airflow/3.3.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/3.3.0", "slack": "*Apache Airflow 3.3.0* \u2014 06 Jul 2026\n\ud83d\udce6 PyPI: https://pypi.org/project/apache-airflow/3.3.0/ \ud83d\udcda Docs: \ud83d\udee0 Release Notes: \ud83d\udc33 Docker Image: \"docker pull apache/airflow:3.3.0\" \ud83d\ude8f Constraints: Significant Changes Asset\u2026\n\u003chttps://kagamashi.github.io/releases/r/airflow/3.3.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/3.3.0|Original release notes\u003e", "subject": "[Releases] Apache Airflow 3.3.0", "title": "Apache Airflow 3.3.0", "url": "https://kagamashi.github.io/releases/r/airflow/3.3.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Airflow 3.3.0** \u2014 06 Jul 2026\n\nApache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies\n\n- Asset partitioning expands: RollupMapper, FanOutMapper, FixedKeyMapper with SegmentWindow, wait_policy, and a new [scheduler] partition_mapper_max_downstream_keys cap\n- Task and asset state store (AIP-103) via task_state_store and asset_state_store accessors, backed by the metadata DB or a custom [workers] state_store_backend\n- Pluggable retry policies (AIP-105) alongside the fixed retries count\n- Experimental Coordinator layer (AIP-108) with Java and Go task SDKs, marked as subject to change\n\n**Breaking changes**\n- Provider-shipped example Dags are registered as per-provider bundles named apache-airflow-providers-\u003cdistribution\u003e-example-dags (or \u003cdistribution\u003e-example-dags for third-party providers). REST API clients that filtered bundle_name by \u0027dags-folder\u0027 for these Dags must update (#66161)\n- OpenTelemetry timer and timing metrics are now recorded as Histograms instead of Gauges (#64207)\n\n[Details](https://kagamashi.github.io/releases/r/airflow/3.3.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/3.3.0)", "plain": "Apache Airflow 3.3.0 - 06 Jul 2026\n\nApache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies\n\n* Asset partitioning expands: RollupMapper, FanOutMapper, FixedKeyMapper with SegmentWindow, wait_policy, and a new [scheduler] partition_mapper_max_downstream_keys cap\n* Task and asset state store (AIP-103) via task_state_store and asset_state_store accessors, backed by the metadata DB or a custom [workers] state_store_backend\n* Pluggable retry policies (AIP-105) alongside the fixed retries count\n* Experimental Coordinator layer (AIP-108) with Java and Go task SDKs, marked as subject to change\n\nImpact: Platform teams should audit API clients for the bundle_name change and dashboards for the timer metric type change before rolling out 3.3.0, and plan migration off load_logging_config ahead of Airflow 4.0.\n\nDetails: https://kagamashi.github.io/releases/r/airflow/3.3.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/3.3.0", "slack": "*Apache Airflow 3.3.0* \u2014 06 Jul 2026\nApache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies\n\u2022 Asset partitioning expands: RollupMapper, FanOutMapper, FixedKeyMapper with SegmentWindow, wait_policy, and a new [scheduler] partition_mapper_max_downstream_keys cap\n\u2022 Task and asset state store (AIP-103) via task_state_store and asset_state_store accessors, backed by the metadata DB or a custom [workers] state_store_backend\n\u2022 Pluggable retry policies (AIP-105) alongside the fixed retries count\n\u2022 Experimental Coordinator layer (AIP-108) with Java and Go task SDKs, marked as subject to change\n:warning: Breaking: Provider-shipped example Dags are registered as per-provider bundles named apache-airflow-providers-\u003cdistribution\u003e-example-dags (or \u003cdistribution\u003e-example-dags for third-party providers). REST API clients that filtered bundle_name by \u0027dags-folder\u0027 for these Dags must update (#66161)\n:warning: Breaking: OpenTelemetry timer and timing metrics are now recorded as Histograms instead of Gauges (#64207)\n\u003chttps://kagamashi.github.io/releases/r/airflow/3.3.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/3.3.0|Original release notes\u003e", "subject": "[Releases] Apache Airflow 3.3.0", "title": "Apache Airflow 3.3.0", "url": "https://kagamashi.github.io/releases/r/airflow/3.3.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Apache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Asset partitioning expands: RollupMapper, FanOutMapper, FixedKeyMapper with SegmentWindow, wait_policy, and a new [scheduler] partition_mapper_max_downstream_keys cap</li><li>Task and asset state store (AIP-103) via task_state_store and asset_state_store accessors, backed by the metadata DB or a custom [workers] state_store_backend</li><li>Pluggable retry policies (AIP-105) alongside the fixed retries count</li><li>Experimental Coordinator layer (AIP-108) with Java and Go task SDKs, marked as subject to change</li><li>Breaking for API clients: provider example Dags now live in per-provider bundles, so bundle_name filters on &#39;dags-folder&#39; must change; OpenTelemetry timer metrics switch from Gauge to Histogram</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Provider-shipped example Dags are registered as per-provider bundles named apache-airflow-providers-&lt;distribution&gt;-example-dags (or &lt;distribution&gt;-example-dags for third-party providers). REST API clients that filtered bundle_name by &#39;dags-folder&#39; for these Dags must update (#66161)</li><li>OpenTelemetry timer and timing metrics are now recorded as Histograms instead of Gauges (#64207)</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>airflow.logging_config.load_logging_config is deprecated and emits DeprecationWarning; replace calls with the new helpers (#67056)</li><li>The legacy fallback reading airflow_local_settings.py for remote logging is transitional and will be removed in Airflow 4.0 (#67056)</li><li>The metric dag_processing.last_run.seconds_ago.{dag_file} is legacy and superseded by the tagged dag_processing.last_run.seconds_ago; it is still emitted by default and can be disabled via [metrics] legacy_names_on (#62487)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Platform teams should audit API clients for the bundle_name change and dashboards for the timer metric type change before rolling out 3.3.0, and plan migration off load_logging_config ahead of Airflow 4.0.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, update any REST API client that filters on bundle_name=&#39;dags-folder&#39; for provider example Dags. Check dashboards and alerts that use OpenTelemetry timer metrics, since their metric type changed from Gauge to Histogram. Replace direct calls to airflow.logging_config.load_logging_config() with the new helpers. Provider remote-log handlers that define a remote-logging block but no from_config classmethod are skipped with a warning and fall back to the legacy path, so add from_config if you maintain one. The Java/Go SDKs and Coordinator layer are experimental. The notes provided are truncated mid-way through the bug fixes, so later changes are not covered here.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">API client owners</span><span class="chip chip-tag">observability/SRE teams</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>📦 PyPI: <a target="_blank" rel="noopener nofollow ugc" href="https://pypi.org/project/apache-airflow/3.3.0/" rel="nofollow">https://pypi.org/project/apache-airflow/3.3.0/</a><br>
 📚 Docs: <a target="_blank" rel="noopener nofollow ugc" href="https://airflow.apache.org/docs/apache-airflow/3.3.0/" rel="nofollow">https://airflow.apache.org/docs/apache-airflow/3.3.0/</a><br>
@@ -627,7 +652,7 @@ is still emitted by default and can be disabled via <code>[metrics] legacy_names
       </li>
       <li>
         <a href="../../../r/airflow/3.3.2/">3.3.2</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-09-17T11:10:15Z">17 Sep 2026</time>
       </li>
       <li>

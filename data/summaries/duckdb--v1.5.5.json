@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "duckdb--v1.5.5",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:53Z",
+  "summary": {
+    "headline": "DuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix",
+    "tldr": [
+      "Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.",
+      "Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.",
+      "Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.",
+      "Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.",
+      "Bumps extensions and dependencies including Postgres, MySQL, SQLite, httpfs, iceberg, DuckLake, and unity catalog."
+    ],
+    "breaking": [],
+    "security": [
+      "Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers."
+    ],
+    "deprecations": [],
+    "upgrade_notes": "No migrations or breaking changes are listed. Upgrade from v1.5.4 as a bugfix release. Full changelog: https://github.com/duckdb/duckdb/compare/v1.5.4...v1.5.5",
+    "impact": "Teams running DuckDB v1.5.x should upgrade to v1.5.5 to pick up out-of-bounds read and concurrency crash fixes, and should check any use of ALTER TABLE, DROP COLUMN, or external aggregation for the related fixes.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "security"
+    ]
+  }
+}

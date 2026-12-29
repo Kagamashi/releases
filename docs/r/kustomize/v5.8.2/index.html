@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/kustomize/v5.8.2/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Kustomize v5.8.2">
-<meta property="og:description" content="Introduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit remove component…">
+<meta property="og:description" content="kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/kustomize/v5.8.2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/kustomize--v5.8.2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -92,7 +92,7 @@
     <p class="release-meta">
       <strong>Kubernetes SIGs</strong>
       · published <time datetime="2026-09-30T13:09:38Z">30 Sep 2026</time>
-      (2 months ago)
+      (3 months ago)
     </p>
 
     <div class="share-bar" id="share-bar">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Kustomize v5.8.2** \u2014 30 Sep 2026\n\nIntroduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/kustomize/v5.8.2/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2)", "plain": "Kustomize v5.8.2 - 30 Sep 2026\n\nIntroduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/kustomize/v5.8.2/\nRelease notes: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2", "slack": "*Kustomize v5.8.2* \u2014 30 Sep 2026\nIntroduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit\u2026\n\u003chttps://kagamashi.github.io/releases/r/kustomize/v5.8.2/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2|Original release notes\u003e", "subject": "[Releases] Kustomize v5.8.2", "title": "Kustomize v5.8.2", "url": "https://kagamashi.github.io/releases/r/kustomize/v5.8.2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Kustomize v5.8.2** \u2014 30 Sep 2026\n\nkustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps\n\n- Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands\n- Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2\n- Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)\n- Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2\n\n[Details](https://kagamashi.github.io/releases/r/kustomize/v5.8.2/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2)", "plain": "Kustomize v5.8.2 - 30 Sep 2026\n\nkustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps\n\n* Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands\n* Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2\n* Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)\n* Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2\n\nImpact: Teams can adopt the new edit subcommands freely, and should confirm that kustomize build output is unchanged after upgrading, since the OpenAPI schema loading has changed.\n\nDetails: https://kagamashi.github.io/releases/r/kustomize/v5.8.2/\nRelease notes: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2", "slack": "*Kustomize v5.8.2* \u2014 30 Sep 2026\nkustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps\n\u2022 Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands\n\u2022 Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2\n\u2022 Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)\n\u2022 Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2\n\u003chttps://kagamashi.github.io/releases/r/kustomize/v5.8.2/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2|Original release notes\u003e", "subject": "[Releases] Kustomize v5.8.2", "title": "Kustomize v5.8.2", "url": "https://kagamashi.github.io/releases/r/kustomize/v5.8.2/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands</li><li>Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2</li><li>Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)</li><li>Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams can adopt the new edit subcommands freely, and should confirm that kustomize build output is unchanged after upgrading, since the OpenAPI schema loading has changed.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or deprecations are listed. The notes state that kustomize build output is not expected to change from the embedded schema switch; if any difference is observed, file an issue. The notes do not mention any security fixes or vulnerability CVE identifiers, though #6187 references updating vulnerability dependencies at 2026/07.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>Introduction</h5>
 <p>In this release, we implemented refactoring to update dependencies and add new features.</p>

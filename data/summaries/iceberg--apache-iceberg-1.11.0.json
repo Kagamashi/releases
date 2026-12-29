@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "iceberg--apache-iceberg-1.11.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:11:25Z",
+  "summary": {
+    "headline": "Apache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations",
+    "tldr": [
+      "Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)",
+      "Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)",
+      "REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)",
+      "Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)",
+      "Deprecations announced for write.metadata.path (PR #14212), Namespace Joiner/Splitter (PR #14274), Spark 3.4 support (PR #14099), and position delete files with row data (PR #14045)"
+    ],
+    "breaking": [
+      "Removal of deprecated RefreshingAuthManager in REST/OAuth2 (PR #14229)",
+      "Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)"
+    ],
+    "security": [],
+    "deprecations": [
+      "Spark 3.4 support deprecated (PR #14099); no date given in notes",
+      "write.metadata.path deprecated in favour of location for view location (PR #14212); no date given",
+      "Namespace Joiner/Splitter deprecated in favour of separate methods (PR #14274); no date given",
+      "Position delete files with row data deprecated (PR #14045, further deprecations in PR #14210); no date given",
+      "GenericAppenderFactory deprecated and removed from tests (PR #14353)"
+    ],
+    "upgrade_notes": "Check for usages of RefreshingAuthManager and removed deprecated APIs before upgrading. Plan migration off position delete files with row data and write.metadata.path, and off Spark 3.4 if used. Note that the 1.11.0 notes list the Spark 4.0 and Flink 2.1 changes but do not state explicit required migrations.",
+    "impact": "Teams using REST catalog auth, Spark 3.4 or the deprecated write.metadata.path and position delete row data should check their code and plan migrations; watch for removed RefreshingAuthManager usage.",
+    "risk": "medium",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Delta Lake v4.3.1">
-<meta property="og:description" content="Delta Lake 4.3.1 We are pleased to announce the release of Delta Lake 4.3.1, a patch release on top of 4.3.0 with targeted bug fixes for OAuth authentication in the Delta REST Catalog, S3A fast…">
+<meta property="og:description" content="Delta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/delta-lake--v4.3.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.3.1** \u2014 08 Jul 2026\n\nDelta Lake 4.3.1 We are pleased to announce the release of Delta Lake 4.3.1, a patch release on top of 4.3.0 with targeted bug fixes for OAuth authentication in the Delta REST\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.3.1)", "plain": "Delta Lake v4.3.1 - 08 Jul 2026\n\nDelta Lake 4.3.1 We are pleased to announce the release of Delta Lake 4.3.1, a patch release on top of 4.3.0 with targeted bug fixes for OAuth authentication in the Delta REST\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.3.1", "slack": "*Delta Lake v4.3.1* \u2014 08 Jul 2026\nDelta Lake 4.3.1 We are pleased to announce the release of Delta Lake 4.3.1, a patch release on top of 4.3.0 with targeted bug fixes for OAuth authentication in the Delta REST\u2026\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.3.1/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.3.1|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.3.1", "title": "Delta Lake v4.3.1", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.3.1** \u2014 08 Jul 2026\n\nDelta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak\n\n- Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)\n- Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication\n- Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (\u003e=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem\n- Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.3.1)", "plain": "Delta Lake v4.3.1 - 08 Jul 2026\n\nDelta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak\n\n* Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)\n* Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication\n* Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (\u003e=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem\n* Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation\n\nImpact: Teams using OAuth against the Delta REST Catalog or S3A fast listing with OSS Unity Catalog should upgrade to pick up these fixes; the notes do not state any behavioural change needing action beyond that.\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.3.1", "slack": "*Delta Lake v4.3.1* \u2014 08 Jul 2026\nDelta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak\n\u2022 Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)\n\u2022 Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication\n\u2022 Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (\u003e=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem\n\u2022 Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.3.1/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.3.1|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.3.1", "title": "Delta Lake v4.3.1", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Delta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)</li><li>Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication</li><li>Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (&gt;=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem</li><li>Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation</li><li>Kernel, UniForm, Sharing and Flink have no changes; Flink connector is experimental</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using OAuth against the Delta REST Catalog or S3A fast listing with OSS Unity Catalog should upgrade to pick up these fixes; the notes do not state any behavioural change needing action beyond that.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Upgrade to 4.3.1 artifacts (delta-spark_4.1_2.13 or delta-spark_4.0_2.13, or the Python delta-spark 4.3.1 package) if you use OAuth with the Delta REST Catalog, S3A fast listing through Unity Catalog, or managed tables created via the DSv2 catalog. The notes do not describe required migrations.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h4>Delta Lake 4.3.1</h4>
 <p>We are pleased to announce the release of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.3.1" rel="nofollow">Delta Lake 4.3.1</a>, a patch release on top of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.3.0" rel="nofollow">4.3.0</a> with targeted bug fixes for OAuth authentication in the Delta REST Catalog, S3A fast listing through <code>FilterFileSystem</code> wrappers, and UC managed-table metadata handling.</p>
@@ -204,7 +221,7 @@
       </li>
       <li>
         <a href="../../../r/delta-lake/v4.4.1/">v4.4.1</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-10-05T23:25:36Z">05 Oct 2026</time>
       </li>
       <li>
@@ -214,7 +231,7 @@
       </li>
       <li>
         <a href="../../../r/delta-lake/v3.3.3/">v3.3.3</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
         <time datetime="2026-08-12T21:01:45Z">12 Aug 2026</time>
       </li>
     </ul>

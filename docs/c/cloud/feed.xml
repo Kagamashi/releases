@@ -205,7 +205,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.91.0/</guid>
       <pubDate>Mon, 05 Oct 2026 23:39:45 +0000</pubDate>
       <category>cloud</category>
-      <description>SHA256 hashes of the release artifacts</description>
+      <description>Azure CLI 2.91.0 released; provided notes list only artifact SHA256 hashes</description>
     </item>
     <item>
       <title>Terraform Provider AzureDevOps v1.16.0</title>
@@ -213,7 +213,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/</guid>
       <pubDate>Fri, 17 Jul 2026 03:43:25 +0000</pubDate>
       <category>cloud</category>
-      <description>ENHANCEMENTS · New resource: azuredevops_area (#1568) · New data source: azuredevops_serviceendpoint_type (#1543) · New data source: azuredevops_serviceendpoint_types (#1543) · azuredevops_serviceendpoint_bitbucket - Support email + api token authentication (#1578) · azuredevops_build_definition -…</description>
+      <description>terraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr</description>
     </item>
     <item>
       <title>Terraform Provider AzureDevOps v1.15.1</title>

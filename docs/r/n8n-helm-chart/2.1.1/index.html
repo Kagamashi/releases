@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="n8n Helm Chart 2.1.1">
-<meta property="og:description" content="(2026-08-29) Bug Fixes · point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) · update n8n to 2.36.8 (#312) (721b89c)">
+<meta property="og:description" content="8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/n8n-helm-chart--2.1.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.1.1** \u2014 29 Aug 2026\n\n(2026-08-29) Bug Fixes \u00b7 point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) \u00b7 update n8n to 2.36.8 (#312) (721b89c)\n\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1)", "plain": "n8n Helm Chart 2.1.1 - 29 Aug 2026\n\n(2026-08-29) Bug Fixes \u00b7 point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) \u00b7 update n8n to 2.36.8 (#312) (721b89c)\n\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1", "slack": "*n8n Helm Chart 2.1.1* \u2014 29 Aug 2026\n(2026-08-29) Bug Fixes \u00b7 point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) \u00b7 update n8n to 2.36.8 (#312) (721b89c)\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.1.1", "title": "n8n Helm Chart 2.1.1", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.1.1** \u2014 29 Aug 2026\n\n8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8\n\n- Readiness probes now target /healthz/readiness (#309, commit 1be0a12)\n- Startup probes added (#309)\n- n8n application updated to 2.36.8 (#312, commit 721b89c)\n- No breaking changes, security fixes, or deprecations listed in the notes\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1)", "plain": "n8n Helm Chart 2.1.1 - 29 Aug 2026\n\n8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8\n\n* Readiness probes now target /healthz/readiness (#309, commit 1be0a12)\n* Startup probes added (#309)\n* n8n application updated to 2.36.8 (#312, commit 721b89c)\n* No breaking changes, security fixes, or deprecations listed in the notes\n\nImpact: Watch pod readiness and startup behaviour after upgrading, since probe endpoints and probe configuration changed, and check the n8n version your deployment now runs.\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1", "slack": "*n8n Helm Chart 2.1.1* \u2014 29 Aug 2026\n8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8\n\u2022 Readiness probes now target /healthz/readiness (#309, commit 1be0a12)\n\u2022 Startup probes added (#309)\n\u2022 n8n application updated to 2.36.8 (#312, commit 721b89c)\n\u2022 No breaking changes, security fixes, or deprecations listed in the notes\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.1.1", "title": "n8n Helm Chart 2.1.1", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Readiness probes now target /healthz/readiness (#309, commit 1be0a12)</li><li>Startup probes added (#309)</li><li>n8n application updated to 2.36.8 (#312, commit 721b89c)</li><li>No breaking changes, security fixes, or deprecations listed in the notes</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Watch pod readiness and startup behaviour after upgrading, since probe endpoints and probe configuration changed, and check the n8n version your deployment now runs.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Both changes are listed under Bug Fixes. Upgrade and confirm pods reach Ready and that startup probes pass within your timing expectations. The notes do not describe any required migration or value changes. Review the upstream n8n 2.36.8 release notes for application-level changes, which are not included here.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/8gears/n8n-helm-chart/compare/2.1.0...2.1.1" rel="nofollow">2.1.1</a> (2026-08-29)</h5>
 <h6>Bug Fixes</h6>

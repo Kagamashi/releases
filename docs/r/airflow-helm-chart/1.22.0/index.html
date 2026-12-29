@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Airflow Helm Chart 1.22.0">
-<meta property="og:description" content="Significant Changes Minimum Helm version was updated to 3.19.0 (#66970) Default Airflow image is updated to 3.2.2 (#67681) The default Airflow image that is used with the Chart is now 3.2.2,…">
+<meta property="og:description" content="Airflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/airflow-helm-chart--1.22.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Airflow Helm Chart 1.22.0** \u2014 13 Jun 2026\n\nSignificant Changes Minimum Helm version was updated to 3.19.0 (#66970) Default Airflow image is updated to 3.2.2 (#67681) The default Airflow image that is used with the Chart\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/helm-chart/1.22.0)", "plain": "Airflow Helm Chart 1.22.0 - 13 Jun 2026\n\nSignificant Changes Minimum Helm version was updated to 3.19.0 (#66970) Default Airflow image is updated to 3.2.2 (#67681) The default Airflow image that is used with the Chart\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/helm-chart/1.22.0", "slack": "*Airflow Helm Chart 1.22.0* \u2014 13 Jun 2026\nSignificant Changes Minimum Helm version was updated to 3.19.0 (#66970) Default Airflow image is updated to 3.2.2 (#67681) The default Airflow image that is used with the Chart\u2026\n\u003chttps://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/helm-chart/1.22.0|Original release notes\u003e", "subject": "[Releases] Airflow Helm Chart 1.22.0", "title": "Airflow Helm Chart 1.22.0", "url": "https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Airflow Helm Chart 1.22.0** \u2014 13 Jun 2026\n\nAirflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added\n\n- Minimum Helm version is now 3.19.0 (#66970)\n- Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)\n- New enableServiceLinks support; default will become false in Chart 2.0 (#67447)\n- New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar\n\n**Breaking changes**\n- Minimum supported Helm version raised to 3.19.0 (#66970)\n- Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)\n\n[Details](https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/) \u00b7 [Original release notes](https://github.com/apache/airflow/releases/tag/helm-chart/1.22.0)", "plain": "Airflow Helm Chart 1.22.0 - 13 Jun 2026\n\nAirflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added\n\n* Minimum Helm version is now 3.19.0 (#66970)\n* Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)\n* New enableServiceLinks support; default will become false in Chart 2.0 (#67447)\n* New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar\n\nImpact: Teams running this chart must upgrade Helm to 3.19.0 or later and check whether their workloads depend on Kubernetes service environment variables before the Chart 2.0 default change.\n\nDetails: https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/\nRelease notes: https://github.com/apache/airflow/releases/tag/helm-chart/1.22.0", "slack": "*Airflow Helm Chart 1.22.0* \u2014 13 Jun 2026\nAirflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added\n\u2022 Minimum Helm version is now 3.19.0 (#66970)\n\u2022 Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)\n\u2022 New enableServiceLinks support; default will become false in Chart 2.0 (#67447)\n\u2022 New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar\n:warning: Breaking: Minimum supported Helm version raised to 3.19.0 (#66970)\n:warning: Breaking: Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)\n\u003chttps://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/airflow/releases/tag/helm-chart/1.22.0|Original release notes\u003e", "subject": "[Releases] Airflow Helm Chart 1.22.0", "title": "Airflow Helm Chart 1.22.0", "url": "https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Airflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Minimum Helm version is now 3.19.0 (#66970)</li><li>Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)</li><li>New enableServiceLinks support; default will become false in Chart 2.0 (#67447)</li><li>New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar</li><li>Multiple bug fixes across RBAC, lifecycle hooks, NetworkPolicies, KEDA triggerer, and template rendering</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Minimum supported Helm version raised to 3.19.0 (#66970)</li><li>Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>enableServiceLinks default will become false in Chart 2.0. Services relying on the injected service environment variables must set enableServiceLinks: true explicitly or migrate to DNS-based service lookups (#67447)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running this chart must upgrade Helm to 3.19.0 or later and check whether their workloads depend on Kubernetes service environment variables before the Chart 2.0 default change.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Upgrade Helm to at least 3.19.0 before upgrading the chart. Review the new default image (3.2.2) and pin the previous image tag if needed. If workloads rely on Kubernetes service environment variables, set enableServiceLinks: true explicitly now, since the default changes in Chart 2.0. The Airflow 3 migration guide has expanded Helm chart upgrade tasks (#66118).</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">Helm chart maintainers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h4>Significant Changes</h4>
 <h5>Minimum Helm version was updated to <code>3.19.0</code> (#66970)</h5>

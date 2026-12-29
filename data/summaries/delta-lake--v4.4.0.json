@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "delta-lake--v4.4.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:38Z",
+  "summary": {
+    "headline": "Delta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns",
+    "tldr": [
+      "Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported",
+      "Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables",
+      "Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns",
+      "Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Choose the Maven artifact matching your Spark version (delta-spark_4.2_2.13, _4.1_2.13, _4.0_2.13). Unversioned *_2.13 artifacts default to Spark 4.2.0, so pin an explicit Spark suffix if you run an older Spark. delta-iceberg_2.13 in 4.4 supports Spark 4.1 and is not compatible with Spark 4.2. Delta Sharing streaming/CDF protocol-crossing switches are opt-in and disabled by default. Flink artifacts are now version-specific (delta-flink_2.0 through _2.3); delta-flink remains experimental.",
+    "impact": "Teams on Spark 4.2 should use the matching 4.2 artifacts and avoid delta-iceberg on Spark 4.2; Flink and Kernel users should check the new UC Delta API and version-specific Flink artifacts before upgrading.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform",
+      "Spark users",
+      "Flink users",
+      "Delta Sharing users"
+    ]
+  }
+}

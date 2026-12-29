@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Apache Iceberg apache-iceberg-1.10.2">
-<meta property="og:description" content="Core, Spark: Fix equality deletes non-deterministic schema ordering (#13873)(Backports #15514) by @RussellSpitzer in https://github.com/apache/iceberg/pull/15605 · Build: Bump org.apache.avro:avro…">
+<meta property="og:description" content="Apache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/iceberg--apache-iceberg-1.10.2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.10.2** \u2014 18 May 2026\n\nCore, Spark: Fix equality deletes non-deterministic schema ordering (#13873)(Backports #15514) by @RussellSpitzer in https://github.com/apache/iceberg/pull/15605 \u00b7 Build: Bump\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2)", "plain": "Apache Iceberg apache-iceberg-1.10.2 - 18 May 2026\n\nCore, Spark: Fix equality deletes non-deterministic schema ordering (#13873)(Backports #15514) by @RussellSpitzer in https://github.com/apache/iceberg/pull/15605 \u00b7 Build: Bump\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2", "slack": "*Apache Iceberg apache-iceberg-1.10.2* \u2014 18 May 2026\nCore, Spark: Fix equality deletes non-deterministic schema ordering (#13873)(Backports #15514) by @RussellSpitzer in https://github.com/apache/iceberg/pull/15605 \u00b7 Build: Bump\u2026\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.10.2", "title": "Apache Iceberg apache-iceberg-1.10.2", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.10.2** \u2014 18 May 2026\n\nApache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes\n\n- Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq\n- Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures\n- Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries\n- Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added\n\n**Security**\n- CVE-2025-67721 fixed in io.airlift:aircompressor (PR #15829)\n- GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2)", "plain": "Apache Iceberg apache-iceberg-1.10.2 - 18 May 2026\n\nApache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes\n\n* Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq\n* Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures\n* Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries\n* Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added\n\nImpact: Teams running Iceberg 1.10.x should upgrade to 1.10.2 to get the aircompressor CVE and Jackson GHSA fixes, and watch Flink DynamicIceberg Sink UIDs and Hive database path handling if you use those integrations.\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2", "slack": "*Apache Iceberg apache-iceberg-1.10.2* \u2014 18 May 2026\nApache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes\n\u2022 Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq\n\u2022 Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures\n\u2022 Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries\n\u2022 Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added\n:lock: Security: CVE-2025-67721 fixed in io.airlift:aircompressor (PR #15829)\n:lock: Security: GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.10.2", "title": "Apache Iceberg apache-iceberg-1.10.2", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Apache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq</li><li>Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures</li><li>Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries</li><li>Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added</li><li>Hive: trailing slash issue for database paths in HMS fixed; avro bumped from 1.12.0 to 1.12.1; remaining changes are LICENSE/NOTICE fixes across AWS, Azure, GCP, Spark, Flink and Open API runtime jar build</li></ul>
+    </div>
+
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>CVE-2025-67721 fixed in io.airlift:aircompressor (PR #15829)</li><li>GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Iceberg 1.10.x should upgrade to 1.10.2 to get the aircompressor CVE and Jackson GHSA fixes, and watch Flink DynamicIceberg Sink UIDs and Hive database path handling if you use those integrations.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Patch release on the 1.10.x line (1.10.1 to 1.10.2). No breaking changes, removed APIs, or required migrations are listed in the notes. Upgrade to pick up the aircompressor and Jackson security fixes. Full changelog: https://github.com/apache/iceberg/compare/apache-iceberg-1.10.1...apache-iceberg-1.10.2</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>What's Changed</h5>
 <ul>
@@ -151,7 +172,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/iceberg/apache-iceberg-1.12.0/">apache-iceberg-1.12.0</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-09-30T01:52:18Z">30 Sep 2026</time>
       </li>
       <li>

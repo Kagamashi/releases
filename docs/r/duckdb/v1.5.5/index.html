@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/duckdb/v1.5.5/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="DuckDB v1.5.5">
-<meta property="og:description" content="This is a bug fix release for various issues discovered after we released v1.5.4. What&#39;s Changed · backport the out-of-bounds security fixes made in #23100 by @Tishj in…">
+<meta property="og:description" content="DuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/duckdb/v1.5.5/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/duckdb--v1.5.5.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v1.5.5** \u2014 22 Jul 2026\n\nThis is a bug fix release for various issues discovered after we released v1.5.4. What\u0027s Changed \u00b7 backport the out-of-bounds security fixes made in #23100 by @Tishj in\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v1.5.5/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v1.5.5)", "plain": "DuckDB v1.5.5 - 22 Jul 2026\n\nThis is a bug fix release for various issues discovered after we released v1.5.4. What\u0027s Changed \u00b7 backport the out-of-bounds security fixes made in #23100 by @Tishj in\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v1.5.5/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v1.5.5", "slack": "*DuckDB v1.5.5* \u2014 22 Jul 2026\nThis is a bug fix release for various issues discovered after we released v1.5.4. What\u0027s Changed \u00b7 backport the out-of-bounds security fixes made in #23100 by @Tishj in\u2026\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v1.5.5/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v1.5.5|Original release notes\u003e", "subject": "[Releases] DuckDB v1.5.5", "title": "DuckDB v1.5.5", "url": "https://kagamashi.github.io/releases/r/duckdb/v1.5.5/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**DuckDB v1.5.5** \u2014 22 Jul 2026\n\nDuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix\n\n- Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.\n- Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.\n- Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.\n- Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.\n\n**Security**\n- Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers.\n\n[Details](https://kagamashi.github.io/releases/r/duckdb/v1.5.5/) \u00b7 [Original release notes](https://github.com/duckdb/duckdb/releases/tag/v1.5.5)", "plain": "DuckDB v1.5.5 - 22 Jul 2026\n\nDuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix\n\n* Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.\n* Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.\n* Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.\n* Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.\n\nImpact: Teams running DuckDB v1.5.x should upgrade to v1.5.5 to pick up out-of-bounds read and concurrency crash fixes, and should check any use of ALTER TABLE, DROP COLUMN, or external aggregation for the related fixes.\n\nDetails: https://kagamashi.github.io/releases/r/duckdb/v1.5.5/\nRelease notes: https://github.com/duckdb/duckdb/releases/tag/v1.5.5", "slack": "*DuckDB v1.5.5* \u2014 22 Jul 2026\nDuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix\n\u2022 Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.\n\u2022 Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.\n\u2022 Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.\n\u2022 Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.\n:lock: Security: Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers.\n\u003chttps://kagamashi.github.io/releases/r/duckdb/v1.5.5/|Details\u003e \u00b7 \u003chttps://github.com/duckdb/duckdb/releases/tag/v1.5.5|Original release notes\u003e", "subject": "[Releases] DuckDB v1.5.5", "title": "DuckDB v1.5.5", "url": "https://kagamashi.github.io/releases/r/duckdb/v1.5.5/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">DuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.</li><li>Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.</li><li>Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.</li><li>Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.</li><li>Bumps extensions and dependencies including Postgres, MySQL, SQLite, httpfs, iceberg, DuckLake, and unity catalog.</li></ul>
+    </div>
+
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers.</li></ul>
+    </div>
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running DuckDB v1.5.x should upgrade to v1.5.5 to pick up out-of-bounds read and concurrency crash fixes, and should check any use of ALTER TABLE, DROP COLUMN, or external aggregation for the related fixes.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migrations or breaking changes are listed. Upgrade from v1.5.4 as a bugfix release. Full changelog: https://github.com/duckdb/duckdb/compare/v1.5.4...v1.5.5</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>This is a bug fix release for various issues discovered after we released v1.5.4.</p>
 <h5>What's Changed</h5>
@@ -217,7 +238,7 @@
       </li>
       <li>
         <a href="../../../r/duckdb/v1.5.6/">v1.5.6</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-09-28T13:35:11Z">28 Sep 2026</time>
       </li>
     </ul>

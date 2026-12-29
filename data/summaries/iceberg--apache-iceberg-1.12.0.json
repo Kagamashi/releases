@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "iceberg--apache-iceberg-1.12.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:02Z",
+  "summary": {
+    "headline": "Apache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code",
+    "tldr": [
+      "Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.",
+      "Core/ORC removes the deprecated partition stats read functionality (#14998).",
+      "Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.",
+      "Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).",
+      "Flink fixes DynamicCommitter duplicate commits on jobId change (#16011) and Kafka Connect now surfaces commit failures (#16237)."
+    ],
+    "breaking": [
+      "Spark: Removed Spark 3.4 support (#14122).",
+      "Core, Orc: Removed deprecated partition stats read functionality (#14998).",
+      "Core: Disallowed setting the main branch ref to a tag (#16753)."
+    ],
+    "security": [
+      "Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs."
+    ],
+    "deprecations": [
+      "Spark: SparkFilters deprecated in favor of SparkV2Filters (#16616). No date given in the notes."
+    ],
+    "upgrade_notes": "Before upgrading, move any Spark 3.4 workloads off that runtime, and confirm no code reads partition stats through the removed ORC path. Check any code that sets the main branch ref, since tag targets are now rejected. Plan a move from SparkFilters to SparkV2Filters. The release notes are truncated after the Dependabot entries, so later changes are not covered here.",
+    "impact": "Teams on Spark 3.4 or using partition stats reads on ORC must migrate before upgrading, and anyone calling SparkFilters or setting branch refs should check their code and plan for the change.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineers",
+      "Spark users",
+      "Flink users",
+      "Kafka Connect users",
+      "security teams"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "kubebuilder--v4.16.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:26Z",
+  "summary": {
+    "headline": "Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm chart breaking changes, controller-runtime v0.25.0",
+    "tldr": [
+      "Webhook NetworkPolicy fixed: old policy allowed port 443 and a namespace label, blocking all webhook calls when enabled; manually apply the ingress change to port 9443 or your --webhook-port",
+      "envtest AfterSuite no longer retries testEnv.Stop(); suites that passed before may now fail on real shutdown errors (#5838)",
+      "helm/v2-alpha breaking: manager.healthProbe.port now required, serviceAccount.name required when serviceAccount.enabled is false, manager.args rendered through tpl",
+      "Removed: GitHub Models support in autoupdate/v1-alpha and the deprecated --legacy flag for webhooks under api/<version>/",
+      "Upgrades: controller-runtime v0.24.1 to v0.25.0, controller-tools v0.21.0 to v0.22.0, cert-manager v1.21.1, Kubernetes 1.37 dependencies; adds alpha Server-Side Apply scaffolding"
+    ],
+    "breaking": [
+      "autoupdate/v1-alpha: GitHub Models support removed (#5777); run kubebuilder edit --plugins=autoupdate/v1-alpha --force",
+      "helm/v2-alpha: manager.healthProbe.port is new and has no default; chart fails to render without it (#5866, #5888)",
+      "helm/v2-alpha: serviceAccount.name is required when serviceAccount.enabled is false (#5833)",
+      "helm/v2-alpha: values in manager.args are now evaluated as Helm templates via tpl; args containing {{ }} change behaviour (#5927)",
+      "go/v4: deprecated --legacy flag removed for projects with webhooks under api/<version>/; move webhooks to internal/webhook/<version>/ and update to controller-runtime v0.20.0+ interfaces (#5837)"
+    ],
+    "security": [
+      "alpha update no longer leaves temporary files and Git branches behind on failure (#5705, #5830); not a CVE",
+      "alpha generate output directory deletion no longer uses the shell, removing a shell injection risk (#5920)"
+    ],
+    "deprecations": [
+      "Requeue field deprecated in golangci-lint usage; scaffolds and docs now use RequeueAfter (#5992). No retirement date given.",
+      "go/v4-alpha plugin key retired; PROJECT keys migrate to go.kubebuilder.io/v4 (#6023). No retirement date given."
+    ],
+    "upgrade_notes": "Use alpha update or the AutoUpdate plugin, which needs cliVersion in PROJECT. Before upgrading helm/v2-alpha projects, add manager.healthProbe.port and a serviceAccount.name where applicable, and review manager.args for {{ }} content. Apply the webhook NetworkPolicy fix by hand (ingress port 9443 or your --webhook-port) if you enable the policy, and use namespaceSelector via the new controller-tools v0.22.0 patch option instead of the webhook: enabled label. Expect envtest suites to fail if teardown errors were previously hidden. Rename generated <Kind>CustomDefaulter/<Kind>CustomValidator types by hand if you want consistency.",
+    "impact": "Teams running Kubebuilder projects with webhooks or Helm charts should upgrade the scaffold, fix the webhook NetworkPolicy and Helm required values, and watch for envtest suites that newly fail on teardown.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "controller and operator developers",
+      "data engineers maintaining Kubebuilder-based projects",
+      "security reviewers (webhook NetworkPolicy)"
+    ]
+  }
+}

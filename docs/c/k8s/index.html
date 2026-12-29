@@ -971,7 +971,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-09-30T13:09:38Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="kustomize kubernetes sigs v5.8.2 kustomize/v5.8.2 manifests config">
+         data-search="kustomize kubernetes sigs v5.8.2 kustomize/v5.8.2 manifests config kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads openapi schema from embedded bundle, dependency bumps adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands built-in openapi schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on kubernetes v1.21.2 fix: reports an error when the fetched openapi schema is not json (#6263) many dependency bumps including go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -992,10 +992,11 @@ Kubernetes and the cloud-native tooling around it.    </p>
 
   <p class="card-title">kustomize/v5.8.2</p>
 
-  <p class="card-excerpt">Introduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit remove component commands. #6037 #6083 The…</p>
+  <ul class="card-tldr">
+<li>Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands</li><li>Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2</li><li>Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-09-30T13:09:38Z" title="30 Sep 2026">2 months ago</time>
+    <time datetime="2026-09-30T13:09:38Z" title="30 Sep 2026">3 months ago</time>
     <span class="card-vendor">Kubernetes SIGs</span>
     <a class="card-permalink" href="../../r/kustomize/v5.8.2/">Details &rarr;</a>
   </div>
@@ -1009,7 +1010,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-09-23T16:20:41Z"
          data-first-seen="2026-09-23T00:00:00Z"
          data-flags="breaking security deprecation"
-         data-search="keda cncf v2.21.0 v2.21.0 autoscaling">
+         data-search="keda cncf v2.21.0 v2.21.0 autoscaling keda v2.21.0 released: three breaking changes, cve-2026-77524 fix, liiklus scaler deprecated security fix cve-2026-77524 / ghsa-637c-6jxx-4rwm: explicit service account token audiences enforced for vault kubernetes auth and boundserviceaccounttoken triggerauthentication breaking: temporal scaler no longer accepts buildid, selectallactive, selectunversioned; affected scaledobjects/scaledjobs fail metadata parsing breaking: azure pipelines scaleoninflight defaults to true, so queue length now includes assigned unfinished jobs; set false to keep 2.20 behaviour new scalers: azure cosmos db change feed, clickhouse, gcp cloud spanner; streammetricspec rpc for dynamic hpa target updates deprecated: liiklus scaler (upstream unmaintained), removal planned in a later release; no removal date given">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1029,7 +1030,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">We are happy to release KEDA 2.21.0 🎉 [!IMPORTANT] KEDA 2.21.0 contains three breaking changes. If you are upgrading from KEDA 2.20, review Upgrading from KEDA 2.20 to 2.21 before upgrading. Before upgrading from KEDA…</p>
+  <ul class="card-tldr">
+<li>Security fix CVE-2026-77524 / GHSA-637c-6jxx-4rwm: explicit service account token audiences enforced for Vault Kubernetes auth and boundServiceAccountToken TriggerAuthentication</li><li>Breaking: Temporal scaler no longer accepts buildId, selectAllActive, selectUnversioned; affected ScaledObjects/ScaledJobs fail metadata parsing</li><li>Breaking: Azure Pipelines scaleOnInFlight defaults to true, so queue length now includes assigned unfinished jobs; set false to keep 2.20 behaviour</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-09-23T16:20:41Z" title="23 Sep 2026">3 months ago</time>
@@ -1045,15 +1047,15 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-risk="high"
          data-date="2026-09-10T10:25:59Z"
          data-first-seen="2026-09-10T00:00:00Z"
-         data-flags="breaking deprecation"
-         data-search="kubebuilder kubernetes sigs v4.16.0 v4.16.0 operators sdk">
+         data-flags="breaking security deprecation"
+         data-search="kubebuilder kubernetes sigs v4.16.0 v4.16.0 operators sdk kubebuilder v4.16.0: webhook networkpolicy and envtest teardown fixes, helm chart breaking changes, controller-runtime v0.25.0 webhook networkpolicy fixed: old policy allowed port 443 and a namespace label, blocking all webhook calls when enabled; manually apply the ingress change to port 9443 or your --webhook-port envtest aftersuite no longer retries testenv.stop(); suites that passed before may now fail on real shutdown errors (#5838) helm/v2-alpha breaking: manager.healthprobe.port now required, serviceaccount.name required when serviceaccount.enabled is false, manager.args rendered through tpl removed: github models support in autoupdate/v1-alpha and the deprecated --legacy flag for webhooks under api/&lt;version&gt;/ upgrades: controller-runtime v0.24.1 to v0.25.0, controller-tools v0.21.0 to v0.22.0, cert-manager v1.21.1, kubernetes 1.37 dependencies; adds alpha server-side apply scaffolding">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="kubebuilder"
             aria-label="Pin Kubebuilder to My stack" title="Pin to My stack">★</button>
@@ -1066,7 +1068,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">🚀 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update.…</p>
+  <ul class="card-tldr">
+<li>Webhook NetworkPolicy fixed: old policy allowed port 443 and a namespace label, blocking all webhook calls when enabled; manually apply the ingress change to port 9443 or your --webhook-port</li><li>envtest AfterSuite no longer retries testEnv.Stop(); suites that passed before may now fail on real shutdown errors (#5838)</li><li>helm/v2-alpha breaking: manager.healthProbe.port now required, serviceAccount.name required when serviceAccount.enabled is false, manager.args rendered through tpl</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-09-10T10:25:59Z" title="10 Sep 2026">3 months ago</time>
@@ -1084,7 +1087,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-08-29T15:57:45Z"
          data-first-seen="2026-08-29T00:00:00Z"
          data-flags=""
-         data-search="n8n helm chart 8gears 2.1.1 v2.1.1 helm automation">
+         data-search="n8n helm chart 8gears 2.1.1 v2.1.1 helm automation 8gears n8n helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8 readiness probes now target /healthz/readiness (#309, commit 1be0a12) startup probes added (#309) n8n application updated to 2.36.8 (#312, commit 721b89c) no breaking changes, security fixes, or deprecations listed in the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1105,7 +1108,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
 
   <p class="card-title">v2.1.1</p>
 
-  <p class="card-excerpt">(2026-08-29) Bug Fixes · point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) · update n8n to 2.36.8 (#312) (721b89c)</p>
+  <ul class="card-tldr">
+<li>Readiness probes now target /healthz/readiness (#309, commit 1be0a12)</li><li>Startup probes added (#309)</li><li>n8n application updated to 2.36.8 (#312, commit 721b89c)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-08-29T15:57:45Z" title="29 Aug 2026">4 months ago</time>
@@ -1122,7 +1126,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-08-21T11:32:06Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="n8n helm chart 8gears 2.1.0 2.1.0 helm automation">
+         data-search="n8n helm chart 8gears 2.1.0 2.1.0 helm automation 8gears n8n helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathtype prefix default restored bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n&#39;s latest and stable docker tags deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade to stay on 1.x, pin image.tag to 1.123.75 ingress pathtype is optional again: omitting it falls back to prefix; explicit per-path values are still honoured includes a fix for the clusterip_ service type typo (pr #305) and a changelog.md typo fix (pr #287)">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1142,7 +1146,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">n8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n&#39;s latest and stable Docker tags currently point to. If you do not set image.tag in your values, your next…</p>
+  <ul class="card-tldr">
+<li>Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n&#39;s latest and stable Docker tags</li><li>Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade</li><li>To stay on 1.x, pin image.tag to 1.123.75</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-08-21T11:32:06Z" title="21 Aug 2026">4 months ago</time>
@@ -1160,7 +1165,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-07-31T08:14:38Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="keda cncf v2.20.2 v2.20.2 autoscaling">
+         data-search="keda cncf v2.20.2 v2.20.2 autoscaling keda v2.20.2: patch release fixing nil-pointer panics, grpc reconnect backoff, and rbac for events adds hpaactive condition on scaledobject so transient hpa metric gaps no longer flip ready to false (#7914) fixes several nil pointer panics in the operator (aws secret manager triggerauthentication, customscalingstrategy, getcurrentreplicas) restores grpc reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable restores core &#34;&#34; api group in events rbac so client-go event broadcaster can write legacy events (#7922) shares http transports across scalers; treats negative external metric values as zero to avoid incorrect hpa scaling">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1180,7 +1185,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on ScaledObject mirroring the…</p>
+  <ul class="card-tldr">
+<li>Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)</li><li>Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)</li><li>Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-07-31T08:14:38Z" title="31 Jul 2026">5 months ago</time>
@@ -1198,7 +1204,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2026-06-15T08:25:53Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="kubebuilder kubernetes sigs v4.15.0 v4.15.0 operators sdk">
+         data-search="kubebuilder kubernetes sigs v4.15.0 v4.15.0 operators sdk kubebuilder v4.15.0: kubernetes 1.36 and go 1.26 support, helm enable→enabled rename (breaking) adds kubernetes 1.36 support; upgrades go to 1.26.0, controller-runtime to v0.24.1, controller-tools to v0.21.0, golangci-lint to v2.12.2 breaking for helm/v2-alpha users: feature toggle `enable` renamed to `enabled`; run `kubebuilder edit --plugins=helm/v2-alpha --force` and update chart/values.yaml new: envtest version pinned in generated go/v4 projects (requires controller-runtime v0.24.0+); helm charts generate optional networkpolicy by default when none are defined in kustomize; depguard rule denies the go `sort` package bug fixes cover file descriptor/handle leaks, a panic in deprecation warnings, `alpha update` http timeouts, and `edit` hanging on malformed dist/install.yaml no cves or security-specific fixes are listed in the notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1218,7 +1224,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update. Both use…</p>
+  <ul class="card-tldr">
+<li>Adds Kubernetes 1.36 support; upgrades Go to 1.26.0, controller-runtime to v0.24.1, controller-tools to v0.21.0, golangci-lint to v2.12.2</li><li>Breaking for helm/v2-alpha users: feature toggle `enable` renamed to `enabled`; run `kubebuilder edit --plugins=helm/v2-alpha --force` and update chart/values.yaml</li><li>New: ENVTEST version pinned in generated go/v4 projects (requires controller-runtime v0.24.0+); helm charts generate optional NetworkPolicy by default when none are defined in Kustomize; depguard rule denies the Go `sort` package</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-06-15T08:25:53Z" title="15 Jun 2026">6 months ago</time>
@@ -1465,7 +1472,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 28 Dec 2026 ·
+      Updated 29 Dec 2026 ·
       31 releases from 7 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Delta Lake v3.3.3">
-<meta property="og:description" content="We are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of 3.3.2 with targeted fixes for Delta Sharing cache correctness, transaction log retention safety, and a Kernel…">
+<meta property="og:description" content="Delta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/delta-lake--v3.3.3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,7 +81,7 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
 <span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
 
     <h1>
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v3.3.3** \u2014 12 Aug 2026\n\nWe are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of 3.3.2 with targeted fixes for Delta Sharing cache correctness, transaction log retention\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v3.3.3)", "plain": "Delta Lake v3.3.3 - 12 Aug 2026\n\nWe are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of 3.3.2 with targeted fixes for Delta Sharing cache correctness, transaction log retention\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v3.3.3", "slack": "*Delta Lake v3.3.3* \u2014 12 Aug 2026\nWe are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of 3.3.2 with targeted fixes for Delta Sharing cache correctness, transaction log retention\u2026\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v3.3.3/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v3.3.3|Original release notes\u003e", "subject": "[Releases] Delta Lake v3.3.3", "title": "Delta Lake v3.3.3", "url": "https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v3.3.3** \u2014 12 Aug 2026\n\nDelta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published\n\n- Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff\n- Delta Sharing: DV fileId\u2192URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 \u2192 1.2.8\n- Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6\n- Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v3.3.3)", "plain": "Delta Lake v3.3.3 - 12 Aug 2026\n\nDelta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published\n\n* Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff\n* Delta Sharing: DV fileId\u2192URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 \u2192 1.2.8\n* Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6\n* Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply\n\nImpact: Teams running Delta Spark or Delta Sharing should upgrade to pick up the log retention and DV cache fixes, and if you use UniForm/Iceberg, pin delta-iceberg at 3.3.2 rather than expecting a 3.3.3 artifact.\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v3.3.3", "slack": "*Delta Lake v3.3.3* \u2014 12 Aug 2026\nDelta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published\n\u2022 Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff\n\u2022 Delta Sharing: DV fileId\u2192URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 \u2192 1.2.8\n\u2022 Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6\n\u2022 Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v3.3.3/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v3.3.3|Original release notes\u003e", "subject": "[Releases] Delta Lake v3.3.3", "title": "Delta Lake v3.3.3", "url": "https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Delta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff</li><li>Delta Sharing: DV fileId→URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 → 1.2.8</li><li>Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6</li><li>Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply</li><li>delta-iceberg is not published in 3.3.3; v3.3.2 delta-iceberg artifacts remain forward-compatible</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Delta Spark or Delta Sharing should upgrade to pick up the log retention and DV cache fixes, and if you use UniForm/Iceberg, pin delta-iceberg at 3.3.2 rather than expecting a 3.3.3 artifact.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No breaking changes or deprecations listed. Delta Spark 3.3.3 is built on Apache Spark 3.5.6 (Scala 2.12 and 2.13 artifacts). If you use UniForm/Iceberg, do not expect a delta-iceberg 3.3.3 artifact; keep using delta-iceberg 3.3.2, which the notes say is forward-compatible with delta-spark 3.3.3. Delta Sharing users on DV-enabled tables benefit from the cache fix. Randomized prefixes are opt-in and the default write path is unchanged.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">Delta Sharing consumers and providers</span><span class="chip chip-tag">Kernel connector developers</span><span class="chip chip-tag">UniForm/Iceberg users</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>We are pleased to announce the release of Delta Lake 3.3.3, a patch release on top of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v3.3.2" rel="nofollow">3.3.2</a> with targeted fixes for Delta Sharing cache correctness, transaction log retention safety, and a Kernel Parquet-reader configuration bug, plus a Delta Sharing client upgrade.</p>
 <p><strong>Note:</strong> this patch release does not publish <code>delta-iceberg</code> (UniForm/Iceberg support) — see <a target="_blank" rel="noopener nofollow ugc" href="#delta-uniform" rel="nofollow">Delta UniForm</a> below for details and follow-up plan.</p>
@@ -211,7 +228,7 @@
       </li>
       <li>
         <a href="../../../r/delta-lake/v4.4.1/">v4.4.1</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-10-05T23:25:36Z">05 Oct 2026</time>
       </li>
       <li>

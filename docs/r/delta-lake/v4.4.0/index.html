@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Delta Lake v4.4.0">
-<meta property="og:description" content="We are excited to announce the release of Delta Lake 4.4.0. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column and generated-column…">
+<meta property="og:description" content="Delta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/delta-lake--v4.4.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,11 +105,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.4.0** \u2014 20 Aug 2026\n\nWe are excited to announce the release of Delta Lake 4.4.0. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.4.0)", "plain": "Delta Lake v4.4.0 - 20 Aug 2026\n\nWe are excited to announce the release of Delta Lake 4.4.0. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.4.0", "slack": "*Delta Lake v4.4.0* \u2014 20 Aug 2026\nWe are excited to announce the release of Delta Lake 4.4.0. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column\u2026\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.4.0/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.4.0|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.4.0", "title": "Delta Lake v4.4.0", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.4.0** \u2014 20 Aug 2026\n\nDelta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns\n\n- Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported\n- Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables\n- Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns\n- Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.4.0)", "plain": "Delta Lake v4.4.0 - 20 Aug 2026\n\nDelta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns\n\n* Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported\n* Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables\n* Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns\n* Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts\n\nImpact: Teams on Spark 4.2 should use the matching 4.2 artifacts and avoid delta-iceberg on Spark 4.2; Flink and Kernel users should check the new UC Delta API and version-specific Flink artifacts before upgrading.\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.4.0", "slack": "*Delta Lake v4.4.0* \u2014 20 Aug 2026\nDelta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns\n\u2022 Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported\n\u2022 Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables\n\u2022 Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns\n\u2022 Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.4.0/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.4.0|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.4.0", "title": "Delta Lake v4.4.0", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Delta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported</li><li>Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables</li><li>Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns</li><li>Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams on Spark 4.2 should use the matching 4.2 artifacts and avoid delta-iceberg on Spark 4.2; Flink and Kernel users should check the new UC Delta API and version-specific Flink artifacts before upgrading.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Choose the Maven artifact matching your Spark version (delta-spark_4.2_2.13, _4.1_2.13, _4.0_2.13). Unversioned *_2.13 artifacts default to Spark 4.2.0, so pin an explicit Spark suffix if you run an older Spark. delta-iceberg_2.13 in 4.4 supports Spark 4.1 and is not compatible with Spark 4.2. Delta Sharing streaming/CDF protocol-crossing switches are opt-in and disabled by default. Flink artifacts are now version-specific (delta-flink_2.0 through _2.3); delta-flink remains experimental.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span><span class="chip chip-tag">Spark users</span><span class="chip chip-tag">Flink users</span><span class="chip chip-tag">Delta Sharing users</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>We are excited to announce the release of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.4.0" rel="nofollow">Delta Lake 4.4.0</a>. This release adds Apache Spark 4.2 support, expands integration with the UC Delta Table API, and adds identity-column and generated-column support to Delta Spark.</p>
 <h5>Highlights</h5>
@@ -251,12 +268,12 @@
       </li>
       <li>
         <a href="../../../r/delta-lake/v4.4.1/">v4.4.1</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-10-05T23:25:36Z">05 Oct 2026</time>
       </li>
       <li>
         <a href="../../../r/delta-lake/v3.3.3/">v3.3.3</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
         <time datetime="2026-08-12T21:01:45Z">12 Aug 2026</time>
       </li>
       <li>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Apache Iceberg apache-iceberg-1.12.0">
-<meta property="og:description" content="Build: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 · Core: Fix ByteBufferInputStream.read() to return -1 at EOF by…">
+<meta property="og:description" content="Apache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/iceberg--apache-iceberg-1.12.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
 
     <h1>
       Apache Iceberg
@@ -91,7 +91,7 @@
     <p class="release-meta">
       <strong>Apache</strong>
       · published <time datetime="2026-09-30T01:52:18Z">30 Sep 2026</time>
-      (2 months ago)
+      (3 months ago)
     </p>
 
     <div class="share-bar" id="share-bar">
@@ -104,11 +104,40 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.12.0** \u2014 30 Sep 2026\n\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0)", "plain": "Apache Iceberg apache-iceberg-1.12.0 - 30 Sep 2026\n\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0", "slack": "*Apache Iceberg apache-iceberg-1.12.0* \u2014 30 Sep 2026\nBuild: Designate a single Gradle cache writer across CI workflows by @kevinjqliu in https://github.com/apache/iceberg/pull/16356 \u00b7 Core: Fix ByteBufferInputStream.read() to\u2026\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.12.0", "title": "Apache Iceberg apache-iceberg-1.12.0", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.12.0** \u2014 30 Sep 2026\n\nApache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code\n\n- Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.\n- Core/ORC removes the deprecated partition stats read functionality (#14998).\n- Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.\n- Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).\n\n**Breaking changes**\n- Spark: Removed Spark 3.4 support (#14122).\n- Core, Orc: Removed deprecated partition stats read functionality (#14998).\n- Core: Disallowed setting the main branch ref to a tag (#16753).\n\n**Security**\n- Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs.\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0)", "plain": "Apache Iceberg apache-iceberg-1.12.0 - 30 Sep 2026\n\nApache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code\n\n* Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.\n* Core/ORC removes the deprecated partition stats read functionality (#14998).\n* Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.\n* Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).\n\nImpact: Teams on Spark 3.4 or using partition stats reads on ORC must migrate before upgrading, and anyone calling SparkFilters or setting branch refs should check their code and plan for the change.\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0", "slack": "*Apache Iceberg apache-iceberg-1.12.0* \u2014 30 Sep 2026\nApache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code\n\u2022 Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.\n\u2022 Core/ORC removes the deprecated partition stats read functionality (#14998).\n\u2022 Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.\n\u2022 Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).\n:warning: Breaking: Spark: Removed Spark 3.4 support (#14122).\n:warning: Breaking: Core, Orc: Removed deprecated partition stats read functionality (#14998).\n:lock: Security: Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs.\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.12.0", "title": "Apache Iceberg apache-iceberg-1.12.0", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Apache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.</li><li>Core/ORC removes the deprecated partition stats read functionality (#14998).</li><li>Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.</li><li>Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).</li><li>Flink fixes DynamicCommitter duplicate commits on jobId change (#16011) and Kafka Connect now surfaces commit failures (#16237).</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Spark: Removed Spark 3.4 support (#14122).</li><li>Core, Orc: Removed deprecated partition stats read functionality (#14998).</li><li>Core: Disallowed setting the main branch ref to a tag (#16753).</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs.</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Spark: SparkFilters deprecated in favor of SparkV2Filters (#16616). No date given in the notes.</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams on Spark 3.4 or using partition stats reads on ORC must migrate before upgrading, and anyone calling SparkFilters or setting branch refs should check their code and plan for the change.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, move any Spark 3.4 workloads off that runtime, and confirm no code reads partition stats through the removed ORC path. Check any code that sets the main branch ref, since tag targets are now rejected. Plan a move from SparkFilters to SparkV2Filters. The release notes are truncated after the Dependabot entries, so later changes are not covered here.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">Spark users</span><span class="chip chip-tag">Flink users</span><span class="chip chip-tag">Kafka Connect users</span><span class="chip chip-tag">security teams</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>What's Changed</h5>
 <ul>

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "n8n-helm-chart--2.1.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:34Z",
+  "summary": {
+    "headline": "8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored",
+    "tldr": [
+      "Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n's latest and stable Docker tags",
+      "Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade",
+      "To stay on 1.x, pin image.tag to 1.123.75",
+      "Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured",
+      "Includes a fix for the ClusterIP_ service type typo (PR #305) and a CHANGELOG.md typo fix (PR #287)"
+    ],
+    "breaking": [
+      "Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before running helm upgrade, check whether image.tag is set in your values. If it is not set and you need to stay on n8n 1.x, set image.tag: \"1.123.75\". If you build your own n8nio/runners image, replace npm with pnpm. The 2.0.1 requirement to set pathType: Prefix no longer applies.",
+    "impact": "Teams that do not pin image.tag will be upgraded from n8n 1.x to 2.x on the next helm upgrade, so pin image.tag to 1.123.75 first if you need to stay on 1.x, and test the 2.x upgrade before rolling it out.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers running n8n on Kubernetes",
+      "teams building custom n8n runners images"
+    ]
+  }
+}

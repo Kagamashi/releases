@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "gemini-vertex--2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:11:22Z",
+  "summary": {
+    "headline": "Vertex AI Extensions deprecated; shutdown after November 26, 2026",
+    "tldr": [
+      "Vertex AI Extensions is deprecated as of May 26, 2026",
+      "Service will be shut down after November 26, 2026",
+      "Google recommends migrating to Agent Platform to avoid service disruption",
+      "No breaking changes, security fixes, or upgrade steps are listed in this entry"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [
+      "Vertex AI Extensions: deprecated May 26, 2026; shut down after November 26, 2026. Recommended replacement: Agent Platform"
+    ],
+    "upgrade_notes": "No upgrade steps are given in the notes. Teams using Vertex AI Extensions should plan a migration to Agent Platform before November 26, 2026, and check the release notes or docs for migration guidance.",
+    "impact": "If your systems call Vertex AI Extensions, schedule migration to Agent Platform and finish before the shutdown after November 26, 2026 to avoid service disruption.",
+    "risk": "medium",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "ML/AI application teams using Vertex AI Extensions"
+    ]
+  }
+}

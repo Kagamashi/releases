@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform Provider AzureDevOps v1.16.0">
-<meta property="og:description" content="ENHANCEMENTS · New resource: azuredevops_area (#1568) · New data source: azuredevops_serviceendpoint_type (#1543) · New data source: azuredevops_serviceendpoint_types (#1543) ·…">
+<meta property="og:description" content="terraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform-provider-azuredevops--v1.16.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">Cloud &amp; Azure</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">terraform</span><span class="chip chip-tag">azure</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">terraform</span><span class="chip chip-tag">azure</span>    </div>
 
     <h1>
       Terraform Provider AzureDevOps
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureDevOps v1.16.0** \u2014 17 Jul 2026\n\nENHANCEMENTS \u00b7 New resource: azuredevops_area (#1568) \u00b7 New data source: azuredevops_serviceendpoint_type (#1543) \u00b7 New data source: azuredevops_serviceendpoint_types (#1543) \u00b7\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/) \u00b7 [Original release notes](https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0)", "plain": "Terraform Provider AzureDevOps v1.16.0 - 17 Jul 2026\n\nENHANCEMENTS \u00b7 New resource: azuredevops_area (#1568) \u00b7 New data source: azuredevops_serviceendpoint_type (#1543) \u00b7 New data source: azuredevops_serviceendpoint_types (#1543) \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/\nRelease notes: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0", "slack": "*Terraform Provider AzureDevOps v1.16.0* \u2014 17 Jul 2026\nENHANCEMENTS \u00b7 New resource: azuredevops_area (#1568) \u00b7 New data source: azuredevops_serviceendpoint_type (#1543) \u00b7 New data source: azuredevops_serviceendpoint_types (#1543) \u00b7\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/|Details\u003e \u00b7 \u003chttps://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureDevOps v1.16.0", "title": "Terraform Provider AzureDevOps v1.16.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureDevOps v1.16.0** \u2014 17 Jul 2026\n\nterraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr\n\n- New resource azuredevops_area and new data sources azuredevops_serviceendpoint_type and azuredevops_serviceendpoint_types\n- New area attribute on azuredevops_team for managing team area paths, plus import support for azuredevops_securityrole_assignment and all check resources\n- Bitbucket service endpoints now support email + API token authentication; AZURE_TENANT_ID and AZURE_CLIENT_SECRET environment variables are handled\n- Fixes include group_membership overwrite-mode 60-minute loop, check_approval refresh failure after environment deletion, and users read timeout handling\n\n**Breaking changes**\n- azuredevops_serviceendpoint_azurecr: azurecr_subscription_(id|name) marked as force-new (#1552); changing either value in an existing configuration will now destroy and recreate the resource\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/) \u00b7 [Original release notes](https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0)", "plain": "Terraform Provider AzureDevOps v1.16.0 - 17 Jul 2026\n\nterraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr\n\n* New resource azuredevops_area and new data sources azuredevops_serviceendpoint_type and azuredevops_serviceendpoint_types\n* New area attribute on azuredevops_team for managing team area paths, plus import support for azuredevops_securityrole_assignment and all check resources\n* Bitbucket service endpoints now support email + API token authentication; AZURE_TENANT_ID and AZURE_CLIENT_SECRET environment variables are handled\n* Fixes include group_membership overwrite-mode 60-minute loop, check_approval refresh failure after environment deletion, and users read timeout handling\n\nImpact: Run terraform plan after upgrading to confirm no unexpected replacements, especially for azuredevops_serviceendpoint_azurecr resources whose subscription ID or name may change.\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/\nRelease notes: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0", "slack": "*Terraform Provider AzureDevOps v1.16.0* \u2014 17 Jul 2026\nterraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr\n\u2022 New resource azuredevops_area and new data sources azuredevops_serviceendpoint_type and azuredevops_serviceendpoint_types\n\u2022 New area attribute on azuredevops_team for managing team area paths, plus import support for azuredevops_securityrole_assignment and all check resources\n\u2022 Bitbucket service endpoints now support email + API token authentication; AZURE_TENANT_ID and AZURE_CLIENT_SECRET environment variables are handled\n\u2022 Fixes include group_membership overwrite-mode 60-minute loop, check_approval refresh failure after environment deletion, and users read timeout handling\n:warning: Breaking: azuredevops_serviceendpoint_azurecr: azurecr_subscription_(id|name) marked as force-new (#1552); changing either value in an existing configuration will now destroy and recreate the resource\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/|Details\u003e \u00b7 \u003chttps://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureDevOps v1.16.0", "title": "Terraform Provider AzureDevOps v1.16.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">terraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>New resource azuredevops_area and new data sources azuredevops_serviceendpoint_type and azuredevops_serviceendpoint_types</li><li>New area attribute on azuredevops_team for managing team area paths, plus import support for azuredevops_securityrole_assignment and all check resources</li><li>Bitbucket service endpoints now support email + API token authentication; AZURE_TENANT_ID and AZURE_CLIENT_SECRET environment variables are handled</li><li>Fixes include group_membership overwrite-mode 60-minute loop, check_approval refresh failure after environment deletion, and users read timeout handling</li><li>azuredevops_serviceendpoint_azurecr: azurecr_subscription_id and azurecr_subscription_name are now force-new</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>azuredevops_serviceendpoint_azurecr: azurecr_subscription_(id|name) marked as force-new (#1552); changing either value in an existing configuration will now destroy and recreate the resource</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Run terraform plan after upgrading to confirm no unexpected replacements, especially for azuredevops_serviceendpoint_azurecr resources whose subscription ID or name may change.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading, run terraform plan on configurations using azuredevops_serviceendpoint_azurecr and check for replacement actions on azurecr_subscription_id or azurecr_subscription_name. The notes list golang.org/x/crypto and golang.org/x/net dependency bumps (#1579, #1576) but do not label them as security fixes or name any CVEs, so no security items are listed.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">DevOps / infrastructure-as-code teams</span><span class="chip chip-tag">data engineers using Azure DevOps service endpoints or build definitions</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>ENHANCEMENTS</p>
 <ul>

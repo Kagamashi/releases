@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Apache Iceberg apache-iceberg-1.11.0">
-<meta property="og:description" content="Revert &#34;[SPEC] Add implementation note about schema evolution (#13936)&#34; by @emkornfield in https://github.com/apache/iceberg/pull/14002 · Fixing AssertJ assertions in TestS3FileIOProperties by…">
+<meta property="og:description" content="Apache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/iceberg--apache-iceberg-1.11.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
       <span class="chip chip-risk chip-risk-medium">Medium risk</span>
-<span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
 
     <h1>
       Apache Iceberg
@@ -104,11 +104,36 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.11.0** \u2014 20 May 2026\n\nRevert \"[SPEC] Add implementation note about schema evolution (#13936)\" by @emkornfield in https://github.com/apache/iceberg/pull/14002 \u00b7 Fixing AssertJ assertions in\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0)", "plain": "Apache Iceberg apache-iceberg-1.11.0 - 20 May 2026\n\nRevert \"[SPEC] Add implementation note about schema evolution (#13936)\" by @emkornfield in https://github.com/apache/iceberg/pull/14002 \u00b7 Fixing AssertJ assertions in\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0", "slack": "*Apache Iceberg apache-iceberg-1.11.0* \u2014 20 May 2026\nRevert \"[SPEC] Add implementation note about schema evolution (#13936)\" by @emkornfield in https://github.com/apache/iceberg/pull/14002 \u00b7 Fixing AssertJ assertions in\u2026\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.11.0", "title": "Apache Iceberg apache-iceberg-1.11.0", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Apache Iceberg apache-iceberg-1.11.0** \u2014 20 May 2026\n\nApache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations\n\n- Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)\n- Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)\n- REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)\n- Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)\n\n**Breaking changes**\n- Removal of deprecated RefreshingAuthManager in REST/OAuth2 (PR #14229)\n- Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)\n\n[Details](https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/) \u00b7 [Original release notes](https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0)", "plain": "Apache Iceberg apache-iceberg-1.11.0 - 20 May 2026\n\nApache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations\n\n* Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)\n* Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)\n* REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)\n* Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)\n\nImpact: Teams using REST catalog auth, Spark 3.4 or the deprecated write.metadata.path and position delete row data should check their code and plan migrations; watch for removed RefreshingAuthManager usage.\n\nDetails: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/\nRelease notes: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0", "slack": "*Apache Iceberg apache-iceberg-1.11.0* \u2014 20 May 2026\nApache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations\n\u2022 Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)\n\u2022 Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)\n\u2022 REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)\n\u2022 Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)\n:warning: Breaking: Removal of deprecated RefreshingAuthManager in REST/OAuth2 (PR #14229)\n:warning: Breaking: Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)\n\u003chttps://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/|Details\u003e \u00b7 \u003chttps://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0|Original release notes\u003e", "subject": "[Releases] Apache Iceberg apache-iceberg-1.11.0", "title": "Apache Iceberg apache-iceberg-1.11.0", "url": "https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Apache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)</li><li>Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)</li><li>REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)</li><li>Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)</li><li>Deprecations announced for write.metadata.path (PR #14212), Namespace Joiner/Splitter (PR #14274), Spark 3.4 support (PR #14099), and position delete files with row data (PR #14045)</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Removal of deprecated RefreshingAuthManager in REST/OAuth2 (PR #14229)</li><li>Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Spark 3.4 support deprecated (PR #14099); no date given in notes</li><li>write.metadata.path deprecated in favour of location for view location (PR #14212); no date given</li><li>Namespace Joiner/Splitter deprecated in favour of separate methods (PR #14274); no date given</li><li>Position delete files with row data deprecated (PR #14045, further deprecations in PR #14210); no date given</li><li>GenericAppenderFactory deprecated and removed from tests (PR #14353)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using REST catalog auth, Spark 3.4 or the deprecated write.metadata.path and position delete row data should check their code and plan migrations; watch for removed RefreshingAuthManager usage.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Check for usages of RefreshingAuthManager and removed deprecated APIs before upgrading. Plan migration off position delete files with row data and write.metadata.path, and off Spark 3.4 if used. Note that the 1.11.0 notes list the Spark 4.0 and Flink 2.1 changes but do not state explicit required migrations.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>What's Changed</h5>
 <ul>
@@ -449,7 +474,7 @@
     <ul class="related-list">
       <li>
         <a href="../../../r/iceberg/apache-iceberg-1.12.0/">apache-iceberg-1.12.0</a>
-        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <span class="chip chip-risk chip-risk-high">High</span>
         <time datetime="2026-09-30T01:52:18Z">30 Sep 2026</time>
       </li>
       <li>

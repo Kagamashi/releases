@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="n8n Helm Chart 2.1.0">
-<meta property="og:description" content="n8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n&#39;s latest and stable Docker tags currently point to. If you do not set image.tag in…">
+<meta property="og:description" content="8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/n8n-helm-chart--2.1.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.1.0** \u2014 21 Aug 2026\n\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0)", "plain": "n8n Helm Chart 2.1.0 - 21 Aug 2026\n\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0", "slack": "*n8n Helm Chart 2.1.0* \u2014 21 Aug 2026\nn8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n\u0027s latest and stable Docker tags currently point to. If you do not\u2026\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.1.0", "title": "n8n Helm Chart 2.1.0", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.1.0** \u2014 21 Aug 2026\n\n8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored\n\n- Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n\u0027s latest and stable Docker tags\n- Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade\n- To stay on 1.x, pin image.tag to 1.123.75\n- Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured\n\n**Breaking changes**\n- Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0)", "plain": "n8n Helm Chart 2.1.0 - 21 Aug 2026\n\n8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored\n\n* Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n\u0027s latest and stable Docker tags\n* Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade\n* To stay on 1.x, pin image.tag to 1.123.75\n* Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured\n\nImpact: Teams that do not pin image.tag will be upgraded from n8n 1.x to 2.x on the next helm upgrade, so pin image.tag to 1.123.75 first if you need to stay on 1.x, and test the 2.x upgrade before rolling it out.\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0", "slack": "*n8n Helm Chart 2.1.0* \u2014 21 Aug 2026\n8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored\n\u2022 Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n\u0027s latest and stable Docker tags\n\u2022 Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade\n\u2022 To stay on 1.x, pin image.tag to 1.123.75\n\u2022 Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured\n:warning: Breaking: Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.1.0", "title": "n8n Helm Chart 2.1.0", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n&#39;s latest and stable Docker tags</li><li>Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade</li><li>To stay on 1.x, pin image.tag to 1.123.75</li><li>Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured</li><li>Includes a fix for the ClusterIP_ service type typo (PR #305) and a CHANGELOG.md typo fix (PR #287)</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams that do not pin image.tag will be upgraded from n8n 1.x to 2.x on the next helm upgrade, so pin image.tag to 1.123.75 first if you need to stay on 1.x, and test the 2.x upgrade before rolling it out.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before running helm upgrade, check whether image.tag is set in your values. If it is not set and you need to stay on n8n 1.x, set image.tag: &#34;1.123.75&#34;. If you build your own n8nio/runners image, replace npm with pnpm. The 2.0.1 requirement to set pathType: Prefix no longer applies.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers running n8n on Kubernetes</span><span class="chip chip-tag">teams building custom n8n runners images</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>n8n 2.x</h5>
 <blockquote>

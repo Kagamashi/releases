@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/keda/v2.20.2/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="KEDA v2.20.2">
-<meta property="og:description" content="Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on…">
+<meta property="og:description" content="KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/keda/v2.20.2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/keda--v2.20.2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.20.2** \u2014 31 Jul 2026\n\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/keda/v2.20.2/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.20.2)", "plain": "KEDA v2.20.2 - 31 Jul 2026\n\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/keda/v2.20.2/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.20.2", "slack": "*KEDA v2.20.2* \u2014 31 Jul 2026\nRelease KEDA v2.20.2 :rocket: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f \u26a0\ufe0f Please read upgrade notes if you are upgrading from version \u003c 2.20.0: \u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f\u26a0\ufe0f Improvements \u00b7 General: Introduce a dedicated HPAActive\u2026\n\u003chttps://kagamashi.github.io/releases/r/keda/v2.20.2/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.20.2|Original release notes\u003e", "subject": "[Releases] KEDA v2.20.2", "title": "KEDA v2.20.2", "url": "https://kagamashi.github.io/releases/r/keda/v2.20.2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**KEDA v2.20.2** \u2014 31 Jul 2026\n\nKEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events\n\n- Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)\n- Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)\n- Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable\n- Restores core \"\" API group in events RBAC so client-go event broadcaster can write legacy events (#7922)\n\n[Details](https://kagamashi.github.io/releases/r/keda/v2.20.2/) \u00b7 [Original release notes](https://github.com/kedacore/keda/releases/tag/v2.20.2)", "plain": "KEDA v2.20.2 - 31 Jul 2026\n\nKEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events\n\n* Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)\n* Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)\n* Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable\n* Restores core \"\" API group in events RBAC so client-go event broadcaster can write legacy events (#7922)\n\nImpact: Upgrade from v2.20.1 for the panic fixes and the events RBAC fix; teams on v2.20.0 or earlier should first read the v2.20.0 upgrade notes linked in the release, and watch for the new HPAActive condition and the change that treats negative external metric values as zero.\n\nDetails: https://kagamashi.github.io/releases/r/keda/v2.20.2/\nRelease notes: https://github.com/kedacore/keda/releases/tag/v2.20.2", "slack": "*KEDA v2.20.2* \u2014 31 Jul 2026\nKEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events\n\u2022 Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)\n\u2022 Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)\n\u2022 Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable\n\u2022 Restores core \"\" API group in events RBAC so client-go event broadcaster can write legacy events (#7922)\n\u003chttps://kagamashi.github.io/releases/r/keda/v2.20.2/|Details\u003e \u00b7 \u003chttps://github.com/kedacore/keda/releases/tag/v2.20.2|Original release notes\u003e", "subject": "[Releases] KEDA v2.20.2", "title": "KEDA v2.20.2", "url": "https://kagamashi.github.io/releases/r/keda/v2.20.2/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)</li><li>Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)</li><li>Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable</li><li>Restores core &#34;&#34; API group in events RBAC so client-go event broadcaster can write legacy events (#7922)</li><li>Shares HTTP transports across scalers; treats negative external metric values as zero to avoid incorrect HPA scaling</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Upgrade from v2.20.1 for the panic fixes and the events RBAC fix; teams on v2.20.0 or earlier should first read the v2.20.0 upgrade notes linked in the release, and watch for the new HPAActive condition and the change that treats negative external metric values as zero.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> The release notes point to the v2.20.0 upgrade notes for anyone upgrading from a version earlier than 2.20.0. No migration steps are listed in this release&#39;s notes itself.</p>      <p class="audience"><span class="chip chip-tag">platform</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h4>Release KEDA v2.20.2 :rocket:</h4>
 <p>⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/kedacore/keda/releases/tag/v2.20.0" rel="nofollow">https://github.com/kedacore/keda/releases/tag/v2.20.0</a> ⚠️⚠️⚠️⚠️⚠️</p>

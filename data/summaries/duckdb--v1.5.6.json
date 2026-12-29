@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "duckdb--v1.5.6",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:09Z",
+  "summary": {
+    "headline": "DuckDB v1.5.6 bugfix release: optimizer, Parquet and timezone fixes; Julia client removed",
+    "tldr": [
+      "Bugfix release for issues found after v1.5.5, mostly in the optimizer (TopNWindowElimination, UNNEST and LIMIT pushdown), Parquet, ICU strptime and the WAL recovery path.",
+      "Timezone database updated to 2026c and then 2026d.",
+      "Julia client removed from this repository in favor of duckdb/DuckDB.jl.",
+      "Extensions bumped, including httpfs, vortex, DuckLake, iceberg, delta, unity_catalog, lance, MySQL and ODBC scanners.",
+      "C-API symbol versioning unified and v1 API stabilized; DuckDB 2.0 API spellings backported to 1.5.",
+      "No security fixes or deprecations are listed in the notes."
+    ],
+    "breaking": [
+      "Julia client removed in favor of duckdb/DuckDB.jl (PR #24127). Julia users of this client need to migrate to the new package."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Julia users: switch to duckdb/DuckDB.jl. Parquet users: VARIANT metadata is no longer produced when sorted_strings is set (PR #23591). Check any Top-N window or LIMIT-with-OFFSET query plans after upgrading, since those optimizer paths were changed. The notes do not give migration steps for the C API spec replacement or the symbol versioning change; check the linked PRs before relying on them. New setting enable_optimistic_write was added (PR #26102).",
+    "impact": "Teams on DuckDB 1.5.x should upgrade to pick up the optimizer and Parquet fixes, and anyone using the Julia client must move to duckdb/DuckDB.jl.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineering",
+      "Julia users",
+      "teams relying on Parquet, ICU time zones or DuckLake/Iceberg/Delta extensions"
+    ]
+  }
+}

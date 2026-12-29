@@ -189,7 +189,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/v5.8.2/</guid>
       <pubDate>Wed, 30 Sep 2026 13:09:38 +0000</pubDate>
       <category>k8s</category>
-      <description>Introduction In this release, we implemented refactoring to update dependencies and add new features. This release adds the kustomize edit add configuration and kustomize edit remove component commands. #6037 #6083 The built-in OpenAPI schema is now loaded from a pre-compiled bundle embedded in…</description>
+      <description>kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps</description>
     </item>
     <item>
       <title>KEDA v2.21.0</title>
@@ -197,7 +197,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.0/</guid>
       <pubDate>Wed, 23 Sep 2026 16:20:41 +0000</pubDate>
       <category>k8s</category>
-      <description>We are happy to release KEDA 2.21.0 🎉 [!IMPORTANT] KEDA 2.21.0 contains three breaking changes. If you are upgrading from KEDA 2.20, review Upgrading from KEDA 2.20 to 2.21 before upgrading. Before upgrading from KEDA 2.20 Service account token audience enforcement (CVE-2026-77524) KEDA 2.21 fixes…</description>
+      <description>KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scaler deprecated</description>
     </item>
     <item>
       <title>Kubebuilder v4.16.0</title>
@@ -205,7 +205,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/</guid>
       <pubDate>Thu, 10 Sep 2026 10:25:59 +0000</pubDate>
       <category>k8s</category>
-      <description>🚀 Automation to Upgrade your Project The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update. Both use the same update logic: they regenerate your project from scratch, reapply…</description>
+      <description>Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm chart breaking changes, controller-runtime v0.25.0</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.1</title>
@@ -213,7 +213,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/</guid>
       <pubDate>Sat, 29 Aug 2026 15:57:45 +0000</pubDate>
       <category>k8s</category>
-      <description>(2026-08-29) Bug Fixes · point readiness probes at /healthz/readiness and add startup probes (#309) (1be0a12) · update n8n to 2.36.8 (#312) (721b89c)</description>
+      <description>8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.0</title>
@@ -221,7 +221,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/</guid>
       <pubDate>Fri, 21 Aug 2026 11:32:06 +0000</pubDate>
       <category>k8s</category>
-      <description>n8n 2.x [!IMPORTANT] This release updates the bundled n8n app version from 1.122.4 to 2.35.7, which is what n8n&#39;s latest and stable Docker tags currently point to. If you do not set image.tag in your values, your next helm upgrade moves you from the n8n 1.x line to 2.x. Pin image.tag: &#34;1.123.75&#34;…</description>
+      <description>8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored</description>
     </item>
     <item>
       <title>KEDA v2.20.2</title>
@@ -229,7 +229,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.20.2/</guid>
       <pubDate>Fri, 31 Jul 2026 08:14:38 +0000</pubDate>
       <category>k8s</category>
-      <description>Release KEDA v2.20.2 :rocket: ⚠️⚠️⚠️⚠️ ⚠️ Please read upgrade notes if you are upgrading from version &lt; 2.20.0: ⚠️⚠️⚠️⚠️⚠️ Improvements · General: Introduce a dedicated HPAActive condition on ScaledObject mirroring the HPA&#39;s own ScalingActive status, so transient HPA metric gaps no longer flip the…</description>
+      <description>KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events</description>
     </item>
     <item>
       <title>Kubebuilder v4.15.0</title>
@@ -237,7 +237,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/</guid>
       <pubDate>Mon, 15 Jun 2026 08:25:53 +0000</pubDate>
       <category>k8s</category>
-      <description>🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any supported version to the latest release. For the smoothest upgrade path, use the AutoUpdate Plugin or run kubebuilder alpha update. Both use the same update logic to keep your project scaffold aligned with the latest…</description>
+      <description>Kubebuilder v4.15.0: Kubernetes 1.36 and Go 1.26 support, Helm enable→enabled rename (breaking)</description>
     </item>
     <item>
       <title>Kubebuilder v4.14.0</title>

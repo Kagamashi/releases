@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "keda--v2.21.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:14Z",
+  "summary": {
+    "headline": "KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scaler deprecated",
+    "tldr": [
+      "Security fix CVE-2026-77524 / GHSA-637c-6jxx-4rwm: explicit service account token audiences enforced for Vault Kubernetes auth and boundServiceAccountToken TriggerAuthentication",
+      "Breaking: Temporal scaler no longer accepts buildId, selectAllActive, selectUnversioned; affected ScaledObjects/ScaledJobs fail metadata parsing",
+      "Breaking: Azure Pipelines scaleOnInFlight defaults to true, so queue length now includes assigned unfinished jobs; set false to keep 2.20 behaviour",
+      "New scalers: Azure Cosmos DB Change Feed, ClickHouse, GCP Cloud Spanner; StreamMetricSpec RPC for dynamic HPA target updates",
+      "Deprecated: Liiklus scaler (upstream unmaintained), removal planned in a later release; no removal date given"
+    ],
+    "breaking": [
+      "Enforce explicit service account token audiences (commit 1e21cc7) to prevent TriggerAuthentication privilege escalation; affects Vault Kubernetes authentication (operator token, existing projected token, credential.serviceAccountName) and any TriggerAuthentication or ClusterTriggerAuthentication using boundServiceAccountToken",
+      "Azure Pipelines scaler: scaleOnInFlight defaults to true (PR #7905); queue length includes assigned, unfinished jobs. Set scaleOnInFlight: false to retain KEDA 2.20 behaviour; for ScaledJobs, combine with the accurate scaling strategy",
+      "Temporal scaler: removed deprecated buildId, selectAllActive, selectUnversioned settings (PR #7985); existing ScaledObjects and ScaledJobs using them fail scaler metadata parsing. Remove them for unversioned workers or migrate to workerDeploymentName and workerDeploymentBuildId"
+    ],
+    "security": [
+      "CVE-2026-77524 / GHSA-637c-6jxx-4rwm: TriggerAuthentication privilege escalation via service account token audiences, fixed in v2.21.0 (described in the release notes as critical)"
+    ],
+    "deprecations": [
+      "Liiklus scaler deprecated because its upstream project is unmaintained (PR #7938, issue #7929); removal planned for a later KEDA release, no date given"
+    ],
+    "upgrade_notes": "Before upgrading from KEDA 2.20, review the migration guide at https://keda.sh/docs/2.21/migration/#upgrading-from-keda-220-to-221. Check for Vault Kubernetes auth or boundServiceAccountToken usage (audience enforcement), any Temporal ScaledObjects/ScaledJobs using buildId, selectAllActive or selectUnversioned, and Azure Pipelines scalers whose scaling behaviour would change with scaleOnInFlight defaulting to true. Next release estimated for the 2nd week of January 2027.",
+    "impact": "Before upgrading, audit Vault Kubernetes auth and boundServiceAccountToken TriggerAuthentications for the CVE-2026-77524 audience change, remove Temporal deprecated settings, and decide on Azure Pipelines scaleOnInFlight; plan to move off the Liiklus scaler.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "security",
+      "teams running Vault, Temporal, Azure Pipelines or Liiklus scalers with KEDA"
+    ]
+  }
+}

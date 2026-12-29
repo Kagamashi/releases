@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "airflow--3.3.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:47Z",
+  "summary": {
+    "headline": "Apache Airflow 3.3.1 released: pandas 3 XCom format change, team-scoped config masking, and many bug fixes",
+    "tldr": [
+      "Pandas 3 writes DataFrame XComs under a new class name; roll this version out to all components (especially workers) before pandas 3 reaches any of them, or pulls fail with an ImportError",
+      "Downgrading after writing pandas 3 DataFrame XComs strands those XComs until you roll forward again",
+      "Team-scoped values of options registered as sensitive are now masked in config APIs, CLI and as_dict(display_sensitive=False); team _cmd and _secret entries are replaced with a hidden marker",
+      "Fixes the 2.x to 3.0+ upgrade failure with custom Dag bundles caused by the 0082 migration assigning bundle_name='dags-folder'",
+      "Many bug fixes across scheduler, triggerer, API, CLI, UI, and secrets masking; no CVEs listed"
+    ],
+    "breaking": [
+      "DataFrame XComs written under pandas 3 cannot be read by Airflow components that predate this release (ImportError: pandas.DataFrame not in allow list); the allow list is not the cause and changing it does not help",
+      "Under pandas 3 the reader's pandas version determines DataFrame dtypes: string columns come back as str instead of object, and missing values as nan instead of None; code checking dtype == 'object', 'is None', or DataFrame.equals() may behave differently",
+      "Team-scoped sensitive config values are now returned as '< hidden >' from as_dict(display_sensitive=False), GET /config, GET /config/section/{section}/option/{option}, and airflow config list; team _cmd and _secret entries are replaced with '< hidden >' rather than resolved",
+      "Dags with a NULL bundle_name are deactivated during upgrade from 2.x to 3.x"
+    ],
+    "security": [
+      "Fix open-redirect by rejecting malformed URLs in redirect validation (#70515)",
+      "Fix team-scoped secret lookup that could return another team's secret for a crafted key (#71041)",
+      "Fix npm vulnerabilities in the simple auth manager (#70753)",
+      "Fix secrets recorded unmasked in the audit log for bulk Variable/Connection updates (#71043)",
+      "Mask sensitive Variable values stored as JSON lists (#71069)",
+      "Fix sensitive values nested inside lists, tuples, or sets not being masked in logs (#70189)",
+      "Only resolve a team-namespaced environment secret for its own team (#70882)"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Before rolling out 3.3.1, upgrade all components (schedulers, workers, triggerer, API server, Dag processor) together, especially workers, before any of them run pandas 3. Do not downgrade after DataFrame XComs are written under pandas 3 unless you accept stranded XComs. Review Dags that inspect DataFrame dtypes or None/nan handling. If you use team-scoped sensitive config, check consumers that read team values via the config API or CLI and use display_sensitive=True where a real value is needed. If you upgraded from 2.x with a custom Dag bundle, the startup backfill routes affected Dags automatically; run airflow dags reserialize to force it immediately.",
+    "impact": "Roll out 3.3.1 to every component before pandas 3 reaches any of them, and do not downgrade afterwards without accepting stranded DataFrame XComs; also review Dags that depend on DataFrame dtypes and on code reading team-scoped sensitive config values, which now return the hidden marker.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "security"
+    ]
+  }
+}

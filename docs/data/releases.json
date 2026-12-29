@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T23:36:01Z",
+  "generated_at": "2026-12-29T14:11:30Z",
   "stats": {
     "total": 208,
     "last_30_days": 122,
@@ -8272,7 +8272,34 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Polars Python 2.0.0 released: SQL window and Decimal semantics change, cut/qcut deprecated, OOC enabled by default",
+        "tldr": [
+          "Breaking: SQL window functions over grouped rows and QUALIFY evaluation order changed (#29746); SQL exact numeric literals now typed as Decimal and SQL % / DIV truncate (#29536); Parquet ENUM now read as pl.String (#29331)",
+          "Deprecated: cut/qcut (#29329), no removal date given in the notes",
+          "Enhancements: out-of-core (OOC) enabled by default with 80% of available RAM as threshold (#29741), default OOC disk budget 64 GB (#29734), new POLARS_OOMKILL_THRESHOLD_MB (#29735), unstable scan_lance (#29413), struct.eval (#29454)",
+          "Many performance changes across streaming engine, joins, group-by, Parquet/IPC scans and Iceberg; no security fixes listed"
+        ],
+        "breaking": [
+          "SQL window functions over grouped rows now run on aggregated rows and QUALIFY is evaluated before the projection (#29746)",
+          "SQL exact numeric literals are typed as Decimal and SQL % / DIV truncate (#29536)",
+          "Parquet ENUM type is read as pl.String (#29331)",
+          "More map operations (#29296) — the notes do not detail the change",
+          "Deprecate cut/qcut (#29329) is listed under breaking changes in the notes"
+        ],
+        "security": [],
+        "deprecations": [
+          "cut/qcut deprecated (#29329); no removal version or date given in the notes"
+        ],
+        "upgrade_notes": "Review SQL queries using window functions over GROUP BY, QUALIFY, SQL numeric literals with % or DIV, and Parquet files with ENUM columns read as String. Replace cut/qcut usage. Note that OOC is now on by default at 80% RAM, so check memory and disk budget (64 GB default) on shared hosts. The notes do not include migration steps beyond the migration guide reference (rc2 changes).",
+        "impact": "Teams running Polars 2.0.0 should re-test SQL workloads with window functions, QUALIFY, Decimal literals and ENUM Parquet reads, and watch memory and disk use now that out-of-core processing is enabled by default.",
+        "risk": "medium",
+        "audience": [
+          "data engineers",
+          "platform",
+          "analytics engineers running Polars SQL"
+        ]
+      }
     },
     {
       "id": "azure-cli--azure-cli-2.91.0",
@@ -8301,7 +8328,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Azure CLI 2.91.0 released; provided notes list only artifact SHA256 hashes",
+        "tldr": [
+          "Azure CLI 2.91.0 was published 2026-10-05.",
+          "The provided notes contain only a link to the full release notes and SHA256 hashes for the Linux, macOS, and Windows artifacts.",
+          "No features, fixes, breaking changes, security advisories, or deprecations are described in the provided text.",
+          "Verify downloads against the listed hashes before installing."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No upgrade steps are given in the provided notes. Verify artifacts against the SHA256 hashes (e.g. azure-cli-2.91.0-linux-x86_64.tar.gz, azure-cli-2.91.0-x64.msi). Review the full release notes at https://github.com/MicrosoftDocs/azure-docs-cli/blob/main/docs-ref-conceptual/Latest-version/release-notes-azure-cli.md before upgrading.",
+        "impact": "Teams running Azure CLI should verify the downloaded artifact against the published SHA256 hash and read the linked full release notes for behavioural changes before upgrading, since the provided text does not describe any.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "delta-lake--v4.4.1",
@@ -8323,14 +8368,38 @@
       "compare_url": "https://github.com/delta-io/delta/compare/v4.4.0...v4.4.1",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Delta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix",
+        "tldr": [
+          "Patch release on top of Delta Lake 4.4.0, built for Apache Spark 4.2.0, 4.1.0 and 4.0.1 (Scala 2.13)",
+          "Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink manifest generation before changing the table",
+          "Automatic log cleanup, auto compaction and automatic symlink manifest generation are skipped on catalog-managed tables so the original write can complete",
+          "S3A Fast List no longer surfaces files from _delta_log/_staged_commits unless the commit coordinator has ratified them",
+          "Delta Kernel, UniForm, Sharing and Flink have no source changes in this release"
+        ],
+        "breaking": [
+          "Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink-format manifest generation, in addition to the direct data cleanup, data reorganization and transaction-log cleanup that were already blocked. Jobs that run these operations on such tables will fail."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Identify tables that are catalog-managed and check whether any jobs run metadata cleanup, column-mapping removal or manual symlink manifest generation on them, since these will now be rejected. Automatic log cleanup, auto compaction and automatic symlink manifest generation will no longer run on those tables, so plan separate maintenance if needed. If you use S3A Fast Listing with delta.enableFastS3AListFrom, you can re-enable it. Non-catalog-managed tables keep their existing behavior. Delta UniForm's delta-iceberg_2.13 supports Spark 4.1 only and is not compatible with Spark 4.2.",
+        "impact": "Teams running catalog-managed Delta tables should review any cleanup or maintenance jobs for the newly blocked operations and confirm that automatic maintenance skipping is acceptable, while teams using S3A Fast Listing can re-enable it for correct snapshots.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "owners of catalog-managed Delta tables",
+          "teams using S3A Fast Listing",
+          "teams using UniForm with Iceberg readers"
+        ]
+      }
     },
     {
       "id": "kustomize--v5.8.2",
@@ -8359,7 +8428,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps",
+        "tldr": [
+          "Adds `kustomize edit add configuration` (#6037) and `kustomize edit remove component` (#6083) commands",
+          "Built-in OpenAPI schema now loaded from a pre-compiled bundle embedded in the binary (#6190); schema still based on Kubernetes v1.21.2",
+          "Fix: reports an error when the fetched OpenAPI schema is not JSON (#6263)",
+          "Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations are listed. The notes state that kustomize build output is not expected to change from the embedded schema switch; if any difference is observed, file an issue. The notes do not mention any security fixes or vulnerability CVE identifiers, though #6187 references updating vulnerability dependencies at 2026/07.",
+        "impact": "Teams can adopt the new edit subcommands freely, and should confirm that kustomize build output is unchanged after upgrading, since the OpenAPI schema loading has changed.",
+        "risk": "low",
+        "audience": [
+          "platform engineers",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "iceberg--apache-iceberg-1.12.0",
@@ -8381,14 +8468,45 @@
       "compare_url": "https://github.com/apache/iceberg/compare/apache-iceberg-1.11.0...apache-iceberg-1.12.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Apache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats read code",
+        "tldr": [
+          "Spark 3.4 support is removed (#14122), so Spark 3.4 jobs will not run on this release.",
+          "Core/ORC removes the deprecated partition stats read functionality (#14998).",
+          "Spark deprecates SparkFilters in favor of SparkV2Filters (#16616); no removal date is given in the notes.",
+          "Adds content stats to the spec (#14234), v4 relative-path utilities (#16174), and the REST unregister table endpoint (#16400).",
+          "Flink fixes DynamicCommitter duplicate commits on jobId change (#16011) and Kafka Connect now surfaces commit failures (#16237)."
+        ],
+        "breaking": [
+          "Spark: Removed Spark 3.4 support (#14122).",
+          "Core, Orc: Removed deprecated partition stats read functionality (#14998).",
+          "Core: Disallowed setting the main branch ref to a tag (#16753)."
+        ],
+        "security": [
+          "Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs."
+        ],
+        "deprecations": [
+          "Spark: SparkFilters deprecated in favor of SparkV2Filters (#16616). No date given in the notes."
+        ],
+        "upgrade_notes": "Before upgrading, move any Spark 3.4 workloads off that runtime, and confirm no code reads partition stats through the removed ORC path. Check any code that sets the main branch ref, since tag targets are now rejected. Plan a move from SparkFilters to SparkV2Filters. The release notes are truncated after the Dependabot entries, so later changes are not covered here.",
+        "impact": "Teams on Spark 3.4 or using partition stats reads on ORC must migrate before upgrading, and anyone calling SparkFilters or setting branch refs should check their code and plan for the change.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineers",
+          "Spark users",
+          "Flink users",
+          "Kafka Connect users",
+          "security teams"
+        ]
+      }
     },
     {
       "id": "duckdb--v1.5.6",
@@ -8410,14 +8528,38 @@
       "compare_url": "https://github.com/duckdb/duckdb/compare/v1.5.5...v1.5.6",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "DuckDB v1.5.6 bugfix release: optimizer, Parquet and timezone fixes; Julia client removed",
+        "tldr": [
+          "Bugfix release for issues found after v1.5.5, mostly in the optimizer (TopNWindowElimination, UNNEST and LIMIT pushdown), Parquet, ICU strptime and the WAL recovery path.",
+          "Timezone database updated to 2026c and then 2026d.",
+          "Julia client removed from this repository in favor of duckdb/DuckDB.jl.",
+          "Extensions bumped, including httpfs, vortex, DuckLake, iceberg, delta, unity_catalog, lance, MySQL and ODBC scanners.",
+          "C-API symbol versioning unified and v1 API stabilized; DuckDB 2.0 API spellings backported to 1.5.",
+          "No security fixes or deprecations are listed in the notes."
+        ],
+        "breaking": [
+          "Julia client removed in favor of duckdb/DuckDB.jl (PR #24127). Julia users of this client need to migrate to the new package."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Julia users: switch to duckdb/DuckDB.jl. Parquet users: VARIANT metadata is no longer produced when sorted_strings is set (PR #23591). Check any Top-N window or LIMIT-with-OFFSET query plans after upgrading, since those optimizer paths were changed. The notes do not give migration steps for the C API spec replacement or the symbol versioning change; check the linked PRs before relying on them. New setting enable_optimistic_write was added (PR #26102).",
+        "impact": "Teams on DuckDB 1.5.x should upgrade to pick up the optimizer and Parquet fixes, and anyone using the Julia client must move to duckdb/DuckDB.jl.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform engineering",
+          "Julia users",
+          "teams relying on Parquet, ICU time zones or DuckLake/Iceberg/Delta extensions"
+        ]
+      }
     },
     {
       "id": "keda--v2.21.0",
@@ -8445,7 +8587,36 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scaler deprecated",
+        "tldr": [
+          "Security fix CVE-2026-77524 / GHSA-637c-6jxx-4rwm: explicit service account token audiences enforced for Vault Kubernetes auth and boundServiceAccountToken TriggerAuthentication",
+          "Breaking: Temporal scaler no longer accepts buildId, selectAllActive, selectUnversioned; affected ScaledObjects/ScaledJobs fail metadata parsing",
+          "Breaking: Azure Pipelines scaleOnInFlight defaults to true, so queue length now includes assigned unfinished jobs; set false to keep 2.20 behaviour",
+          "New scalers: Azure Cosmos DB Change Feed, ClickHouse, GCP Cloud Spanner; StreamMetricSpec RPC for dynamic HPA target updates",
+          "Deprecated: Liiklus scaler (upstream unmaintained), removal planned in a later release; no removal date given"
+        ],
+        "breaking": [
+          "Enforce explicit service account token audiences (commit 1e21cc7) to prevent TriggerAuthentication privilege escalation; affects Vault Kubernetes authentication (operator token, existing projected token, credential.serviceAccountName) and any TriggerAuthentication or ClusterTriggerAuthentication using boundServiceAccountToken",
+          "Azure Pipelines scaler: scaleOnInFlight defaults to true (PR #7905); queue length includes assigned, unfinished jobs. Set scaleOnInFlight: false to retain KEDA 2.20 behaviour; for ScaledJobs, combine with the accurate scaling strategy",
+          "Temporal scaler: removed deprecated buildId, selectAllActive, selectUnversioned settings (PR #7985); existing ScaledObjects and ScaledJobs using them fail scaler metadata parsing. Remove them for unversioned workers or migrate to workerDeploymentName and workerDeploymentBuildId"
+        ],
+        "security": [
+          "CVE-2026-77524 / GHSA-637c-6jxx-4rwm: TriggerAuthentication privilege escalation via service account token audiences, fixed in v2.21.0 (described in the release notes as critical)"
+        ],
+        "deprecations": [
+          "Liiklus scaler deprecated because its upstream project is unmaintained (PR #7938, issue #7929); removal planned for a later KEDA release, no date given"
+        ],
+        "upgrade_notes": "Before upgrading from KEDA 2.20, review the migration guide at https://keda.sh/docs/2.21/migration/#upgrading-from-keda-220-to-221. Check for Vault Kubernetes auth or boundServiceAccountToken usage (audience enforcement), any Temporal ScaledObjects/ScaledJobs using buildId, selectAllActive or selectUnversioned, and Azure Pipelines scalers whose scaling behaviour would change with scaleOnInFlight defaulting to true. Next release estimated for the 2nd week of January 2027.",
+        "impact": "Before upgrading, audit Vault Kubernetes auth and boundServiceAccountToken TriggerAuthentications for the CVE-2026-77524 audience change, remove Temporal deprecated settings, and decide on Azure Pipelines scaleOnInFlight; plan to move off the Liiklus scaler.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "security",
+          "teams running Vault, Temporal, Azure Pipelines or Liiklus scalers with KEDA"
+        ]
+      }
     },
     {
       "id": "airflow--3.3.2",
@@ -8467,14 +8638,48 @@
       "compare_url": "https://github.com/apache/airflow/compare/3.3.1...3.3.2",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
-        "security": false,
+        "breaking": true,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Apache Airflow 3.3.2: backfill and auth precedence fixes with 404/401/403 behaviour changes, plus many bug fixes",
+        "tldr": [
+          "Backfill routes (GET/pause/unpause/cancel on /backfills/{backfill_id}) now authorize only against the path backfill; unauthorized Dag access returns 404 instead of 403, and pause/unpause/cancel detail text changed",
+          "Explicit bearer/OAuth2 credentials now take precedence over the _token session cookie; requests with both are executed as the explicit credential's principal, and invalid explicit credentials are rejected instead of falling back to the cookie",
+          "Notable fixes include airflow db clean not purging the callback table, airflow connections test returning success on failure, and Variable.set rewriting team_name",
+          "No CVE identifiers are listed in the notes; security items are access-control fixes (backfill enumeration, cookie precedence, logout revocation, /assets/events scoping)",
+          "Doc-only and UI translation changes make up the remainder of the release"
+        ],
+        "breaking": [
+          "Backfill routes GET /backfills/{backfill_id}, pause, unpause and cancel: requests on a Dag the caller cannot read now return 404 (Backfill not found) instead of 403 (#71113)",
+          "Backfill routes pause, unpause and cancel: unknown-id detail changed from 'Could not find backfill with id {backfill_id}' to 'Backfill not found'; clients matching on detail must be updated (#71113)",
+          "Requests carrying both a _token cookie and an Authorization Bearer header (or cookie plus OAuth2 token) are now resolved as the explicit credential's principal, not the cookie's (#72225)",
+          "Invalid or expired explicit credentials are now rejected with 401/403 even when a valid _token cookie is present, instead of silently succeeding as the cookie's principal (#72225)"
+        ],
+        "security": [
+          "Backfill endpoints no longer disclose which backfill ids exist across Dags (enumeration fix, #71113)",
+          "Explicit credentials take precedence over the session cookie; previously requests were audited under the cookie's principal (#72225)",
+          "Logout now revokes every credential presented, not just the session cookie (#72933)",
+          "Prevent Dag-existence disclosure on the partitioned dag runs listing (#72660)",
+          "Scope /assets/events to the Dags the caller may read (#71785)",
+          "Require Dag edit permission to delete asset queued events (#71828)",
+          "Require existing-connection read access when testing an existing connection (#71428)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Review any client that matches on the backfill 'detail' string or expects 403 for unreadable Dags; update to 404 and 'Backfill not found'. Audit API clients and browser tools that send both a user session cookie and a service-account bearer token: the bearer token now determines identity, so remove the header or cookie to select the intended identity. Verify that invalid bearer tokens now fail loudly. Also note that airflow db clean now purges the callback table, so check retention settings before running it.",
+        "impact": "Teams running the API server should audit clients that send both a session cookie and an Authorization header, and update any code matching backfill 404/403 or 'Could not find backfill' detail strings; test airflow db clean and connection-test scripts, since the exit code and purge behaviour changed.",
+        "risk": "high",
+        "audience": [
+          "platform",
+          "security",
+          "data engineers",
+          "API client owners"
+        ]
+      }
     },
     {
       "id": "kubebuilder--v4.16.0",
@@ -8497,13 +8702,46 @@
       "first_seen_at": "2026-09-10T00:00:00Z",
       "flags": {
         "breaking": true,
-        "security": false,
+        "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm chart breaking changes, controller-runtime v0.25.0",
+        "tldr": [
+          "Webhook NetworkPolicy fixed: old policy allowed port 443 and a namespace label, blocking all webhook calls when enabled; manually apply the ingress change to port 9443 or your --webhook-port",
+          "envtest AfterSuite no longer retries testEnv.Stop(); suites that passed before may now fail on real shutdown errors (#5838)",
+          "helm/v2-alpha breaking: manager.healthProbe.port now required, serviceAccount.name required when serviceAccount.enabled is false, manager.args rendered through tpl",
+          "Removed: GitHub Models support in autoupdate/v1-alpha and the deprecated --legacy flag for webhooks under api/<version>/",
+          "Upgrades: controller-runtime v0.24.1 to v0.25.0, controller-tools v0.21.0 to v0.22.0, cert-manager v1.21.1, Kubernetes 1.37 dependencies; adds alpha Server-Side Apply scaffolding"
+        ],
+        "breaking": [
+          "autoupdate/v1-alpha: GitHub Models support removed (#5777); run kubebuilder edit --plugins=autoupdate/v1-alpha --force",
+          "helm/v2-alpha: manager.healthProbe.port is new and has no default; chart fails to render without it (#5866, #5888)",
+          "helm/v2-alpha: serviceAccount.name is required when serviceAccount.enabled is false (#5833)",
+          "helm/v2-alpha: values in manager.args are now evaluated as Helm templates via tpl; args containing {{ }} change behaviour (#5927)",
+          "go/v4: deprecated --legacy flag removed for projects with webhooks under api/<version>/; move webhooks to internal/webhook/<version>/ and update to controller-runtime v0.20.0+ interfaces (#5837)"
+        ],
+        "security": [
+          "alpha update no longer leaves temporary files and Git branches behind on failure (#5705, #5830); not a CVE",
+          "alpha generate output directory deletion no longer uses the shell, removing a shell injection risk (#5920)"
+        ],
+        "deprecations": [
+          "Requeue field deprecated in golangci-lint usage; scaffolds and docs now use RequeueAfter (#5992). No retirement date given.",
+          "go/v4-alpha plugin key retired; PROJECT keys migrate to go.kubebuilder.io/v4 (#6023). No retirement date given."
+        ],
+        "upgrade_notes": "Use alpha update or the AutoUpdate plugin, which needs cliVersion in PROJECT. Before upgrading helm/v2-alpha projects, add manager.healthProbe.port and a serviceAccount.name where applicable, and review manager.args for {{ }} content. Apply the webhook NetworkPolicy fix by hand (ingress port 9443 or your --webhook-port) if you enable the policy, and use namespaceSelector via the new controller-tools v0.22.0 patch option instead of the webhook: enabled label. Expect envtest suites to fail if teardown errors were previously hidden. Rename generated <Kind>CustomDefaulter/<Kind>CustomValidator types by hand if you want consistency.",
+        "impact": "Teams running Kubebuilder projects with webhooks or Helm charts should upgrade the scaffold, fix the webhook NetworkPolicy and Helm required values, and watch for envtest suites that newly fail on teardown.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "controller and operator developers",
+          "data engineers maintaining Kubebuilder-based projects",
+          "security reviewers (webhook NetworkPolicy)"
+        ]
+      }
     },
     {
       "id": "polars--py-1.44.2",
@@ -8532,7 +8770,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Polars (Python) py-1.44.2: maintenance backport release, no user-facing changes listed",
+        "tldr": [
+          "Python Polars 1.44.2 is a patch release published 2026-09-09.",
+          "The only listed change is a backport of 1.44.2 (#29216) under Other improvements.",
+          "No breaking changes, security fixes, or deprecations are mentioned in the notes.",
+          "The notes do not describe specific features, APIs, or fixes beyond the backport entry."
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration steps are given in the release notes. Review the linked PR #29216 and the full changelog on GitHub if you need details on the backported changes.",
+        "impact": "Low-risk patch: upgrading to py-1.44.2 should not require code changes based on these notes, but check the linked PR if your pipelines depend on the specific backported behaviour.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "spark--v4.3.0-rc1",
@@ -8590,7 +8846,25 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8",
+        "tldr": [
+          "Readiness probes now target /healthz/readiness (#309, commit 1be0a12)",
+          "Startup probes added (#309)",
+          "n8n application updated to 2.36.8 (#312, commit 721b89c)",
+          "No breaking changes, security fixes, or deprecations listed in the notes"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Both changes are listed under Bug Fixes. Upgrade and confirm pods reach Ready and that startup probes pass within your timing expectations. The notes do not describe any required migration or value changes. Review the upstream n8n 2.36.8 release notes for application-level changes, which are not included here.",
+        "impact": "Watch pod readiness and startup behaviour after upgrading, since probe endpoints and probe configuration changed, and check the n8n version your deployment now runs.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "polars--py-1.44.1",
@@ -8648,7 +8922,29 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored",
+        "tldr": [
+          "Bundled n8n app version changes from 1.122.4 to 2.35.7, matching n8n's latest and stable Docker tags",
+          "Deployments that do not set image.tag will move from n8n 1.x to 2.x on the next helm upgrade",
+          "To stay on 1.x, pin image.tag to 1.123.75",
+          "Ingress pathType is optional again: omitting it falls back to Prefix; explicit per-path values are still honoured",
+          "Includes a fix for the ClusterIP_ service type typo (PR #305) and a CHANGELOG.md typo fix (PR #287)"
+        ],
+        "breaking": [
+          "Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before running helm upgrade, check whether image.tag is set in your values. If it is not set and you need to stay on n8n 1.x, set image.tag: \"1.123.75\". If you build your own n8nio/runners image, replace npm with pnpm. The 2.0.1 requirement to set pathType: Prefix no longer applies.",
+        "impact": "Teams that do not pin image.tag will be upgraded from n8n 1.x to 2.x on the next helm upgrade, so pin image.tag to 1.123.75 first if you need to stay on 1.x, and test the 2.x upgrade before rolling it out.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers running n8n on Kubernetes",
+          "teams building custom n8n runners images"
+        ]
+      }
     },
     {
       "id": "delta-lake--v4.4.0",
@@ -8677,7 +8973,28 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Delta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity and generated columns",
+        "tldr": [
+          "Adds Apache Spark 4.2.0 support to Delta Spark, Delta Connect, and Delta Sharing; Spark 4.1.0 and 4.0.1 remain supported",
+          "Kernel and experimental Flink connector can use the UC Delta API for catalog-managed tables",
+          "Spark SQL CREATE TABLE accepts GENERATED ALWAYS/BY DEFAULT AS IDENTITY; Unity Catalog tables can define generated columns",
+          "Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Choose the Maven artifact matching your Spark version (delta-spark_4.2_2.13, _4.1_2.13, _4.0_2.13). Unversioned *_2.13 artifacts default to Spark 4.2.0, so pin an explicit Spark suffix if you run an older Spark. delta-iceberg_2.13 in 4.4 supports Spark 4.1 and is not compatible with Spark 4.2. Delta Sharing streaming/CDF protocol-crossing switches are opt-in and disabled by default. Flink artifacts are now version-specific (delta-flink_2.0 through _2.3); delta-flink remains experimental.",
+        "impact": "Teams on Spark 4.2 should use the matching 4.2 artifacts and avoid delta-iceberg on Spark 4.2; Flink and Kernel users should check the new UC Delta API and version-specific Flink artifacts before upgrading.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform",
+          "Spark users",
+          "Flink users",
+          "Delta Sharing users"
+        ]
+      }
     },
     {
       "id": "delta-lake--v3.3.3",
@@ -8705,8 +9022,30 @@
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "medium",
+      "summary": {
+        "headline": "Delta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published",
+        "tldr": [
+          "Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff",
+          "Delta Sharing: DV fileId→URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 → 1.2.8",
+          "Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6",
+          "Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply",
+          "delta-iceberg is not published in 3.3.3; v3.3.2 delta-iceberg artifacts remain forward-compatible"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations listed. Delta Spark 3.3.3 is built on Apache Spark 3.5.6 (Scala 2.12 and 2.13 artifacts). If you use UniForm/Iceberg, do not expect a delta-iceberg 3.3.3 artifact; keep using delta-iceberg 3.3.2, which the notes say is forward-compatible with delta-spark 3.3.3. Delta Sharing users on DV-enabled tables benefit from the cache fix. Randomized prefixes are opt-in and the default write path is unchanged.",
+        "impact": "Teams running Delta Spark or Delta Sharing should upgrade to pick up the log retention and DV cache fixes, and if you use UniForm/Iceberg, pin delta-iceberg at 3.3.2 rather than expecting a 3.3.3 artifact.",
+        "risk": "medium",
+        "audience": [
+          "data engineers",
+          "platform",
+          "Delta Sharing consumers and providers",
+          "Kernel connector developers",
+          "UniForm/Iceberg users"
+        ]
+      }
     },
     {
       "id": "airflow--3.3.1",
@@ -8728,14 +9067,47 @@
       "compare_url": "https://github.com/apache/airflow/compare/3.3.0...3.3.1",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": true,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Apache Airflow 3.3.1 released: pandas 3 XCom format change, team-scoped config masking, and many bug fixes",
+        "tldr": [
+          "Pandas 3 writes DataFrame XComs under a new class name; roll this version out to all components (especially workers) before pandas 3 reaches any of them, or pulls fail with an ImportError",
+          "Downgrading after writing pandas 3 DataFrame XComs strands those XComs until you roll forward again",
+          "Team-scoped values of options registered as sensitive are now masked in config APIs, CLI and as_dict(display_sensitive=False); team _cmd and _secret entries are replaced with a hidden marker",
+          "Fixes the 2.x to 3.0+ upgrade failure with custom Dag bundles caused by the 0082 migration assigning bundle_name='dags-folder'",
+          "Many bug fixes across scheduler, triggerer, API, CLI, UI, and secrets masking; no CVEs listed"
+        ],
+        "breaking": [
+          "DataFrame XComs written under pandas 3 cannot be read by Airflow components that predate this release (ImportError: pandas.DataFrame not in allow list); the allow list is not the cause and changing it does not help",
+          "Under pandas 3 the reader's pandas version determines DataFrame dtypes: string columns come back as str instead of object, and missing values as nan instead of None; code checking dtype == 'object', 'is None', or DataFrame.equals() may behave differently",
+          "Team-scoped sensitive config values are now returned as '< hidden >' from as_dict(display_sensitive=False), GET /config, GET /config/section/{section}/option/{option}, and airflow config list; team _cmd and _secret entries are replaced with '< hidden >' rather than resolved",
+          "Dags with a NULL bundle_name are deactivated during upgrade from 2.x to 3.x"
+        ],
+        "security": [
+          "Fix open-redirect by rejecting malformed URLs in redirect validation (#70515)",
+          "Fix team-scoped secret lookup that could return another team's secret for a crafted key (#71041)",
+          "Fix npm vulnerabilities in the simple auth manager (#70753)",
+          "Fix secrets recorded unmasked in the audit log for bulk Variable/Connection updates (#71043)",
+          "Mask sensitive Variable values stored as JSON lists (#71069)",
+          "Fix sensitive values nested inside lists, tuples, or sets not being masked in logs (#70189)",
+          "Only resolve a team-namespaced environment secret for its own team (#70882)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Before rolling out 3.3.1, upgrade all components (schedulers, workers, triggerer, API server, Dag processor) together, especially workers, before any of them run pandas 3. Do not downgrade after DataFrame XComs are written under pandas 3 unless you accept stranded XComs. Review Dags that inspect DataFrame dtypes or None/nan handling. If you use team-scoped sensitive config, check consumers that read team values via the config API or CLI and use display_sensitive=True where a real value is needed. If you upgraded from 2.x with a custom Dag bundle, the startup backfill routes affected Dags automatically; run airflow dags reserialize to force it immediately.",
+        "impact": "Roll out 3.3.1 to every component before pandas 3 reaches any of them, and do not downgrade afterwards without accepting stranded DataFrame XComs; also review Dags that depend on DataFrame dtypes and on code reading team-scoped sensitive config values, which now return the hidden marker.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "keda--v2.20.2",
@@ -8763,7 +9135,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events",
+        "tldr": [
+          "Adds HPAActive condition on ScaledObject so transient HPA metric gaps no longer flip Ready to False (#7914)",
+          "Fixes several nil pointer panics in the operator (AWS Secret Manager TriggerAuthentication, customScalingStrategy, GetCurrentReplicas)",
+          "Restores gRPC reconnect backoff in the metrics service client, which had caused a zero-delay reconnect loop when keda-operator was unreachable",
+          "Restores core \"\" API group in events RBAC so client-go event broadcaster can write legacy events (#7922)",
+          "Shares HTTP transports across scalers; treats negative external metric values as zero to avoid incorrect HPA scaling"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "The release notes point to the v2.20.0 upgrade notes for anyone upgrading from a version earlier than 2.20.0. No migration steps are listed in this release's notes itself.",
+        "impact": "Upgrade from v2.20.1 for the panic fixes and the events RBAC fix; teams on v2.20.0 or earlier should first read the v2.20.0 upgrade notes linked in the release, and watch for the new HPAActive condition and the change that treats negative external metric values as zero.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
     },
     {
       "id": "duckdb--v1.5.5",
@@ -8792,7 +9183,29 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "DuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALTER/INSERT crash fix",
+        "tldr": [
+          "Bugfix release for issues found after v1.5.4; no breaking changes or deprecations listed in the notes.",
+          "Multiple out-of-bounds read fixes (JSON path ReadKey, string to struct cast, dictionary string decompression, empty byte array decimals, ALP/ALP_RD exception positions) backported to v1.5.",
+          "Fixes a deadlock in TemporaryMemoryManager and a segfault in external hash aggregate when radix bits grow after going external.",
+          "Fixes DROP COLUMN metadata bookkeeping, concurrent ALTER and INSERT crash, and ALTER dependency preservation in DependencyManager.",
+          "Bumps extensions and dependencies including Postgres, MySQL, SQLite, httpfs, iceberg, DuckLake, and unity catalog."
+        ],
+        "breaking": [],
+        "security": [
+          "Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers."
+        ],
+        "deprecations": [],
+        "upgrade_notes": "No migrations or breaking changes are listed. Upgrade from v1.5.4 as a bugfix release. Full changelog: https://github.com/duckdb/duckdb/compare/v1.5.4...v1.5.5",
+        "impact": "Teams running DuckDB v1.5.x should upgrade to v1.5.5 to pick up out-of-bounds read and concurrency crash fixes, and should check any use of ALTER TABLE, DROP COLUMN, or external aggregation for the related fixes.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "trino--483",
@@ -8843,14 +9256,36 @@
       "compare_url": "https://github.com/microsoft/terraform-provider-azuredevops/compare/v1.15.1...v1.16.0",
       "first_seen_at": "2026-07-17T00:00:00Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": false,
         "major": false,
         "model": false
       },
-      "risk": "low",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "terraform-provider-azuredevops v1.16.0: new area resource and data sources, bug fixes, force-new change on azurecr",
+        "tldr": [
+          "New resource azuredevops_area and new data sources azuredevops_serviceendpoint_type and azuredevops_serviceendpoint_types",
+          "New area attribute on azuredevops_team for managing team area paths, plus import support for azuredevops_securityrole_assignment and all check resources",
+          "Bitbucket service endpoints now support email + API token authentication; AZURE_TENANT_ID and AZURE_CLIENT_SECRET environment variables are handled",
+          "Fixes include group_membership overwrite-mode 60-minute loop, check_approval refresh failure after environment deletion, and users read timeout handling",
+          "azuredevops_serviceendpoint_azurecr: azurecr_subscription_id and azurecr_subscription_name are now force-new"
+        ],
+        "breaking": [
+          "azuredevops_serviceendpoint_azurecr: azurecr_subscription_(id|name) marked as force-new (#1552); changing either value in an existing configuration will now destroy and recreate the resource"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Before upgrading, run terraform plan on configurations using azuredevops_serviceendpoint_azurecr and check for replacement actions on azurecr_subscription_id or azurecr_subscription_name. The notes list golang.org/x/crypto and golang.org/x/net dependency bumps (#1579, #1576) but do not label them as security fixes or name any CVEs, so no security items are listed.",
+        "impact": "Run terraform plan after upgrading to confirm no unexpected replacements, especially for azuredevops_serviceendpoint_azurecr resources whose subscription ID or name may change.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "DevOps / infrastructure-as-code teams",
+          "data engineers using Azure DevOps service endpoints or build definitions"
+        ]
+      }
     },
     {
       "id": "delta-lake--v4.3.1",
@@ -8879,7 +9314,26 @@
         "model": false
       },
       "risk": "low",
-      "summary": null
+      "summary": {
+        "headline": "Delta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak",
+        "tldr": [
+          "Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)",
+          "Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication",
+          "Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (>=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem",
+          "Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation",
+          "Kernel, UniForm, Sharing and Flink have no changes; Flink connector is experimental"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Upgrade to 4.3.1 artifacts (delta-spark_4.1_2.13 or delta-spark_4.0_2.13, or the Python delta-spark 4.3.1 package) if you use OAuth with the Delta REST Catalog, S3A fast listing through Unity Catalog, or managed tables created via the DSv2 catalog. The notes do not describe required migrations.",
+        "impact": "Teams using OAuth against the Delta REST Catalog or S3A fast listing with OSS Unity Catalog should upgrade to pick up these fixes; the notes do not state any behavioural change needing action beyond that.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "airflow--3.3.0",
@@ -8901,14 +9355,42 @@
       "compare_url": "https://github.com/apache/airflow/compare/3.2.2...3.3.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": false,
         "model": false
       },
-      "risk": "medium",
-      "summary": null
+      "risk": "high",
+      "summary": {
+        "headline": "Apache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable retry policies",
+        "tldr": [
+          "Asset partitioning expands: RollupMapper, FanOutMapper, FixedKeyMapper with SegmentWindow, wait_policy, and a new [scheduler] partition_mapper_max_downstream_keys cap",
+          "Task and asset state store (AIP-103) via task_state_store and asset_state_store accessors, backed by the metadata DB or a custom [workers] state_store_backend",
+          "Pluggable retry policies (AIP-105) alongside the fixed retries count",
+          "Experimental Coordinator layer (AIP-108) with Java and Go task SDKs, marked as subject to change",
+          "Breaking for API clients: provider example Dags now live in per-provider bundles, so bundle_name filters on 'dags-folder' must change; OpenTelemetry timer metrics switch from Gauge to Histogram"
+        ],
+        "breaking": [
+          "Provider-shipped example Dags are registered as per-provider bundles named apache-airflow-providers-<distribution>-example-dags (or <distribution>-example-dags for third-party providers). REST API clients that filtered bundle_name by 'dags-folder' for these Dags must update (#66161)",
+          "OpenTelemetry timer and timing metrics are now recorded as Histograms instead of Gauges (#64207)"
+        ],
+        "security": [],
+        "deprecations": [
+          "airflow.logging_config.load_logging_config is deprecated and emits DeprecationWarning; replace calls with the new helpers (#67056)",
+          "The legacy fallback reading airflow_local_settings.py for remote logging is transitional and will be removed in Airflow 4.0 (#67056)",
+          "The metric dag_processing.last_run.seconds_ago.{dag_file} is legacy and superseded by the tagged dag_processing.last_run.seconds_ago; it is still emitted by default and can be disabled via [metrics] legacy_names_on (#62487)"
+        ],
+        "upgrade_notes": "Before upgrading, update any REST API client that filters on bundle_name='dags-folder' for provider example Dags. Check dashboards and alerts that use OpenTelemetry timer metrics, since their metric type changed from Gauge to Histogram. Replace direct calls to airflow.logging_config.load_logging_config() with the new helpers. Provider remote-log handlers that define a remote-logging block but no from_config classmethod are skipped with a warning and fall back to the legacy path, so add from_config if you maintain one. The Java/Go SDKs and Coordinator layer are experimental. The notes provided are truncated mid-way through the bug fixes, so later changes are not covered here.",
+        "impact": "Platform teams should audit API clients for the bundle_name change and dashboards for the timer metric type change before rolling out 3.3.0, and plan migration off load_logging_config ahead of Airflow 4.0.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "API client owners",
+          "observability/SRE teams"
+        ]
+      }
     },
     {
       "id": "trino--482",
@@ -8966,7 +9448,29 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Kubebuilder v4.15.0: Kubernetes 1.36 and Go 1.26 support, Helm enable→enabled rename (breaking)",
+        "tldr": [
+          "Adds Kubernetes 1.36 support; upgrades Go to 1.26.0, controller-runtime to v0.24.1, controller-tools to v0.21.0, golangci-lint to v2.12.2",
+          "Breaking for helm/v2-alpha users: feature toggle `enable` renamed to `enabled`; run `kubebuilder edit --plugins=helm/v2-alpha --force` and update chart/values.yaml",
+          "New: ENVTEST version pinned in generated go/v4 projects (requires controller-runtime v0.24.0+); helm charts generate optional NetworkPolicy by default when none are defined in Kustomize; depguard rule denies the Go `sort` package",
+          "Bug fixes cover file descriptor/handle leaks, a panic in deprecation warnings, `alpha update` HTTP timeouts, and `edit` hanging on malformed dist/install.yaml",
+          "No CVEs or security-specific fixes are listed in the notes"
+        ],
+        "breaking": [
+          "helm/v2-alpha: feature toggle naming standardized from `enable` to `enabled` (#5736); requires running `kubebuilder edit --plugins=helm/v2-alpha --force` and renaming all `enable` occurrences to `enabled` in <path>/chart/values.yaml"
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Use the AutoUpdate plugin (https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha) or `kubebuilder alpha update` for upgrades; other upgrade options are intended only for older projects lacking `cliVersion` in PROJECT. Helm users must apply the enable→enabled rename and the --force edit step. Go/v4 projects pick up Go 1.26.0 and controller-runtime v0.24.1; ENVTEST pinning requires controller-runtime v0.24.0 or later.",
+        "impact": "Helm plugin users must rename `enable` to `enabled` in values.yaml and run the edit command with --force before regenerating; teams on go/v4 should review the Go 1.26 and controller-runtime v0.24.1 upgrade and the new depguard rule against `sort` imports.",
+        "risk": "high",
+        "audience": [
+          "platform engineering",
+          "data engineers using Helm-based scaffolds",
+          "Kubebuilder operator maintainers"
+        ]
+      }
     },
     {
       "id": "airflow-helm-chart--1.22.0",
@@ -8995,7 +9499,32 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Airflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableServiceLinks added",
+        "tldr": [
+          "Minimum Helm version is now 3.19.0 (#66970)",
+          "Default Airflow image is now 3.2.2, previously 3.2.1 (#67681)",
+          "New enableServiceLinks support; default will become false in Chart 2.0 (#67447)",
+          "New optional OTel service, serviceAccountTokenVolume for cleanup cron, and requirePersistence for worker logGroomerSidecar",
+          "Multiple bug fixes across RBAC, lifecycle hooks, NetworkPolicies, KEDA triggerer, and template rendering"
+        ],
+        "breaking": [
+          "Minimum supported Helm version raised to 3.19.0 (#66970)",
+          "Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)"
+        ],
+        "security": [],
+        "deprecations": [
+          "enableServiceLinks default will become false in Chart 2.0. Services relying on the injected service environment variables must set enableServiceLinks: true explicitly or migrate to DNS-based service lookups (#67447)"
+        ],
+        "upgrade_notes": "Upgrade Helm to at least 3.19.0 before upgrading the chart. Review the new default image (3.2.2) and pin the previous image tag if needed. If workloads rely on Kubernetes service environment variables, set enableServiceLinks: true explicitly now, since the default changes in Chart 2.0. The Airflow 3 migration guide has expanded Helm chart upgrade tasks (#66118).",
+        "impact": "Teams running this chart must upgrade Helm to 3.19.0 or later and check whether their workloads depend on Kubernetes service environment variables before the Chart 2.0 default change.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "Helm chart maintainers"
+        ]
+      }
     },
     {
       "id": "gemini-vertex--2026-05-26-deprecated-vertex-ai-extensions-deprecation-vert",
@@ -9025,7 +9554,28 @@
         "model": false
       },
       "risk": "medium",
-      "summary": null
+      "summary": {
+        "headline": "Vertex AI Extensions deprecated; shutdown after November 26, 2026",
+        "tldr": [
+          "Vertex AI Extensions is deprecated as of May 26, 2026",
+          "Service will be shut down after November 26, 2026",
+          "Google recommends migrating to Agent Platform to avoid service disruption",
+          "No breaking changes, security fixes, or upgrade steps are listed in this entry"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [
+          "Vertex AI Extensions: deprecated May 26, 2026; shut down after November 26, 2026. Recommended replacement: Agent Platform"
+        ],
+        "upgrade_notes": "No upgrade steps are given in the notes. Teams using Vertex AI Extensions should plan a migration to Agent Platform before November 26, 2026, and check the release notes or docs for migration guidance.",
+        "impact": "If your systems call Vertex AI Extensions, schedule migration to Agent Platform and finish before the shutdown after November 26, 2026 to avoid service disruption.",
+        "risk": "medium",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "ML/AI application teams using Vertex AI Extensions"
+        ]
+      }
     },
     {
       "id": "iceberg--apache-iceberg-1.11.0",
@@ -9047,14 +9597,42 @@
       "compare_url": "https://github.com/apache/iceberg/compare/apache-iceberg-1.10.2...apache-iceberg-1.11.0",
       "first_seen_at": "2026-12-26T18:34:47Z",
       "flags": {
-        "breaking": false,
+        "breaking": true,
         "security": false,
         "deprecation": true,
         "major": false,
         "model": false
       },
       "risk": "medium",
-      "summary": null
+      "summary": {
+        "headline": "Apache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs features, and several deprecations",
+        "tldr": [
+          "Adds Flink 2.1.0 support (PR #13714) and Spark 3.5.7 upgrade (PR #14114); Spark bumped to 4.0.1 (PR #14019)",
+          "Adds manifest list encryption (PR #7770) and a kms.endpoint AWS property (PR #14246)",
+          "REST catalog: refs snapshot mode in reference IRC (PR #14060) and removal of deprecated RefreshingAuthManager (PR #14229)",
+          "Spark: Trigger AvailableNow support in Structured Streaming (PR #13824); RewriteTablePath gains create_file_list option (PR #13837)",
+          "Deprecations announced for write.metadata.path (PR #14212), Namespace Joiner/Splitter (PR #14274), Spark 3.4 support (PR #14099), and position delete files with row data (PR #14045)"
+        ],
+        "breaking": [
+          "Removal of deprecated RefreshingAuthManager in REST/OAuth2 (PR #14229)",
+          "Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)"
+        ],
+        "security": [],
+        "deprecations": [
+          "Spark 3.4 support deprecated (PR #14099); no date given in notes",
+          "write.metadata.path deprecated in favour of location for view location (PR #14212); no date given",
+          "Namespace Joiner/Splitter deprecated in favour of separate methods (PR #14274); no date given",
+          "Position delete files with row data deprecated (PR #14045, further deprecations in PR #14210); no date given",
+          "GenericAppenderFactory deprecated and removed from tests (PR #14353)"
+        ],
+        "upgrade_notes": "Check for usages of RefreshingAuthManager and removed deprecated APIs before upgrading. Plan migration off position delete files with row data and write.metadata.path, and off Spark 3.4 if used. Note that the 1.11.0 notes list the Spark 4.0 and Flink 2.1 changes but do not state explicit required migrations.",
+        "impact": "Teams using REST catalog auth, Spark 3.4 or the deprecated write.metadata.path and position delete row data should check their code and plan migrations; watch for removed RefreshingAuthManager usage.",
+        "risk": "medium",
+        "audience": [
+          "data engineers",
+          "platform"
+        ]
+      }
     },
     {
       "id": "iceberg--apache-iceberg-1.10.2",
@@ -9083,7 +9661,30 @@
         "model": false
       },
       "risk": "high",
-      "summary": null
+      "summary": {
+        "headline": "Apache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes",
+        "tldr": [
+          "Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq",
+          "Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures",
+          "Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries",
+          "Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added",
+          "Hive: trailing slash issue for database paths in HMS fixed; avro bumped from 1.12.0 to 1.12.1; remaining changes are LICENSE/NOTICE fixes across AWS, Azure, GCP, Spark, Flink and Open API runtime jar build"
+        ],
+        "breaking": [],
+        "security": [
+          "CVE-2025-67721 fixed in io.airlift:aircompressor (PR #15829)",
+          "GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)"
+        ],
+        "deprecations": [],
+        "upgrade_notes": "Patch release on the 1.10.x line (1.10.1 to 1.10.2). No breaking changes, removed APIs, or required migrations are listed in the notes. Upgrade to pick up the aircompressor and Jackson security fixes. Full changelog: https://github.com/apache/iceberg/compare/apache-iceberg-1.10.1...apache-iceberg-1.10.2",
+        "impact": "Teams running Iceberg 1.10.x should upgrade to 1.10.2 to get the aircompressor CVE and Jackson GHSA fixes, and watch Flink DynamicIceberg Sink UIDs and Hive database path handling if you use those integrations.",
+        "risk": "high",
+        "audience": [
+          "data engineers",
+          "platform",
+          "security"
+        ]
+      }
     },
     {
       "id": "kubebuilder--v4.14.0",

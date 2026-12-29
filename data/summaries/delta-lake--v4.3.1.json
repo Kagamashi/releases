@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "delta-lake--v4.3.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:11:01Z",
+  "summary": {
+    "headline": "Delta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listing via UC, and managed-table metadata leak",
+    "tldr": [
+      "Patch release on top of 4.3.0 for Delta Spark (Spark 4.1.0 and 4.0.1 builds, Scala 2.13)",
+      "Fixes CaseInsensitiveStringMap lowercasing camelCase OAuth keys (e.g. oauth.clientId), which broke Delta REST Catalog authentication",
+      "Enables delta.enabledFastS3AListFrom with OSS Unity Catalog (>=0.4.1) by unwrapping CredScopedFileSystem to reach S3AFileSystem",
+      "Stops is_managed_location from being persisted into Delta Metadata.configuration at table creation",
+      "Kernel, UniForm, Sharing and Flink have no changes; Flink connector is experimental"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Upgrade to 4.3.1 artifacts (delta-spark_4.1_2.13 or delta-spark_4.0_2.13, or the Python delta-spark 4.3.1 package) if you use OAuth with the Delta REST Catalog, S3A fast listing through Unity Catalog, or managed tables created via the DSv2 catalog. The notes do not describe required migrations.",
+    "impact": "Teams using OAuth against the Delta REST Catalog or S3A fast listing with OSS Unity Catalog should upgrade to pick up these fixes; the notes do not state any behavioural change needing action beyond that.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}

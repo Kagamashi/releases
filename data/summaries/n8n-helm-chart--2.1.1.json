@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "n8n-helm-chart--2.1.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:31Z",
+  "summary": {
+    "headline": "8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8",
+    "tldr": [
+      "Readiness probes now target /healthz/readiness (#309, commit 1be0a12)",
+      "Startup probes added (#309)",
+      "n8n application updated to 2.36.8 (#312, commit 721b89c)",
+      "No breaking changes, security fixes, or deprecations listed in the notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Both changes are listed under Bug Fixes. Upgrade and confirm pods reach Ready and that startup probes pass within your timing expectations. The notes do not describe any required migration or value changes. Review the upstream n8n 2.36.8 release notes for application-level changes, which are not included here.",
+    "impact": "Watch pod readiness and startup behaviour after upgrading, since probe endpoints and probe configuration changed, and check the n8n version your deployment now runs.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

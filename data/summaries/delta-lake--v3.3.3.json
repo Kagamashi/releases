@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "delta-lake--v3.3.3",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:10:41Z",
+  "summary": {
+    "headline": "Delta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Parquet config; delta-iceberg not published",
+    "tldr": [
+      "Spark: transaction log cleanup no longer deletes log files still needed for retained versions (time travel/CDF); tables with low commit rates may keep logs slightly past cutoff",
+      "Delta Sharing: DV fileId→URL mappings no longer dropped on cache refresh; delta-sharing-client upgraded 1.2.2 → 1.2.8",
+      "Spark: delta.randomizeFilePrefixes / delta.randomPrefixLength now honored on writes (opt-in); TRUNCATE TABLE fixed for Spark 3.5.6",
+      "Kernel: Hadoop Configuration now passed to ParquetReader so custom filesystem/credential settings apply",
+      "delta-iceberg is not published in 3.3.3; v3.3.2 delta-iceberg artifacts remain forward-compatible"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or deprecations listed. Delta Spark 3.3.3 is built on Apache Spark 3.5.6 (Scala 2.12 and 2.13 artifacts). If you use UniForm/Iceberg, do not expect a delta-iceberg 3.3.3 artifact; keep using delta-iceberg 3.3.2, which the notes say is forward-compatible with delta-spark 3.3.3. Delta Sharing users on DV-enabled tables benefit from the cache fix. Randomized prefixes are opt-in and the default write path is unchanged.",
+    "impact": "Teams running Delta Spark or Delta Sharing should upgrade to pick up the log retention and DV cache fixes, and if you use UniForm/Iceberg, pin delta-iceberg at 3.3.2 rather than expecting a 3.3.3 artifact.",
+    "risk": "medium",
+    "audience": [
+      "data engineers",
+      "platform",
+      "Delta Sharing consumers and providers",
+      "Kernel connector developers",
+      "UniForm/Iceberg users"
+    ]
+  }
+}

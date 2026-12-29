@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Delta Lake v4.4.1">
-<meta property="og:description" content="We are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and fixes snapshot…">
+<meta property="og:description" content="Delta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/delta-lake--v4.4.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,8 +81,8 @@
   <header class="release-header">
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-<span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">table-format</span><span class="chip chip-tag">lakehouse</span>    </div>
 
     <h1>
       Delta Lake
@@ -105,11 +105,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.4.1** \u2014 05 Oct 2026\n\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.4.1)", "plain": "Delta Lake v4.4.1 - 05 Oct 2026\n\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.4.1", "slack": "*Delta Lake v4.4.1* \u2014 05 Oct 2026\nWe are pleased to announce the release of Delta Lake 4.4.1, a patch release on top of Delta Lake 4.4.0. This release improves maintenance safety for catalog-managed tables and\u2026\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.4.1/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.4.1|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.4.1", "title": "Delta Lake v4.4.1", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Delta Lake v4.4.1** \u2014 05 Oct 2026\n\nDelta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix\n\n- Patch release on top of Delta Lake 4.4.0, built for Apache Spark 4.2.0, 4.1.0 and 4.0.1 (Scala 2.13)\n- Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink manifest generation before changing the table\n- Automatic log cleanup, auto compaction and automatic symlink manifest generation are skipped on catalog-managed tables so the original write can complete\n- S3A Fast List no longer surfaces files from _delta_log/_staged_commits unless the commit coordinator has ratified them\n\n**Breaking changes**\n- Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink-format manifest generation, in addition to the direct data cleanup, data reorganization and transaction-log cleanup that were already blocked. Jobs that run these operations on such tables will fail.\n\n[Details](https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/) \u00b7 [Original release notes](https://github.com/delta-io/delta/releases/tag/v4.4.1)", "plain": "Delta Lake v4.4.1 - 05 Oct 2026\n\nDelta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix\n\n* Patch release on top of Delta Lake 4.4.0, built for Apache Spark 4.2.0, 4.1.0 and 4.0.1 (Scala 2.13)\n* Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink manifest generation before changing the table\n* Automatic log cleanup, auto compaction and automatic symlink manifest generation are skipped on catalog-managed tables so the original write can complete\n* S3A Fast List no longer surfaces files from _delta_log/_staged_commits unless the commit coordinator has ratified them\n\nImpact: Teams running catalog-managed Delta tables should review any cleanup or maintenance jobs for the newly blocked operations and confirm that automatic maintenance skipping is acceptable, while teams using S3A Fast Listing can re-enable it for correct snapshots.\n\nDetails: https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/\nRelease notes: https://github.com/delta-io/delta/releases/tag/v4.4.1", "slack": "*Delta Lake v4.4.1* \u2014 05 Oct 2026\nDelta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix\n\u2022 Patch release on top of Delta Lake 4.4.0, built for Apache Spark 4.2.0, 4.1.0 and 4.0.1 (Scala 2.13)\n\u2022 Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink manifest generation before changing the table\n\u2022 Automatic log cleanup, auto compaction and automatic symlink manifest generation are skipped on catalog-managed tables so the original write can complete\n\u2022 S3A Fast List no longer surfaces files from _delta_log/_staged_commits unless the commit coordinator has ratified them\n:warning: Breaking: Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink-format manifest generation, in addition to the direct data cleanup, data reorganization and transaction-log cleanup that were already blocked. Jobs that run these operations on such tables will fail.\n\u003chttps://kagamashi.github.io/releases/r/delta-lake/v4.4.1/|Details\u003e \u00b7 \u003chttps://github.com/delta-io/delta/releases/tag/v4.4.1|Original release notes\u003e", "subject": "[Releases] Delta Lake v4.4.1", "title": "Delta Lake v4.4.1", "url": "https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Delta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing snapshot fix</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Patch release on top of Delta Lake 4.4.0, built for Apache Spark 4.2.0, 4.1.0 and 4.0.1 (Scala 2.13)</li><li>Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink manifest generation before changing the table</li><li>Automatic log cleanup, auto compaction and automatic symlink manifest generation are skipped on catalog-managed tables so the original write can complete</li><li>S3A Fast List no longer surfaces files from _delta_log/_staged_commits unless the commit coordinator has ratified them</li><li>Delta Kernel, UniForm, Sharing and Flink have no source changes in this release</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink-format manifest generation, in addition to the direct data cleanup, data reorganization and transaction-log cleanup that were already blocked. Jobs that run these operations on such tables will fail.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running catalog-managed Delta tables should review any cleanup or maintenance jobs for the newly blocked operations and confirm that automatic maintenance skipping is acceptable, while teams using S3A Fast Listing can re-enable it for correct snapshots.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Identify tables that are catalog-managed and check whether any jobs run metadata cleanup, column-mapping removal or manual symlink manifest generation on them, since these will now be rejected. Automatic log cleanup, auto compaction and automatic symlink manifest generation will no longer run on those tables, so plan separate maintenance if needed. If you use S3A Fast Listing with delta.enableFastS3AListFrom, you can re-enable it. Non-catalog-managed tables keep their existing behavior. Delta UniForm&#39;s delta-iceberg_2.13 supports Spark 4.1 only and is not compatible with Spark 4.2.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">owners of catalog-managed Delta tables</span><span class="chip chip-tag">teams using S3A Fast Listing</span><span class="chip chip-tag">teams using UniForm with Iceberg readers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>We are pleased to announce the release of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.4.1" rel="nofollow">Delta Lake 4.4.1</a>, a patch release on top of <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/delta-io/delta/releases/tag/v4.4.0" rel="nofollow">Delta Lake 4.4.0</a>. This release improves maintenance safety for catalog-managed tables and fixes snapshot construction for tables that use coordinated commits.</p>
 <h5>Bug Fixes</h5>
@@ -219,7 +240,7 @@
       </li>
       <li>
         <a href="../../../r/delta-lake/v3.3.3/">v3.3.3</a>
-        <span class="chip chip-risk chip-risk-low">Low</span>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
         <time datetime="2026-08-12T21:01:45Z">12 Aug 2026</time>
       </li>
       <li>

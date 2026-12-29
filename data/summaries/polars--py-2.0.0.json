@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "polars--py-2.0.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:09:44Z",
+  "summary": {
+    "headline": "Polars Python 2.0.0 released: SQL window and Decimal semantics change, cut/qcut deprecated, OOC enabled by default",
+    "tldr": [
+      "Breaking: SQL window functions over grouped rows and QUALIFY evaluation order changed (#29746); SQL exact numeric literals now typed as Decimal and SQL % / DIV truncate (#29536); Parquet ENUM now read as pl.String (#29331)",
+      "Deprecated: cut/qcut (#29329), no removal date given in the notes",
+      "Enhancements: out-of-core (OOC) enabled by default with 80% of available RAM as threshold (#29741), default OOC disk budget 64 GB (#29734), new POLARS_OOMKILL_THRESHOLD_MB (#29735), unstable scan_lance (#29413), struct.eval (#29454)",
+      "Many performance changes across streaming engine, joins, group-by, Parquet/IPC scans and Iceberg; no security fixes listed"
+    ],
+    "breaking": [
+      "SQL window functions over grouped rows now run on aggregated rows and QUALIFY is evaluated before the projection (#29746)",
+      "SQL exact numeric literals are typed as Decimal and SQL % / DIV truncate (#29536)",
+      "Parquet ENUM type is read as pl.String (#29331)",
+      "More map operations (#29296) — the notes do not detail the change",
+      "Deprecate cut/qcut (#29329) is listed under breaking changes in the notes"
+    ],
+    "security": [],
+    "deprecations": [
+      "cut/qcut deprecated (#29329); no removal version or date given in the notes"
+    ],
+    "upgrade_notes": "Review SQL queries using window functions over GROUP BY, QUALIFY, SQL numeric literals with % or DIV, and Parquet files with ENUM columns read as String. Replace cut/qcut usage. Note that OOC is now on by default at 80% RAM, so check memory and disk budget (64 GB default) on shared hosts. The notes do not include migration steps beyond the migration guide reference (rc2 changes).",
+    "impact": "Teams running Polars 2.0.0 should re-test SQL workloads with window functions, QUALIFY, Decimal literals and ENUM Parquet reads, and watch memory and disk use now that out-of-core processing is enabled by default.",
+    "risk": "medium",
+    "audience": [
+      "data engineers",
+      "platform",
+      "analytics engineers running Polars SQL"
+    ]
+  }
+}

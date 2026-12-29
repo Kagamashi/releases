@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "iceberg--apache-iceberg-1.10.2",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T14:11:30Z",
+  "summary": {
+    "headline": "Apache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jackson GHSA-72hv-8253-57qq, and several Core/Spark/Flink fixes",
+    "tldr": [
+      "Security: fixes CVE-2025-67721 in io.airlift:aircompressor and bumps jackson from 2.19.2 to 2.21.2 to fix GHSA-72hv-8253-57qq",
+      "Core: snapshot is now loaded after commit to prevent accidental cleanup of files; CREATE transactions no longer clean up on HTTP 503 failures",
+      "Core/Spark: equality deletes schema ordering made deterministic; manifest merge row ID assignment fixed for EXISTING entries",
+      "Flink: DynamicIceberg Sink operator UIDs made deterministic; flink-metrics-dropwizard LICENSE entries added",
+      "Hive: trailing slash issue for database paths in HMS fixed; avro bumped from 1.12.0 to 1.12.1; remaining changes are LICENSE/NOTICE fixes across AWS, Azure, GCP, Spark, Flink and Open API runtime jar build"
+    ],
+    "breaking": [],
+    "security": [
+      "CVE-2025-67721 fixed in io.airlift:aircompressor (PR #15829)",
+      "GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)"
+    ],
+    "deprecations": [],
+    "upgrade_notes": "Patch release on the 1.10.x line (1.10.1 to 1.10.2). No breaking changes, removed APIs, or required migrations are listed in the notes. Upgrade to pick up the aircompressor and Jackson security fixes. Full changelog: https://github.com/apache/iceberg/compare/apache-iceberg-1.10.1...apache-iceberg-1.10.2",
+    "impact": "Teams running Iceberg 1.10.x should upgrade to 1.10.2 to get the aircompressor CVE and Jackson GHSA fixes, and watch Flink DynamicIceberg Sink UIDs and Hive database path handling if you use those integrations.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform",
+      "security"
+    ]
+  }
+}
