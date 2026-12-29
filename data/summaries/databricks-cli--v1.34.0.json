@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "databricks-cli--v1.34.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T20:59:49Z",
+  "summary": {
+    "headline": "Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections",
+    "tldr": [
+      "Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default",
+      "bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references",
+      "bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers",
+      "The v1.33.0 notes misstated which SDK modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0",
+      "No security fixes or deprecations are listed in these notes"
+    ],
+    "breaking": [
+      "bundle deploy --plan now requires --force for a saved plan that captured remote dashboard or Genie Agent edits, and fails instead of overwriting edits made after the plan was saved",
+      "bundle configs that set a secret to ${variables.X.value} or ${variables.X.default} when variable X has a default are now rejected",
+      "bundle configs with infinite or NaN numbers are now rejected at validate, plan and deploy",
+      "bundle plan and deploy now reject two different local files that would upload to the same remote path",
+      "bundle genie-space generate now rejects --existing-id together with --resource instead of ignoring --existing-id",
+      "bundle plan and deploy now fail when a reference resolves to a number that does not fit its integer field, such as 1.9 for max_concurrent_runs"
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Review scripts and CI that call bundle deploy --plan, bundle genie-space generate with --existing-id, or variable-based secret values, as these now fail. Check bundles for same-named uploaded files and non-integer values in integer fields before deploying. Users with a device code login that ends early should run databricks auth login again. Pin SDK module versions for modular CLI use if you depend on them.",
+    "impact": "Before upgrading, run bundle plan on your bundles to catch the new rejections, and update any automation that uses --plan, --existing-id with --resource, or variable-based secret values. Test DATABRICKS_CLI_GO_SDK=modular on the commands you use before opting in, since the classic SDK remains the default.",
+    "risk": "high",
+    "audience": [
+      "data engineers",
+      "platform engineering",
+      "DevOps and CI/CD owners",
+      "bundle authors"
+    ]
+  }
+}

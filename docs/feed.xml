@@ -5,8 +5,16 @@
     <link>https://kagamashi.github.io/releases/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 16:07:01 +0000</lastBuildDate>
     <atom:link href="https://kagamashi.github.io/releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Databricks CLI v1.34.0</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:07:01 +0000</pubDate>
+      <category>data</category>
+      <description>Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections</description>
+    </item>
     <item>
       <title>Azure Databricks Cross-workspace access is now generally available</title>
       <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</link>
@@ -398,14 +406,6 @@
       <pubDate>Sat, 19 Dec 2026 09:09:59 +0000</pubDate>
       <category>ai</category>
       <description>Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</description>
-    </item>
-    <item>
-      <title>Dagster 1.13.35</title>
-      <link>https://kagamashi.github.io/releases/r/dagster/1.13.35/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/dagster/1.13.35/</guid>
-      <pubDate>Fri, 18 Dec 2026 23:05:01 +0000</pubDate>
-      <category>data</category>
-      <description>Dagster 1.13.35 / 0.29.35: GraphQL partition cap, Redis 7 default in Helm, dbt/dlt/Fivetran fixes</description>
     </item>
   </channel>
 </rss>

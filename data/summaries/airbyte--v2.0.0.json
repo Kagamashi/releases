@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "airbyte--v2.0.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:17Z",
+  "summary": {
+    "headline": "Airbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release",
+    "tldr": [
+      "Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average",
+      "Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields",
+      "Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2",
+      "abctl must be upgraded to 0.30.2 before upgrading to Airbyte 2.0",
+      "Organization/workspace navigation and settings reorganized; email validation disabled when adding workspace members"
+    ],
+    "breaking": [
+      "Connector Builder: API base URL and Authentication method fields removed from Global Configuration; URLs and authentication now defined per stream",
+      "Connector Builder: URL path field removed and replaced by API Endpoint URL; Parent Streams and Parameterized Requests panels merged into Partition Router",
+      "Upgrading to Airbyte 2.0 requires abctl 0.30.2 first for abctl-based deployments"
+    ],
+    "security": [
+      "Updated base images to address security vulnerabilities (no CVE identifiers given in notes)"
+    ],
+    "deprecations": [
+      "Helm chart V1 support is removed after version 2.0; versions 2.1 and later support only Helm Chart V2 (no specific retirement date given beyond 2.1)"
+    ],
+    "upgrade_notes": "If deploying with abctl, upgrade to abctl 0.30.2 before upgrading to 2.0. Existing Helm V1 deployments must migrate to Helm chart V2 before upgrading past 2.0, using the Core or Self-Managed Enterprise migration guides; the notes say to migrate as soon as practical. Custom Connector Builder connectors migrate automatically and need no action, but any automation relying on removed Global Configuration fields or URL path should be reviewed. Ingress is now shipped with the Helm chart; existing ingress config can be kept.",
+    "impact": "Teams running Airbyte via abctl must upgrade abctl to 0.30.2 first, and Helm V1 deployments must plan migration to Chart V2 before going to 2.1 or later.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "Connector Builder authors",
+      "security"
+    ]
+  }
+}

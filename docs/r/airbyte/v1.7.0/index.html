@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/airbyte/v1.7.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Airbyte v1.7.0">
-<meta property="og:description" content="People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We&#39;re excited to share new improvements and changes to the Airbyte…">
+<meta property="og:description" content="Airbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/airbyte/v1.7.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/airbyte--v1.7.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,16 +105,34 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v1.7.0** \u2014 17 Jun 2025\n\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v1.7.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v1.7.0)", "plain": "Airbyte v1.7.0 - 17 Jun 2025\n\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v1.7.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v1.7.0", "slack": "*Airbyte v1.7.0* \u2014 17 Jun 2025\nPeople liked the last version of Airbyte so much that we decided to ship another one \ud83d\udea2. Airbyte 1.7 was released on June 16, 2025. We\u0027re excited to share new improvements and\u2026\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v1.7.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v1.7.0|Original release notes\u003e", "subject": "[Releases] Airbyte v1.7.0", "title": "Airbyte v1.7.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v1.7.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v1.7.0** \u2014 17 Jun 2025\n\nAirbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated\n\n- Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).\n- Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.\n- Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.\n- The airbyte-ci tool is deprecated for connector development.\n\n**Breaking changes**\n- Self-Managed Enterprise: before upgrading from version 1.5.1 or earlier, service account permissions must be upgraded first, or Airbyte blocks the upgrade.\n- abctl 0.26.0: deploying in low resource mode now turns off the Connector Builder; re-deploy without --low-resource-mode and with suggested resources to use it.\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v1.7.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v1.7.0)", "plain": "Airbyte v1.7.0 - 17 Jun 2025\n\nAirbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated\n\n* Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).\n* Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.\n* Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.\n* The airbyte-ci tool is deprecated for connector development.\n\nImpact: Self-Managed Enterprise teams on 1.5.1 or earlier must upgrade service account permissions first, and generic OIDC users should hold off on 1.7 until the Connector Builder authentication issue is patched.\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v1.7.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v1.7.0", "slack": "*Airbyte v1.7.0* \u2014 17 Jun 2025\nAirbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated\n\u2022 Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).\n\u2022 Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.\n\u2022 Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.\n\u2022 The airbyte-ci tool is deprecated for connector development.\n:warning: Breaking: Self-Managed Enterprise: before upgrading from version 1.5.1 or earlier, service account permissions must be upgraded first, or Airbyte blocks the upgrade.\n:warning: Breaking: abctl 0.26.0: deploying in low resource mode now turns off the Connector Builder; re-deploy without --low-resource-mode and with suggested resources to use it.\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v1.7.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v1.7.0|Original release notes\u003e", "subject": "[Releases] Airbyte v1.7.0", "title": "Airbyte v1.7.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v1.7.0/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-deprecation">
-        <h2>Deprecations</h2>
-        <ul><li>Most airbyte-ci commands have simpler equivalents in Poe the Poet.</li><li>Airbyte&#39;s GitHub repository provides new, more helpful messages in your pull requests.</li><li>Airbyte has removed 8 legacy GitHub workflows that were no longer necessary.</li><li>The new Connector CI suite of checks is between 2 and 10 times faster for rapid iteration with less waiting.</li><li>Maintainers can still manually run connector acceptance tests (CATs 🐈) if needed.</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">Airbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).</li><li>Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.</li><li>Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.</li><li>The airbyte-ci tool is deprecated for connector development.</li><li>abctl 0.26.0 turns the Connector Builder off in low resource mode.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Self-Managed Enterprise: before upgrading from version 1.5.1 or earlier, service account permissions must be upgraded first, or Airbyte blocks the upgrade.</li><li>abctl 0.26.0: deploying in low resource mode now turns off the Connector Builder; re-deploy without --low-resource-mode and with suggested resources to use it.</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>airbyte-ci is deprecated (no retirement date given); most commands have Poe the Poet equivalents.</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Self-Managed Enterprise teams on 1.5.1 or earlier must upgrade service account permissions first, and generic OIDC users should hold off on 1.7 until the Connector Builder authentication issue is patched.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Self-Managed Enterprise users on 1.5.1 or earlier must upgrade service account permissions before upgrading. Audit logging requires a blob storage bucket (S3, GCS, or Azure Blob) accessible with Airbyte&#39;s pod credentials, configured in values.yaml; logs are written to /audit-logging/. Known issue: customers using generic OIDC SSO cannot use the Connector Builder in 1.7, and Airbyte recommends not upgrading until a patch is available. Users of abctl low resource mode lose the Connector Builder on abctl 0.26.0.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">Self-Managed Enterprise administrators</span><span class="chip chip-tag">security and compliance teams</span><span class="chip chip-tag">connector developers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "terraform-provider-azuredevops--v1.15.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:04Z",
+  "summary": {
+    "headline": "Terraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump",
+    "tldr": [
+      "azuredevops_workitem gains description and additional_fields_json parameters (#1521)",
+      "azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)",
+      "Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)",
+      "No breaking changes, security fixes, or deprecations listed in these notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration steps are listed in the release notes. Review the azuredevops_group(s) change if your configuration sets project_id, since results may now exclude project-scoped groups that were previously returned.",
+    "impact": "Teams using azuredevops_group(s) with project_id should verify their group lookups return the expected set after upgrading; teams using azuredevops_workitem can optionally adopt the new description and additional_fields_json parameters.",
+    "risk": "low",
+    "audience": [
+      "platform engineers",
+      "data engineers"
+    ]
+  }
+}

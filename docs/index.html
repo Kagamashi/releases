@@ -42,7 +42,7 @@
       <a href="c/data/"
          class="nav-link">
         Data &amp; Orchestration
-<span class="nav-count">77</span>      </a>
+<span class="nav-count">78</span>      </a>
       <a href="c/cloud/"
          class="nav-link">
         Cloud &amp; Azure
@@ -75,11 +75,11 @@ What shipped, what breaks, what you need to do about it.    </p>
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>122</dd>
+        <dd>123</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>29</dd>
+        <dd>30</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -130,8 +130,46 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="result-count" id="result-count" aria-live="polite"></p>
 
   <div class="release-list view-cards" id="release-list">
-        <div class="timeline-separator" data-month="2026-12">28 Dec 2026</div>
+        <div class="timeline-separator" data-month="2026-12">29 Dec 2026</div>
 <article class="card"
+         data-id="databricks-cli--v1.34.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-29T16:07:01Z"
+         data-first-seen="2026-12-29T20:59:15Z"
+         data-flags="breaking"
+         data-search="databricks cli databricks v1.34.0 v1.34.0 cli asset-bundles databricks cli v1.34.0: modular go sdk rollout, bundle deploy hardening, and new config rejections many more commands (experiments, postgres, jobs list, volumes, uc commands) can opt into databricks_cli_go_sdk=modular; the classic sdk stays the default bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or genie edits, and it fails on conflicting upload paths and reserved secret-variable references bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on nan/inf and out-of-range numbers the v1.33.0 notes misstated which sdk modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0 no security fixes or deprecations are listed in these notes">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="r/databricks-cli/v1.34.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.34.0</span>    </a>
+  </h3>
+
+
+  <ul class="card-tldr">
+<li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li>  </ul>
+
+  <div class="card-meta">
+    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">today</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="r/databricks-cli/v1.34.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
          data-id="databricks-azure--2026-12-28-cross-workspace-access-is-now-generally-availabl"
          data-source="databricks-azure"
          data-source-name="Azure Databricks"
@@ -508,7 +546,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds image edits by saved request ID or image reference, and model family and API source cost filters (#4434, #4543).</li><li>Sets a deadline for server-directed 429 retries (#4544), which changes how long retries can run.</li><li>Adds shared verified billing pauses across async workers for embeddings and Responses examples (#4528, #4511, #4524).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T19:29:29Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.75.0/">Details &rarr;</a>
   </div>
@@ -546,7 +584,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T19:20:00Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T19:20:00Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/">Details &rarr;</a>
   </div>
@@ -583,7 +621,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Bug fixes and reliability improvements</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T18:45:18Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T18:45:18Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/claude-code/v2.1.356/">Details &rarr;</a>
   </div>
@@ -620,7 +658,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T17:09:39Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T17:09:39Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/">Details &rarr;</a>
   </div>
@@ -657,7 +695,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T16:35:11Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T16:35:11Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/">Details &rarr;</a>
   </div>
@@ -695,7 +733,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve</li><li>bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-cli/v1.33.0/">Details &rarr;</a>
   </div>
@@ -732,7 +770,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T14:30:48Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Anthropic</span>
     <a class="card-permalink" href="r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/">Details &rarr;</a>
   </div>
@@ -770,7 +808,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T14:30:00Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/">Details &rarr;</a>
   </div>
@@ -2872,7 +2910,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>UI: Tokens tab and Provisioning page now show when each token was last used</li><li>Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources</li><li>Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Dagster Labs</span>
     <a class="card-permalink" href="r/dagster/1.13.34/">Details &rarr;</a>
   </div>
@@ -2910,7 +2948,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15</li><li>Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper</li><li>Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="r/argo-cd/v3.5.13/">Details &rarr;</a>
   </div>
@@ -2948,7 +2986,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs</li><li>Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper</li><li>Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="r/argo-cd/v3.4.19/">Details &rarr;</a>
   </div>
@@ -2986,7 +3024,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/">Details &rarr;</a>
   </div>
@@ -3024,7 +3062,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Lyria 4 launches in Google Flow Music with precise editing, audio references, stem separation, lyric translation, and more.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:00:00Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/">Details &rarr;</a>
   </div>
@@ -3062,7 +3100,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits</li><li>Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends</li><li>Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="r/argo-cd/v3.6.7/">Details &rarr;</a>
   </div>
@@ -3100,7 +3138,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T17:30:00Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T17:30:00Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/">Details &rarr;</a>
   </div>
@@ -3138,7 +3176,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T15:07:23Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T15:07:23Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="r/elasticsearch/v9.5.8/">Details &rarr;</a>
   </div>
@@ -3176,7 +3214,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T15:00:00Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T15:00:00Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/">Details &rarr;</a>
   </div>
@@ -3943,7 +3981,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds client-side ToolSearchMiddleware with native and automatic modes, scored BM25 and embedding retrievers, score_threshold on EmbeddingToolRetriever, and a prepare_request hook.</li><li>Tool retrievers now return SearchHit objects; search-only and dispatch loading modes were added, and loading=&#34;auto&#34; was removed.</li><li>Requires langgraph 1.2.16 or newer (#41959).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-08T15:52:37Z" title="08 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-08T15:52:37Z" title="08 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">LangChain</span>
     <a class="card-permalink" href="r/langchain/langchain-1.5.3.dev2/">Details &rarr;</a>
   </div>
@@ -4673,7 +4711,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Kernels becomes a base dependency and use_kernels defaults to True in from_pretrained; pass use_kernels=False to restore previous behavior</li><li>Molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated</li><li>ProcessorMixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">3 weeks ago</time>
+    <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">4 weeks ago</time>
     <span class="card-vendor">Hugging Face</span>
     <a class="card-permalink" href="r/transformers/v5.25.0/">Details &rarr;</a>
   </div>
@@ -7681,15 +7719,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2026-04-30T08:15:51Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="kubebuilder kubernetes sigs v4.14.0 v4.14.0 operators sdk">
+         data-flags="breaking security deprecation"
+         data-search="kubebuilder kubernetes sigs v4.14.0 v4.14.0 operators sdk kubebuilder v4.14.0: helm/v2-alpha rbac rename breaks existing helm scaffolds; grpc cve bump and ci hardening breaking for helm/v2-alpha users: rbac reworked (#5579), renaming rbachelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml security: bumps google.golang.org/grpc to v1.79.3 to address a cve (#5554); github actions pinned to commit shas and hardened (#5555, #5565, #5578) new go/v4 features: multiple controllers per gvk (#5539), year placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456) upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626) removed `init` subcommand from grafana (#5627) and auto update (#5633) plugins">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="kubebuilder"
             aria-label="Pin Kubebuilder to My stack" title="Pin to My stack">★</button>
@@ -7702,7 +7740,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the smoothest path,…</p>
+  <ul class="card-tldr">
+<li>Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml</li><li>Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)</li><li>New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-04-30T08:15:51Z" title="30 Apr 2026">8 months ago</time>
@@ -7756,7 +7795,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-04-24T20:54:43Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="deprecation"
-         data-search="airflow helm chart apache 1.21.0 apache airflow helm chart 1.21.0 orchestration helm">
+         data-search="airflow helm chart apache 1.21.0 apache airflow helm chart 1.21.0 orchestration helm apache airflow helm chart 1.21.0: workers config moved under workers.celery.* and workers.kubernetes.*, default image 3.2.0 worker options (safetoevict, affinity, tolerations, env, labels, etc.) are deprecated at the top-level workers.* keys in favor of workers.celery.* and workers.kubernetes.*; old keys still work for now default airflow image changed from 3.1.8 to 3.2.0 (#64841) new: ttlsecondsafterfinished for the database cleanup job (#64164); tpl rendering in serviceaccount annotations, metadataconnection and config configmap names (#64763) bug fixes include broker url secret ref, database cleanup default args/command, and cleanup rbac now rendered only for kubernetesexecutor no security fixes listed in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -7777,7 +7816,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Apache Airflow Helm Chart 1.21.0</p>
 
-  <p class="card-excerpt">Significant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: · workers.safeToEvict is now deprecated in favor of…</p>
+  <ul class="card-tldr">
+<li>Worker options (safeToEvict, affinity, tolerations, env, labels, etc.) are deprecated at the top-level workers.* keys in favor of workers.celery.* and workers.kubernetes.*; old keys still work for now</li><li>Default Airflow image changed from 3.1.8 to 3.2.0 (#64841)</li><li>New: ttlSecondsAfterFinished for the database cleanup job (#64164); tpl rendering in ServiceAccount annotations, metadataConnection and config ConfigMap names (#64763)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-04-24T20:54:43Z" title="24 Apr 2026">8 months ago</time>
@@ -7794,7 +7834,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-04-17T07:00:00Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="gemini &amp; generative ai on vertex google feature rag cross corpus retrieval rag cross corpus retrieval is available in public preview . (april 17, 2026) gemini google-cloud llm">
+         data-search="gemini &amp; generative ai on vertex google feature rag cross corpus retrieval rag cross corpus retrieval is available in public preview . (april 17, 2026) gemini google-cloud llm vertex ai rag cross corpus retrieval enters public preview (2026-04-17) rag cross corpus retrieval is now in public preview on vertex ai generative ai. it lets one request retrieve contexts or generate answers across multiple rag corpora at once. relevant apis: asyncretrievecontexts and askcontexts. no breaking changes, security fixes, or deprecations are listed in this entry.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #8b5cf6">
@@ -7815,7 +7855,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . (April 17, 2026)</p>
 
-  <p class="card-excerpt">Feature RAG Cross Corpus Retrieval RAG Cross Corpus Retrieval is available in public preview . This feature allows you to retrieve relevant contexts or generate answers from multiple RAG corpora simultaneously using…</p>
+  <ul class="card-tldr">
+<li>RAG Cross Corpus Retrieval is now in public preview on Vertex AI Generative AI.</li><li>It lets one request retrieve contexts or generate answers across multiple RAG corpora at once.</li><li>Relevant APIs: AsyncRetrieveContexts and AskContexts.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-04-17T07:00:00Z" title="17 Apr 2026">8 months ago</time>
@@ -7871,7 +7912,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2026-03-24T02:46:45Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags=""
-         data-search="terraform provider azuredevops microsoft v1.15.0 v1.15.0 terraform azure">
+         data-search="terraform provider azuredevops microsoft v1.15.0 v1.15.0 terraform azure terraform provider azuredevops v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump azuredevops_workitem gains description and additional_fields_json parameters (#1521) azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix) dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527) no breaking changes, security fixes, or deprecations listed in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #2563eb">
@@ -7891,7 +7932,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">ENHANCEMENTS · azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES · azuredevops_group(s): Added filter to filter out project-scoped groups when project_id is specified (#1523)…</p>
+  <ul class="card-tldr">
+<li>azuredevops_workitem gains description and additional_fields_json parameters (#1521)</li><li>azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)</li><li>Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-03-24T02:46:45Z" title="24 Mar 2026">9 months ago</time>
@@ -7907,15 +7949,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2026-03-22T22:34:36Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="airflow helm chart apache 1.20.0 apache airflow helm chart 1.20.0 orchestration helm">
+         data-flags="breaking security deprecation"
+         data-search="airflow helm chart apache 1.20.0 apache airflow helm chart 1.20.0 orchestration helm airflow helm chart 1.20.0: drops airflow &lt;2.11 support, moves worker config to workers.celery/kubernetes, removes automatic env prefixes minimum supported apache airflow is now 2.11.0; use chart 1.19.0 for older airflow versions worker config sections (command, securitycontexts, nodeselector, resources, keda, poddisruptionbudget, etc.) moved under workers.celery / workers.kubernetes; old keys deprecated but still working automatic airflow__kubernetes_environment_variables__ and airflow__kubernetes_secrets__ prefixes removed from container_extra_envs and custom_airflow_environment helpers (#60750) git-sync readiness probe deprecated; set dags.gitsync.recommendedprobesetting to true to enable new probe behaviour default airflow image bumped from 3.1.7 to 3.1.8">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airflow-helm-chart"
             aria-label="Pin Airflow Helm Chart to My stack" title="Pin to My stack">★</button>
@@ -7929,7 +7971,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Apache Airflow Helm Chart 1.20.0</p>
 
-  <p class="card-excerpt">Significant Changes Support for old versions of Apache Airflow &lt;2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an old version of Apache Airflow, please…</p>
+  <ul class="card-tldr">
+<li>Minimum supported Apache Airflow is now 2.11.0; use chart 1.19.0 for older Airflow versions</li><li>Worker config sections (command, securityContexts, nodeSelector, resources, keda, podDisruptionBudget, etc.) moved under workers.celery / workers.kubernetes; old keys deprecated but still working</li><li>Automatic AIRFLOW__KUBERNETES_ENVIRONMENT_VARIABLES__ and AIRFLOW__KUBERNETES_SECRETS__ prefixes removed from container_extra_envs and custom_airflow_environment helpers (#60750)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-03-22T22:34:36Z" title="22 Mar 2026">9 months ago</time>
@@ -7947,7 +7990,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2025-12-02T23:47:52Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="n8n helm chart 8gears 2.0.1 2.0.1 helm automation">
+         data-search="n8n helm chart 8gears 2.0.1 2.0.1 helm automation 8gears n8n helm chart 2.0.1: ingress pathtype no longer hardcoded to prefix (breaking) chart 2.0.1 removes the hardcoded `pathtype: prefix` from the ingress template (pr #271, issue #251). users must now set `pathtype: prefix` explicitly in their values if they rely on prefix matching. release is marked as a breaking change; no security fixes or deprecations are listed. full changelog compares against 2.0.0.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -7967,7 +8010,8 @@ What shipped, what breaks, what you need to do about it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Breaking Change [!WARNING] You now have to set pathType: Prefix &lt;img width=&#34;1954&#34; height=&#34;572&#34; alt=&#34;image&#34; src=&#34; /&gt; Sorry! 😿 What&#39;s Changed · [#251] Removed hardcoded pathType: Prefix by @krufab in New Contributors ·…</p>
+  <ul class="card-tldr">
+<li>Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).</li><li>Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.</li><li>Release is marked as a breaking change; no security fixes or deprecations are listed.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-12-02T23:47:52Z" title="02 Dec 2025">02 Dec 2025</time>
@@ -7984,15 +8028,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2025-10-15T21:21:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking security major"
-         data-search="airbyte airbyte v2.0.0 airbyte 2.0 ingestion elt">
+         data-flags="breaking security deprecation major"
+         data-search="airbyte airbyte v2.0.0 airbyte 2.0 ingestion elt airbyte 2.0 released: faster sync ga, data activation ga, enterprise flex, new connector builder ui, final helm chart v1 release faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average connector builder ui realigned with yaml spec; per-stream url and authentication replace global fields helm chart v1 support ends after 2.0; 2.1+ supports only helm chart v2 abctl must be upgraded to 0.30.2 before upgrading to airbyte 2.0 organization/workspace navigation and settings reorganized; email validation disabled when adding workspace members">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airbyte"
             aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
@@ -8006,7 +8050,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Airbyte 2.0</p>
 
-  <p class="card-excerpt">We&#39;re back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte&#39;s platform architecture. We&#39;re excited to share new improvements and changes…</p>
+  <ul class="card-tldr">
+<li>Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average</li><li>Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields</li><li>Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-10-15T21:21:41Z" title="15 Oct 2025">15 Oct 2025</time>
@@ -8023,15 +8068,15 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-risk="high"
          data-date="2025-08-14T17:41:49Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking"
-         data-search="airbyte airbyte v1.8.0 airbyte 1.8 ingestion elt">
+         data-flags="breaking deprecation"
+         data-search="airbyte airbyte v1.8.0 airbyte 1.8 ingestion elt airbyte v1.8.0: airbyte-webapp removed, helm chart v2 introduced, pagination and reverse etl added airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore helm chart v2 is available; migration is optional now but will become mandatory in a future version pagination added to sources, destinations, connections, and define-source/destination pages early access data activation / reverse etl with customer.io and hubspot destinations; enterprise-only salesforce destination added several fixes including cdc refresh failures from stale stream state and state not cleared on incremental to full refresh switch">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airbyte"
             aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
@@ -8045,7 +8090,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Airbyte 1.8</p>
 
-  <p class="card-excerpt">Why don&#39;t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform.…</p>
+  <ul class="card-tldr">
+<li>airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore</li><li>Helm chart V2 is available; migration is optional now but will become mandatory in a future version</li><li>Pagination added to Sources, Destinations, Connections, and define-source/destination pages</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-08-14T17:41:49Z" title="14 Aug 2025">14 Aug 2025</time>
@@ -8063,7 +8109,7 @@ What shipped, what breaks, what you need to do about it.    </p>
          data-date="2025-06-17T22:23:06Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="airbyte airbyte v1.7.0 airbyte 1.7 ingestion elt">
+         data-search="airbyte airbyte v1.7.0 airbyte 1.7 ingestion elt airbyte 1.7: files and records in one connection, low-code cdk additions, airbyte-ci deprecated connections can now move files and records together, including file metadata for file-based connectors (s3, google drive) and attachments (zendesk support). low-code cdk and connector builder add stream templates, 1.5 gb file syncing, property chunking, and config_normalizaton_rules. self-managed enterprise gains audit logging to blob storage and workspace-to-region assignment in the ui. the airbyte-ci tool is deprecated for connector development. abctl 0.26.0 turns the connector builder off in low resource mode.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -8084,7 +8130,8 @@ What shipped, what breaks, what you need to do about it.    </p>
 
   <p class="card-title">Airbyte 1.7</p>
 
-  <p class="card-excerpt">People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform. Platform…</p>
+  <ul class="card-tldr">
+<li>Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).</li><li>Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.</li><li>Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-06-17T22:23:06Z" title="17 Jun 2025">17 Jun 2025</time>
@@ -8256,7 +8303,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <div class="wrap footer-inner">
     <p>
       Updated 29 Dec 2026 ·
-      208 releases from 37 sources ·
+      209 releases from 37 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>
   </div>

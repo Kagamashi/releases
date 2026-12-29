@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "airflow-helm-chart--1.21.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T20:59:59Z",
+  "summary": {
+    "headline": "Apache Airflow Helm Chart 1.21.0: workers config moved under workers.celery.* and workers.kubernetes.*, default image 3.2.0",
+    "tldr": [
+      "Worker options (safeToEvict, affinity, tolerations, env, labels, etc.) are deprecated at the top-level workers.* keys in favor of workers.celery.* and workers.kubernetes.*; old keys still work for now",
+      "Default Airflow image changed from 3.1.8 to 3.2.0 (#64841)",
+      "New: ttlSecondsAfterFinished for the database cleanup job (#64164); tpl rendering in ServiceAccount annotations, metadataConnection and config ConfigMap names (#64763)",
+      "Bug fixes include broker URL secret ref, database cleanup default args/command, and cleanup RBAC now rendered only for KubernetesExecutor",
+      "No security fixes listed in these notes"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [
+      "workers.safeToEvict deprecated in favor of workers.celery.safeToEvict/workers.kubernetes.safeToEvict (#61915)",
+      "workers.hostAliases deprecated in favor of workers.celery.hostAliases/workers.kubernetes.hostAliases (#61960)",
+      "workers.priorityClassName deprecated in favor of workers.celery.priorityClassName/workers.kubernetes.priorityClassName (#61961)",
+      "workers.runtimeClassName deprecated in favor of workers.celery.runtimeClassName/workers.kubernetes.runtimeClassName (#61962)",
+      "workers.schedulerName deprecated in favor of workers.celery.schedulerName/workers.kubernetes.schedulerName (#62030)",
+      "workers.serviceAccount deprecated in favor of workers.celery.serviceAccount/workers.kubernetes.serviceAccount (#64730)",
+      "workers.extraContainers deprecated in favor of workers.celery.extraContainers/workers.kubernetes.extraContainers (#64739)",
+      "workers.extraInitContainers deprecated in favor of workers.celery.extraInitContainers/workers.kubernetes.extraInitContainers (#64741)",
+      "workers.extraVolumes deprecated in favor of workers.celery.extraVolumes/workers.kubernetes.extraVolumes (#64746)",
+      "workers.affinity deprecated in favor of workers.celery.affinity/workers.kubernetes.affinity (#64860)",
+      "workers.tolerations deprecated in favor of workers.celery.tolerations/workers.kubernetes.tolerations (#64976)",
+      "workers.topologySpreadConstraints deprecated in favor of workers.celery.topologySpreadConstraints/workers.kubernetes.topologySpreadConstraints (#64980)",
+      "workers.podAnnotations deprecated in favor of workers.celery.podAnnotations/workers.kubernetes.podAnnotations (#65027)",
+      "workers.labels deprecated in favor of workers.celery.labels/workers.kubernetes.labels (#65030)",
+      "workers.env deprecated in favor of workers.celery.env/workers.kubernetes.env (#65056)",
+      "workers.extraVolumeMounts deprecated in favor of workers.celery.extraVolumeMounts/workers.kubernetes.extraVolumeMounts (#65059)",
+      "workers.extraPorts deprecated in favor of workers.celery.extraPorts (#61919)",
+      "workers.volumeClaimTemplates deprecated in favor of workers.celery.volumeClaimTemplates (#62048)",
+      "workers.waitForMigrations deprecated in favor of workers.celery.waitForMigrations (#62054)",
+      "workers.hpa deprecated in favor of workers.celery.hpa (#64734)",
+      "workers.annotations deprecated in favor of workers.celery.annotations (#64982)",
+      "workers.logGroomerSidecar deprecated in favor of workers.celery.logGroomerSidecar (#65033)"
+    ],
+    "upgrade_notes": "Move worker settings from workers.* to workers.celery.* (CeleryExecutor) and/or workers.kubernetes.* (KubernetesExecutor) before the old keys are removed in a future version. The old keys still work for now. Note that the default Airflow image changes to 3.2.0, so pin airflow.image.tag if you need to stay on 3.1.8.",
+    "impact": "Platform teams should audit values files for the deprecated workers.* keys and plan the move to workers.celery.* or workers.kubernetes.*, and check whether the default image bump to Airflow 3.2.0 affects them.",
+    "risk": "medium",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

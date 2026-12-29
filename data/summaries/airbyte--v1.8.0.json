@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "airbyte--v1.8.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:20Z",
+  "summary": {
+    "headline": "Airbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added",
+    "tldr": [
+      "airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore",
+      "Helm chart V2 is available; migration is optional now but will become mandatory in a future version",
+      "Pagination added to Sources, Destinations, Connections, and define-source/destination pages",
+      "Early access data activation / reverse ETL with Customer.io and HubSpot destinations; enterprise-only Salesforce destination added",
+      "Several fixes including CDC refresh failures from stale stream state and state not cleared on Incremental to Full Refresh switch"
+    ],
+    "breaking": [
+      "airbyte-webapp removed and merged into airbyte-server; no webapp image published and webapp is no longer independently deployable",
+      "Helm users must update ingress controller rules that route to airbyte-webapp",
+      "abctl must be compatible with Airbyte 1.8 when deploying with abctl"
+    ],
+    "security": [],
+    "deprecations": [
+      "Helm chart V1 is not explicitly deprecated, but Helm chart V2 will become mandatory in a future Airbyte version (no date given)"
+    ],
+    "upgrade_notes": "Before upgrading to 1.8, ensure ingress rules no longer target airbyte-webapp (required if you deploy with Helm) and that your abctl version is compatible; users on 1.7 likely already did this. Plan a migration to Helm chart V2 at a convenient time; abctl 0.30 uses V2 by default for new installs. Note the Customer.io destination name is given as 'Customer IO' in the notes. See https://docs.airbyte.com/platform/operator-guides/upgrading-airbyte for upgrade steps.",
+    "impact": "Teams deploying with Helm must fix ingress rules pointing at airbyte-webapp and verify abctl compatibility before upgrading, and should schedule migration to Helm chart V2 ahead of its future mandatory status.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "Helm/Kubernetes operators"
+    ]
+  }
+}

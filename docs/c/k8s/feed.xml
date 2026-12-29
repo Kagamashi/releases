@@ -245,7 +245,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/</guid>
       <pubDate>Thu, 30 Apr 2026 08:15:51 +0000</pubDate>
       <category>k8s</category>
-      <description>🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the smoothest path, enable the AutoUpdate Plugin (uses GitHub Actions)) or run kubebuilder alpha update…</description>
+      <description>Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.0.1</title>
@@ -253,7 +253,7 @@
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/</guid>
       <pubDate>Tue, 02 Dec 2025 23:47:52 +0000</pubDate>
       <category>k8s</category>
-      <description>Breaking Change [!WARNING] You now have to set pathType: Prefix &lt;img width=&#34;1954&#34; height=&#34;572&#34; alt=&#34;image&#34; src=&#34; /&gt; Sorry! 😿 What&#39;s Changed · [#251] Removed hardcoded pathType: Prefix by @krufab in New Contributors · @krufab made their first contribution in Full Changelog:</description>
+      <description>8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)</description>
     </item>
   </channel>
 </rss>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Kubebuilder v4.14.0">
-<meta property="og:description" content="🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the…">
+<meta property="og:description" content="Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/kubebuilder--v4.14.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">operators</span><span class="chip chip-tag">sdk</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">operators</span><span class="chip chip-tag">sdk</span>    </div>
 
     <h1>
       Kubebuilder
@@ -104,11 +104,40 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Kubebuilder v4.14.0** \u2014 30 Apr 2026\n\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0)", "plain": "Kubebuilder v4.14.0 - 30 Apr 2026\n\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/\nRelease notes: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0", "slack": "*Kubebuilder v4.14.0* \u2014 30 Apr 2026\n\ud83d\ude80 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require\u2026\n\u003chttps://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0|Original release notes\u003e", "subject": "[Releases] Kubebuilder v4.14.0", "title": "Kubebuilder v4.14.0", "url": "https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Kubebuilder v4.14.0** \u2014 30 Apr 2026\n\nKubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening\n\n- Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml\n- Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)\n- New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)\n- Upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626)\n\n**Breaking changes**\n- helm/v2-alpha: RBAC rework (#5579) renames rbacHelpers to rbac.helpers and adds namespace/multi-namespace support with dynamic Role/ClusterRole rendering\n- grafana/v1-alpha: `init` subcommand removed (#5627)\n- autoupdate/v1alpha: `init` subcommand removed (#5633)\n\n**Security**\n- google.golang.org/grpc bumped to v1.79.3 to address a CVE (#5554); CVE identifier not named in the notes\n- GitHub Actions workflows pinned to commit SHA hashes (#5555) and hardened (#5578), plus zero-trust top-level permissions (#5570)\n\n[Details](https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/) \u00b7 [Original release notes](https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0)", "plain": "Kubebuilder v4.14.0 - 30 Apr 2026\n\nKubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening\n\n* Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml\n* Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)\n* New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)\n* Upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626)\n\nImpact: If you use the helm/v2-alpha plugin, update your Helm config for the rbacHelpers to rbac.helpers rename before regenerating; if you use the Grafana or Auto Update plugins, stop invoking their `init` subcommand; and review your go/v4 dependency tree for the grpc bump.\n\nDetails: https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/\nRelease notes: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0", "slack": "*Kubebuilder v4.14.0* \u2014 30 Apr 2026\nKubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening\n\u2022 Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml\n\u2022 Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)\n\u2022 New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)\n\u2022 Upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626)\n:warning: Breaking: helm/v2-alpha: RBAC rework (#5579) renames rbacHelpers to rbac.helpers and adds namespace/multi-namespace support with dynamic Role/ClusterRole rendering\n:warning: Breaking: grafana/v1-alpha: `init` subcommand removed (#5627)\n:lock: Security: google.golang.org/grpc bumped to v1.79.3 to address a CVE (#5554); CVE identifier not named in the notes\n:lock: Security: GitHub Actions workflows pinned to commit SHA hashes (#5555) and hardened (#5578), plus zero-trust top-level permissions (#5570)\n\u003chttps://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/|Details\u003e \u00b7 \u003chttps://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0|Original release notes\u003e", "subject": "[Releases] Kubebuilder v4.14.0", "title": "Kubebuilder v4.14.0", "url": "https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml</li><li>Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)</li><li>New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)</li><li>Upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626)</li><li>Removed `init` subcommand from Grafana (#5627) and Auto Update (#5633) plugins</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>helm/v2-alpha: RBAC rework (#5579) renames rbacHelpers to rbac.helpers and adds namespace/multi-namespace support with dynamic Role/ClusterRole rendering</li><li>grafana/v1-alpha: `init` subcommand removed (#5627)</li><li>autoupdate/v1alpha: `init` subcommand removed (#5633)</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>google.golang.org/grpc bumped to v1.79.3 to address a CVE (#5554); CVE identifier not named in the notes</li><li>GitHub Actions workflows pinned to commit SHA hashes (#5555) and hardened (#5578), plus zero-trust top-level permissions (#5570)</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>helm/v1alpha: deprecation notice added (#5561); no removal date given in the notes</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>If you use the helm/v2-alpha plugin, update your Helm config for the rbacHelpers to rbac.helpers rename before regenerating; if you use the Grafana or Auto Update plugins, stop invoking their `init` subcommand; and review your go/v4 dependency tree for the grpc bump.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Run `kubebuilder alpha update` or the AutoUpdate plugin to move scaffolds forward; the migration guide is at master.book.kubebuilder.io/migrations.html. Helm users must run `kubebuilder edit --plugins=helm/v2-alpha --force` to pick up the rbac.helpers rename, or manually update values.yaml after running without --force. Older projects missing cliVersion in PROJECT should use the one-time update step to reach a supported version.</p>      <p class="audience"><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">data engineers using helm/v2-alpha scaffolds</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>🚀 Keep Your Scaffold Updated</h5>
 <p>The <a target="_blank" rel="noopener nofollow ugc" href="https://master.book.kubebuilder.io/migrations.html" rel="nofollow">migration guide</a> covers upgrading from <code>any</code> version to the <code>latest</code>, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the smoothest path, enable the <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/plugins/available/autoupdate-v1-alpha" rel="nofollow">AutoUpdate Plugin (uses GitHub Actions)</a>) or run <a target="_blank" rel="noopener nofollow ugc" href="https://book.kubebuilder.io/reference/commands/alpha_update" rel="nofollow"><code>kubebuilder alpha update</code></a> locally—both use the same update logic. The other options are primarily for older projects missing <code>cliVersion</code> in the <code>PROJECT</code> file <strong>as a one-time step to reach a supported version</strong>; after that, you can rely on these workflows for ongoing updates.</p>

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "n8n-helm-chart--2.0.1",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:12Z",
+  "summary": {
+    "headline": "8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)",
+    "tldr": [
+      "Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).",
+      "Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.",
+      "Release is marked as a breaking change; no security fixes or deprecations are listed.",
+      "Full changelog compares against 2.0.0."
+    ],
+    "breaking": [
+      "Ingress `pathType` is no longer hardcoded to `Prefix`; `pathType: Prefix` must now be set explicitly in values."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Before upgrading from 2.0.0 to 2.0.1, add `pathType: Prefix` to your ingress configuration in values, otherwise the rendered ingress will no longer use Prefix matching. Verify with helm template before rolling out.",
+    "impact": "Teams deploying this chart with ingress enabled must set `pathType: Prefix` in their values when upgrading to 2.0.1, or ingress path routing may change.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers running n8n on Kubernetes"
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/airbyte/v1.8.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Airbyte v1.8.0">
-<meta property="og:description" content="Why don&#39;t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We&#39;re excited to share new improvements and changes to the…">
+<meta property="og:description" content="Airbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/airbyte/v1.8.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/airbyte--v1.8.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
 
     <h1>
       Airbyte
@@ -105,16 +105,34 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v1.8.0** \u2014 14 Aug 2025\n\nWhy don\u0027t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We\u0027re excited to share new improvements and\u2026\n\n\n**Breaking changes**\n- If you deploy Airbyte with abctl, ensure your version of abctl is compatible with this version of Airbyte.\n- If you deploy Airbyte with Helm, update any rules in your ingress controller that direct to airbyte-webapp.\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v1.8.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v1.8.0)", "plain": "Airbyte v1.8.0 - 14 Aug 2025\n\nWhy don\u0027t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We\u0027re excited to share new improvements and\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v1.8.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v1.8.0", "slack": "*Airbyte v1.8.0* \u2014 14 Aug 2025\nWhy don\u0027t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We\u0027re excited to share new improvements and\u2026\n:warning: Breaking: If you deploy Airbyte with abctl, ensure your version of abctl is compatible with this version of Airbyte.\n:warning: Breaking: If you deploy Airbyte with Helm, update any rules in your ingress controller that direct to airbyte-webapp.\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v1.8.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v1.8.0|Original release notes\u003e", "subject": "[Releases] Airbyte v1.8.0", "title": "Airbyte v1.8.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v1.8.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v1.8.0** \u2014 14 Aug 2025\n\nAirbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added\n\n- airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore\n- Helm chart V2 is available; migration is optional now but will become mandatory in a future version\n- Pagination added to Sources, Destinations, Connections, and define-source/destination pages\n- Early access data activation / reverse ETL with Customer.io and HubSpot destinations; enterprise-only Salesforce destination added\n\n**Breaking changes**\n- airbyte-webapp removed and merged into airbyte-server; no webapp image published and webapp is no longer independently deployable\n- Helm users must update ingress controller rules that route to airbyte-webapp\n- abctl must be compatible with Airbyte 1.8 when deploying with abctl\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v1.8.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v1.8.0)", "plain": "Airbyte v1.8.0 - 14 Aug 2025\n\nAirbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added\n\n* airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore\n* Helm chart V2 is available; migration is optional now but will become mandatory in a future version\n* Pagination added to Sources, Destinations, Connections, and define-source/destination pages\n* Early access data activation / reverse ETL with Customer.io and HubSpot destinations; enterprise-only Salesforce destination added\n\nImpact: Teams deploying with Helm must fix ingress rules pointing at airbyte-webapp and verify abctl compatibility before upgrading, and should schedule migration to Helm chart V2 ahead of its future mandatory status.\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v1.8.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v1.8.0", "slack": "*Airbyte v1.8.0* \u2014 14 Aug 2025\nAirbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added\n\u2022 airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore\n\u2022 Helm chart V2 is available; migration is optional now but will become mandatory in a future version\n\u2022 Pagination added to Sources, Destinations, Connections, and define-source/destination pages\n\u2022 Early access data activation / reverse ETL with Customer.io and HubSpot destinations; enterprise-only Salesforce destination added\n:warning: Breaking: airbyte-webapp removed and merged into airbyte-server; no webapp image published and webapp is no longer independently deployable\n:warning: Breaking: Helm users must update ingress controller rules that route to airbyte-webapp\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v1.8.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v1.8.0|Original release notes\u003e", "subject": "[Releases] Airbyte v1.8.0", "title": "Airbyte v1.8.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v1.8.0/"}</script>
   </header>
 
-    <section class="summary-grid">
-      <div class="panel panel-breaking">
-        <h2>Breaking changes</h2>
-        <ul><li>If you deploy Airbyte with abctl, ensure your version of abctl is compatible with this version of Airbyte.</li><li>If you deploy Airbyte with Helm, update any rules in your ingress controller that direct to airbyte-webapp.</li></ul>
-      </div>
-      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
-    </section>
+  <section class="summary-grid">
+    <p class="summary-headline">Airbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and reverse ETL added</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore</li><li>Helm chart V2 is available; migration is optional now but will become mandatory in a future version</li><li>Pagination added to Sources, Destinations, Connections, and define-source/destination pages</li><li>Early access data activation / reverse ETL with Customer.io and HubSpot destinations; enterprise-only Salesforce destination added</li><li>Several fixes including CDC refresh failures from stale stream state and state not cleared on Incremental to Full Refresh switch</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>airbyte-webapp removed and merged into airbyte-server; no webapp image published and webapp is no longer independently deployable</li><li>Helm users must update ingress controller rules that route to airbyte-webapp</li><li>abctl must be compatible with Airbyte 1.8 when deploying with abctl</li></ul>
+    </div>
+
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Helm chart V1 is not explicitly deprecated, but Helm chart V2 will become mandatory in a future Airbyte version (no date given)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams deploying with Helm must fix ingress rules pointing at airbyte-webapp and verify abctl compatibility before upgrading, and should schedule migration to Helm chart V2 ahead of its future mandatory status.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading to 1.8, ensure ingress rules no longer target airbyte-webapp (required if you deploy with Helm) and that your abctl version is compatible; users on 1.7 likely already did this. Plan a migration to Helm chart V2 at a convenient time; abctl 0.30 uses V2 by default for new installs. Note the Customer.io destination name is given as &#39;Customer IO&#39; in the notes. See https://docs.airbyte.com/platform/operator-guides/upgrading-airbyte for upgrade steps.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">Helm/Kubernetes operators</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
 
   <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>

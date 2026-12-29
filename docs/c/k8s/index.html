@@ -42,7 +42,7 @@
       <a href="../../c/data/"
          class="nav-link">
         Data &amp; Orchestration
-<span class="nav-count">77</span>      </a>
+<span class="nav-count">78</span>      </a>
       <a href="../../c/cloud/"
          class="nav-link">
         Cloud &amp; Azure
@@ -352,7 +352,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 <li>Patch release v3.5.13 on the release-3.5 branch, published 2026-12-15</li><li>Security-related fixes: badge SVG text escaping, client-supplied Argo CD headers no longer forwarded to extension backends, implicit bare git repositories refused, Helm post-renderer refused in the kustomize helm wrapper</li><li>Behaviour changes that may affect existing setups: implicit bare git repositories are refused, and the Helm post-renderer is refused in the kustomize helm wrapper</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:09:44Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="../../r/argo-cd/v3.5.13/">Details &rarr;</a>
   </div>
@@ -390,7 +390,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 <li>Patch release v3.4.19 on the 3.4 line, published 2026-12-15; the changelog references a GHSA patch branch but lists no CVE IDs</li><li>Security-relevant fixes: badge SVG text escaping, stripping of client-supplied Argo CD headers before forwarding to extension backends, refusing implicit bare git repositories, and refusing the Helm post-renderer in the kustomize helm wrapper</li><li>Behavior fixes: maxUpdate admission enforced on the Synced shortcut in progressive sync (appsets), and negated namespaces applied to project destinations selected by name</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T18:00:04Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="../../r/argo-cd/v3.4.19/">Details &rarr;</a>
   </div>
@@ -428,7 +428,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
 <li>Patch release on the 3.6 line, 3.6.6 to 3.6.7, with 7 bug fixes, 1 docs change, and 2 merge commits</li><li>Badge SVG now escapes inserted text; extension proxy no longer forwards client-supplied Argo CD headers to backends</li><li>Git now refuses implicit bare repositories; kustomize helm wrapper now refuses Helm post-renderers</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T17:59:32Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">CNCF</span>
     <a class="card-permalink" href="../../r/argo-cd/v3.6.7/">Details &rarr;</a>
   </div>
@@ -1242,15 +1242,15 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-risk="high"
          data-date="2026-04-30T08:15:51Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="kubebuilder kubernetes sigs v4.14.0 v4.14.0 operators sdk">
+         data-flags="breaking security deprecation"
+         data-search="kubebuilder kubernetes sigs v4.14.0 v4.14.0 operators sdk kubebuilder v4.14.0: helm/v2-alpha rbac rename breaks existing helm scaffolds; grpc cve bump and ci hardening breaking for helm/v2-alpha users: rbac reworked (#5579), renaming rbachelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml security: bumps google.golang.org/grpc to v1.79.3 to address a cve (#5554); github actions pinned to commit shas and hardened (#5555, #5565, #5578) new go/v4 features: multiple controllers per gvk (#5539), year placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456) upgrades: golang 1.25.3 to 1.25.7 (#5615), golangci-lint to v2.11.4 (#5653), cert-manager test version to 1.20.2 (#5626) removed `init` subcommand from grafana (#5627) and auto update (#5633) plugins">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
         Kubernetes
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="kubebuilder"
             aria-label="Pin Kubebuilder to My stack" title="Pin to My stack">★</button>
@@ -1263,7 +1263,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">🚀 Keep Your Scaffold Updated The migration guide covers upgrading from any version to the latest, including AI-assisted helpers/commands for legacy scaffolds that may require manual steps. For the smoothest path,…</p>
+  <ul class="card-tldr">
+<li>Breaking for helm/v2-alpha users: RBAC reworked (#5579), renaming rbacHelpers to rbac.helpers; run `kubebuilder edit --plugins=helm/v2-alpha --force` or manually update values.yaml</li><li>Security: bumps google.golang.org/grpc to v1.79.3 to address a CVE (#5554); GitHub Actions pinned to commit SHAs and hardened (#5555, #5565, #5578)</li><li>New go/v4 features: multiple controllers per GVK (#5539), YEAR placeholder in boilerplate (#5559), --license-file flag in alpha generate (#5456)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-04-30T08:15:51Z" title="30 Apr 2026">8 months ago</time>
@@ -1281,7 +1282,7 @@ Kubernetes and the cloud-native tooling around it.    </p>
          data-date="2025-12-02T23:47:52Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking"
-         data-search="n8n helm chart 8gears 2.0.1 2.0.1 helm automation">
+         data-search="n8n helm chart 8gears 2.0.1 2.0.1 helm automation 8gears n8n helm chart 2.0.1: ingress pathtype no longer hardcoded to prefix (breaking) chart 2.0.1 removes the hardcoded `pathtype: prefix` from the ingress template (pr #271, issue #251). users must now set `pathtype: prefix` explicitly in their values if they rely on prefix matching. release is marked as a breaking change; no security fixes or deprecations are listed. full changelog compares against 2.0.0.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #14b8a6">
@@ -1301,7 +1302,8 @@ Kubernetes and the cloud-native tooling around it.    </p>
   </h3>
 
 
-  <p class="card-excerpt">Breaking Change [!WARNING] You now have to set pathType: Prefix &lt;img width=&#34;1954&#34; height=&#34;572&#34; alt=&#34;image&#34; src=&#34; /&gt; Sorry! 😿 What&#39;s Changed · [#251] Removed hardcoded pathType: Prefix by @krufab in New Contributors ·…</p>
+  <ul class="card-tldr">
+<li>Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).</li><li>Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.</li><li>Release is marked as a breaking change; no security fixes or deprecations are listed.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-12-02T23:47:52Z" title="02 Dec 2025">02 Dec 2025</time>

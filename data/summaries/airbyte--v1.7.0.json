@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "airbyte--v1.7.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:25Z",
+  "summary": {
+    "headline": "Airbyte 1.7: files and records in one connection, low-code CDK additions, airbyte-ci deprecated",
+    "tldr": [
+      "Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).",
+      "Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.",
+      "Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.",
+      "The airbyte-ci tool is deprecated for connector development.",
+      "abctl 0.26.0 turns the Connector Builder off in low resource mode."
+    ],
+    "breaking": [
+      "Self-Managed Enterprise: before upgrading from version 1.5.1 or earlier, service account permissions must be upgraded first, or Airbyte blocks the upgrade.",
+      "abctl 0.26.0: deploying in low resource mode now turns off the Connector Builder; re-deploy without --low-resource-mode and with suggested resources to use it."
+    ],
+    "security": [],
+    "deprecations": [
+      "airbyte-ci is deprecated (no retirement date given); most commands have Poe the Poet equivalents."
+    ],
+    "upgrade_notes": "Self-Managed Enterprise users on 1.5.1 or earlier must upgrade service account permissions before upgrading. Audit logging requires a blob storage bucket (S3, GCS, or Azure Blob) accessible with Airbyte's pod credentials, configured in values.yaml; logs are written to /audit-logging/. Known issue: customers using generic OIDC SSO cannot use the Connector Builder in 1.7, and Airbyte recommends not upgrading until a patch is available. Users of abctl low resource mode lose the Connector Builder on abctl 0.26.0.",
+    "impact": "Self-Managed Enterprise teams on 1.5.1 or earlier must upgrade service account permissions first, and generic OIDC users should hold off on 1.7 until the Connector Builder authentication issue is patched.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "Self-Managed Enterprise administrators",
+      "security and compliance teams",
+      "connector developers"
+    ]
+  }
+}

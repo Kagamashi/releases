@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Terraform Provider AzureDevOps v1.15.0">
-<meta property="og:description" content="ENHANCEMENTS · azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES · azuredevops_group(s): Added filter to filter out project-scoped groups when project_id…">
+<meta property="og:description" content="Terraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform-provider-azuredevops--v1.15.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,28 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureDevOps v1.15.0** \u2014 24 Mar 2026\n\nENHANCEMENTS \u00b7 azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES \u00b7 azuredevops_group(s): Added filter to filter out project-scoped\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/) \u00b7 [Original release notes](https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0)", "plain": "Terraform Provider AzureDevOps v1.15.0 - 24 Mar 2026\n\nENHANCEMENTS \u00b7 azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES \u00b7 azuredevops_group(s): Added filter to filter out project-scoped\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/\nRelease notes: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0", "slack": "*Terraform Provider AzureDevOps v1.15.0* \u2014 24 Mar 2026\nENHANCEMENTS \u00b7 azuredevops_workitem: Add description and additional_fields_json parameters (#1521) BUG FIXES \u00b7 azuredevops_group(s): Added filter to filter out project-scoped\u2026\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/|Details\u003e \u00b7 \u003chttps://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureDevOps v1.15.0", "title": "Terraform Provider AzureDevOps v1.15.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform Provider AzureDevOps v1.15.0** \u2014 24 Mar 2026\n\nTerraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump\n\n- azuredevops_workitem gains description and additional_fields_json parameters (#1521)\n- azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)\n- Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)\n- No breaking changes, security fixes, or deprecations listed in these notes\n\n[Details](https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/) \u00b7 [Original release notes](https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0)", "plain": "Terraform Provider AzureDevOps v1.15.0 - 24 Mar 2026\n\nTerraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump\n\n* azuredevops_workitem gains description and additional_fields_json parameters (#1521)\n* azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)\n* Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)\n* No breaking changes, security fixes, or deprecations listed in these notes\n\nImpact: Teams using azuredevops_group(s) with project_id should verify their group lookups return the expected set after upgrading; teams using azuredevops_workitem can optionally adopt the new description and additional_fields_json parameters.\n\nDetails: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/\nRelease notes: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0", "slack": "*Terraform Provider AzureDevOps v1.15.0* \u2014 24 Mar 2026\nTerraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump\n\u2022 azuredevops_workitem gains description and additional_fields_json parameters (#1521)\n\u2022 azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)\n\u2022 Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)\n\u2022 No breaking changes, security fixes, or deprecations listed in these notes\n\u003chttps://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/|Details\u003e \u00b7 \u003chttps://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0|Original release notes\u003e", "subject": "[Releases] Terraform Provider AzureDevOps v1.15.0", "title": "Terraform Provider AzureDevOps v1.15.0", "url": "https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Terraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_json, group filter fix, grpc bump</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>azuredevops_workitem gains description and additional_fields_json parameters (#1521)</li><li>azuredevops_group(s) now filters out project-scoped groups when project_id is set (#1523, bug fix)</li><li>Dependency bump: google.golang.org/grpc 1.75.1 to 1.79.3 (#1527)</li><li>No breaking changes, security fixes, or deprecations listed in these notes</li></ul>
+    </div>
+
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams using azuredevops_group(s) with project_id should verify their group lookups return the expected set after upgrading; teams using azuredevops_workitem can optionally adopt the new description and additional_fields_json parameters.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> No migration steps are listed in the release notes. Review the azuredevops_group(s) change if your configuration sets project_id, since results may now exclude project-scoped groups that were previously returned.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>ENHANCEMENTS</p>
 <ul>

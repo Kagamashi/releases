@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "airflow-helm-chart--1.20.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:09Z",
+  "summary": {
+    "headline": "Airflow Helm Chart 1.20.0: drops Airflow <2.11 support, moves worker config to workers.celery/kubernetes, removes automatic env prefixes",
+    "tldr": [
+      "Minimum supported Apache Airflow is now 2.11.0; use chart 1.19.0 for older Airflow versions",
+      "Worker config sections (command, securityContexts, nodeSelector, resources, keda, podDisruptionBudget, etc.) moved under workers.celery / workers.kubernetes; old keys deprecated but still working",
+      "Automatic AIRFLOW__KUBERNETES_ENVIRONMENT_VARIABLES__ and AIRFLOW__KUBERNETES_SECRETS__ prefixes removed from container_extra_envs and custom_airflow_environment helpers (#60750)",
+      "Git-Sync readiness probe deprecated; set dags.gitSync.recommendedProbeSetting to true to enable new probe behaviour",
+      "Default Airflow image bumped from 3.1.7 to 3.1.8"
+    ],
+    "breaking": [
+      "Support for Apache Airflow versions below 2.11 dropped (#61018); minimum is now 2.11.0",
+      "Automatic KUBERNETES_ENVIRONMENT_VARIABLES and KUBERNETES_SECRETS prefixes removed from container_extra_envs and custom_airflow_environment; Kubernetes Executor worker pods no longer receive prefixed copies of component env vars or .Values.secret entries (#60750). Migrate by using .Values.env or .Values.config.kubernetes_environment_variables",
+      "Git-Sync readiness probe removed in behaviour unless dags.gitSync.recommendedProbeSetting is set to true; liveness probe behaviour also changes (#62334)",
+      "Default Airflow image changed to 3.1.8 (#63392)"
+    ],
+    "security": [
+      "Removing the automatic prefix stops client_secret-type values from appearing in Airflow UI Admin -> Configuration (#60750); no CVE identifiers listed"
+    ],
+    "deprecations": [
+      "workers.command, workers.securityContexts, workers.containerLifecycleHooks, workers.kerberosSidecar, workers.kerberosInitContainer, workers.terminationGracePeriodSeconds, workers.nodeSelector, workers.podDisruptionBudget, workers.keda, workers.resources: deprecated in favor of workers.celery.* / workers.kubernetes.*; removal in a future version (no date given)",
+      "dags.gitSync.readinessProbe deprecated; section to be removed in a future release (no date given)",
+      "Ingress for apiServer, statsd and pgbouncer: deprecation warnings added (#62490)"
+    ],
+    "upgrade_notes": "Confirm Airflow is 2.11.0 or newer before upgrading. Move worker settings to workers.celery or workers.kubernetes (old keys still work but are deprecated). If Kubernetes Executor workers rely on env vars or secrets from component-specific sections, add them via .Values.env or .Values.config.kubernetes_environment_variables. Set dags.gitSync.recommendedProbeSetting=true if you want the new Git-Sync probe behaviour. Note the default image changes to 3.1.8 unless pinned.",
+    "impact": "Before upgrading, verify your Airflow version is at least 2.11.0, check that Kubernetes Executor workers do not depend on previously auto-prefixed env vars or secrets, and plan migration of deprecated workers.* keys and Git-Sync probe settings.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers running Airflow on Kubernetes",
+      "security (exposure of secrets in Airflow UI)"
+    ]
+  }
+}

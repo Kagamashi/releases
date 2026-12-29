@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks CLI v1.34.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Releases">
+<meta property="og:title" content="Databricks CLI v1.34.0">
+<meta property="og:description" content="Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections">
+<meta property="og:url" content="https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/databricks-cli--v1.34.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Releases" href="https://kagamashi.github.io/releases/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Releases</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Databricks CLI</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">cli</span><span class="chip chip-tag">asset-bundles</span>    </div>
+
+    <h1>
+      Databricks CLI
+<span class="release-version">v1.34.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Databricks</strong>
+      · published <time datetime="2026-12-29T16:07:01Z">29 Dec 2026</time>
+      (today)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/databricks/cli/releases/tag/v1.34.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/databricks/cli/compare/v1.33.0...v1.34.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Databricks CLI v1.34.0** \u2014 29 Dec 2026\n\nDatabricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections\n\n- Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default\n- bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references\n- bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers\n- The v1.33.0 notes misstated which SDK modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0\n\n**Breaking changes**\n- bundle deploy --plan now requires --force for a saved plan that captured remote dashboard or Genie Agent edits, and fails instead of overwriting edits made after the plan was saved\n- bundle configs that set a secret to ${variables.X.value} or ${variables.X.default} when variable X has a default are now rejected\n- bundle configs with infinite or NaN numbers are now rejected at validate, plan and deploy\n\n[Details](https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/) \u00b7 [Original release notes](https://github.com/databricks/cli/releases/tag/v1.34.0)", "plain": "Databricks CLI v1.34.0 - 29 Dec 2026\n\nDatabricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections\n\n* Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default\n* bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references\n* bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers\n* The v1.33.0 notes misstated which SDK modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0\n\nImpact: Before upgrading, run bundle plan on your bundles to catch the new rejections, and update any automation that uses --plan, --existing-id with --resource, or variable-based secret values. Test DATABRICKS_CLI_GO_SDK=modular on the commands you use before opting in, since the classic SDK remains the default.\n\nDetails: https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/\nRelease notes: https://github.com/databricks/cli/releases/tag/v1.34.0", "slack": "*Databricks CLI v1.34.0* \u2014 29 Dec 2026\nDatabricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections\n\u2022 Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default\n\u2022 bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references\n\u2022 bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers\n\u2022 The v1.33.0 notes misstated which SDK modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0\n:warning: Breaking: bundle deploy --plan now requires --force for a saved plan that captured remote dashboard or Genie Agent edits, and fails instead of overwriting edits made after the plan was saved\n:warning: Breaking: bundle configs that set a secret to ${variables.X.value} or ${variables.X.default} when variable X has a default are now rejected\n\u003chttps://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/|Details\u003e \u00b7 \u003chttps://github.com/databricks/cli/releases/tag/v1.34.0|Original release notes\u003e", "subject": "[Releases] Databricks CLI v1.34.0", "title": "Databricks CLI v1.34.0", "url": "https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/"}</script>
+  </header>
+
+  <section class="summary-grid">
+    <p class="summary-headline">Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li><li>The v1.33.0 notes misstated which SDK modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0</li><li>No security fixes or deprecations are listed in these notes</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>bundle deploy --plan now requires --force for a saved plan that captured remote dashboard or Genie Agent edits, and fails instead of overwriting edits made after the plan was saved</li><li>bundle configs that set a secret to ${variables.X.value} or ${variables.X.default} when variable X has a default are now rejected</li><li>bundle configs with infinite or NaN numbers are now rejected at validate, plan and deploy</li><li>bundle plan and deploy now reject two different local files that would upload to the same remote path</li><li>bundle genie-space generate now rejects --existing-id together with --resource instead of ignoring --existing-id</li><li>bundle plan and deploy now fail when a reference resolves to a number that does not fit its integer field, such as 1.9 for max_concurrent_runs</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Before upgrading, run bundle plan on your bundles to catch the new rejections, and update any automation that uses --plan, --existing-id with --resource, or variable-based secret values. Test DATABRICKS_CLI_GO_SDK=modular on the commands you use before opting in, since the classic SDK remains the default.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Review scripts and CI that call bundle deploy --plan, bundle genie-space generate with --existing-id, or variable-based secret values, as these now fail. Check bundles for same-named uploaded files and non-integer values in integer fields before deploying. Users with a device code login that ends early should run databricks auth login again. Pin SDK module versions for modular CLI use if you depend on them.</p>      <p class="audience"><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">platform engineering</span><span class="chip chip-tag">DevOps and CI/CD owners</span><span class="chip chip-tag">bundle authors</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>CLI</h6>
+<ul>
+<li><code>account network-policies create-network-policy-rpc</code>, <code>get-network-policy-rpc</code>, <code>list-network-policies-rpc</code> and <code>update-network-policy-rpc</code> run on the modular Go SDK (<code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go" rel="nofollow">github.com/databricks/sdk-go</a></code>) with <code>DATABRICKS_CLI_GO_SDK=modular</code> since v1.33.0, which shipped them on <code>networking</code> v0.18.0, though its notes said they stayed on the classic SDK. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9277" rel="nofollow">#9277</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9283" rel="nofollow">#9283</a>)</li>
+<li><code>databricks apps dev-remote</code> now stops the Vite server after a bridge failure on Windows instead of waiting for it forever. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9215" rel="nofollow">#9215</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9491" rel="nofollow">#9491</a>)</li>
+<li><code>databricks auth profiles --skip-validate</code> now fills <code>auth_type</code> for a profile without one when its keys identify PAT, basic, OAuth M2M, Azure MSI or Azure client secret authentication. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9453" rel="nofollow">#9453</a>)</li>
+<li><code>databricks completion install</code> and <code>uninstall</code> now edit the file that a symlinked shell rc file (such as <code>~/.zshrc</code>) points to instead of replacing the link, and refuse a broken link. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9304" rel="nofollow">#9304</a>)</li>
+<li>Support <code>DATABRICKS_CLI_GO_SDK=modular</code> for <code>experiments</code> commands except <code>update-issue</code> and the four permission commands. The classic Go SDK remains the default. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9391" rel="nofollow">#9391</a>)</li>
+<li>Run <code>jobs list</code> on the modular Go SDK when <code>DATABRICKS_CLI_GO_SDK=modular</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9361" rel="nofollow">#9361</a>)</li>
+<li><code>databricks labs show NAME</code> now fails with <code>not found: NAME</code> when no installed project matches, instead of printing nothing and exiting 0. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9327" rel="nofollow">#9327</a>)</li>
+<li>With <code>DATABRICKS_CLI_GO_SDK=modular</code>, <code>--json</code> now warns <code>unknown field: &lt;name&gt;</code> and leaves out fields that the request sends in its query, as on the classic SDK. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8851" rel="nofollow">#8851</a>)</li>
+<li>Run <code>postgres</code> commands on the modular Go SDK with <code>DATABRICKS_CLI_GO_SDK=modular</code>, except for <code>create-branch</code>, <code>create-role</code>, <code>generate-database-credential</code>, and all <code>update-*</code> commands. The classic SDK remains the default. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9397" rel="nofollow">#9397</a>)</li>
+<li>Repeat a write that is safe to repeat, such as a workspace mkdirs or delete, when it fails with a 500, 502 or 504 error or a cut-off response. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8783" rel="nofollow">#8783</a>)</li>
+<li>Fix device code logins ending hours early when the plaintext token cache holds the login under both the profile and the host key. A profile refresh now also updates the host key entry when it still holds the old refresh token, so a command that uses only the host no longer sends a refresh token that was already replaced. If a login made with an earlier version still ends early, run <code>databricks auth login</code> again. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8748" rel="nofollow">#8748</a>)</li>
+<li><code>databricks sandbox delete &lt;name&gt;</code> now refuses to delete a sandbox that the local cache maps to the name but that has been renamed since. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9307" rel="nofollow">#9307</a>)</li>
+<li>Show the loading spinner for single-page lists displayed in the terminal pager, such as <code>cluster-policies list</code> with <code>DATABRICKS_CLI_GO_SDK=modular</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9309" rel="nofollow">#9309</a>)</li>
+<li>Fix <code>databricks ssh connect --base-environment</code> rejecting the resource ID of a Databricks-provided base environment. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9480" rel="nofollow">#9480</a>)</li>
+<li><code>databricks ssh connect</code> now warns when it reuses a running SSH server that was started with a different <code>--max-clients</code>, <code>--shutdown-delay</code> or <code>--server-timeout</code> than the one set, instead of silently ignoring the flag. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9373" rel="nofollow">#9373</a>)</li>
+<li><code>databricks sync</code> and <code>bundle deploy</code> no longer delete a remote file without uploading the new one when it changes between notebook and plain file without a new modification time. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9336" rel="nofollow">#9336</a>)</li>
+<li>Support <code>DATABRICKS_CLI_GO_SDK=modular</code> (experimental) for the <code>connections</code>, <code>external-locations</code>, <code>metastores</code> and <code>storage-credentials</code> commands except <code>list</code> and <code>storage-credentials validate</code>, <code>online-tables get</code> and <code>delete</code>, and two <code>credentials</code> commands. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9363" rel="nofollow">#9363</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Support <code>DATABRICKS_CLI_GO_SDK=modular</code> for <code>catalogs</code>, <code>functions</code>, <code>grants</code>, <code>model-versions</code>, <code>schemas</code>, <code>system-schemas</code>, <code>table-constraints</code>, <code>tables</code> and <code>workspace-bindings</code>. The <code>list</code> and <code>update</code> commands for catalogs and schemas and <code>tables list</code> still use the classic SDK. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9362" rel="nofollow">#9362</a>)</li>
+<li>Run <code>databricks volumes</code> commands on the modular Go SDK when <code>DATABRICKS_CLI_GO_SDK=modular</code> is set. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9366" rel="nofollow">#9366</a>)</li>
+<li>Print local paths with forward slashes on Windows in the <code>fs</code> errors the CLI reports itself, such as <code>no such directory</code> and <code>file already exists</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7377" rel="nofollow">#7377</a>)</li>
+</ul>
+<h6>AI Runtime</h6>
+<ul>
+<li>With <code>-o json</code>, <code>databricks air</code> commands now print a JSON error envelope when <code>databricks.yml</code> fails to load. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9482" rel="nofollow">#9482</a>)</li>
+<li>Show status details in <code>air get</code> and run progress, with details on a separate line in interactive progress. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9120" rel="nofollow">#9120</a>)</li>
+<li>Show multiple local workload configuration errors together in <code>databricks air run --dry-run</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9575" rel="nofollow">#9575</a>)</li>
+<li>Show the selected task's configured Unity Catalog image in <code>databricks air get</code> and AIR list details. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9577" rel="nofollow">#9577</a>)</li>
+<li>Show the job run name in text and JSON output from <code>databricks air get</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9271" rel="nofollow">#9271</a>)</li>
+<li>Show a concise warning with the known cause when <code>databricks air images push</code> succeeds but cannot read the compressed image size. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9576" rel="nofollow">#9576</a>)</li>
+<li>Fix blank error reasons in the <code>databricks air list</code> fallback warning. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9320" rel="nofollow">#9320</a>)</li>
+<li><code>databricks air run</code> launches faster: it reuses the cached user name for a credential for 30 minutes and scans a snapshot code source once for its local checks. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7963" rel="nofollow">#7963</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9317" rel="nofollow">#9317</a>)</li>
+<li>Clarify <code>databricks air</code> help: strict Bash options and <code>--dry-run</code> validation of overrides in <code>air run</code>, detailed config field help, and default node selection in logs. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8880" rel="nofollow">#8880</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9272" rel="nofollow">#9272</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9322" rel="nofollow">#9322</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9420" rel="nofollow">#9420</a>)</li>
+</ul>
+<h6>Bundles</h6>
+<ul>
+<li>Link Postgres branches, endpoints, roles, databases and snapshot schedules to their workspace pages in <code>bundle summary</code>, <code>bundle open</code>, <code>pipelines open</code> and <code>pipelines deploy</code>, and show <code>(URL unavailable)</code> when the lookup fails. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/6567" rel="nofollow">#6567</a>)</li>
+<li>Show the <code>lakeflow-pipelines</code> template in the <code>bundle init</code> selector and help output. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8739" rel="nofollow">#8739</a>)</li>
+<li>A <code>bundle deploy</code> that was killed or failed partway no longer leaves stale state: the next deploy finishes interrupted creates and updates, and waits for resources left starting, failing if they ended in a failed state. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9182" rel="nofollow">#9182</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9516" rel="nofollow">#9516</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9534" rel="nofollow">#9534</a>)</li>
+<li><code>bundle plan</code> now resolves references to fields the backend sets at creation, such as <code>creator_user_name</code> or <code>created_time</code>, while the referenced resource is updated, instead of showing their dependents as updated or recreated. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9262" rel="nofollow">#9262</a>)</li>
+<li><code>bundle deployment migrate</code> with no Terraform state now reports it as an error diagnostic, and the automatic migration to the direct deployment engine prints its message without a <code>Notice:</code> prefix. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9312" rel="nofollow">#9312</a>)</li>
+<li><code>bundle deploy</code> now waits for a new or pending quality monitor to become active before changing it, so a change soon after creation no longer fails with <code>INVALID_STATE_TRANSITION</code>, and fails if the monitor ends in an error state. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9335" rel="nofollow">#9335</a>)</li>
+<li><code>bundle init</code> pickers now list the default first, so Enter picks it (serverless compute in <code>default-scala</code>), label the SQL warehouse picker correctly, and print long answers in full. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9346" rel="nofollow">#9346</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9364" rel="nofollow">#9364</a>)</li>
+<li>Fix <code>bundle run</code> failing, or starting a second run when repeated, after the response to its run-now request was lost. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9427" rel="nofollow">#9427</a>)</li>
+<li>Fix job task <code>whl</code> and <code>jar</code> libraries built on a resource reference, such as <code>${resources.volumes.v.volume_path}/lib.jar</code>, being made relative to the included file that declares them. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9438" rel="nofollow">#9438</a>)</li>
+<li>Make <code>bundle validate</code>, <code>bundle plan</code> and <code>bundle deploy</code> faster on bundles with many resources. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9251" rel="nofollow">#9251</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9252" rel="nofollow">#9252</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9253" rel="nofollow">#9253</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9254" rel="nofollow">#9254</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9257" rel="nofollow">#9257</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9446" rel="nofollow">#9446</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9472" rel="nofollow">#9472</a>)</li>
+<li>Warnings for list items whose variable resolves to the wrong type name each item's own index, instead of an index shifted by earlier such items. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9452" rel="nofollow">#9452</a>)</li>
+<li>Reject <code>${variables.X.value}</code> and <code>${variables.X.default}</code> as a secret value when variable <code>X</code> has a default, as <code>${var.X}</code> already is, since the plaintext default would be deployed. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9545" rel="nofollow">#9545</a>)</li>
+<li><code>bundle deploy</code> now waits for an app, quality monitor or database instance of the same name that is still being deleted, such as right after <code>bundle destroy</code>, then creates it instead of failing. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9293" rel="nofollow">#9293</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9560" rel="nofollow">#9560</a>)</li>
+<li>Fix <code>bundle plan</code> reporting an update on every deploy for single-node job clusters that use a cluster policy. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9595" rel="nofollow">#9595</a>)</li>
+<li><code>bundle deploy</code> now recovers when the create of an app, external location, job run or materialization set times out or loses its response after the backend applied it, instead of failing. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8776" rel="nofollow">#8776</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8781" rel="nofollow">#8781</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9524" rel="nofollow">#9524</a>)</li>
+<li><code>bundle deploy</code> no longer fails for an app whose <code>compute_min_instances</code> and <code>compute_max_instances</code> were set outside the bundle, and leaves them as they are when the config does not set them. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9352" rel="nofollow">#9352</a>)</li>
+<li>Fix a panic when completing <code>--target</code> or <code>--environment</code> of any command, and <code>--resource</code> of <code>bundle generate dashboard</code> and <code>bundle generate genie-space</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9500" rel="nofollow">#9500</a>)</li>
+<li>Fix <code>bundle validate</code> failing with an internal error when a complex variable contains a timestamp, such as <code>created: 2020-01-02</code>; the value keeps the text as written. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9546" rel="nofollow">#9546</a>)</li>
+<li>Fix <code>bundle deploy</code> and <code>bundle plan</code> panicking on a task <code>libraries</code> or environment <code>dependencies</code> key with no value. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9582" rel="nofollow">#9582</a>)</li>
+<li>Add the <code>DATABRICKS_BUNDLE_ENGINE_PARALLELISM</code> environment variable to set how many resources <code>bundle plan</code>, <code>bundle deploy</code> and <code>bundle destroy</code> process at once (default 10, also when the variable is empty). (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9463" rel="nofollow">#9463</a>)</li>
+<li><code>bundle deploy --plan</code> now requires <code>--force</code> for a saved plan that captured remote dashboard or Genie Agent edits, fails instead of overwriting a dashboard or Genie space edited after the plan was saved, and recreates a dashboard deleted remotely. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/8272" rel="nofollow">#8272</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9356" rel="nofollow">#9356</a>)</li>
+<li>Quote keys and strings that YAML would read as a number, bool or null (such as a job named <code>2024</code>) in the configuration that <code>bundle generate</code> and related commands write. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9564" rel="nofollow">#9564</a>)</li>
+<li>Fix <code>bundle generate pipeline</code> for notebook or file libraries inside the pipeline's <code>root_path</code>: they now point into the downloaded <code>root_path</code> tree, and same-named files in different folders no longer clash. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9324" rel="nofollow">#9324</a>)</li>
+<li><code>bundle generate genie-space</code> now rejects <code>--existing-id</code> together with <code>--resource</code> instead of ignoring <code>--existing-id</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9567" rel="nofollow">#9567</a>)</li>
+<li>Fix <code>bundle deploy</code> deleting the uploaded libraries that deployed jobs still use before failing on a library file it can't read (a missing <code>code_source_path</code>, a directory, or a file removed after <code>bundle plan</code>); it now fails before deleting anything. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9558" rel="nofollow">#9558</a>)</li>
+<li>Fix a failure to read the deploy lock, such as a timeout, being reported as <code>unlock called when lock is not held</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7257" rel="nofollow">#7257</a>)</li>
+<li>Don't update permissions or grants when <code>bundle deploy</code> finds that their resource's planned recreate is not needed. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9383" rel="nofollow">#9383</a>)</li>
+<li>Stop canceling and restarting a continuous pipeline on every <code>bundle deploy</code> when its <code>channel</code>, <code>edition</code>, or <code>catalog</code> differs only in letter case from the backend's canonical value. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/6747" rel="nofollow">#6747</a>)</li>
+<li>A cluster policy that sets <code>data_security_mode</code> to <code>DATA_SECURITY_MODE_STANDARD</code>, <code>DATA_SECURITY_MODE_DEDICATED</code> or <code>DATA_SECURITY_MODE_AUTO</code> no longer causes an update on every deploy. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9357" rel="nofollow">#9357</a>)</li>
+<li>Removing an element from a bundle-managed cluster policy now also removes the value it left on the bundle's jobs and clusters in the same deploy. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9357" rel="nofollow">#9357</a>)</li>
+<li><code>bundle plan -o json</code> now names the cluster policy behind each value skipped as <code>set_by_policy</code>, and whether a <code>fixed</code> or a <code>default</code> element supplies it, in a new <code>reason_details</code> field. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9350" rel="nofollow">#9350</a>)</li>
+<li>Fix deleting a Postgres project (in <code>bundle destroy</code> or a deploy that removes it) failing with "Another operation on this project is pending" right after a deploy. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9337" rel="nofollow">#9337</a>)</li>
+<li>Fix Python mutators failing the bundle when they update a dashboard, genie space or alert loaded from <code>file_path</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9345" rel="nofollow">#9345</a>)</li>
+<li>Fail <code>bundle plan</code> and <code>bundle deploy</code> when a reference resolves to a number that doesn't fit its integer field (such as <code>1.9</code> for <code>max_concurrent_runs</code>), instead of deploying a truncated value. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/6922" rel="nofollow">#6922</a>)</li>
+<li>Reject two different local files with the same name that <code>bundle deploy</code> would upload to the same remote path, such as <code>code_source_path</code> archives or wheels that differ in pip extras; before, one overwrote the other. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9435" rel="nofollow">#9435</a>)</li>
+<li><code>bundle plan --select</code> and <code>bundle deploy --select</code> now read only the selected resources and their dependencies instead of every resource in the bundle. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9392" rel="nofollow">#9392</a>)</li>
+<li><code>bundle plan --select</code> and <code>bundle deploy --select</code> now refuse to rename a catalog or schema while leaving out the resources that move with it, which could leave a later-removed volume behind in the workspace. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9431" rel="nofollow">#9431</a>)</li>
+<li>Fix <code>bundle plan</code> showing an update of unchanged <code>permissions</code> and <code>grants</code> for a deployment state written by a CLI older than v0.281.0. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9526" rel="nofollow">#9526</a>)</li>
+<li>Reject infinite and NaN numbers (<code>.inf</code>, <code>.nan</code>, <code>float("inf")</code>) in bundle configuration with an error at their location, instead of failing <code>bundle validate -o json</code>, <code>plan</code> and <code>deploy</code> without saying where. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9529" rel="nofollow">#9529</a>)</li>
+<li>Print paths with forward slashes on Windows in bundle configuration, include, path translation and library upload error messages. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/7377" rel="nofollow">#7377</a>)</li>
+</ul>
+<h6>Dependency Updates</h6>
+<ul>
+<li>Update the Go SDK to <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/databricks-sdk-go/releases/tag/v0.217.0" rel="nofollow">v0.217.0</a>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Add <code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go/experiments" rel="nofollow">github.com/databricks/sdk-go/experiments</a></code> v0.18.0 for <code>experiments</code> commands with <code>DATABRICKS_CLI_GO_SDK=modular</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9391" rel="nofollow">#9391</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Update <code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go/networking" rel="nofollow">github.com/databricks/sdk-go/networking</a></code> from v0.18.0 to v0.20.0 and <code>usagedashboards</code> from v0.12.0 to v0.13.0. CLI v1.33.0 shipped v0.18.0 and v0.12.0, though its notes named v0.16.0 and v0.11.0. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9277" rel="nofollow">#9277</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9283" rel="nofollow">#9283</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Add <code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go/uc/connections" rel="nofollow">github.com/databricks/sdk-go/uc/connections</a></code> v0.17.0, <code>uc/externallocations</code> v0.13.0 and <code>uc/onlinetables</code> v0.12.0 for <code>DATABRICKS_CLI_GO_SDK=modular</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9363" rel="nofollow">#9363</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Add <code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go/uc/catalogs" rel="nofollow">github.com/databricks/sdk-go/uc/catalogs</a></code>, <code>uc/functions</code> and <code>uc/schemas</code> v0.14.0, <code>uc/grants</code>, <code>uc/registeredmodels</code>, <code>uc/systemschemas</code> and <code>uc/workspacebindings</code> v0.13.0, and <code>uc/tables</code> v0.18.0. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9362" rel="nofollow">#9362</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+<li>Add <code><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/databricks/sdk-go/uc/volumes" rel="nofollow">github.com/databricks/sdk-go/uc/volumes</a></code> v0.14.0 for <code>databricks volumes</code> commands with <code>DATABRICKS_CLI_GO_SDK=modular</code>. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9366" rel="nofollow">#9366</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/databricks/cli/pull/9585" rel="nofollow">#9585</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/databricks-cli/v1.33.0/">
+      <span>← Previous</span><strong>v1.33.0</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Databricks CLI</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/databricks-cli/v1.33.0/">v1.33.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T16:06:42Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.32.0/">v1.32.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-17T11:57:40Z">17 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.31.0/">v1.31.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-10T09:52:57Z">10 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.30.0/">v1.30.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-03T15:14:44Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-cli/v1.29.0/">v1.29.0</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-02T12:57:09Z">02 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/releases/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/releases/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

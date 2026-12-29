@@ -42,7 +42,7 @@
       <a href="../../c/data/"
          class="nav-link is-active">
         Data &amp; Orchestration
-<span class="nav-count">77</span>      </a>
+<span class="nav-count">78</span>      </a>
       <a href="../../c/cloud/"
          class="nav-link">
         Cloud &amp; Azure
@@ -75,11 +75,11 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>37</dd>
+        <dd>38</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>14</dd>
+        <dd>15</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -130,8 +130,46 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="result-count" id="result-count" aria-live="polite"></p>
 
   <div class="release-list view-cards" id="release-list">
-        <div class="timeline-separator" data-month="2026-12">28 Dec 2026</div>
+        <div class="timeline-separator" data-month="2026-12">29 Dec 2026</div>
 <article class="card"
+         data-id="databricks-cli--v1.34.0"
+         data-source="databricks-cli"
+         data-source-name="Databricks CLI"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="high"
+         data-date="2026-12-29T16:07:01Z"
+         data-first-seen="2026-12-29T20:59:15Z"
+         data-flags="breaking"
+         data-search="databricks cli databricks v1.34.0 v1.34.0 cli asset-bundles databricks cli v1.34.0: modular go sdk rollout, bundle deploy hardening, and new config rejections many more commands (experiments, postgres, jobs list, volumes, uc commands) can opt into databricks_cli_go_sdk=modular; the classic sdk stays the default bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or genie edits, and it fails on conflicting upload paths and reserved secret-variable references bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on nan/inf and out-of-range numbers the v1.33.0 notes misstated which sdk modules and versions shipped; v1.34.0 lists the corrected networking v0.18.0 and usagedashboards v0.12.0 baseline and bumps to networking v0.20.0 and usagedashboards v0.13.0 no security fixes or deprecations are listed in these notes">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-cli"
+            aria-label="Pin Databricks CLI to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-cli/v1.34.0/">
+      <span class="card-product">Databricks CLI</span>
+<span class="card-version">v1.34.0</span>    </a>
+  </h3>
+
+
+  <ul class="card-tldr">
+<li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li>  </ul>
+
+  <div class="card-meta">
+    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">today</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-cli/v1.34.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
          data-id="databricks-azure--2026-12-28-cross-workspace-access-is-now-generally-availabl"
          data-source="databricks-azure"
          data-source-name="Azure Databricks"
@@ -282,7 +320,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>bundle deploy now adopts existing grants on first add and revokes principals and privileges not in config; revocations need approval or --auto-approve</li><li>bundle deploy leaves secret scope ACLs alone when the config has no permissions block, so removing permissions no longer revokes granted ACLs</li><li>A failed grants read (such as HTTP 403) now fails bundle plan and bundle deploy</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-22T16:06:42Z" title="22 Dec 2026">1 week ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.33.0/">Details &rarr;</a>
   </div>
@@ -1018,7 +1056,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>UI: Tokens tab and Provisioning page now show when each token was last used</li><li>Security fix: short-lived presigned Amazon S3 URLs could leak into logs and error messages during failed or retried file transfers in dagster-cloud, dagster-cloud-cli, dagster-dg-cli, and dagster-rest-resources</li><li>Two advisories cover this: GHSA-qvwh-82p5-wch3 (High, Dagster+ Serverless) and GHSA-rh7c-vh57-5v55 (Medium, Dagster+ Hybrid and Serverless)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T19:43:42Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Dagster Labs</span>
     <a class="card-permalink" href="../../r/dagster/1.13.34/">Details &rarr;</a>
   </div>
@@ -1056,7 +1094,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">Downloads: https://elastic.co/downloads/elasticsearch Release notes:</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-15T15:07:23Z" title="15 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-15T15:07:23Z" title="15 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="../../r/elasticsearch/v9.5.8/">Details &rarr;</a>
   </div>
@@ -2916,7 +2954,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2026-04-24T20:54:43Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="deprecation"
-         data-search="airflow helm chart apache 1.21.0 apache airflow helm chart 1.21.0 orchestration helm">
+         data-search="airflow helm chart apache 1.21.0 apache airflow helm chart 1.21.0 orchestration helm apache airflow helm chart 1.21.0: workers config moved under workers.celery.* and workers.kubernetes.*, default image 3.2.0 worker options (safetoevict, affinity, tolerations, env, labels, etc.) are deprecated at the top-level workers.* keys in favor of workers.celery.* and workers.kubernetes.*; old keys still work for now default airflow image changed from 3.1.8 to 3.2.0 (#64841) new: ttlsecondsafterfinished for the database cleanup job (#64164); tpl rendering in serviceaccount annotations, metadataconnection and config configmap names (#64763) bug fixes include broker url secret ref, database cleanup default args/command, and cleanup rbac now rendered only for kubernetesexecutor no security fixes listed in these notes">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -2937,7 +2975,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Apache Airflow Helm Chart 1.21.0</p>
 
-  <p class="card-excerpt">Significant Changes Workers config options have been moved under workers.celery.* and workers.kubernetes.* Please update your configuration accordingly: · workers.safeToEvict is now deprecated in favor of…</p>
+  <ul class="card-tldr">
+<li>Worker options (safeToEvict, affinity, tolerations, env, labels, etc.) are deprecated at the top-level workers.* keys in favor of workers.celery.* and workers.kubernetes.*; old keys still work for now</li><li>Default Airflow image changed from 3.1.8 to 3.2.0 (#64841)</li><li>New: ttlSecondsAfterFinished for the database cleanup job (#64164); tpl rendering in ServiceAccount annotations, metadataConnection and config ConfigMap names (#64763)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-04-24T20:54:43Z" title="24 Apr 2026">8 months ago</time>
@@ -2954,15 +2993,15 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-risk="high"
          data-date="2026-03-22T22:34:36Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking deprecation"
-         data-search="airflow helm chart apache 1.20.0 apache airflow helm chart 1.20.0 orchestration helm">
+         data-flags="breaking security deprecation"
+         data-search="airflow helm chart apache 1.20.0 apache airflow helm chart 1.20.0 orchestration helm airflow helm chart 1.20.0: drops airflow &lt;2.11 support, moves worker config to workers.celery/kubernetes, removes automatic env prefixes minimum supported apache airflow is now 2.11.0; use chart 1.19.0 for older airflow versions worker config sections (command, securitycontexts, nodeselector, resources, keda, poddisruptionbudget, etc.) moved under workers.celery / workers.kubernetes; old keys deprecated but still working automatic airflow__kubernetes_environment_variables__ and airflow__kubernetes_secrets__ prefixes removed from container_extra_envs and custom_airflow_environment helpers (#60750) git-sync readiness probe deprecated; set dags.gitsync.recommendedprobesetting to true to enable new probe behaviour default airflow image bumped from 3.1.7 to 3.1.8">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airflow-helm-chart"
             aria-label="Pin Airflow Helm Chart to My stack" title="Pin to My stack">★</button>
@@ -2976,7 +3015,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Apache Airflow Helm Chart 1.20.0</p>
 
-  <p class="card-excerpt">Significant Changes Support for old versions of Apache Airflow &lt;2.11 has been dropped (#61018) Minimum supported version of Apache Airflow is now 2.11.0. If you want to deploy an old version of Apache Airflow, please…</p>
+  <ul class="card-tldr">
+<li>Minimum supported Apache Airflow is now 2.11.0; use chart 1.19.0 for older Airflow versions</li><li>Worker config sections (command, securityContexts, nodeSelector, resources, keda, podDisruptionBudget, etc.) moved under workers.celery / workers.kubernetes; old keys deprecated but still working</li><li>Automatic AIRFLOW__KUBERNETES_ENVIRONMENT_VARIABLES__ and AIRFLOW__KUBERNETES_SECRETS__ prefixes removed from container_extra_envs and custom_airflow_environment helpers (#60750)</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2026-03-22T22:34:36Z" title="22 Mar 2026">9 months ago</time>
@@ -2993,15 +3033,15 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-risk="high"
          data-date="2025-10-15T21:21:41Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking security major"
-         data-search="airbyte airbyte v2.0.0 airbyte 2.0 ingestion elt">
+         data-flags="breaking security deprecation major"
+         data-search="airbyte airbyte v2.0.0 airbyte 2.0 ingestion elt airbyte 2.0 released: faster sync ga, data activation ga, enterprise flex, new connector builder ui, final helm chart v1 release faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average connector builder ui realigned with yaml spec; per-stream url and authentication replace global fields helm chart v1 support ends after 2.0; 2.1+ supports only helm chart v2 abctl must be upgraded to 0.30.2 before upgrading to airbyte 2.0 organization/workspace navigation and settings reorganized; email validation disabled when adding workspace members">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airbyte"
             aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
@@ -3015,7 +3055,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Airbyte 2.0</p>
 
-  <p class="card-excerpt">We&#39;re back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte&#39;s platform architecture. We&#39;re excited to share new improvements and changes…</p>
+  <ul class="card-tldr">
+<li>Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average</li><li>Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields</li><li>Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-10-15T21:21:41Z" title="15 Oct 2025">15 Oct 2025</time>
@@ -3032,15 +3073,15 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-risk="high"
          data-date="2025-08-14T17:41:49Z"
          data-first-seen="2026-12-26T18:34:47Z"
-         data-flags="breaking"
-         data-search="airbyte airbyte v1.8.0 airbyte 1.8 ingestion elt">
+         data-flags="breaking deprecation"
+         data-search="airbyte airbyte v1.8.0 airbyte 1.8 ingestion elt airbyte v1.8.0: airbyte-webapp removed, helm chart v2 introduced, pagination and reverse etl added airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore helm chart v2 is available; migration is optional now but will become mandatory in a future version pagination added to sources, destinations, connections, and define-source/destination pages early access data activation / reverse etl with customer.io and hubspot destinations; enterprise-only salesforce destination added several fixes including cdc refresh failures from stale stream state and state not cleared on incremental to full refresh switch">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
         Data &amp; Orchestration
       </span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+<span class="chip chip-flag chip-breaking">Breaking</span><span class="chip chip-flag">Deprecation</span>      <span class="chip chip-new" hidden>New</span>
     </div>
     <button class="star-button" type="button" data-star="airbyte"
             aria-label="Pin Airbyte to My stack" title="Pin to My stack">★</button>
@@ -3054,7 +3095,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Airbyte 1.8</p>
 
-  <p class="card-excerpt">Why don&#39;t Docker containers get lost in Kubernetes? Because Helm charts the right course! Airbyte 1.8 was released on August 11, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform.…</p>
+  <ul class="card-tldr">
+<li>airbyte-webapp is removed and merged into airbyte-server; no webapp image is published anymore</li><li>Helm chart V2 is available; migration is optional now but will become mandatory in a future version</li><li>Pagination added to Sources, Destinations, Connections, and define-source/destination pages</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-08-14T17:41:49Z" title="14 Aug 2025">14 Aug 2025</time>
@@ -3072,7 +3114,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
          data-date="2025-06-17T22:23:06Z"
          data-first-seen="2026-12-26T18:34:47Z"
          data-flags="breaking deprecation"
-         data-search="airbyte airbyte v1.7.0 airbyte 1.7 ingestion elt">
+         data-search="airbyte airbyte v1.7.0 airbyte 1.7 ingestion elt airbyte 1.7: files and records in one connection, low-code cdk additions, airbyte-ci deprecated connections can now move files and records together, including file metadata for file-based connectors (s3, google drive) and attachments (zendesk support). low-code cdk and connector builder add stream templates, 1.5 gb file syncing, property chunking, and config_normalizaton_rules. self-managed enterprise gains audit logging to blob storage and workspace-to-region assignment in the ui. the airbyte-ci tool is deprecated for connector development. abctl 0.26.0 turns the connector builder off in low resource mode.">
   <div class="card-top">
     <div class="card-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">
@@ -3093,7 +3135,8 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
   <p class="card-title">Airbyte 1.7</p>
 
-  <p class="card-excerpt">People liked the last version of Airbyte so much that we decided to ship another one 🚢. Airbyte 1.7 was released on June 16, 2025. We&#39;re excited to share new improvements and changes to the Airbyte platform. Platform…</p>
+  <ul class="card-tldr">
+<li>Connections can now move files and records together, including file metadata for file-based connectors (S3, Google Drive) and attachments (ZenDesk Support).</li><li>Low-code CDK and Connector Builder add stream templates, 1.5 GB file syncing, property chunking, and config_normalizaton_rules.</li><li>Self-Managed Enterprise gains audit logging to blob storage and workspace-to-region assignment in the UI.</li>  </ul>
 
   <div class="card-meta">
     <time datetime="2025-06-17T22:23:06Z" title="17 Jun 2025">17 Jun 2025</time>
@@ -3265,7 +3308,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <div class="wrap footer-inner">
     <p>
       Updated 29 Dec 2026 ·
-      77 releases from 15 sources ·
+      78 releases from 15 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>
   </div>

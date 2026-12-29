@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "gemini-vertex--2026-04-17-feature-rag-cross-corpus-retrieval-rag-cross-cor",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-29T21:00:02Z",
+  "summary": {
+    "headline": "Vertex AI RAG Cross Corpus Retrieval enters public preview (2026-04-17)",
+    "tldr": [
+      "RAG Cross Corpus Retrieval is now in public preview on Vertex AI Generative AI.",
+      "It lets one request retrieve contexts or generate answers across multiple RAG corpora at once.",
+      "Relevant APIs: AsyncRetrieveContexts and AskContexts.",
+      "No breaking changes, security fixes, or deprecations are listed in this entry."
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is required by these notes. Teams wanting to query several RAG corpora in one call can evaluate AsyncRetrieveContexts and AskContexts. Because the feature is in public preview, check the linked RAG Cross Corpus Retrieval documentation for preview terms and any limitations before relying on it in production.",
+    "impact": "Teams using Vertex AI RAG can optionally adopt multi-corpus retrieval via AsyncRetrieveContexts or AskContexts; no existing system is affected, but treat it as a preview feature with possible changes.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "ML platform teams"
+    ]
+  }
+}

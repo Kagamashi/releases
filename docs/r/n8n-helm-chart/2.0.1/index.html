@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="n8n Helm Chart 2.0.1">
-<meta property="og:description" content="Breaking Change [!WARNING] You now have to set pathType: Prefix &lt;img width=&#34;1954&#34; height=&#34;572&#34; alt=&#34;image&#34; src=&#34; /&gt; Sorry! 😿 What&#39;s Changed · [#251] Removed hardcoded pathType: Prefix by @krufab in…">
+<meta property="og:description" content="8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/n8n-helm-chart--2.0.1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,11 +104,32 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.0.1** \u2014 02 Dec 2025\n\nBreaking Change [!WARNING] You now have to set pathType: Prefix \u003cimg width=\"1954\" height=\"572\" alt=\"image\" src=\" /\u003e Sorry! \ud83d\ude3f What\u0027s Changed \u00b7 [#251] Removed hardcoded pathType:\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1)", "plain": "n8n Helm Chart 2.0.1 - 02 Dec 2025\n\nBreaking Change [!WARNING] You now have to set pathType: Prefix \u003cimg width=\"1954\" height=\"572\" alt=\"image\" src=\" /\u003e Sorry! \ud83d\ude3f What\u0027s Changed \u00b7 [#251] Removed hardcoded pathType:\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1", "slack": "*n8n Helm Chart 2.0.1* \u2014 02 Dec 2025\nBreaking Change [!WARNING] You now have to set pathType: Prefix \u003cimg width=\"1954\" height=\"572\" alt=\"image\" src=\" /\u003e Sorry! \ud83d\ude3f What\u0027s Changed \u00b7 [#251] Removed hardcoded pathType:\u2026\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.0.1", "title": "n8n Helm Chart 2.0.1", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**n8n Helm Chart 2.0.1** \u2014 02 Dec 2025\n\n8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)\n\n- Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).\n- Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.\n- Release is marked as a breaking change; no security fixes or deprecations are listed.\n- Full changelog compares against 2.0.0.\n\n**Breaking changes**\n- Ingress `pathType` is no longer hardcoded to `Prefix`; `pathType: Prefix` must now be set explicitly in values.\n\n[Details](https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/) \u00b7 [Original release notes](https://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1)", "plain": "n8n Helm Chart 2.0.1 - 02 Dec 2025\n\n8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)\n\n* Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).\n* Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.\n* Release is marked as a breaking change; no security fixes or deprecations are listed.\n* Full changelog compares against 2.0.0.\n\nImpact: Teams deploying this chart with ingress enabled must set `pathType: Prefix` in their values when upgrading to 2.0.1, or ingress path routing may change.\n\nDetails: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/\nRelease notes: https://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1", "slack": "*n8n Helm Chart 2.0.1* \u2014 02 Dec 2025\n8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)\n\u2022 Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).\n\u2022 Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.\n\u2022 Release is marked as a breaking change; no security fixes or deprecations are listed.\n\u2022 Full changelog compares against 2.0.0.\n:warning: Breaking: Ingress `pathType` is no longer hardcoded to `Prefix`; `pathType: Prefix` must now be set explicitly in values.\n\u003chttps://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/|Details\u003e \u00b7 \u003chttps://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1|Original release notes\u003e", "subject": "[Releases] n8n Helm Chart 2.0.1", "title": "n8n Helm Chart 2.0.1", "url": "https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Chart 2.0.1 removes the hardcoded `pathType: Prefix` from the ingress template (PR #271, issue #251).</li><li>Users must now set `pathType: Prefix` explicitly in their values if they rely on Prefix matching.</li><li>Release is marked as a breaking change; no security fixes or deprecations are listed.</li><li>Full changelog compares against 2.0.0.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Ingress `pathType` is no longer hardcoded to `Prefix`; `pathType: Prefix` must now be set explicitly in values.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams deploying this chart with ingress enabled must set `pathType: Prefix` in their values when upgrading to 2.0.1, or ingress path routing may change.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Before upgrading from 2.0.0 to 2.0.1, add `pathType: Prefix` to your ingress configuration in values, otherwise the rendered ingress will no longer use Prefix matching. Verify with helm template before rolling out.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers running n8n on Kubernetes</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><h5>Breaking Change</h5>
 <blockquote>

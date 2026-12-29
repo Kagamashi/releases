@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://kagamashi.github.io/releases/r/airbyte/v2.0.0/"><meta property="og:type" content="article">
 <meta property="og:site_name" content="Releases">
 <meta property="og:title" content="Airbyte v2.0.0">
-<meta property="og:description" content="We&#39;re back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte&#39;s platform architecture. We&#39;re excited to share new…">
+<meta property="og:description" content="Airbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release">
 <meta property="og:url" content="https://kagamashi.github.io/releases/r/airbyte/v2.0.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/airbyte--v2.0.0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
     <div class="release-chips">
       <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
       <span class="chip chip-risk chip-risk-high">High risk</span>
-<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">ingestion</span><span class="chip chip-tag">elt</span>    </div>
 
     <h1>
       Airbyte
@@ -105,11 +105,40 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v2.0.0** \u2014 15 Oct 2025\n\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v2.0.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v2.0.0)", "plain": "Airbyte v2.0.0 - 15 Oct 2025\n\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v2.0.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v2.0.0", "slack": "*Airbyte v2.0.0* \u2014 15 Oct 2025\nWe\u0027re back, fast, and furious. \ud83c\udfce\ufe0f \ud83c\udfc1 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte\u0027s platform architecture. We\u0027re excited\u2026\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] Airbyte v2.0.0", "title": "Airbyte v2.0.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v2.0.0/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Airbyte v2.0.0** \u2014 15 Oct 2025\n\nAirbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release\n\n- Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average\n- Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields\n- Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2\n- abctl must be upgraded to 0.30.2 before upgrading to Airbyte 2.0\n\n**Breaking changes**\n- Connector Builder: API base URL and Authentication method fields removed from Global Configuration; URLs and authentication now defined per stream\n- Connector Builder: URL path field removed and replaced by API Endpoint URL; Parent Streams and Parameterized Requests panels merged into Partition Router\n- Upgrading to Airbyte 2.0 requires abctl 0.30.2 first for abctl-based deployments\n\n**Security**\n- Updated base images to address security vulnerabilities (no CVE identifiers given in notes)\n\n[Details](https://kagamashi.github.io/releases/r/airbyte/v2.0.0/) \u00b7 [Original release notes](https://github.com/airbytehq/airbyte/releases/tag/v2.0.0)", "plain": "Airbyte v2.0.0 - 15 Oct 2025\n\nAirbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release\n\n* Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average\n* Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields\n* Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2\n* abctl must be upgraded to 0.30.2 before upgrading to Airbyte 2.0\n\nImpact: Teams running Airbyte via abctl must upgrade abctl to 0.30.2 first, and Helm V1 deployments must plan migration to Chart V2 before going to 2.1 or later.\n\nDetails: https://kagamashi.github.io/releases/r/airbyte/v2.0.0/\nRelease notes: https://github.com/airbytehq/airbyte/releases/tag/v2.0.0", "slack": "*Airbyte v2.0.0* \u2014 15 Oct 2025\nAirbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release\n\u2022 Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average\n\u2022 Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields\n\u2022 Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2\n\u2022 abctl must be upgraded to 0.30.2 before upgrading to Airbyte 2.0\n:warning: Breaking: Connector Builder: API base URL and Authentication method fields removed from Global Configuration; URLs and authentication now defined per stream\n:warning: Breaking: Connector Builder: URL path field removed and replaced by API Endpoint URL; Parent Streams and Parameterized Requests panels merged into Partition Router\n:lock: Security: Updated base images to address security vulnerabilities (no CVE identifiers given in notes)\n\u003chttps://kagamashi.github.io/releases/r/airbyte/v2.0.0/|Details\u003e \u00b7 \u003chttps://github.com/airbytehq/airbyte/releases/tag/v2.0.0|Original release notes\u003e", "subject": "[Releases] Airbyte v2.0.0", "title": "Airbyte v2.0.0", "url": "https://kagamashi.github.io/releases/r/airbyte/v2.0.0/"}</script>
   </header>
 
+  <section class="summary-grid">
+    <p class="summary-headline">Airbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new Connector Builder UI, final Helm chart V1 release</p>
 
-  <details class="release-body" open>
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Faster sync speed and data activation are now generally available; faster sync is stated as 4-6x faster on average</li><li>Connector Builder UI realigned with YAML spec; per-stream URL and authentication replace global fields</li><li>Helm chart V1 support ends after 2.0; 2.1+ supports only Helm Chart V2</li><li>abctl must be upgraded to 0.30.2 before upgrading to Airbyte 2.0</li><li>Organization/workspace navigation and settings reorganized; email validation disabled when adding workspace members</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Connector Builder: API base URL and Authentication method fields removed from Global Configuration; URLs and authentication now defined per stream</li><li>Connector Builder: URL path field removed and replaced by API Endpoint URL; Parent Streams and Parameterized Requests panels merged into Partition Router</li><li>Upgrading to Airbyte 2.0 requires abctl 0.30.2 first for abctl-based deployments</li></ul>
+    </div>
+
+    <div class="panel panel-security">
+      <h2>Security</h2>
+      <ul><li>Updated base images to address security vulnerabilities (no CVE identifiers given in notes)</li></ul>
+    </div>
+
+    <div class="panel panel-deprecation">
+      <h2>Deprecations</h2>
+      <ul><li>Helm chart V1 support is removed after version 2.0; versions 2.1 and later support only Helm Chart V2 (no specific retirement date given beyond 2.1)</li></ul>
+    </div>
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams running Airbyte via abctl must upgrade abctl to 0.30.2 first, and Helm V1 deployments must plan migration to Chart V2 before going to 2.1 or later.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> If deploying with abctl, upgrade to abctl 0.30.2 before upgrading to 2.0. Existing Helm V1 deployments must migrate to Helm chart V2 before upgrading past 2.0, using the Core or Self-Managed Enterprise migration guides; the notes say to migrate as soon as practical. Custom Connector Builder connectors migrate automatically and need no action, but any automation relying on removed Global Configuration fields or URL path should be reviewed. Ingress is now shipped with the Helm chart; existing ingress config can be kept.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">Connector Builder authors</span><span class="chip chip-tag">security</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
     <summary><h2>Full release notes</h2></summary>
     <div class="prose"><p>We're back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte's platform architecture. We're excited to share new improvements and changes to the Airbyte platform.</p>
 
