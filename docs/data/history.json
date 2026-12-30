@@ -1,7 +1,54 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T21:00:25Z",
+  "generated_at": "2026-12-30T13:20:13Z",
   "releases": [
+    {
+      "id": "databricks-terraform--v1.150.0",
+      "source_id": "databricks-terraform",
+      "source_name": "Databricks Terraform Provider",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "v1.150.0",
+      "title": "v1.150.0",
+      "url": "https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.150.0",
+      "published_at": "2026-12-30T05:51:08Z",
+      "slug": "v1.150.0",
+      "tags": [
+        "terraform",
+        "iac"
+      ],
+      "body": "### New Features and Improvements\n* Added `zero_ops_agent_id` to `databricks_permissions` for managing ZeroOps agent permissions.\n* Manage app space permissions with `databricks_permissions` through the new `app_space_id` argument, with the `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE` levels ([#6032](https://github.com/databricks/terraform-provider-databricks/issues/6032)).\n* Add `task.compute.accelerator_pool_id` and `task.for_each_task.task.compute.accelerator_pool_id` attributes to resource `databricks_job`.\n* Add `app_space_id` and `zero_ops_agent_id` attributes to resource `databricks_permissions`.\n\n### Bug Fixes\n* Destroying one of these resources now returns a warning that its configuration in Databricks is unchanged: `databricks_account_setting_user_preference_v2`, `databricks_account_setting_v2`, `databricks_environments_default_workspace_base_environment`, `databricks_lakewatch_alert_config`, `databricks_lakewatch_common_config`, `databricks_lakewatch_datasource_config`, `databricks_lakewatch_rule_config`, `databricks_postgres_snapshot_schedule`, `databricks_rfa_access_request_destinations`, `databricks_workspace_iam_workspace_identity_detail_v2`, `databricks_workspace_network_option`, `databricks_workspace_setting_v2` and `databricks_zero_ops_agent_notification_subscription`. The provider can't reset them, so destroy only removes them from the Terraform state. Their documentation now says what destroy does.\n\n",
+      "body_format": "markdown",
+      "compare_url": "https://github.com/databricks/terraform-provider-databricks/compare/v1.149.0...v1.150.0",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.150.0: new permissions args, job accelerator pool attribute, destroy warnings for 13 resources",
+        "tldr": [
+          "databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels",
+          "databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id",
+          "13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state",
+          "Documentation for those 13 resources now describes what destroy does"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations listed. New arguments and attributes are additive. If you run destroy on any of the 13 listed resources, expect a warning: Databricks configuration is not reset, only Terraform state is removed.",
+        "impact": "Teams using destroy on the listed account/workspace settings and Lakewatch resources should expect a warning and leftover configuration in Databricks; teams managing app space or ZeroOps permissions can now do so via databricks_permissions.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
+    },
     {
       "id": "databricks-cli--v1.34.0",
       "source_id": "databricks-cli",
@@ -56,6 +103,54 @@
           "platform engineering",
           "DevOps and CI/CD owners",
           "bundle authors"
+        ]
+      }
+    },
+    {
+      "id": "databricks-azure--2026-12-29-lakeflow-designer-updates-for-december-29-2026",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Lakeflow Designer updates for December 29, 2026",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakeflow-designer-updates-for-december-29-2026",
+      "published_at": "2026-12-29T00:00:00Z",
+      "slug": "2026-12-29-lakeflow-designer-updates-for-december-29-2026",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "lakeflow designer"
+      ],
+      "body": "<p>The following updates are now available in Lakeflow Designer:</p>\n<ul>\n<li><strong>Sort by SQL expressions or all columns</strong>: A Sort operator row can now be a SQL expression, such as <code>length(name)</code>, and <strong>All N columns</strong> sorts by every input column. Existing Sort operators show an upgrade banner. Row order can change after you upgrade. See <a href=\"/azure/databricks/designer/built-in-operators#sort\">Sort</a>.</li>\n<li><strong>Parameter changes apply right away</strong>: The <strong>Parameters</strong> panel no longer has an <strong>Apply</strong> button. A changed value takes effect, and the preview refreshes, as soon as you make the change. See <a href=\"/azure/databricks/designer/parameters#define\">Define parameters</a>.</li>\n</ul>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Lakeflow Designer (Databricks, Dec 29 2026): Sort accepts SQL expressions and all-columns sort; Parameters apply immediately",
+        "tldr": [
+          "Sort operator rows can now be SQL expressions, e.g. length(name)",
+          "'All N columns' option sorts by every input column",
+          "Existing Sort operators show an upgrade banner; row order can change after upgrading",
+          "Parameters panel no longer has an Apply button; changes take effect and preview refreshes immediately"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Existing Sort operators show an upgrade banner. Row order can change after you upgrade, so review Sort outputs that feed downstream consumers. Parameter edits now take effect immediately with no Apply step. See the Sort and Define parameters docs linked in the release notes.",
+        "impact": "Teams using Lakeflow Designer Sort operators should review existing Sort steps after upgrading, since row order may change, and expect parameter edits to apply instantly.",
+        "risk": "low",
+        "audience": [
+          "data engineers"
         ]
       }
     },
@@ -1272,6 +1367,37 @@
           "ML/AI application teams"
         ]
       }
+    },
+    {
+      "id": "databricks-azure--2026-12-22-custom-model-serving-is-now-available-in-jioindi",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Custom Model Serving is now available in jioindiawest",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#custom-model-serving-is-now-available-in-jioindiawest",
+      "published_at": "2026-12-22T00:00:00Z",
+      "slug": "2026-12-22-custom-model-serving-is-now-available-in-jioindi",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "model serving"
+      ],
+      "body": "<p>You can now create Custom Model Serving endpoints with CPU serving in the <code>jioindiawest</code> region. See <a href=\"/azure/databricks/resources/feature-region-support#azure-model-serving\">Model serving features availability</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
     },
     {
       "id": "openai-release-notes--2026-12-22-new-data-for-company-and-fund-research",

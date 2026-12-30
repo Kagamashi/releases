@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-terraform--v1.150.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-30T13:20:10Z",
+  "summary": {
+    "headline": "Databricks Terraform Provider v1.150.0: new permissions args, job accelerator pool attribute, destroy warnings for 13 resources",
+    "tldr": [
+      "databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels",
+      "databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id",
+      "13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state",
+      "Documentation for those 13 resources now describes what destroy does"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No breaking changes or deprecations listed. New arguments and attributes are additive. If you run destroy on any of the 13 listed resources, expect a warning: Databricks configuration is not reset, only Terraform state is removed.",
+    "impact": "Teams using destroy on the listed account/workspace settings and Lakewatch resources should expect a warning and leftover configuration in Databricks; teams managing app space or ZeroOps permissions can now do so via databricks_permissions.",
+    "risk": "low",
+    "audience": [
+      "platform",
+      "data engineers"
+    ]
+  }
+}

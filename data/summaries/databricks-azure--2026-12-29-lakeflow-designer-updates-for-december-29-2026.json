@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-29-lakeflow-designer-updates-for-december-29-2026",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-30T13:20:13Z",
+  "summary": {
+    "headline": "Lakeflow Designer (Databricks, Dec 29 2026): Sort accepts SQL expressions and all-columns sort; Parameters apply immediately",
+    "tldr": [
+      "Sort operator rows can now be SQL expressions, e.g. length(name)",
+      "'All N columns' option sorts by every input column",
+      "Existing Sort operators show an upgrade banner; row order can change after upgrading",
+      "Parameters panel no longer has an Apply button; changes take effect and preview refreshes immediately"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Existing Sort operators show an upgrade banner. Row order can change after you upgrade, so review Sort outputs that feed downstream consumers. Parameter edits now take effect immediately with no Apply step. See the Sort and Define parameters docs linked in the release notes.",
+    "impact": "Teams using Lakeflow Designer Sort operators should review existing Sort steps after upgrading, since row order may change, and expect parameter edits to apply instantly.",
+    "risk": "low",
+    "audience": [
+      "data engineers"
+    ]
+  }
+}

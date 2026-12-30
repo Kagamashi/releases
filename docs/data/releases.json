@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T21:00:25Z",
+  "generated_at": "2026-12-30T13:20:13Z",
   "stats": {
-    "total": 209,
-    "last_30_days": 123,
+    "total": 210,
+    "last_30_days": 124,
     "breaking_30_days": 30,
     "security_30_days": 14,
     "sources": 37
@@ -495,6 +495,53 @@
   ],
   "releases": [
     {
+      "id": "databricks-terraform--v1.150.0",
+      "source_id": "databricks-terraform",
+      "source_name": "Databricks Terraform Provider",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "v1.150.0",
+      "title": "v1.150.0",
+      "url": "https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.150.0",
+      "published_at": "2026-12-30T05:51:08Z",
+      "slug": "v1.150.0",
+      "tags": [
+        "terraform",
+        "iac"
+      ],
+      "body": "### New Features and Improvements\n* Added `zero_ops_agent_id` to `databricks_permissions` for managing ZeroOps agent permissions.\n* Manage app space permissions with `databricks_permissions` through the new `app_space_id` argument, with the `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE` levels ([#6032](https://github.com/databricks/terraform-provider-databricks/issues/6032)).\n* Add `task.compute.accelerator_pool_id` and `task.for_each_task.task.compute.accelerator_pool_id` attributes to resource `databricks_job`.\n* Add `app_space_id` and `zero_ops_agent_id` attributes to resource `databricks_permissions`.\n\n### Bug Fixes\n* Destroying one of these resources now returns a warning that its configuration in Databricks is unchanged: `databricks_account_setting_user_preference_v2`, `databricks_account_setting_v2`, `databricks_environments_default_workspace_base_environment`, `databricks_lakewatch_alert_config`, `databricks_lakewatch_common_config`, `databricks_lakewatch_datasource_config`, `databricks_lakewatch_rule_config`, `databricks_postgres_snapshot_schedule`, `databricks_rfa_access_request_destinations`, `databricks_workspace_iam_workspace_identity_detail_v2`, `databricks_workspace_network_option`, `databricks_workspace_setting_v2` and `databricks_zero_ops_agent_notification_subscription`. The provider can't reset them, so destroy only removes them from the Terraform state. Their documentation now says what destroy does.\n\n",
+      "body_format": "markdown",
+      "compare_url": "https://github.com/databricks/terraform-provider-databricks/compare/v1.149.0...v1.150.0",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Databricks Terraform Provider v1.150.0: new permissions args, job accelerator pool attribute, destroy warnings for 13 resources",
+        "tldr": [
+          "databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels",
+          "databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id",
+          "13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state",
+          "Documentation for those 13 resources now describes what destroy does"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No breaking changes or deprecations listed. New arguments and attributes are additive. If you run destroy on any of the 13 listed resources, expect a warning: Databricks configuration is not reset, only Terraform state is removed.",
+        "impact": "Teams using destroy on the listed account/workspace settings and Lakewatch resources should expect a warning and leftover configuration in Databricks; teams managing app space or ZeroOps permissions can now do so via databricks_permissions.",
+        "risk": "low",
+        "audience": [
+          "platform",
+          "data engineers"
+        ]
+      }
+    },
+    {
       "id": "databricks-cli--v1.34.0",
       "source_id": "databricks-cli",
       "source_name": "Databricks CLI",
@@ -548,6 +595,54 @@
           "platform engineering",
           "DevOps and CI/CD owners",
           "bundle authors"
+        ]
+      }
+    },
+    {
+      "id": "databricks-azure--2026-12-29-lakeflow-designer-updates-for-december-29-2026",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Lakeflow Designer updates for December 29, 2026",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakeflow-designer-updates-for-december-29-2026",
+      "published_at": "2026-12-29T00:00:00Z",
+      "slug": "2026-12-29-lakeflow-designer-updates-for-december-29-2026",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "lakeflow designer"
+      ],
+      "body": "<p>The following updates are now available in Lakeflow Designer:</p>\n<ul>\n<li><strong>Sort by SQL expressions or all columns</strong>: A Sort operator row can now be a SQL expression, such as <code>length(name)</code>, and <strong>All N columns</strong> sorts by every input column. Existing Sort operators show an upgrade banner. Row order can change after you upgrade. See <a href=\"/azure/databricks/designer/built-in-operators#sort\">Sort</a>.</li>\n<li><strong>Parameter changes apply right away</strong>: The <strong>Parameters</strong> panel no longer has an <strong>Apply</strong> button. A changed value takes effect, and the preview refreshes, as soon as you make the change. See <a href=\"/azure/databricks/designer/parameters#define\">Define parameters</a>.</li>\n</ul>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Lakeflow Designer (Databricks, Dec 29 2026): Sort accepts SQL expressions and all-columns sort; Parameters apply immediately",
+        "tldr": [
+          "Sort operator rows can now be SQL expressions, e.g. length(name)",
+          "'All N columns' option sorts by every input column",
+          "Existing Sort operators show an upgrade banner; row order can change after upgrading",
+          "Parameters panel no longer has an Apply button; changes take effect and preview refreshes immediately"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Existing Sort operators show an upgrade banner. Row order can change after you upgrade, so review Sort outputs that feed downstream consumers. Parameter edits now take effect immediately with no Apply step. See the Sort and Define parameters docs linked in the release notes.",
+        "impact": "Teams using Lakeflow Designer Sort operators should review existing Sort steps after upgrading, since row order may change, and expect parameter edits to apply instantly.",
+        "risk": "low",
+        "audience": [
+          "data engineers"
         ]
       }
     },
@@ -1766,6 +1861,37 @@
       }
     },
     {
+      "id": "databricks-azure--2026-12-22-custom-model-serving-is-now-available-in-jioindi",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Custom Model Serving is now available in jioindiawest",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#custom-model-serving-is-now-available-in-jioindiawest",
+      "published_at": "2026-12-22T00:00:00Z",
+      "slug": "2026-12-22-custom-model-serving-is-now-available-in-jioindi",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "model serving"
+      ],
+      "body": "<p>You can now create Custom Model Serving endpoints with CPU serving in the <code>jioindiawest</code> region. See <a href=\"/azure/databricks/resources/feature-region-support#azure-model-serving\">Model serving features availability</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
+    },
+    {
       "id": "openai-release-notes--2026-12-22-new-data-for-company-and-fund-research",
       "source_id": "openai-release-notes",
       "source_name": "OpenAI Release Notes",
@@ -2447,107 +2573,6 @@
         "audience": [
           "data engineers",
           "platform"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-adobe-analytics-connector-is-available-in-beta",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Adobe Analytics connector is available in Beta",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#adobe-analytics-connector-is-available-in-beta",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-adobe-analytics-connector-is-available-in-beta",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "ingestion",
-        "lakeflow connect"
-      ],
-      "body": "<p>The managed <a href=\"/azure/databricks/ingestion/lakeflow-connect/adobe-analytics\">Adobe Analytics connector</a> is now available in Beta in Lakeflow Connect. Workspace admins can enable <strong>Lakeflow Connect for Adobe Analytics</strong> on the <a href=\"/azure/databricks/admin/workspace-settings/manage-previews\"><strong>Previews</strong> page</a>.</p>\n<p>Use the connector to ingest custom reports from Adobe Analytics into Azure Databricks. Define each report's report suites, metrics, calculated metrics, dimensions, and segments, and the connector fetches the data from the Adobe Analytics Reporting API 2.0 at an aggregation window you choose, such as hourly or daily.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Databricks Lakeflow Connect adds Adobe Analytics connector in Beta (Dec 2026)",
-        "tldr": [
-          "Managed Adobe Analytics connector is now in Beta in Lakeflow Connect",
-          "Enabled by workspace admins on the Previews page",
-          "Ingests custom Adobe Analytics reports via Reporting API 2.0",
-          "Report config covers report suites, metrics, calculated metrics, dimensions, and segments",
-          "Aggregation window is selectable, e.g. hourly or daily"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "No migration required. Workspace admins who want to evaluate the connector must enable Lakeflow Connect for Adobe Analytics on the Previews page. The notes do not describe authentication setup, rate limits, or pricing.",
-        "impact": "Teams wanting Adobe Analytics data in Azure Databricks can trial the Beta connector via Lakeflow Connect after an admin enables it, but should treat it as Beta and verify report configuration and aggregation window choices before relying on it in production.",
-        "risk": "low",
-        "audience": [
-          "data engineers",
-          "platform admins"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-control-who-receives-email-notifications-from-yo",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Control who receives email notifications from your account (Beta)",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#control-who-receives-email-notifications-from-your-account-beta",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-control-who-receives-email-notifications-from-yo",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "administration"
-      ],
-      "body": "<p>Account admins can now control which email addresses outside the account receive Azure Databricks email notifications, such as job, pipeline, and alert notifications. Approve email domains, and allow or block individual recipients, on the <strong>Notifications</strong> tab of the account console settings. Existing recipients keep receiving notifications. Account admins can turn on the <strong>Notification Recipient Admin Controls</strong> preview from the account console <a href=\"/azure/databricks/admin/workspace-settings/manage-previews#account\"><strong>Previews</strong> page</a>. This feature is in <a href=\"/azure/databricks/release-notes/release-types\">Beta</a>.</p>\n<p>See <a href=\"/azure/databricks/admin/account-settings/notification-recipients\">Control who receives email notifications</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Azure Databricks adds account-level control over external email notification recipients (Beta)",
-        "tldr": [
-          "Account admins can approve email domains and allow or block individual external recipients for job, pipeline, and alert email notifications",
-          "Configured on the Notifications tab of the account console settings",
-          "Controlled by the Notification Recipient Admin Controls preview, enabled from the account console Previews page",
-          "Feature is in Beta; existing recipients continue receiving notifications"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "To use the feature, an account admin enables the Notification Recipient Admin Controls preview from the account console Previews page, then configures approved domains and allowed or blocked recipients on the Notifications tab of account console settings. Existing recipients are not affected. See https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#control-who-receives-email-notifications-from-your-account-beta for details.",
-        "impact": "If your team sends job, pipeline, or alert emails to addresses outside the account, consider enabling this Beta preview to restrict recipients, noting that existing recipients keep receiving notifications and the feature is still Beta.",
-        "risk": "low",
-        "audience": [
-          "platform",
-          "security",
-          "data engineers"
         ]
       }
     },

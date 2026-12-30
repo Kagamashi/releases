@@ -5,8 +5,16 @@
     <link>https://kagamashi.github.io/releases/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 16:07:01 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:51:08 +0000</lastBuildDate>
     <atom:link href="https://kagamashi.github.io/releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Databricks Terraform Provider v1.150.0</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-terraform/v1.150.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.150.0/</guid>
+      <pubDate>Wed, 30 Dec 2026 05:51:08 +0000</pubDate>
+      <category>data</category>
+      <description>Databricks Terraform Provider v1.150.0: new permissions args, job accelerator pool attribute, destroy warnings for 13 resources</description>
+    </item>
     <item>
       <title>Databricks CLI v1.34.0</title>
       <link>https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/</link>
@@ -14,6 +22,14 @@
       <pubDate>Tue, 29 Dec 2026 16:07:01 +0000</pubDate>
       <category>data</category>
       <description>Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections</description>
+    </item>
+    <item>
+      <title>Azure Databricks Lakeflow Designer updates for December 29, 2026</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Lakeflow Designer (Databricks, Dec 29 2026): Sort accepts SQL expressions and all-columns sort; Parameters apply immediately</description>
     </item>
     <item>
       <title>Azure Databricks Cross-workspace access is now generally available</title>
@@ -240,6 +256,14 @@
       <description>Databricks AI Functions Async API drops text and path row keys starting January 31, 2027</description>
     </item>
     <item>
+      <title>Azure Databricks Custom Model Serving is now available in jioindiawest</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>You can now create Custom Model Serving endpoints with CPU serving in the jioindiawest region. See Model serving features availability .</description>
+    </item>
+    <item>
       <title>OpenAI Release Notes New data for company and fund research</title>
       <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
@@ -376,36 +400,12 @@
       <description>Azure Databricks Lakewatch: per-run stats panel added to datasource Run history tab</description>
     </item>
     <item>
-      <title>Azure Databricks Adobe Analytics connector is available in Beta</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-adobe-analytics-connector-is-available-in-beta/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Databricks Lakeflow Connect adds Adobe Analytics connector in Beta (Dec 2026)</description>
-    </item>
-    <item>
-      <title>Azure Databricks Control who receives email notifications from your account (Beta)</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-control-who-receives-email-notifications-from-yo/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Azure Databricks adds account-level control over external email notification recipients (Beta)</description>
-    </item>
-    <item>
       <title>OpenAI Release Notes GPT-6.2 Cyber in the Responses API</title>
       <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)</description>
-    </item>
-    <item>
-      <title>Ollama v0.40.25</title>
-      <link>https://kagamashi.github.io/releases/r/ollama/v0.40.25/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.25/</guid>
-      <pubDate>Sat, 19 Dec 2026 09:09:59 +0000</pubDate>
-      <category>ai</category>
-      <description>Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</description>
     </item>
   </channel>
 </rss>
