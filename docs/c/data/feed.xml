@@ -40,6 +40,14 @@
       <description>Azure Databricks: cross-workspace access for serverless workloads now generally available</description>
     </item>
     <item>
+      <title>Azure Databricks Outlook connector (GA)</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-27-outlook-connector-ga/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-27-outlook-connector-ga/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</description>
+    </item>
+    <item>
       <title>Azure Databricks Zerobus Ingest persistent streams are in Beta</title>
       <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</guid>
@@ -54,6 +62,14 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release</description>
+    </item>
+    <item>
+      <title>Azure Databricks Lakebase system tables are now generally available</title>
+      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>data</category>
+      <description>Lakebase system tables reach GA: Postgres logs, query stats, and compute metrics in system.lakebase</description>
     </item>
     <item>
       <title>Databricks CLI v1.33.0</title>
@@ -158,22 +174,6 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)</description>
-    </item>
-    <item>
-      <title>Azure Databricks Unwrap Cribl text logs in Lakewatch</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-unwrap-cribl-text-logs-in-lakewatch/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs</description>
-    </item>
-    <item>
-      <title>Azure Databricks View the stats of a single Lakewatch datasource run</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-view-the-stats-of-a-single-lakewatch-datasource/</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <category>data</category>
-      <description>Azure Databricks Lakewatch: per-run stats panel added to datasource Run history tab</description>
     </item>
     <item>
       <title>Dagster 1.13.35</title>

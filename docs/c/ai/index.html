@@ -38,7 +38,7 @@
       <a href="../../c/ai/"
          class="nav-link is-active">
         AI &amp; Models
-<span class="nav-count">67</span>      </a>
+<span class="nav-count">68</span>      </a>
       <a href="../../c/data/"
          class="nav-link">
         Data &amp; Orchestration
@@ -75,11 +75,11 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>61</dd>
+        <dd>62</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>10</dd>
+        <dd>11</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -130,8 +130,46 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <p class="result-count" id="result-count" aria-live="polite"></p>
 
   <div class="release-list view-cards" id="release-list">
-        <div class="timeline-separator" data-month="2026-12">25 Dec 2026</div>
+        <div class="timeline-separator" data-month="2026-12">30 Dec 2026</div>
 <article class="card"
+         data-id="openai-python--v3.77.0"
+         data-source="openai-python"
+         data-source-name="OpenAI Python SDK"
+         data-category="ai"
+         data-vendor="OpenAI"
+         data-risk="high"
+         data-date="2026-12-30T20:52:45Z"
+         data-first-seen="2026-12-30T23:32:01Z"
+         data-flags="breaking"
+         data-search="openai python sdk openai v3.77.0 v3.77.0 sdk python openai-python v3.77.0: models pagination, org/api-key settings apis, and a type-check break on prompt_cache_breakpoint=none breaking for type-checked code: in responses requests, an explicit none for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed. models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns none, use include_cursor=true or has_next_page(). new organization profile, service tier, and api key creation settings endpoints, available in both sync and async clients. adds api key expiry policy retrieval, cyber and daybreak blue project access settings, and gpt-6.2-cyber in allmodels and responsesmodel types. agents, webhooks, costs, and live features added, including new session error codes and the agent.session.async_action_requested event.">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">
+        AI &amp; Models
+      </span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking</span>      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="openai-python"
+            aria-label="Pin OpenAI Python SDK to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/openai-python/v3.77.0/">
+      <span class="card-product">OpenAI Python SDK</span>
+<span class="card-version">v3.77.0</span>    </a>
+  </h3>
+
+
+  <ul class="card-tldr">
+<li>Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.</li><li>Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().</li><li>New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.</li>  </ul>
+
+  <div class="card-meta">
+    <time datetime="2026-12-30T20:52:45Z" title="30 Dec 2026">today</time>
+    <span class="card-vendor">OpenAI</span>
+    <a class="card-permalink" href="../../r/openai-python/v3.77.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
          data-id="vllm--v0.36.0"
          data-source="vllm"
          data-source-name="vLLM"
@@ -2407,7 +2445,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
 <li>Chat templates now honor tokenizer-configured control-token sanitization (#51599)</li><li>Fixes Gemma 4 per-layer inputs under tensor parallelism (#51566)</li><li>Fixes the default value of activate_past_recording (#51640)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-02T17:30:34Z" title="02 Dec 2026">3 weeks ago</time>
+    <time datetime="2026-12-02T17:30:34Z" title="02 Dec 2026">4 weeks ago</time>
     <span class="card-vendor">Hugging Face</span>
     <a class="card-permalink" href="../../r/transformers/v5.25.1/">Details &rarr;</a>
   </div>
@@ -2850,7 +2888,7 @@ Model launches, deprecations and platform changes from Anthropic, OpenAI and Goo
   <div class="wrap footer-inner">
     <p>
       Updated 30 Dec 2026 ·
-      67 releases from 10 sources ·
+      68 releases from 10 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>
   </div>

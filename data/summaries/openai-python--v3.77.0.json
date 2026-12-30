@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "openai-python--v3.77.0",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-30T23:32:30Z",
+  "summary": {
+    "headline": "openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None",
+    "tldr": [
+      "Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.",
+      "Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().",
+      "New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.",
+      "Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.",
+      "Agents, webhooks, costs, and Live features added, including new session error codes and the agent.session.async_action_requested event."
+    ],
+    "breaking": [
+      "Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None."
+    ],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "Remove any explicit prompt_cache_breakpoint=None arguments in Responses requests, or run a type checker to find them. Pagination code using next_page_info() still gets None, so switch to include_cursor=True or has_next_page() if you need cursor details. Changes to external_key_id must be sent in a separate request from other project access updates.",
+    "impact": "Teams passing prompt_cache_breakpoint=None should remove it before upgrading, since type checkers will now fail the build; teams using Models pagination should adopt has_next_page() or include_cursor=True.",
+    "risk": "high",
+    "audience": [
+      "platform engineers",
+      "data engineers",
+      "security",
+      "backend developers using the Python SDK"
+    ]
+  }
+}

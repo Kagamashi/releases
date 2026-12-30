@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Python SDK v3.77.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/releases/r/openai-python/v3.77.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Releases">
+<meta property="og:title" content="OpenAI Python SDK v3.77.0">
+<meta property="og:description" content="openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None">
+<meta property="og:url" content="https://kagamashi.github.io/releases/r/openai-python/v3.77.0/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/openai-python--v3.77.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Releases" href="https://kagamashi.github.io/releases/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Releases</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/ai/">AI &amp; Models</a>
+    <span aria-hidden="true">/</span>
+    <span>OpenAI Python SDK</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #8b5cf6">AI &amp; Models</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-tag">sdk</span><span class="chip chip-tag">python</span>    </div>
+
+    <h1>
+      OpenAI Python SDK
+<span class="release-version">v3.77.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>OpenAI</strong>
+      · published <time datetime="2026-12-30T20:52:45Z">30 Dec 2026</time>
+      (today)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/openai/openai-python/releases/tag/v3.77.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**OpenAI Python SDK v3.77.0** \u2014 30 Dec 2026\n\nopenai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None\n\n- Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.\n- Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().\n- New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.\n- Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.\n\n**Breaking changes**\n- Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None.\n\n[Details](https://kagamashi.github.io/releases/r/openai-python/v3.77.0/) \u00b7 [Original release notes](https://github.com/openai/openai-python/releases/tag/v3.77.0)", "plain": "OpenAI Python SDK v3.77.0 - 30 Dec 2026\n\nopenai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None\n\n* Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.\n* Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().\n* New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.\n* Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.\n\nImpact: Teams passing prompt_cache_breakpoint=None should remove it before upgrading, since type checkers will now fail the build; teams using Models pagination should adopt has_next_page() or include_cursor=True.\n\nDetails: https://kagamashi.github.io/releases/r/openai-python/v3.77.0/\nRelease notes: https://github.com/openai/openai-python/releases/tag/v3.77.0", "slack": "*OpenAI Python SDK v3.77.0* \u2014 30 Dec 2026\nopenai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None\n\u2022 Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.\n\u2022 Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().\n\u2022 New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.\n\u2022 Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.\n:warning: Breaking: Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None.\n\u003chttps://kagamashi.github.io/releases/r/openai-python/v3.77.0/|Details\u003e \u00b7 \u003chttps://github.com/openai/openai-python/releases/tag/v3.77.0|Original release notes\u003e", "subject": "[Releases] OpenAI Python SDK v3.77.0", "title": "OpenAI Python SDK v3.77.0", "url": "https://kagamashi.github.io/releases/r/openai-python/v3.77.0/"}</script>
+  </header>
+
+  <section class="summary-grid">
+    <p class="summary-headline">openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None</p>
+
+    <div class="panel panel-tldr">
+      <h2>TL;DR</h2>
+      <ul><li>Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.</li><li>Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().</li><li>New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.</li><li>Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.</li><li>Agents, webhooks, costs, and Live features added, including new session error codes and the agent.session.async_action_requested event.</li></ul>
+    </div>
+
+    <div class="panel panel-breaking">
+      <h2>Breaking changes</h2>
+      <ul><li>Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None.</li></ul>
+    </div>
+
+
+
+    <div class="panel panel-impact">
+      <h2>What this means for us</h2>
+<p>Teams passing prompt_cache_breakpoint=None should remove it before upgrading, since type checkers will now fail the build; teams using Models pagination should adopt has_next_page() or include_cursor=True.</p><p class="upgrade-notes"><strong>Upgrade notes:</strong> Remove any explicit prompt_cache_breakpoint=None arguments in Responses requests, or run a type checker to find them. Pagination code using next_page_info() still gets None, so switch to include_cursor=True or has_next_page() if you need cursor details. Changes to external_key_id must be sent in a separate request from other project access updates.</p>      <p class="audience"><span class="chip chip-tag">platform engineers</span><span class="chip chip-tag">data engineers</span><span class="chip chip-tag">security</span><span class="chip chip-tag">backend developers using the Python SDK</span></p>
+    </div>
+    <p class="ai-note">Summary generated from the release notes below. Always check the original before acting on it.</p>
+  </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h5><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0" rel="nofollow">3.77.0</a> (2026-12-29)</h5>
+<h6>Compatibility notes</h6>
+<ul>
+<li><strong>Video inputs.</strong> In stable and beta Responses requests, omit <code>prompt_cache_breakpoint</code> when you do not need it. The field remains optional, but type checkers now reject an explicit <code>None</code>.</li>
+<li><strong>Model pagination.</strong> On a Models page, <code>next_page_info()</code> still returns <code>None</code> for compatibility. Use <code>next_page_info(include_cursor=True)</code> to inspect the next request or <code>has_next_page()</code> to check for more results. Both clients support these methods.</li>
+</ul>
+<h6>Features</h6>
+<ul>
+<li><strong>Models.</strong> List models with cursor pagination and automatic iteration. Use <code>after</code>, <code>limit</code>, and <code>order</code> to control the results. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4546" rel="nofollow">#4546</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/0804861b046b819b56c0ad619a0db4ca06c7a235" rel="nofollow">0804861</a>)</li>
+<li><strong>Model types.</strong> The <code>AllModels</code> and <code>ResponsesModel</code> types now include <code>gpt-6.2-cyber</code>.</li>
+<li><strong>Agents.</strong> Start sessions with user, developer, and assistant messages, past function calls, and their outputs.</li>
+<li><strong>Session errors.</strong> Handle <code>api_key_spend_limit_exceeded</code> and <code>audio_input_unavailable</code> on agent turns.</li>
+<li><strong>Webhooks.</strong> Receive the session, turn, and call IDs in the new <code>agent.session.async_action_requested</code> event.</li>
+<li><strong>Organization settings.</strong> Retrieve and update the organization profile, service tier settings, and API key creation settings with either the synchronous or asynchronous client. (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4551" rel="nofollow">#4551</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/feea9da036222246eecef6fcdd8778c57734be6b" rel="nofollow">feea9da</a>)</li>
+<li><strong>API keys.</strong> Retrieve organization and project expiry policies, including the effective project limit and which policy sets it.</li>
+<li><strong>Project access.</strong> Read Cyber access settings, update Daybreak Blue access, and compare previous and current Daybreak settings in audit logs. Send changes to <code>external_key_id</code> in a separate request.</li>
+<li><strong>Costs.</strong> Use typed model-family filters and read <code>list_amount</code> for costs before discounts and incentives.</li>
+<li><strong>Responses.</strong> Select the Cyber access mode when counting input tokens in the stable and beta APIs.</li>
+<li><strong>Live.</strong> Set audio output gain, read billable video duration, and receive Instant Connect application data in <code>live.transport.connected</code> webhooks.</li>
+</ul>
+<h6>Chores</h6>
+<ul>
+<li><strong>api:</strong> clarify PDF uploads and audio translation inputs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4583" rel="nofollow">#4583</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/a44f21b02af2982727e5fa7b58f3be820e58115c" rel="nofollow">a44f21b</a>)</li>
+<li><strong>api:</strong> separate fresh and saved image edit examples (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4584" rel="nofollow">#4584</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/bf69c6d0b4cd2891da381c2caff3f16048f998b3" rel="nofollow">bf69c6d</a>)</li>
+<li><strong>deps-dev:</strong> bump the python-maintenance group with 5 updates (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4537" rel="nofollow">#4537</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/3e432ed070623e8b2ea7e131d06b297ca0d36b73" rel="nofollow">3e432ed</a>)</li>
+<li><strong>deps:</strong> bump actions/create-github-app-token from 3.4.0 to 3.5.0 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4573" rel="nofollow">#4573</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/0474c8fc18f136d0a34be627e10d9637733a651e" rel="nofollow">0474c8f</a>)</li>
+<li><strong>deps:</strong> bump googleapis/release-please-action from 5.0.2 to 5.0.4 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4572" rel="nofollow">#4572</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/20a36d638384db3e4fdb7fb0fd870d06a802a6c2" rel="nofollow">20a36d6</a>)</li>
+<li><strong>deps:</strong> bump openai/codex-action from 1.15 to 1.16 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4571" rel="nofollow">#4571</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/8aa5ecc547e5d3f563d6b22669265d17ac2541a4" rel="nofollow">8aa5ecc</a>)</li>
+<li><strong>deps:</strong> bump the codeql group with 2 updates (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4570" rel="nofollow">#4570</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/afa7ba95353001646332e3aca6c9bcc0073951ea" rel="nofollow">afa7ba9</a>)</li>
+<li><strong>deps:</strong> bump the python-maintenance group with 4 updates (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/issues/4569" rel="nofollow">#4569</a>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/openai/openai-python/commit/253c13aa809269857f2f6f9164fe005b1d9b43a8" rel="nofollow">253c13a</a>)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/openai-python/v3.76.1/">
+      <span>← Previous</span><strong>v3.76.1</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from OpenAI Python SDK</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/openai-python/v3.76.1/">v3.76.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-23T03:12:19Z">23 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.76.0/">v3.76.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-23T00:37:11Z">23 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.75.0/">v3.75.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-22T19:29:29Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.74.1/">v3.74.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-18T21:48:54Z">18 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/openai-python/v3.74.0/">v3.74.0</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-18T17:09:18Z">18 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/releases/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/releases/c/ai/">AI &amp; Models</a> ·
+  <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

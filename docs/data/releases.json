@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T13:20:13Z",
+  "generated_at": "2026-12-30T23:32:55Z",
   "stats": {
-    "total": 210,
-    "last_30_days": 124,
-    "breaking_30_days": 30,
+    "total": 211,
+    "last_30_days": 123,
+    "breaking_30_days": 31,
     "security_30_days": 14,
     "sources": 37
   },
@@ -495,6 +495,58 @@
   ],
   "releases": [
     {
+      "id": "openai-python--v3.77.0",
+      "source_id": "openai-python",
+      "source_name": "OpenAI Python SDK",
+      "vendor": "OpenAI",
+      "category": "ai",
+      "version": "v3.77.0",
+      "title": "v3.77.0",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+      "published_at": "2026-12-30T20:52:45Z",
+      "slug": "v3.77.0",
+      "tags": [
+        "sdk",
+        "python"
+      ],
+      "body": "## [3.77.0](https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0) (2026-12-29)\n\n\n### Compatibility notes\n\n* **Video inputs.** In stable and beta Responses requests, omit `prompt_cache_breakpoint` when you do not need it. The field remains optional, but type checkers now reject an explicit `None`.\n* **Model pagination.** On a Models page, `next_page_info()` still returns `None` for compatibility. Use `next_page_info(include_cursor=True)` to inspect the next request or `has_next_page()` to check for more results. Both clients support these methods.\n\n### Features\n\n* **Models.** List models with cursor pagination and automatic iteration. Use `after`, `limit`, and `order` to control the results. ([#4546](https://github.com/openai/openai-python/issues/4546)) ([0804861](https://github.com/openai/openai-python/commit/0804861b046b819b56c0ad619a0db4ca06c7a235))\n* **Model types.** The `AllModels` and `ResponsesModel` types now include `gpt-6.2-cyber`.\n* **Agents.** Start sessions with user, developer, and assistant messages, past function calls, and their outputs.\n* **Session errors.** Handle `api_key_spend_limit_exceeded` and `audio_input_unavailable` on agent turns.\n* **Webhooks.** Receive the session, turn, and call IDs in the new `agent.session.async_action_requested` event.\n* **Organization settings.** Retrieve and update the organization profile, service tier settings, and API key creation settings with either the synchronous or asynchronous client. ([#4551](https://github.com/openai/openai-python/issues/4551)) ([feea9da](https://github.com/openai/openai-python/commit/feea9da036222246eecef6fcdd8778c57734be6b))\n* **API keys.** Retrieve organization and project expiry policies, including the effective project limit and which policy sets it.\n* **Project access.** Read Cyber access settings, update Daybreak Blue access, and compare previous and current Daybreak settings in audit logs. Send changes to `external_key_id` in a separate request.\n* **Costs.** Use typed model-family filters and read `list_amount` for costs before discounts and incentives.\n* **Responses.** Select the Cyber access mode when counting input tokens in the stable and beta APIs.\n* **Live.** Set audio output gain, read billable video duration, and receive Instant Connect application data in `live.transport.connected` webhooks.\n\n\n### Chores\n\n* **api:** clarify PDF uploads and audio translation inputs ([#4583](https://github.com/openai/openai-python/issues/4583)) ([a44f21b](https://github.com/openai/openai-python/commit/a44f21b02af2982727e5fa7b58f3be820e58115c))\n* **api:** separate fresh and saved image edit examples ([#4584](https://github.com/openai/openai-python/issues/4584)) ([bf69c6d](https://github.com/openai/openai-python/commit/bf69c6d0b4cd2891da381c2caff3f16048f998b3))\n* **deps-dev:** bump the python-maintenance group with 5 updates ([#4537](https://github.com/openai/openai-python/issues/4537)) ([3e432ed](https://github.com/openai/openai-python/commit/3e432ed070623e8b2ea7e131d06b297ca0d36b73))\n* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#4573](https://github.com/openai/openai-python/issues/4573)) ([0474c8f](https://github.com/openai/openai-python/commit/0474c8fc18f136d0a34be627e10d9637733a651e))\n* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#4572](https://github.com/openai/openai-python/issues/4572)) ([20a36d6](https://github.com/openai/openai-python/commit/20a36d638384db3e4fdb7fb0fd870d06a802a6c2))\n* **deps:** bump openai/codex-action from 1.15 to 1.16 ([#4571](https://github.com/openai/openai-python/issues/4571)) ([8aa5ecc](https://github.com/openai/openai-python/commit/8aa5ecc547e5d3f563d6b22669265d17ac2541a4))\n* **deps:** bump the codeql group with 2 updates ([#4570](https://github.com/openai/openai-python/issues/4570)) ([afa7ba9](https://github.com/openai/openai-python/commit/afa7ba95353001646332e3aca6c9bcc0073951ea))\n* **deps:** bump the python-maintenance group with 4 updates ([#4569](https://github.com/openai/openai-python/issues/4569)) ([253c13a](https://github.com/openai/openai-python/commit/253c13aa809269857f2f6f9164fe005b1d9b43a8))",
+      "body_format": "markdown",
+      "compare_url": "https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0",
+      "first_seen_at": "2026-12-30T23:32:01Z",
+      "flags": {
+        "breaking": true,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "high",
+      "summary": {
+        "headline": "openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None",
+        "tldr": [
+          "Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.",
+          "Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().",
+          "New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.",
+          "Adds API key expiry policy retrieval, Cyber and Daybreak Blue project access settings, and gpt-6.2-cyber in AllModels and ResponsesModel types.",
+          "Agents, webhooks, costs, and Live features added, including new session error codes and the agent.session.async_action_requested event."
+        ],
+        "breaking": [
+          "Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None."
+        ],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "Remove any explicit prompt_cache_breakpoint=None arguments in Responses requests, or run a type checker to find them. Pagination code using next_page_info() still gets None, so switch to include_cursor=True or has_next_page() if you need cursor details. Changes to external_key_id must be sent in a separate request from other project access updates.",
+        "impact": "Teams passing prompt_cache_breakpoint=None should remove it before upgrading, since type checkers will now fail the build; teams using Models pagination should adopt has_next_page() or include_cursor=True.",
+        "risk": "high",
+        "audience": [
+          "platform engineers",
+          "data engineers",
+          "security",
+          "backend developers using the Python SDK"
+        ]
+      }
+    },
+    {
       "id": "databricks-terraform--v1.150.0",
       "source_id": "databricks-terraform",
       "source_name": "Databricks Terraform Provider",
@@ -696,6 +748,38 @@
           "security"
         ]
       }
+    },
+    {
+      "id": "databricks-azure--2026-12-27-outlook-connector-ga",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Outlook connector (GA)",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#outlook-connector-ga",
+      "published_at": "2026-12-27T00:00:00Z",
+      "slug": "2026-12-27-outlook-connector-ga",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "ingestion",
+        "lakeflow connect"
+      ],
+      "body": "<p>The managed Outlook connector in Lakeflow Connect is now generally available. See <a href=\"/azure/databricks/ingestion/lakeflow-connect/outlook-overview\">Outlook connector</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T23:32:01Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
     },
     {
       "id": "vllm--v0.36.0",
@@ -1069,6 +1153,55 @@
           "platform",
           "data engineers",
           "security"
+        ]
+      }
+    },
+    {
+      "id": "databricks-azure--2026-12-23-lakebase-system-tables-are-now-generally-availab",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Lakebase system tables are now generally available",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakebase-system-tables-are-now-generally-available",
+      "published_at": "2026-12-23T00:00:00Z",
+      "slug": "2026-12-23-lakebase-system-tables-are-now-generally-availab",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "lakebase"
+      ],
+      "body": "<p>You can query Postgres logs, query performance statistics, and compute metrics in <code>system.lakebase</code>. A workspace admin can enable <strong>Lakebase Observability in System Tables</strong> on the Previews page. See <a href=\"/azure/databricks/admin/system-tables/lakebase\">Lakebase system table reference</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2026-12-30T23:32:01Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": {
+        "headline": "Lakebase system tables reach GA: Postgres logs, query stats, and compute metrics in system.lakebase",
+        "tldr": [
+          "Lakebase system tables are now generally available in Azure Databricks (December 2026 release notes)",
+          "You can query Postgres logs, query performance statistics, and compute metrics from system.lakebase",
+          "A workspace admin must enable Lakebase Observability in System Tables on the Previews page",
+          "Reference: Lakebase system table reference in the Databricks docs"
+        ],
+        "breaking": [],
+        "security": [],
+        "deprecations": [],
+        "upgrade_notes": "No migration is described in the notes. To use the tables, a workspace admin enables Lakebase Observability in System Tables on the Previews page, then queries system.lakebase. See the Lakebase system table reference for schema details.",
+        "impact": "Teams running Lakebase should have a workspace admin enable Lakebase Observability in System Tables on the Previews page if they want to query Postgres logs, query performance statistics, and compute metrics from system.lakebase.",
+        "risk": "low",
+        "audience": [
+          "data engineers",
+          "platform"
         ]
       }
     },
@@ -2473,106 +2606,6 @@
           "data engineers",
           "platform",
           "governance"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-unwrap-cribl-text-logs-in-lakewatch",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Unwrap Cribl text logs in Lakewatch",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#unwrap-cribl-text-logs-in-lakewatch",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-unwrap-cribl-text-logs-in-lakewatch",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "security",
-        "lakewatch"
-      ],
-      "body": "<p>Lakewatch Cribl unwrapping now supports the <strong>Text</strong> input format, for Cribl records whose <code>_raw</code> value is a single line of text. Extract fields from each line with a text-extraction parser. You set the <strong>Text</strong> input format when you create a JSON or JSONL cloud storage datasource. See <a href=\"/azure/databricks/lakewatch/ingest-data/ingestion-methods/cloud-storage#unwrap-cribl-records\">Unwrap Cribl records</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Lakewatch adds Text input format for unwrapping Cribl _raw single-line logs",
-        "tldr": [
-          "Lakewatch Cribl unwrapping now accepts the Text input format",
-          "Applies to Cribl records whose _raw value is a single line of text",
-          "Fields are extracted per line with a text-extraction parser",
-          "Set the Text input format when creating a JSON or JSONL cloud storage datasource"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "No migration required. To use this, when creating a JSON or JSONL cloud storage datasource for Cribl records with single-line _raw text, set the Text input format and add a text-extraction parser. See Unwrap Cribl records in the source documentation.",
-        "impact": "Teams ingesting Cribl logs into Lakewatch with single-line text in _raw can now unwrap them by selecting the Text input format and a text-extraction parser; no existing pipelines are affected.",
-        "risk": "low",
-        "audience": [
-          "data engineers",
-          "platform"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-view-the-stats-of-a-single-lakewatch-datasource",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "View the stats of a single Lakewatch datasource run",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#view-the-stats-of-a-single-lakewatch-datasource-run",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-view-the-stats-of-a-single-lakewatch-datasource",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "security",
-        "lakewatch"
-      ],
-      "body": "<p>The <strong>Run history</strong> tab of a Lakewatch cloud storage or existing-table datasource now has a <strong>Stats</strong> column. It opens the <strong>Run Stats</strong> panel, which shows what one run read and wrote: its row and byte totals, a trend across the run's writes, and its parsed rows for each parser. See <a href=\"/azure/databricks/lakewatch/ingest-data/datasources#view-run-stats\">View a run's stats</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Azure Databricks Lakewatch: per-run stats panel added to datasource Run history tab",
-        "tldr": [
-          "Run history tab of Lakewatch cloud storage and existing-table datasources gains a Stats column",
-          "Stats column opens a Run Stats panel for a single datasource run",
-          "Panel shows rows and bytes read and written, a trend across the run's writes, and parsed rows per parser",
-          "Details are in the 'View a run's stats' documentation linked from the release note"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "No migration or configuration change is described in the notes. Existing Lakewatch datasources should show the new Stats column in the Run history tab; no action is required beyond optionally reviewing the linked 'View a run's stats' documentation.",
-        "impact": "Teams running Lakewatch cloud storage or existing-table datasources can now inspect per-run read/write row and byte totals and per-parser parsed rows from the Run history tab, which is useful for troubleshooting ingestion runs.",
-        "risk": "low",
-        "audience": [
-          "data engineers",
-          "platform"
         ]
       }
     },

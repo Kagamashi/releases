@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "databricks-azure--2026-12-23-lakebase-system-tables-are-now-generally-availab",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "generated_at": "2026-12-30T23:32:55Z",
+  "summary": {
+    "headline": "Lakebase system tables reach GA: Postgres logs, query stats, and compute metrics in system.lakebase",
+    "tldr": [
+      "Lakebase system tables are now generally available in Azure Databricks (December 2026 release notes)",
+      "You can query Postgres logs, query performance statistics, and compute metrics from system.lakebase",
+      "A workspace admin must enable Lakebase Observability in System Tables on the Previews page",
+      "Reference: Lakebase system table reference in the Databricks docs"
+    ],
+    "breaking": [],
+    "security": [],
+    "deprecations": [],
+    "upgrade_notes": "No migration is described in the notes. To use the tables, a workspace admin enables Lakebase Observability in System Tables on the Previews page, then queries system.lakebase. See the Lakebase system table reference for schema details.",
+    "impact": "Teams running Lakebase should have a workspace admin enable Lakebase Observability in System Tables on the Previews page if they want to query Postgres logs, query performance statistics, and compute metrics from system.lakebase.",
+    "risk": "low",
+    "audience": [
+      "data engineers",
+      "platform"
+    ]
+  }
+}
