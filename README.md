@@ -1,4 +1,4 @@
-# Releases
+# Release Radar
 
 Tracks the releases of the tools a data/platform team actually runs — Databricks, Airflow,
 Airbyte, Kubernetes, Terraform — plus the AI vendors whose models change under you
@@ -6,7 +6,73 @@ Airbyte, Kubernetes, Terraform — plus the AI vendors whose models change under
 breaking and security changes, optionally summarises each one with Claude, and publishes a
 static site on GitHub Pages where **every release has its own shareable link**.
 
-**Site:** https://kagamashi.github.io/releases/
+It is also an **MCP server**, so an AI agent can ask the same questions you would.
+
+**Site:** https://kagamashi.github.io/release-radar/
+
+---
+
+## Ask an agent
+
+```
+You:    We're on Kubernetes 1.30 and Terraform 1.16.0. Are we in trouble?
+
+Claude: Kubernetes 1.30 is past end of life — support ended 2025-07-15, so it stops
+        at 1.30.14 and gets no further security fixes. That one needs a plan.
+        Terraform 1.16.0 is 5 releases behind 1.17.3; two of them carry security
+        fixes, none are breaking, so that upgrade should be routine.
+```
+
+Three tools, no API key, no account:
+
+| Tool | Answers |
+|---|---|
+| `list_tools()` | Everything tracked — ~40 tools across AI, data, cloud, Kubernetes and IaC — with the newest release of each. |
+| `get_latest_release(tool)` | The newest **stable** release of one tool: version, date, breaking/security flags and the TL;DR. |
+| `check_version(tool, version)` | `latest` · `outdated` · `ahead` · `end_of_life` · `unknown` — plus what you missed and whether your release series is still supported. |
+
+### 30-second quickstart
+
+```bash
+git clone https://github.com/Kagamashi/release-radar && cd release-radar
+claude mcp add --scope project release-radar -- uv run --directory "$PWD" release-radar-mcp
+```
+
+That writes `.mcp.json` in the repository root. **VS Code reads the same file**, so one
+command sets up both — no second config to keep in sync. If you only want VS Code, write it
+by hand:
+
+```json
+{
+  "mcpServers": {
+    "release-radar": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/absolute/path/to/release-radar", "release-radar-mcp"]
+    }
+  }
+}
+```
+
+Then ask: *"Is my Airflow 2.9 still supported?"* · *"What changed in vLLM since 0.32?"* ·
+*"Which of the tools you track shipped a breaking change this month?"*
+
+### What it costs to answer
+
+`list_tools` and `get_latest_release` read `docs/data/releases.json` straight off disk —
+no network, no token, no rate limit. Only `check_version` reaches out, once, to
+[endoflife.date](https://endoflife.date) for the support verdict, cached for a day in
+`state/eol_cache.json`. If that lookup fails the tool still answers; the `eol` field is
+simply `null`.
+
+Where a version cannot be compared — six sources publish dated changelog entries rather
+than version numbers — the status is `unknown` with a reason, never a guessed "outdated".
+
+### Serving it over HTTP
+
+```bash
+uv run release-radar-mcp --transport streamable-http --port 3001   # http://127.0.0.1:3001/mcp
+```
 
 ---
 
@@ -44,15 +110,21 @@ and no hosting cost. GitHub Actions runs the pipeline twice a day.
 ## Quick start (local)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+uv sync --all-extras                      # creates .venv, installs everything, pins via uv.lock
 
-python -m freshener check                 # validate the config, print what is tracked
+uv run python -m freshener check          # validate the config, print what is tracked
 GITHUB_TOKEN=$(gh auth token) \
-  python -m freshener fetch               # pull releases (anonymous works, 60 req/h)
-python -m freshener build                 # render docs/
-python -m http.server -d docs 8000        # open http://localhost:8000
+  uv run python -m freshener fetch        # pull releases (anonymous works, 60 req/h)
+uv run python -m freshener build          # render docs/
+uv run python -m http.server -d docs 8000 # open http://localhost:8000
+
+uv run pytest -q                          # 117 tests, no network
+uv run ruff check .
 ```
+
+Dependencies live in `pyproject.toml` under three extras — `pipeline` (the site),
+`mcp` (the server) and `dev` — with exact versions in `uv.lock`. Install
+[uv](https://docs.astral.sh/uv/) first; it fetches the right Python itself.
 
 Commands:
 
@@ -194,7 +266,7 @@ Send one manually: **Actions → Refresh releases → Run workflow → `send_dig
 ## Sharing a single release
 
 Every release gets its own page, for example
-`https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus/`.
+`https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-zerobus/`.
 
 That page carries `og:title`, `og:description` and a generated `og:image`, so pasting the
 link into Slack or Teams produces a proper preview card. Next to it, `release.md` is the
@@ -215,6 +287,12 @@ freshener/            pipeline package
   ogimage.py          Open Graph PNGs
   notify.py           SMTP digests
   cli.py              python -m freshener …
+release_radar_mcp/    MCP server package
+  server.py           the MCPServer object and its three tools
+  catalog.py          loads the catalogue, resolves "k8s" → kubernetes
+  versions.py         version normalisation and comparison
+  eol.py              endoflife.date client + day-long on-disk cache
+  cli.py              release-radar-mcp … (stdio / streamable-http)
 sources.yaml          the source catalogue
 settings.yaml         site, retention, summary and digest settings
 subscribers.yaml      digest recipients
@@ -222,8 +300,13 @@ templates/ assets/    page templates, CSS and JS (no npm, no build step)
 data/summaries/       committed AI summary cache
 state/                ETags, last run status, digest markers
 docs/                 generated site (GitHub Pages serves this folder)
+docs/DECISIONS.md     why things are the way they are, with sources
 tests/                pytest, no network
 ```
+
+The MCP server reads the pipeline's output rather than reimplementing it: it imports
+`load_config`, `Store` and `retained_for` from `freshener` and adds nothing to the fetch
+path. Adding a source to `sources.yaml` therefore adds it to the server too.
 
 GitHub Pages is configured as **branch `main`, folder `/docs`**. `docs/.nojekyll` is
 generated so Pages serves the files as-is.
@@ -242,7 +325,10 @@ generated so Pages serves the files as-is.
 - **Retention** is set in `settings.yaml`: `docs/data/releases.json` holds 180 days
   (15 per source) and `docs/data/history.json` a year (40 per source). The three newest
   entries of every source are always kept, so a dormant tool still shows its current version.
-- **Tests:** `python -m pytest -q` — no network, run on every PR.
+- **Tests:** `uv run pytest -q` — no network, run on every PR against Python 3.12 and 3.13,
+  alongside `ruff check` and a gitleaks scan of the full history.
+- **Secrets:** `pre-commit install` once per clone wires up gitleaks, ruff and the usual
+  hygiene hooks. Configuration goes through `.env` (see `.env.example`), never the repo.
 - **The build is reproducible on purpose.** Pages and data files are only rewritten when
   their content actually changes (timestamps are day-precision, the per-run check time
   lives in `docs/data/status.json`), so a run that finds nothing new produces an empty
