@@ -203,7 +203,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">yesterday</time>
+    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">2 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.34.0/">Details &rarr;</a>
   </div>
@@ -1247,7 +1247,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Asset backfill ticks and run submission make fewer database queries per run; runs are no longer reloaded from the DB after most status changes</li><li>New `priorityClassName` support for Deployments in the Dagster Helm chart</li><li>dagster-dbt: `build_dbt_asset_selection` and `build_schedule_from_dbt_selection` raise a descriptive error instead of `StopIteration` when a `@dbt_assets` selection matches no nodes</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-10T17:41:41Z" title="10 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-10T17:41:41Z" title="10 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">Dagster Labs</span>
     <a class="card-permalink" href="../../r/dagster/1.13.33/">Details &rarr;</a>
   </div>
@@ -1476,7 +1476,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>AI tools installed by an earlier CLI are now updated automatically on the first run of each new CLI version; disable with `databricks aitools auto-install disable` or `DATABRICKS_AITOOLS_AUTO_INSTALL=false`.</li><li>`databricks api` now rejects array and object fields in `--json` on GET, HEAD and DELETE, and only sends `Content-Type: application/json` with a request body.</li><li>`bundle validate --strict` now fails on duplicate YAML keys, which will become a hard error in a future release.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-03T15:14:44Z" title="03 Dec 2026">3 weeks ago</time>
+    <time datetime="2026-12-03T15:14:44Z" title="03 Dec 2026">4 weeks ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.30.0/">Details &rarr;</a>
   </div>
