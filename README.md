@@ -1,3 +1,5 @@
+<img src=".github/assets/icon.svg" alt="" width="80" height="80">
+
 # Release Radar
 
 Tracks the releases of the tools a data/platform team actually runs — Databricks, Airflow,
