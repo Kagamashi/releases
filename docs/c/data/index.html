@@ -165,7 +165,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels</li><li>databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id</li><li>13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">today</time>
+    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">yesterday</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-terraform/v1.150.0/">Details &rarr;</a>
   </div>
@@ -242,7 +242,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Sort operator rows can now be SQL expressions, e.g. length(name)</li><li>&#39;All N columns&#39; option sorts by every input column</li><li>Existing Sort operators show an upgrade banner; row order can change after upgrading</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">yesterday</time>
+    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">2 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">Details &rarr;</a>
   </div>
@@ -281,7 +281,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Cross-workspace access for serverless workloads is now generally available (GA).</li><li>Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.</li><li>Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/">Details &rarr;</a>
   </div>
@@ -319,7 +319,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">4 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-27-outlook-connector-ga/">Details &rarr;</a>
   </div>
@@ -1053,7 +1053,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Bundle resource keys containing `*` are now rejected; `bundle destroy`, `bundle deployment unbind` and `bundle summary` only warn.</li><li>`bundle plan -o json` reports `update` instead of `resize` and `update_id`, and `bundle deploy --plan` rejects plans saved by earlier CLI versions.</li><li>JSON input such as `--json` and `variable-overrides.json` now fails on content after a stray closing `}` or `]`.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-17T11:57:40Z" title="17 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-17T11:57:40Z" title="17 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.32.0/">Details &rarr;</a>
   </div>
@@ -1285,7 +1285,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>SSH tunnel server from `databricks ssh connect` now negotiates only post-quantum hybrid key exchange or `ecdh-sha2-nistp384`; clients offering neither hybrid need `ecdh-sha2-nistp384`.</li><li>Bundle validation now rejects app `config.env` entries with neither `value` nor `value_from`, and rejects `job_runs` `lifecycle.triggers.on_value_change` on a whole resource.</li><li>`bundle validate`, `plan` and `deploy` now error on a job `table_update` trigger listing several tables without a condition.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-10T09:52:57Z" title="10 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-10T09:52:57Z" title="10 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.31.0/">Details &rarr;</a>
   </div>
@@ -1514,7 +1514,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Features: artifact source account lists may now be empty or omitted to include all accounts in the selected deployment.</li><li>BigQuery dataset location is now read via the BigQuery API instead of INFORMATION_SCHEMA.SCHEMATA, avoiding the INFORMATION_SCHEMA rate limit.</li><li>state:modified and state:modified.macros now select a model when only an adapter.dispatch implementation of a macro it calls changes.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-03T09:55:57Z" title="03 Dec 2026">3 weeks ago</time>
+    <time datetime="2026-12-03T09:55:57Z" title="03 Dec 2026">4 weeks ago</time>
     <span class="card-vendor">dbt Labs</span>
     <a class="card-permalink" href="../../r/dbt-core/v2.0.15/">Details &rarr;</a>
   </div>
@@ -3343,7 +3343,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 30 Dec 2026 ·
+      Updated 31 Dec 2026 ·
       79 releases from 15 sources ·
       <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
     </p>
