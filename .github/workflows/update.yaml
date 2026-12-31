@@ -1,9 +1,19 @@
 name: Refresh releases
 
+# PAUSED 2026-12-31 - manual dispatch only.
+#
+# This workflow is not read-only: it commits to the default branch, republishes
+# the GitHub Pages site and, on the schedule, can send e-mail digests. While the
+# project is paused, nothing should do any of that unattended.
+#
+# To resume, uncomment the two cron entries below. The `digest` job at the bottom
+# is gated on `github.event_name == 'schedule'`, so scheduled digests stay off
+# until they come back too; a one-off digest is still available through the
+# `send_digest` input here.
 on:
-  schedule:
-    - cron: "0 6 * * *"
-    - cron: "0 14 * * *"
+  # schedule:
+  #   - cron: "0 6 * * *"
+  #   - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       backfill:

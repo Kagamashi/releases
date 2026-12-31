@@ -10,6 +10,11 @@ It is also an **MCP server**, so an AI agent can ask the same questions you woul
 
 **Site:** https://kagamashi.github.io/release-radar/
 
+> **Paused.** Development stopped on 2026-12-31 and the twice-daily refresh is switched off
+> (`update.yaml` is manual dispatch only), so the site will go stale until it is switched
+> back on. [**NEXT.md**](NEXT.md) has the current status, the next steps and the open
+> decisions.
+
 ---
 
 ## Ask an agent

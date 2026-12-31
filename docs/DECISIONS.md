@@ -140,15 +140,17 @@ address in a tracked file is `example.com` or `example.test`.
 
 Removing them means rewriting the history of a public repository and force-pushing: every
 SHA changes, every clone, fork and permalink breaks, and GitHub keeps unreferenced objects
-reachable for a while regardless. The decision is to **leave the objects alone** and fix
-forward:
+reachable for a while regardless. The decision is to **leave the objects alone** and set
+`git config user.email` per clone, so no further commit can carry one.
 
-- `.mailmap` maps both addresses onto the private one, which `git log`, `git shortlog`,
-  `git blame` and most forge UIs honour.
-- `git config user.email` is set per-clone so no further commit carries one.
+A `.mailmap` was added first and then removed. It would have made `git log`, `git shortlog`
+and `git blame` render the canonical name — but a mailmap can only map an address by naming
+it, so it put both employer domains in plaintext in a tracked file at HEAD. That is a
+greppable file where there had only been commit metadata: worse in form, for a cosmetic gain
+on 14 old commits. Not worth the trade.
 
-This is a deliberate trade, not an oversight, and it is tracked as an open issue so the
-decision can be revisited rather than forgotten.
+This is a deliberate decision, not an oversight, and it is tracked as an open issue so it
+can be revisited rather than forgotten.
 
 ### Configuration goes through `.env`
 
