@@ -9,4 +9,4 @@ Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API strea
 - Fixed the macOS install script failing to launch Ollama on some systems (#16640)
 
 Source: https://github.com/ollama/ollama/releases/tag/v0.40.26
-Permalink: https://kagamashi.github.io/releases/r/ollama/v0.40.26/
+Permalink: https://kagamashi.github.io/release-radar/r/ollama/v0.40.26/

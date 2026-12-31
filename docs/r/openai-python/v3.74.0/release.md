@@ -8,4 +8,4 @@ OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, 
 - examples: embedding billing pauses can be shared across local workers (example code, not SDK runtime)
 
 Source: https://github.com/openai/openai-python/releases/tag/v3.74.0
-Permalink: https://kagamashi.github.io/releases/r/openai-python/v3.74.0/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-python/v3.74.0/

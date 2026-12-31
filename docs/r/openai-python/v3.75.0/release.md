@@ -9,4 +9,4 @@ OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry dea
 - Many example-script fixes to rate-limit, Flex, and billing-denial handling; no breaking changes or CVEs listed.
 
 Source: https://github.com/openai/openai-python/releases/tag/v3.75.0
-Permalink: https://kagamashi.github.io/releases/r/openai-python/v3.75.0/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/

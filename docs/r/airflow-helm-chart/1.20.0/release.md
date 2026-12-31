@@ -18,4 +18,4 @@ Airflow Helm Chart 1.20.0: drops Airflow <2.11 support, moves worker config to w
 - Removing the automatic prefix stops client_secret-type values from appearing in Airflow UI Admin -> Configuration (#60750); no CVE identifiers listed
 
 Source: https://github.com/apache/airflow/releases/tag/helm-chart/1.20.0
-Permalink: https://kagamashi.github.io/releases/r/airflow-helm-chart/1.20.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow-helm-chart/1.20.0/

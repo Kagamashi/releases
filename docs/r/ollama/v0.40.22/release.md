@@ -9,4 +9,4 @@ Ollama v0.40.22: conversation paging to disk on MLX, DeepSeek V4.1 Flash support
 - Added B300 (sm103) support to the Windows CUDA build, plus MLX and llama.cpp updates
 
 Source: https://github.com/ollama/ollama/releases/tag/v0.40.22
-Permalink: https://kagamashi.github.io/releases/r/ollama/v0.40.22/
+Permalink: https://kagamashi.github.io/release-radar/r/ollama/v0.40.22/

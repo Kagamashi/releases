@@ -16,4 +16,4 @@ Transformers v5.25.0: new models (Ergo, PI0.5, Ovis2.5, others), kernels now def
 - Causal conv1d, Mamba scan and Mamba2 SSD steps in linear attention layers exposed as kernelizable seams
 
 Source: https://github.com/huggingface/transformers/releases/tag/v5.25.0
-Permalink: https://kagamashi.github.io/releases/r/transformers/v5.25.0/
+Permalink: https://kagamashi.github.io/release-radar/r/transformers/v5.25.0/

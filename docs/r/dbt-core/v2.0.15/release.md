@@ -15,4 +15,4 @@ dbt Core v2.0.15: BigQuery dataset-location lookup change, secret masking expand
 - DBT_ENV_SECRET_* values are now masked as ***** in the output of every command, including log messages, IDE errors and exported telemetry.
 
 Source: https://github.com/dbt-labs/dbt/releases/tag/v2.0.15
-Permalink: https://kagamashi.github.io/releases/r/dbt-core/v2.0.15/
+Permalink: https://kagamashi.github.io/release-radar/r/dbt-core/v2.0.15/

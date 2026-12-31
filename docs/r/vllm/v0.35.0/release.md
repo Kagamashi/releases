@@ -26,4 +26,4 @@ vLLM v0.35.0: Python 3.14 and CUDA 13.2 default, ROCm 10.1, new models, and remo
 - Sentence Transformers module path containment (#61430)
 
 Source: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
-Permalink: https://kagamashi.github.io/releases/r/vllm/v0.35.0/
+Permalink: https://kagamashi.github.io/release-radar/r/vllm/v0.35.0/

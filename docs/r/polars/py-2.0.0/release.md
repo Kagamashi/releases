@@ -15,4 +15,4 @@ Polars Python 2.0.0 released: SQL window and Decimal semantics change, cut/qcut 
 - Deprecate cut/qcut (#29329) is listed under breaking changes in the notes
 
 Source: https://github.com/pola-rs/polars/releases/tag/py-2.0.0
-Permalink: https://kagamashi.github.io/releases/r/polars/py-2.0.0/
+Permalink: https://kagamashi.github.io/release-radar/r/polars/py-2.0.0/

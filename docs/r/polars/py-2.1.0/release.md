@@ -14,4 +14,4 @@ Polars Python 2.1.0: breaking mixed string/numeric arithmetic change, many perfo
 - Drop support for Python 3.10; tests run on Python 3.15 (#29888)
 
 Source: https://github.com/pola-rs/polars/releases/tag/py-2.1.0
-Permalink: https://kagamashi.github.io/releases/r/polars/py-2.1.0/
+Permalink: https://kagamashi.github.io/release-radar/r/polars/py-2.1.0/

@@ -12,4 +12,4 @@ Dagster 1.13.34 / 0.29.34: token last-used display, S3 presigned URL log leak fi
 - orjson dependency removed from Dagster+ packages and dagster-dbt as a precaution following reports of vulnerabilities in the library
 
 Source: https://github.com/dagster-io/dagster/releases/tag/1.13.34
-Permalink: https://kagamashi.github.io/releases/r/dagster/1.13.34/
+Permalink: https://kagamashi.github.io/release-radar/r/dagster/1.13.34/

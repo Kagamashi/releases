@@ -13,4 +13,4 @@ Databricks Terraform Provider v1.146.0: breaking removal of connection secrets m
 - Import identity state written by this version cannot be read by older provider versions on Terraform 1.12 and 1.13 (`failed to decode identity`); downgrading requires `terraform apply -refresh-only` with the older provider on Terraform 1.14+, or removing and re-importing the resource
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.146.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.146.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.146.0/

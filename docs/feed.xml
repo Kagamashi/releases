@@ -1,408 +1,408 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Releases</title>
-    <link>https://kagamashi.github.io/releases/</link>
+    <title>Release Radar</title>
+    <link>https://kagamashi.github.io/release-radar/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Wed, 30 Dec 2026 20:52:45 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/release-radar/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>OpenAI Python SDK v3.77.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.77.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.77.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.77.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.77.0/</guid>
       <pubDate>Wed, 30 Dec 2026 20:52:45 +0000</pubDate>
       <category>ai</category>
       <description>openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.150.0</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-terraform/v1.150.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.150.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.150.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.150.0/</guid>
       <pubDate>Wed, 30 Dec 2026 05:51:08 +0000</pubDate>
       <category>data</category>
       <description>Databricks Terraform Provider v1.150.0: new permissions args, job accelerator pool attribute, destroy warnings for 13 resources</description>
     </item>
     <item>
       <title>Databricks CLI v1.34.0</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-cli/v1.34.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-cli/v1.34.0/</guid>
       <pubDate>Tue, 29 Dec 2026 16:07:01 +0000</pubDate>
       <category>data</category>
       <description>Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new config rejections</description>
     </item>
     <item>
       <title>Azure Databricks Lakeflow Designer updates for December 29, 2026</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Lakeflow Designer (Databricks, Dec 29 2026): Sort accepts SQL expressions and all-columns sort; Parameters apply immediately</description>
     </item>
     <item>
       <title>Azure Databricks Cross-workspace access is now generally available</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Azure Databricks: cross-workspace access for serverless workloads now generally available</description>
     </item>
     <item>
       <title>Azure Databricks Outlook connector (GA)</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-27-outlook-connector-ga/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-27-outlook-connector-ga/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-27-outlook-connector-ga/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-27-outlook-connector-ga/</guid>
       <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</description>
     </item>
     <item>
       <title>vLLM v0.36.0</title>
-      <link>https://kagamashi.github.io/releases/r/vllm/v0.36.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/vllm/v0.36.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/vllm/v0.36.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/vllm/v0.36.0/</guid>
       <pubDate>Fri, 25 Dec 2026 10:21:27 +0000</pubDate>
       <category>ai</category>
       <description>vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals</description>
     </item>
     <item>
       <title>Ollama v0.40.26</title>
-      <link>https://kagamashi.github.io/releases/r/ollama/v0.40.26/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.26/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/ollama/v0.40.26/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/ollama/v0.40.26/</guid>
       <pubDate>Thu, 24 Dec 2026 04:43:37 +0000</pubDate>
       <category>ai</category>
       <description>Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix</description>
     </item>
     <item>
       <title>Claude Code v2.1.358</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.358/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.358/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.358/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.358/</guid>
       <pubDate>Thu, 24 Dec 2026 03:55:01 +0000</pubDate>
       <category>ai</category>
       <description>Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.76.1</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.76.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.76.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.76.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.76.1/</guid>
       <pubDate>Wed, 23 Dec 2026 03:12:19 +0000</pubDate>
       <category>ai</category>
       <description>openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)</description>
     </item>
     <item>
       <title>Claude Code v2.1.357</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.357/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.357/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.357/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.357/</guid>
       <pubDate>Wed, 23 Dec 2026 03:05:04 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.76.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.76.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.76.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.76.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.76.0/</guid>
       <pubDate>Wed, 23 Dec 2026 00:37:11 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API</description>
     </item>
     <item>
       <title>Azure Databricks Zerobus Ingest persistent streams are in Beta</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Zerobus Ingest persistent streams enter Beta (Azure Databricks, Dec 2026)</description>
     </item>
     <item>
       <title>Azure Databricks Upcoming upgrade from Beta cross-workspace settings</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Azure Databricks: Beta cross-workspace settings move to GA in an upcoming release</description>
     </item>
     <item>
       <title>Azure Databricks Lakebase system tables are now generally available</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Lakebase system tables reach GA: Postgres logs, query stats, and compute metrics in system.lakebase</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.75.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.75.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.75.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/</guid>
       <pubDate>Tue, 22 Dec 2026 19:29:29 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes</description>
     </item>
     <item>
       <title>Google DeepMind How we got Gemini back to the frontier</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</guid>
       <pubDate>Tue, 22 Dec 2026 19:20:00 +0000</pubDate>
       <category>ai</category>
       <description>Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.</description>
     </item>
     <item>
       <title>Claude Code v2.1.356</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.356/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.356/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.356/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.356/</guid>
       <pubDate>Tue, 22 Dec 2026 18:45:18 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) The experimental advisor in Claude Code turns off in January</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</guid>
       <pubDate>Tue, 22 Dec 2026 17:09:39 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Console API keys can now only view and test telemetry destinations</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</guid>
       <pubDate>Tue, 22 Dec 2026 16:35:11 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Databricks CLI v1.33.0</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-cli/v1.33.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-cli/v1.33.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-cli/v1.33.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-cli/v1.33.0/</guid>
       <pubDate>Tue, 22 Dec 2026 16:06:42 +0000</pubDate>
       <category>data</category>
       <description>Databricks CLI v1.33.0: bundle grants and secret-scope ACL behavior changes, modular Go SDK opt-in</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Projects can now message each other</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</guid>
       <pubDate>Tue, 22 Dec 2026 14:30:48 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Google DeepMind Bringing real-time security oversight to AI agents</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</guid>
       <pubDate>Tue, 22 Dec 2026 14:30:00 +0000</pubDate>
       <category>ai</category>
       <description>Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</description>
     </item>
     <item>
       <title>Elasticsearch v8.19.27</title>
-      <link>https://kagamashi.github.io/releases/r/elasticsearch/v8.19.27/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/elasticsearch/v8.19.27/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/elasticsearch/v8.19.27/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/elasticsearch/v8.19.27/</guid>
       <pubDate>Tue, 22 Dec 2026 13:28:47 +0000</pubDate>
       <category>data</category>
       <description>Downloads: https://elastic.co/downloads/elasticsearch Release notes:</description>
     </item>
     <item>
       <title>Databricks Terraform Provider v1.149.0</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-terraform/v1.149.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-terraform/v1.149.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.149.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.149.0/</guid>
       <pubDate>Tue, 22 Dec 2026 13:00:19 +0000</pubDate>
       <category>data</category>
       <description>Databricks Terraform provider v1.149.0: removes lakewatch content library rule attributes, adds job power BI and trigger overrides</description>
     </item>
     <item>
       <title>Elasticsearch v9.5.9</title>
-      <link>https://kagamashi.github.io/releases/r/elasticsearch/v9.5.9/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/elasticsearch/v9.5.9/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/elasticsearch/v9.5.9/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/elasticsearch/v9.5.9/</guid>
       <pubDate>Tue, 22 Dec 2026 12:57:13 +0000</pubDate>
       <category>data</category>
       <description>Downloads: https://elastic.co/downloads/elasticsearch Release notes:</description>
     </item>
     <item>
       <title>Claude Code v2.1.355</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.355/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.355/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.355/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.355/</guid>
       <pubDate>Tue, 22 Dec 2026 05:55:45 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>Azure Databricks Send Lakewatch alerts to Microsoft Teams and PagerDuty</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Lakewatch alerts can now route to Microsoft Teams and PagerDuty via workspace notification destinations</description>
     </item>
     <item>
       <title>Azure Databricks AI Functions Asynchronous API is now generally available</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks AI Functions Asynchronous API reaches GA, adds ai_decide support</description>
     </item>
     <item>
       <title>Azure Databricks DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-deepseek-v4.1-flash-1017-will-be-retired-on-febr/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>DeepSeek V4.1 Flash (1017) retires February 19, 2027; migrate to V4.1 Flash (1214)</description>
     </item>
     <item>
       <title>Azure Databricks Oracle integrated change data capture (CDC) connector is now generally available</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-oracle-integrated-change-data-capture-cdc-connec/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks Lakeflow Connect: Oracle integrated CDC connector reaches general availability (2026-12-22)</description>
     </item>
     <item>
       <title>Azure Databricks Restrict workspace admins across every workspace in an account</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-restrict-workspace-admins-across-every-workspace/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks: account admins can apply RestrictWorkspaceAdmins account-wide, including to new workspaces (Dec 2026)</description>
     </item>
     <item>
       <title>Azure Databricks Notification recipient controls apply to every account starting February 1, 2027</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Notification recipient controls apply to all Azure Databricks accounts starting February 1, 2027</description>
     </item>
     <item>
       <title>Azure Databricks Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-upcoming-change-the-ai-functions-asynchronous-ap/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks AI Functions Async API drops text and path row keys starting January 31, 2027</description>
     </item>
     <item>
       <title>Azure Databricks Custom Model Serving is now available in jioindiawest</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>You can now create Custom Model Serving endpoints with CPU serving in the jioindiawest region. See Model serving features availability .</description>
     </item>
     <item>
       <title>OpenAI Release Notes New data for company and fund research</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data</description>
     </item>
     <item>
       <title>OpenAI Release Notes New features in ChatGPT for Financial Services</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT for Financial Services adds Company Screeners, email-based document comparison, and an updated financial search index</description>
     </item>
     <item>
       <title>OpenAI Release Notes Your dot can follow along in meetings</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT &#39;dot&#39; can transcribe meetings and produce action items (macOS, Business/Enterprise)</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) You can now choose a model and effort level in Claude Duet</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</guid>
       <pubDate>Mon, 21 Dec 2026 21:46:37 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</guid>
       <pubDate>Mon, 21 Dec 2026 20:54:13 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Tune code review with /eval-builder</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</guid>
       <pubDate>Mon, 21 Dec 2026 20:38:38 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</guid>
       <pubDate>Mon, 21 Dec 2026 20:25:48 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:46 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Thinking is always on in Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:38 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Claude Opus 5.6 and data retention</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:30 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude Code v2.1.354</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.354/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.354/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.354/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.354/</guid>
       <pubDate>Mon, 21 Dec 2026 19:35:06 +0000</pubDate>
       <category>ai</category>
       <description>Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, with breaking default-model changes</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Introducing Claude 3D Builds, now in beta</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</guid>
       <pubDate>Mon, 21 Dec 2026 18:29:11 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</guid>
       <pubDate>Mon, 21 Dec 2026 18:27:51 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>LangChain langchain==1.7.1</title>
-      <link>https://kagamashi.github.io/releases/r/langchain/langchain-1.7.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/langchain/langchain-1.7.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.1/</guid>
       <pubDate>Mon, 21 Dec 2026 06:50:01 +0000</pubDate>
       <category>ai</category>
       <description>langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support</description>
     </item>
     <item>
       <title>Azure Databricks Skip tables and columns in Data Classification scans (Beta)</title>
-      <link>https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>data</category>
       <description>Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)</description>

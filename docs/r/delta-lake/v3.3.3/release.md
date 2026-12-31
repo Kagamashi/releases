@@ -9,4 +9,4 @@ Delta Lake 3.3.3: patch fixing log retention, Delta Sharing DV cache, Kernel Par
 - delta-iceberg is not published in 3.3.3; v3.3.2 delta-iceberg artifacts remain forward-compatible
 
 Source: https://github.com/delta-io/delta/releases/tag/v3.3.3
-Permalink: https://kagamashi.github.io/releases/r/delta-lake/v3.3.3/
+Permalink: https://kagamashi.github.io/release-radar/r/delta-lake/v3.3.3/

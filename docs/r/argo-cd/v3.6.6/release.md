@@ -15,4 +15,4 @@ Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs i
 - GHSA-93vf-7wpc-3qjq: Helm upgraded from 4.3.2 to 4.3.3 (security release, via external $ref rejection)
 
 Source: https://github.com/argoproj/argo-cd/releases/tag/v3.6.6
-Permalink: https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/
+Permalink: https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/

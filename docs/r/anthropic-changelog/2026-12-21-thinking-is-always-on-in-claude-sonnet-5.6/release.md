@@ -2,4 +2,4 @@
 
 
 Source: https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on
-Permalink: https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/
+Permalink: https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/

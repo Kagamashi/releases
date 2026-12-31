@@ -12,4 +12,4 @@ AzureRM v5.13.0: new Cosmos DB backup resource; netapp_volume unix_permissions d
 - azurerm_netapp_volume: the default for unix_permissions has been removed, so configurations relying on that default will change behaviour (#33766)
 
 Source: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.13.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.13.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.13.0/

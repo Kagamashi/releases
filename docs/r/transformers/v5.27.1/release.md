@@ -8,4 +8,4 @@ Transformers v5.27.1: patch fixing Inkling 2 quantization and attention masks, p
 - Trainer no longer leaks gradients across epochs with IterableDataset and gradient accumulation (#51449)
 
 Source: https://github.com/huggingface/transformers/releases/tag/v5.27.1
-Permalink: https://kagamashi.github.io/releases/r/transformers/v5.27.1/
+Permalink: https://kagamashi.github.io/release-radar/r/transformers/v5.27.1/

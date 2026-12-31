@@ -12,4 +12,4 @@ terraform-provider-azuredevops v1.16.0: new area resource and data sources, bug 
 - azuredevops_serviceendpoint_azurecr: azurecr_subscription_(id|name) marked as force-new (#1552); changing either value in an existing configuration will now destroy and recreate the resource
 
 Source: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.16.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.16.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azuredevops/v1.16.0/

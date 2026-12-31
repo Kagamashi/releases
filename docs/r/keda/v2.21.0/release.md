@@ -17,4 +17,4 @@ KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scale
 - CVE-2026-77524 / GHSA-637c-6jxx-4rwm: TriggerAuthentication privilege escalation via service account token audiences, fixed in v2.21.0 (described in the release notes as critical)
 
 Source: https://github.com/kedacore/keda/releases/tag/v2.21.0
-Permalink: https://kagamashi.github.io/releases/r/keda/v2.21.0/
+Permalink: https://kagamashi.github.io/release-radar/r/keda/v2.21.0/

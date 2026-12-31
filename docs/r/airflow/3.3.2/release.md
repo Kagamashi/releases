@@ -24,4 +24,4 @@ Apache Airflow 3.3.2: backfill and auth precedence fixes with 404/401/403 behavi
 - Require existing-connection read access when testing an existing connection (#71428)
 
 Source: https://github.com/apache/airflow/releases/tag/3.3.2
-Permalink: https://kagamashi.github.io/releases/r/airflow/3.3.2/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow/3.3.2/

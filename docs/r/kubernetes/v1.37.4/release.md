@@ -8,4 +8,4 @@ Kubernetes v1.37.4 patch release; notes contain no itemized changes, only a link
 - Nothing in these notes is marked breaking, security-related, or deprecated.
 
 Source: https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4
-Permalink: https://kagamashi.github.io/releases/r/kubernetes/v1.37.4/
+Permalink: https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.4/

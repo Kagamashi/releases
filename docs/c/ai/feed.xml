@@ -1,408 +1,408 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Releases – AI &amp; Models</title>
-    <link>https://kagamashi.github.io/releases/c/ai/</link>
+    <title>Release Radar – AI &amp; Models</title>
+    <link>https://kagamashi.github.io/release-radar/c/ai/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Wed, 30 Dec 2026 20:52:45 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/releases/c/ai/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/release-radar/c/ai/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>OpenAI Python SDK v3.77.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.77.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.77.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.77.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.77.0/</guid>
       <pubDate>Wed, 30 Dec 2026 20:52:45 +0000</pubDate>
       <category>ai</category>
       <description>openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-check break on prompt_cache_breakpoint=None</description>
     </item>
     <item>
       <title>vLLM v0.36.0</title>
-      <link>https://kagamashi.github.io/releases/r/vllm/v0.36.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/vllm/v0.36.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/vllm/v0.36.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/vllm/v0.36.0/</guid>
       <pubDate>Fri, 25 Dec 2026 10:21:27 +0000</pubDate>
       <category>ai</category>
       <description>vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, and several breaking removals</description>
     </item>
     <item>
       <title>Ollama v0.40.26</title>
-      <link>https://kagamashi.github.io/releases/r/ollama/v0.40.26/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.26/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/ollama/v0.40.26/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/ollama/v0.40.26/</guid>
       <pubDate>Thu, 24 Dec 2026 04:43:37 +0000</pubDate>
       <category>ai</category>
       <description>Ollama v0.40.26: tool-calling reliability, MLX prompt cache, Responses API streaming, macOS install fix</description>
     </item>
     <item>
       <title>Claude Code v2.1.358</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.358/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.358/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.358/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.358/</guid>
       <pubDate>Thu, 24 Dec 2026 03:55:01 +0000</pubDate>
       <category>ai</category>
       <description>Windows: Improved auto mode to check an rm in Git Bash whose target isn&#39;t written out, such as cd out &amp;&amp; rm -rf , instead of asking or refusing</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.76.1</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.76.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.76.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.76.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.76.1/</guid>
       <pubDate>Wed, 23 Dec 2026 03:12:19 +0000</pubDate>
       <category>ai</category>
       <description>openai-python v3.76.1: removes source fields from project rate limits responses (bug fix)</description>
     </item>
     <item>
       <title>Claude Code v2.1.357</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.357/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.357/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.357/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.357/</guid>
       <pubDate>Wed, 23 Dec 2026 03:05:04 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.76.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.76.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.76.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.76.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.76.0/</guid>
       <pubDate>Wed, 23 Dec 2026 00:37:11 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.76.0: adds project rate-limit inheritance display in the API</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.75.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.75.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.75.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/</guid>
       <pubDate>Tue, 22 Dec 2026 19:29:29 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.75.0: new image edit and cost filter options, 429 retry deadline, and billing-pause fixes</description>
     </item>
     <item>
       <title>Google DeepMind How we got Gemini back to the frontier</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</guid>
       <pubDate>Tue, 22 Dec 2026 19:20:00 +0000</pubDate>
       <category>ai</category>
       <description>Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.</description>
     </item>
     <item>
       <title>Claude Code v2.1.356</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.356/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.356/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.356/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.356/</guid>
       <pubDate>Tue, 22 Dec 2026 18:45:18 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) The experimental advisor in Claude Code turns off in January</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</guid>
       <pubDate>Tue, 22 Dec 2026 17:09:39 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Console API keys can now only view and test telemetry destinations</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</guid>
       <pubDate>Tue, 22 Dec 2026 16:35:11 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Projects can now message each other</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</guid>
       <pubDate>Tue, 22 Dec 2026 14:30:48 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Google DeepMind Bringing real-time security oversight to AI agents</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</guid>
       <pubDate>Tue, 22 Dec 2026 14:30:00 +0000</pubDate>
       <category>ai</category>
       <description>Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.</description>
     </item>
     <item>
       <title>Claude Code v2.1.355</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.355/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.355/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.355/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.355/</guid>
       <pubDate>Tue, 22 Dec 2026 05:55:45 +0000</pubDate>
       <category>ai</category>
       <description>Bug fixes and reliability improvements</description>
     </item>
     <item>
       <title>OpenAI Release Notes New data for company and fund research</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data</description>
     </item>
     <item>
       <title>OpenAI Release Notes New features in ChatGPT for Financial Services</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-features-in-chatgpt-for-financial-services/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT for Financial Services adds Company Screeners, email-based document comparison, and an updated financial search index</description>
     </item>
     <item>
       <title>OpenAI Release Notes Your dot can follow along in meetings</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT &#39;dot&#39; can transcribe meetings and produce action items (macOS, Business/Enterprise)</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) You can now choose a model and effort level in Claude Duet</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-you-can-now-choose-a-model-and-effort-level-in-c/</guid>
       <pubDate>Mon, 21 Dec 2026 21:46:37 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-better-time-estimates-in-claude-opus-5.6-and-cla/</guid>
       <pubDate>Mon, 21 Dec 2026 20:54:13 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Tune code review with /eval-builder</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-tune-code-review-with-eval-builder/</guid>
       <pubDate>Mon, 21 Dec 2026 20:38:38 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-structured-outputs-change-on-claude-opus-5.6-and/</guid>
       <pubDate>Mon, 21 Dec 2026 20:25:48 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-summaries-no-longer-stream-on-claude-op/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:46 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Thinking is always on in Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-thinking-is-always-on-in-claude-sonnet-5.6/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:38 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Claude Opus 5.6 and data retention</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-data-retention/</guid>
       <pubDate>Mon, 21 Dec 2026 20:20:30 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude Code v2.1.354</title>
-      <link>https://kagamashi.github.io/releases/r/claude-code/v2.1.354/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/claude-code/v2.1.354/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.354/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/claude-code/v2.1.354/</guid>
       <pubDate>Mon, 21 Dec 2026 19:35:06 +0000</pubDate>
       <category>ai</category>
       <description>Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, with breaking default-model changes</description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Introducing Claude 3D Builds, now in beta</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-introducing-claude-3d-builds-now-in-beta/</guid>
       <pubDate>Mon, 21 Dec 2026 18:29:11 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>Claude (apps, Code, Platform) Claude Opus 5.6 and Claude Sonnet 5.6</title>
-      <link>https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-21-claude-opus-5.6-and-claude-sonnet-5.6/</guid>
       <pubDate>Mon, 21 Dec 2026 18:27:51 +0000</pubDate>
       <category>ai</category>
       <description></description>
     </item>
     <item>
       <title>LangChain langchain==1.7.1</title>
-      <link>https://kagamashi.github.io/releases/r/langchain/langchain-1.7.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/langchain/langchain-1.7.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.1/</guid>
       <pubDate>Mon, 21 Dec 2026 06:50:01 +0000</pubDate>
       <category>ai</category>
       <description>langchain 1.7.1: patch fixing PIIMiddleware detection gaps and model node trace policy, adds Python 3.15 support</description>
     </item>
     <item>
       <title>OpenAI Release Notes GPT-6.2 Cyber in the Responses API</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-12-21)</description>
     </item>
     <item>
       <title>Ollama v0.40.25</title>
-      <link>https://kagamashi.github.io/releases/r/ollama/v0.40.25/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.25/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/ollama/v0.40.25/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/ollama/v0.40.25/</guid>
       <pubDate>Sat, 19 Dec 2026 09:09:59 +0000</pubDate>
       <category>ai</category>
       <description>Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux signin fix, llama.cpp bump to b13494</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.74.1</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.74.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.74.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.74.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.74.1/</guid>
       <pubDate>Fri, 18 Dec 2026 21:48:54 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.74.1: performance-only patch release, no breaking or security changes</description>
     </item>
     <item>
       <title>OpenAI Python SDK v3.74.0</title>
-      <link>https://kagamashi.github.io/releases/r/openai-python/v3.74.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-python/v3.74.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-python/v3.74.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-python/v3.74.0/</guid>
       <pubDate>Fri, 18 Dec 2026 17:09:18 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI Python SDK v3.74.0: Live speech eagerness/audio delegation/WebRTC video, Responses tool updates, embedding billing example</description>
     </item>
     <item>
       <title>Google DeepMind Google’s 2026 year in review: Research breakthroughs for the agentic era</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/</guid>
       <pubDate>Fri, 18 Dec 2026 16:00:00 +0000</pubDate>
       <category>ai</category>
       <description>Look back on a year of progress at Google that transformed how people work, create, and solve problems.</description>
     </item>
     <item>
       <title>OpenAI Release Notes Live 1.2, video, and screen sharing in ChatGPT Voice</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT Voice gets Live 1.2 with video/screen sharing, 15 new voices, and new Realtime API session options</description>
     </item>
     <item>
       <title>OpenAI Release Notes Support for Intel-based Macs ends January 15, 2027</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI ends official support for Intel-based Macs on January 15, 2027</description>
     </item>
     <item>
       <title>Ollama v0.40.24</title>
-      <link>https://kagamashi.github.io/releases/r/ollama/v0.40.24/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/ollama/v0.40.24/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/ollama/v0.40.24/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/ollama/v0.40.24/</guid>
       <pubDate>Thu, 17 Dec 2026 22:05:01 +0000</pubDate>
       <category>ai</category>
       <description>Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memory, and Qwen fixes</description>
     </item>
     <item>
       <title>Google DeepMind A new fund to help scientists validate AI-generated ideas</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-a-new-fund-to-help-scientists-validate-ai-genera/</guid>
       <pubDate>Thu, 17 Dec 2026 17:00:00 +0000</pubDate>
       <category>ai</category>
       <description>We&#39;re launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.</description>
     </item>
     <item>
       <title>Google DeepMind Introducing EmbeddingGemma for Biomedicine</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-introducing-embeddinggemma-for-biomedicine/</guid>
       <pubDate>Thu, 17 Dec 2026 17:00:00 +0000</pubDate>
       <category>ai</category>
       <description>Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.</description>
     </item>
     <item>
       <title>Google DeepMind What artists taught us about creative tools in 2026</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-17-what-artists-taught-us-about-creative-tools-in-2/</guid>
       <pubDate>Thu, 17 Dec 2026 14:00:00 +0000</pubDate>
       <category>ai</category>
       <description>Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.</description>
     </item>
     <item>
       <title>OpenAI Release Notes Your dot on Apple Watch</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT adds Apple Watch app for messaging, dictation and voice calls with a dot (watchOS 26+)</description>
     </item>
     <item>
       <title>OpenAI Release Notes Managed Authorization for plugins in beta</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT Business and Enterprise: Managed Authorization for plugins now in beta</description>
     </item>
     <item>
       <title>OpenAI Release Notes Use Reminders, Contacts, Home and Alarms on iPhone</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>ChatGPT on iPhone gains Reminders, Contacts, Home and Alarms integrations for Plus and Pro users</description>
     </item>
     <item>
       <title>OpenAI Release Notes Use multiple identity providers for single sign-on</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-16-use-multiple-identity-providers-for-single-sign/</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI adds support for multiple SSO identity providers in Admin Console (Enterprise, Healthcare, Edu)</description>
     </item>
     <item>
       <title>Google DeepMind Lyria 4: Evolving music generation into co-production</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-lyria-4-evolving-music-generation-into-co-produc/</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:00 +0000</pubDate>
       <category>ai</category>
       <description>Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.</description>
     </item>
     <item>
       <title>Google DeepMind Introducing Lyria 4 in Google Flow Music</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-introducing-lyria-4-in-google-flow-music/</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:00 +0000</pubDate>
       <category>ai</category>
       <description>Lyria 4 launches in Google Flow Music with precise editing, audio references, stem separation, lyric translation, and more.</description>
     </item>
     <item>
       <title>Google DeepMind How Gemini 4 is helping scientists accelerate their research</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/</guid>
       <pubDate>Tue, 15 Dec 2026 17:30:00 +0000</pubDate>
       <category>ai</category>
       <description>See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.</description>
     </item>
     <item>
       <title>Google DeepMind How scientists really use AI, according to new data</title>
-      <link>https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/</guid>
       <pubDate>Tue, 15 Dec 2026 15:00:00 +0000</pubDate>
       <category>ai</category>
       <description>New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.</description>
     </item>
     <item>
       <title>LangChain langchain==1.7.0</title>
-      <link>https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.0/</guid>
       <pubDate>Tue, 15 Dec 2026 00:01:25 +0000</pubDate>
       <category>ai</category>
       <description>langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction leak, skips scrubbing omitted middleware inputs</description>
     </item>
     <item>
       <title>OpenAI Release Notes Self-serve fine-tuning API shutdown</title>
-      <link>https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <category>ai</category>
       <description>OpenAI self-serve fine-tuning API shut down: job creation and job history no longer available</description>

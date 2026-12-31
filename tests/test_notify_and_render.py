@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from conftest import item, write_store
+
 from freshener import notify
 from freshener.config import subscribers_from_env
 from freshener.enrich import enrich
@@ -13,7 +14,7 @@ from freshener.store import Store
 
 
 def iso(days_ago: float) -> str:
-    return (datetime.now(timezone.utc) - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (datetime.now(UTC) - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def sample_items() -> list:
@@ -71,7 +72,7 @@ def test_digest_body_links_to_the_permalink_and_marks_breaking(cfg):
 
 def test_weekly_digest_is_gated_on_the_configured_weekday(cfg, monkeypatch):
     write_store(cfg, sample_items())
-    cfg.settings["notify"]["weekly_weekday"] = (datetime.now(timezone.utc).weekday() + 1) % 7
+    cfg.settings["notify"]["weekly_weekday"] = (datetime.now(UTC).weekday() + 1) % 7
 
     result = notify.run_notify(cfg, frequency="weekly", dry_run=True)
     assert result["skipped"] == "wrong weekday"

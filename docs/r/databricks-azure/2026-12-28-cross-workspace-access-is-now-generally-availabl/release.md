@@ -8,4 +8,4 @@ Azure Databricks: cross-workspace access for serverless workloads now generally 
 - No breaking changes, security fixes, or deprecations are listed in this entry.
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#cross-workspace-access-is-now-generally-available
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/

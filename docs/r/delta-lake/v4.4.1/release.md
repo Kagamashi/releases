@@ -12,4 +12,4 @@ Delta Lake 4.4.1: catalog-managed table maintenance guards and S3A fast-listing 
 - Catalog-managed tables now reject metadata cleanup, column-mapping removal and manual symlink-format manifest generation, in addition to the direct data cleanup, data reorganization and transaction-log cleanup that were already blocked. Jobs that run these operations on such tables will fail.
 
 Source: https://github.com/delta-io/delta/releases/tag/v4.4.1
-Permalink: https://kagamashi.github.io/releases/r/delta-lake/v4.4.1/
+Permalink: https://kagamashi.github.io/release-radar/r/delta-lake/v4.4.1/

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from ..models import ReleaseItem, Source, make_release_id, slugify
@@ -21,7 +21,7 @@ def _parse_dt(value: str | None) -> datetime | None:
     if not value:
         return None
     try:
-        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
     except ValueError:
         return None
 
@@ -29,9 +29,7 @@ def _parse_dt(value: str | None) -> datetime | None:
 def _tag_allowed(tag: str, source: Source) -> bool:
     if source.tag_include and not re.search(source.tag_include, tag):
         return False
-    if source.tag_exclude and re.search(source.tag_exclude, tag):
-        return False
-    return True
+    return not (source.tag_exclude and re.search(source.tag_exclude, tag))
 
 
 def _keep(release: dict[str, Any], source: Source) -> bool:
@@ -140,7 +138,8 @@ def _fetch_tags(source: Source, ctx: FetchContext, limit: int) -> list[ReleaseIt
         commit = ctx.get(
             f"{API}/repos/{source.repo}/commits/{sha}", headers=ctx.github_headers()
         ).json()
-        date = _parse_dt(((commit.get("commit") or {}).get("committer") or {}).get("date", "")[:19] + "Z")
+        committed = ((commit.get("commit") or {}).get("committer") or {}).get("date", "")
+        date = _parse_dt(committed[:19] + "Z")
         if date is None:
             continue
         version = _version_label(name, source)

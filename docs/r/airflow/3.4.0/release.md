@@ -28,4 +28,4 @@ Apache Airflow 3.4.0 released: task loops, non-Python Dag importers, psycopg3 de
 - Callbacks now redeem a single-use token via PATCH /execution/callbacks/{callback_id}/run before running; replayed messages for running or finished callbacks are refused
 
 Source: https://github.com/apache/airflow/releases/tag/3.4.0
-Permalink: https://kagamashi.github.io/releases/r/airflow/3.4.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow/3.4.0/

@@ -8,4 +8,4 @@ Azure Speech HD V3 voices gain style and instruction control in public preview
 - No breaking changes, security fixes, or deprecations are announced.
 
 Source: https://azure.microsoft.com/updates?id=581353
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-23-launched-public-preview-style-and-instruction-co/

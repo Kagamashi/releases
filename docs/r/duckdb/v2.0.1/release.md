@@ -9,4 +9,4 @@ DuckDB v2.0.1 bugfix release: fixes across casts, Parquet, joins, extensions and
 - Secrets now redact refresh_info in safe mode, and CREATE EXTENSION REPOSITORY <host> is introduced; a revert of refusing CREATE SECRET when enable_external_access is false is also included.
 
 Source: https://github.com/duckdb/duckdb/releases/tag/v2.0.1
-Permalink: https://kagamashi.github.io/releases/r/duckdb/v2.0.1/
+Permalink: https://kagamashi.github.io/release-radar/r/duckdb/v2.0.1/

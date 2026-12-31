@@ -7,4 +7,4 @@ Azure File Sync now available in six more Azure regions, including Australia Cen
 - The notes are truncated and do not describe any configuration changes, breaking changes, or deprecations
 
 Source: https://azure.microsoft.com/updates?id=582307
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/

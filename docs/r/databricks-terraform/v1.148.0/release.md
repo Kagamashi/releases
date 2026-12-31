@@ -11,4 +11,4 @@ Databricks Terraform Provider v1.148.0: breaking change to databricks_custom_app
 - databricks_custom_app_integration: principal_id is now computed-only and can no longer be set in HCL; configurations that assign it must remove the assignment (v1.147.1 accepted it but never sent it to the API)
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.148.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.148.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.148.0/

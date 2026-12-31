@@ -7,4 +7,4 @@ Azure Databricks: support cases can now be opened directly from the workspace (P
 - Notes are truncated; prerequisites and any further details are not stated in the excerpt
 
 Source: https://azure.microsoft.com/updates?id=582502
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/

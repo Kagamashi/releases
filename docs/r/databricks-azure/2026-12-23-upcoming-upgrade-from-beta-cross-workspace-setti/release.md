@@ -8,4 +8,4 @@ Azure Databricks: Beta cross-workspace settings move to GA in an upcoming releas
 - No removed APIs, required migrations, or security fixes are mentioned in the notes
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-upgrade-from-beta-cross-workspace-settings
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/

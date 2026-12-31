@@ -11,4 +11,4 @@
 - Ingress `pathType` is no longer hardcoded to `Prefix`; `pathType: Prefix` must now be set explicitly in values.
 
 Source: https://github.com/8gears/n8n-helm-chart/releases/tag/2.0.1
-Permalink: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/
+Permalink: https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.0.1/

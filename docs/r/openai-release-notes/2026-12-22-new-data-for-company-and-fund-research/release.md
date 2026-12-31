@@ -9,4 +9,4 @@ ChatGPT for Financial Services adds Grata, LSEG I/B/E/S and Fiscal.ai fund data
 - Datasets are available without a separate provider subscription or login; coverage varies by company, fund, and reporting period
 
 Source: https://openai.com/products/release-notes#CL-20261222-CHAT-686
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-new-data-for-company-and-fund-research/

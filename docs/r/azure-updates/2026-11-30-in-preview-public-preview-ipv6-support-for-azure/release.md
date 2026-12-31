@@ -8,4 +8,4 @@ Azure Storage adds IPv6 support in public preview across all public regions
 - Notes are truncated; no GA date, flags, or configuration steps are given
 
 Source: https://azure.microsoft.com/updates?id=582247
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/

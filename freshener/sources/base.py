@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import requests
@@ -37,7 +37,7 @@ class FetchContext:
     github_token: str = ""
     cache: dict[str, Any] = field(default_factory=dict)
     use_cache: bool = True
-    now: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    now: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def get(
         self,
@@ -99,5 +99,5 @@ class FetchContext:
 def iso_utc(value: datetime) -> str:
     """Format a datetime as a UTC ISO-8601 string with a Z suffix."""
     if value.tzinfo is None:
-        value = value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        value = value.replace(tzinfo=UTC)
+    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")

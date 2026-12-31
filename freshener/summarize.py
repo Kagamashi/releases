@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError
@@ -264,7 +264,7 @@ def run_summaries(
 
     try:
         client = (_client_factory or _default_client)()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001 - never let the API break the build
         log.warning(
             "no Claude credentials (%s) - skipping %d summaries; "
             "the site still builds from the heuristic flags",
@@ -306,7 +306,7 @@ def run_summaries(
                 "id": item.id,
                 "model": settings["model"],
                 "language": settings["language"],
-                "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "summary": summary,
             },
         )

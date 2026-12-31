@@ -8,4 +8,4 @@ Kubernetes v1.35.12 patch release; notes list no specific changes and point to t
 - Binary downloads are also linked from the CHANGELOG.
 
 Source: https://github.com/kubernetes/kubernetes/releases/tag/v1.35.12
-Permalink: https://kagamashi.github.io/releases/r/kubernetes/v1.35.12/
+Permalink: https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.12/

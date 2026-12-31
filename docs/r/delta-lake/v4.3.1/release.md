@@ -9,4 +9,4 @@ Delta Lake 4.3.1: patch fixing OAuth key casing in REST Catalog, S3A fast listin
 - Kernel, UniForm, Sharing and Flink have no changes; Flink connector is experimental
 
 Source: https://github.com/delta-io/delta/releases/tag/v4.3.1
-Permalink: https://kagamashi.github.io/releases/r/delta-lake/v4.3.1/
+Permalink: https://kagamashi.github.io/release-radar/r/delta-lake/v4.3.1/

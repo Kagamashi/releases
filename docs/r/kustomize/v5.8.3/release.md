@@ -8,4 +8,4 @@ Kustomize v5.8.3: dependency cleanup and Go 1.27 bump, no functional changes
 - Updates kyaml, cmd/config and api modules to v0.21.3 (#6318, #6320, #6321)
 
 Source: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.3
-Permalink: https://kagamashi.github.io/releases/r/kustomize/v5.8.3/
+Permalink: https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/

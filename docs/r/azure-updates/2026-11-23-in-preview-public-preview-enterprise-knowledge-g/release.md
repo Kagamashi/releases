@@ -9,4 +9,4 @@ Azure Foundry IQ adds Enterprise Knowledge Graph as a knowledge source (public p
 - Release notes are truncated; no details on availability, pricing, limits, or GA timing are given
 
 Source: https://azure.microsoft.com/updates?id=581333
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/

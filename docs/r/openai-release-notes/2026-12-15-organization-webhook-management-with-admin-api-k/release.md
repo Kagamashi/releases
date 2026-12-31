@@ -8,4 +8,4 @@ OpenAI adds organization webhook management via Admin API keys (list event types
 - A test can report success: true even when the server returned HTTP 500, so status_code must be checked
 
 Source: https://openai.com/products/release-notes#CL-20261215-APIP-678
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/

@@ -20,4 +20,4 @@ Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm char
 - alpha generate output directory deletion no longer uses the shell, removing a shell injection risk (#5920)
 
 Source: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0
-Permalink: https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/
+Permalink: https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/

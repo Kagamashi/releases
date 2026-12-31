@@ -26,4 +26,4 @@ vLLM v0.36.0: new Qwen4 MoE and Ergo models, FP8/NVFP4 KV cache, Anthropic API, 
 - Bounded concurrent multimodal preparation with --renderer-num-workers (#74458)
 
 Source: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
-Permalink: https://kagamashi.github.io/releases/r/vllm/v0.36.0/
+Permalink: https://kagamashi.github.io/release-radar/r/vllm/v0.36.0/

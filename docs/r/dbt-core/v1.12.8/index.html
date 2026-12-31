@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dbt Core v1.12.8</title>
 <meta name="description" content="What shipped, what breaks, what you need to do about it.">
-<link rel="canonical" href="https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"><meta property="og:type" content="article">
-<meta property="og:site_name" content="Releases">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
 <meta property="og:title" content="dbt Core v1.12.8">
 <meta property="og:description" content="dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs">
-<meta property="og:url" content="https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/dbt-core--v1.12.8.png">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/dbt-core--v1.12.8.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Releases" href="https://kagamashi.github.io/releases/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
 <link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
 <script>
@@ -33,7 +33,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../../../">
       <span class="brand-mark">RF</span>
-      <span class="brand-text">Releases</span>
+      <span class="brand-text">Release Radar</span>
     </a>
 
     <nav class="nav" aria-label="Categories">
@@ -105,7 +105,7 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.8** \u2014 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n- Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n- Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n- Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n- Also recognizes function hooks and saved query export database configs (#16767)\n\n[Details](https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.8)", "plain": "dbt Core v1.12.8 - 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n* Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n* Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n* Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n* Also recognizes function hooks and saved query export database configs (#16767)\n\nImpact: Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.\n\nDetails: https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.8", "slack": "*dbt Core v1.12.8* \u2014 02 Dec 2026\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\u2022 Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n\u2022 Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n\u2022 Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n\u2022 Also recognizes function hooks and saved query export database configs (#16767)\n\u003chttps://kagamashi.github.io/releases/r/dbt-core/v1.12.8/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.8|Original release notes\u003e", "subject": "[Releases] dbt Core v1.12.8", "title": "dbt Core v1.12.8", "url": "https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**dbt Core v1.12.8** \u2014 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n- Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n- Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n- Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n- Also recognizes function hooks and saved query export database configs (#16767)\n\n[Details](https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/) \u00b7 [Original release notes](https://github.com/dbt-labs/dbt/releases/tag/v1.12.8)", "plain": "dbt Core v1.12.8 - 02 Dec 2026\n\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\n* Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n* Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n* Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n* Also recognizes function hooks and saved query export database configs (#16767)\n\nImpact: Upgrade to v1.12.8 if your project uses any of the newly recognized adapter configs and schema validation has been rejecting them; otherwise this is a low-urgency patch with no action required.\n\nDetails: https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/\nRelease notes: https://github.com/dbt-labs/dbt/releases/tag/v1.12.8", "slack": "*dbt Core v1.12.8* \u2014 02 Dec 2026\ndbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowflake and other adapter configs\n\u2022 Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys\n\u2022 Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)\n\u2022 Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)\n\u2022 Also recognizes function hooks and saved query export database configs (#16767)\n\u003chttps://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/|Details\u003e \u00b7 \u003chttps://github.com/dbt-labs/dbt/releases/tag/v1.12.8|Original release notes\u003e", "subject": "[Release Radar] dbt Core v1.12.8", "title": "dbt Core v1.12.8", "url": "https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/"}</script>
   </header>
 
   <section class="summary-grid">
@@ -180,9 +180,9 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
 <p>
-  <a href="https://kagamashi.github.io/releases/">All tracked releases</a> ·
-  <a href="https://kagamashi.github.io/releases/c/data/">Data &amp; Orchestration</a> ·
-  <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
 </p>
   </div>
 </footer>

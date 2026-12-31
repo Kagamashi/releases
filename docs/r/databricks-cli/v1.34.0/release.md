@@ -17,4 +17,4 @@ Databricks CLI v1.34.0: modular Go SDK rollout, bundle deploy hardening, and new
 - bundle plan and deploy now fail when a reference resolves to a number that does not fit its integer field, such as 1.9 for max_concurrent_runs
 
 Source: https://github.com/databricks/cli/releases/tag/v1.34.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-cli/v1.34.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-cli/v1.34.0/

@@ -9,4 +9,4 @@ ChatGPT 'dot' can transcribe meetings and produce action items (macOS, Business/
 - Rolling out globally to eligible ChatGPT Business and Enterprise users on the macOS desktop app; Enterprise workspace admins must enable it first
 
 Source: https://openai.com/products/release-notes#CL-20261222-CHAT-688
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-22-your-dot-can-follow-along-in-meetings/

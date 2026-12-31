@@ -8,4 +8,4 @@ Delta Lake 4.4.0 released: Spark 4.2 support, UC Delta API integration, identity
 - Kernel fixes concurrent-write conflict detection and partition output for column-mapped tables; Flink adds primary-key upserts
 
 Source: https://github.com/delta-io/delta/releases/tag/v4.4.0
-Permalink: https://kagamashi.github.io/releases/r/delta-lake/v4.4.0/
+Permalink: https://kagamashi.github.io/release-radar/r/delta-lake/v4.4.0/

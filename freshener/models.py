@@ -44,6 +44,12 @@ class Source:
     enabled: bool = True
     fragile: bool = False
 
+    # The endoflife.date product id, when it differs from `id` (or when the
+    # automatic alias lookup would guess wrong). Empty means "resolve it from the
+    # endoflife.date index"; a product that simply isn't tracked there yields no
+    # EOL data and the MCP server says so rather than inventing a verdict.
+    eol_product: str = ""
+
     # kind: github
     repo: str = ""
     tag_include: str = ""
@@ -119,8 +125,8 @@ class ReleaseItem:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ReleaseItem":
-        known = {f for f in cls.__dataclass_fields__}  # noqa: F821
+    def from_dict(cls, data: dict[str, Any]) -> ReleaseItem:
+        known = {f for f in cls.__dataclass_fields__}
         return cls(**{k: v for k, v in data.items() if k in known})
 
 

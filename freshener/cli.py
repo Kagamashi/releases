@@ -77,11 +77,15 @@ def cmd_build(cfg: Config, args: argparse.Namespace) -> int:
     status = _status(cfg)
     store.write(cfg, status)
 
-    stats = SiteRenderer(cfg).build(store, status)
+    # write_release_markdown runs first: pruning only deletes a directory holding
+    # nothing but generated files, and release.md is one of them.
     write_release_markdown(cfg, items)
+    stats = SiteRenderer(cfg).build(store, status, prune=not args.no_prune)
     log.info(
-        "rendered %d release pages across %d categories (%d files written, %d unchanged)",
-        stats["release_pages"], stats["categories"], stats["written"], stats["unchanged"],
+        "rendered %d release pages across %d categories "
+        "(%d files written, %d unchanged, %d stale page(s) pruned)",
+        stats["release_pages"], stats["categories"],
+        stats["written"], stats["unchanged"], stats["pruned"],
     )
 
     if not args.no_og:
@@ -145,7 +149,9 @@ def build_parser() -> argparse.ArgumentParser:
     fetch.add_argument("--backfill", action="store_true", help="pull deeper history, ignore caches")
     fetch.add_argument("--dry-run", action="store_true", help="fetch but write nothing")
     fetch.add_argument("--no-cache", action="store_true", help="ignore stored ETags")
-    fetch.add_argument("--strict", action="store_true", help="exit 1 when a non-fragile source fails")
+    fetch.add_argument(
+        "--strict", action="store_true", help="exit 1 when a non-fragile source fails"
+    )
     fetch.set_defaults(func=cmd_fetch)
 
     summarize = sub.add_parser("summarize", help="generate missing AI summaries")
@@ -156,13 +162,20 @@ def build_parser() -> argparse.ArgumentParser:
     build = sub.add_parser("build", help="render the static site into docs/")
     build.add_argument("--no-og", action="store_true", help="skip Open Graph image generation")
     build.add_argument("--force-og", action="store_true", help="regenerate existing images")
+    build.add_argument(
+        "--no-prune",
+        action="store_true",
+        help="keep release pages that have aged out of retention (they keep stale links)",
+    )
     build.set_defaults(func=cmd_build)
 
     notify = sub.add_parser("notify", help="send (or preview) the e-mail digest")
     notify.add_argument("--frequency", choices=["daily", "weekly"], default="daily")
     notify.add_argument("--dry-run", action="store_true", help="write .preview/ instead of sending")
     notify.add_argument("--force", action="store_true", help="ignore the weekly weekday gate")
-    notify.add_argument("--since", default=None, help="ISO timestamp overriding the last digest mark")
+    notify.add_argument(
+        "--since", default=None, help="ISO timestamp overriding the last digest mark"
+    )
     notify.set_defaults(func=cmd_notify)
 
     run_all = sub.add_parser("all", help="fetch + summarize + build")
@@ -175,6 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_all.add_argument("--limit", type=int, default=None)
     run_all.add_argument("--no-og", action="store_true")
     run_all.add_argument("--force-og", action="store_true")
+    run_all.add_argument("--no-prune", action="store_true")
     run_all.set_defaults(func=cmd_all)
 
     check = sub.add_parser("check", help="validate the configuration and print a summary")

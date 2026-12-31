@@ -1,26 +1,27 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from conftest import item, write_store
+
 from freshener.enrich import apply_summary_risk, enrich
 from freshener.store import Store, migrate_v1
 
 
 def iso(days_ago: int) -> str:
-    return (datetime.now(timezone.utc) - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (datetime.now(UTC) - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 # ---------------------------------------------------------------------- store
 def test_first_seen_is_set_once_and_never_rewritten(cfg):
     store = Store()
-    now = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 20, tzinfo=UTC)
     new = store.replace_source("demo-tool", [item()], now=now)
     assert [i.id for i in new] == ["demo-tool--v1.0.0"]
     assert store.items["demo-tool--v1.0.0"].first_seen_at == "2026-12-20T00:00:00Z"
 
-    later = datetime(2026, 12, 25, tzinfo=timezone.utc)
+    later = datetime(2026, 12, 25, tzinfo=UTC)
     again = store.replace_source("demo-tool", [item()], now=later)
     assert again == []  # already known - not "new" a second time
     assert store.items["demo-tool--v1.0.0"].first_seen_at == "2026-12-20T00:00:00Z"

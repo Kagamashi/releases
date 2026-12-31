@@ -13,4 +13,4 @@ Airflow Helm Chart 1.22.0: Helm min 3.19.0, default Airflow image 3.2.2, enableS
 - Default Airflow image changed from 3.2.1 to 3.2.2 (#67681)
 
 Source: https://github.com/apache/airflow/releases/tag/helm-chart/1.22.0
-Permalink: https://kagamashi.github.io/releases/r/airflow-helm-chart/1.22.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow-helm-chart/1.22.0/

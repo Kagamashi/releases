@@ -8,4 +8,4 @@ Kubernetes v1.38.0 released; release notes list no specific changes, so check CH
 - No breaking changes, security fixes, or deprecations are stated in these notes.
 
 Source: https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0
-Permalink: https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/
+Permalink: https://kagamashi.github.io/release-radar/r/kubernetes/v1.38.0/

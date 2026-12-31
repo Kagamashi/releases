@@ -17,4 +17,4 @@ Airbyte 2.0 released: faster sync GA, data activation GA, Enterprise Flex, new C
 - Updated base images to address security vulnerabilities (no CVE identifiers given in notes)
 
 Source: https://github.com/airbytehq/airbyte/releases/tag/v2.0.0
-Permalink: https://kagamashi.github.io/releases/r/airbyte/v2.0.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airbyte/v2.0.0/

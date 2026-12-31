@@ -8,4 +8,4 @@ Azure Foundry Guardrails updated experience enters public preview
 - Release notes are truncated; no version numbers, dates, API changes, or migration steps are given
 
 Source: https://azure.microsoft.com/updates?id=581338
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/

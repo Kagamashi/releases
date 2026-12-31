@@ -13,4 +13,4 @@ DuckDB v1.5.6 bugfix release: optimizer, Parquet and timezone fixes; Julia clien
 - Julia client removed in favor of duckdb/DuckDB.jl (PR #24127). Julia users of this client need to migrate to the new package.
 
 Source: https://github.com/duckdb/duckdb/releases/tag/v1.5.6
-Permalink: https://kagamashi.github.io/releases/r/duckdb/v1.5.6/
+Permalink: https://kagamashi.github.io/release-radar/r/duckdb/v1.5.6/

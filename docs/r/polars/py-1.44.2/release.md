@@ -8,4 +8,4 @@ Polars (Python) py-1.44.2: maintenance backport release, no user-facing changes 
 - The notes do not describe specific features, APIs, or fixes beyond the backport entry.
 
 Source: https://github.com/pola-rs/polars/releases/tag/py-1.44.2
-Permalink: https://kagamashi.github.io/releases/r/polars/py-1.44.2/
+Permalink: https://kagamashi.github.io/release-radar/r/polars/py-1.44.2/

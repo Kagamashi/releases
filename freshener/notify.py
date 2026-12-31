@@ -7,7 +7,7 @@ import os
 import smtplib
 import ssl
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
 from typing import Any
 
@@ -55,7 +55,7 @@ def _window_start(cfg: Config, frequency: str, since: str | None) -> str:
     marks = load_json(cfg.paths.last_digest, {}) or {}
     if marks.get(frequency):
         return marks[frequency]
-    return iso(datetime.now(timezone.utc) - DEFAULT_WINDOW.get(frequency, timedelta(days=1)))
+    return iso(datetime.now(UTC) - DEFAULT_WINDOW.get(frequency, timedelta(days=1)))
 
 
 def _env(cfg: Config) -> Environment:
@@ -146,7 +146,7 @@ def build_digests(
             frequency=frequency,
             name=sub.get("name", ""),
             since=start,
-            generated_at=datetime.now(timezone.utc),
+            generated_at=datetime.now(UTC),
         )
         digests.append(
             Digest(
@@ -195,13 +195,18 @@ def send(digests: list[Digest]) -> int:
             message.add_alternative(digest.html, subtype="html")
             smtp.send_message(message)
             sent += 1
-            log.info("sent %r to %s (%d releases)", digest.subject, digest.recipient, len(digest.items))
+            log.info(
+                "sent %r to %s (%d releases)",
+                digest.subject,
+                digest.recipient,
+                len(digest.items),
+            )
     return sent
 
 
 def mark_sent(cfg: Config, frequency: str) -> None:
     marks = load_json(cfg.paths.last_digest, {}) or {}
-    marks[frequency] = iso(datetime.now(timezone.utc))
+    marks[frequency] = iso(datetime.now(UTC))
     save_json(cfg.paths.last_digest, marks)
 
 
@@ -228,7 +233,7 @@ def run_notify(
     """Entry point used by the CLI and the workflow."""
     if frequency == "weekly" and not force:
         wanted = int(cfg.settings["notify"]["weekly_weekday"])
-        today = datetime.now(timezone.utc).weekday()
+        today = datetime.now(UTC).weekday()
         if today != wanted:
             log.info("weekly digest only runs on weekday %d (today is %d)", wanted, today)
             return {"frequency": frequency, "digests": 0, "sent": 0, "skipped": "wrong weekday"}

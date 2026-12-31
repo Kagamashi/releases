@@ -15,10 +15,10 @@ ROOT = Path(os.environ.get("FRESHENER_ROOT", Path(__file__).resolve().parent.par
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "site": {
-        "title": "Releases",
+        "title": "Release Radar",
         "tagline": "",
         "base_url": "",
-        "author": "Releases",
+        "author": "Release Radar",
     },
     "fetch": {"per_source": 5, "backfill_per_source": 20, "timeout": 30},
     "retention": {
@@ -38,7 +38,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "notify": {
         "daily_min_risk": "medium",
         "weekly_weekday": 0,
-        "subject_prefix": "[Releases]",
+        "subject_prefix": "[Release Radar]",
         "max_items": 25,
     },
     "categories": [],

@@ -9,4 +9,4 @@ Dagster 1.13.33 (core) / 0.29.33 (libraries): performance, dbt and Fivetran fixe
 - Dagster Plus UI: idle tabs poll code location status every 30s instead of 5s; fixed cached asset records being shared between deployments
 
 Source: https://github.com/dagster-io/dagster/releases/tag/1.13.33
-Permalink: https://kagamashi.github.io/releases/r/dagster/1.13.33/
+Permalink: https://kagamashi.github.io/release-radar/r/dagster/1.13.33/

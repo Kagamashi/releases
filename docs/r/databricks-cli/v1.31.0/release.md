@@ -15,4 +15,4 @@ Databricks CLI v1.31.0: SSH tunnel key exchange restricted; stricter bundle vali
 - `bundle validate`, `plan` and `deploy` error on a job `table_update` trigger listing several tables without a condition; previously this failed at job creation.
 
 Source: https://github.com/databricks/cli/releases/tag/v1.31.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-cli/v1.31.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-cli/v1.31.0/

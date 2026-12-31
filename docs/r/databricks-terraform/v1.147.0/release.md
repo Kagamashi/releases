@@ -9,4 +9,4 @@ Databricks Terraform Provider v1.147.0: new scopes on tokens, GCP NCC PF rule op
 - Bug fixes in databricks_sql_table column quoting and plan error messages, databricks_global_init_script updates with enabled=false or position=0, and exporter error handling
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.147.0/

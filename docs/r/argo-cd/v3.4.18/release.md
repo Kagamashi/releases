@@ -8,4 +8,4 @@ Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes
 - Release notes list no breaking changes, security fixes, or deprecations
 
 Source: https://github.com/argoproj/argo-cd/releases/tag/v3.4.18
-Permalink: https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/
+Permalink: https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.18/

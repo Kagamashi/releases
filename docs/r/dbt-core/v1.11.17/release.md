@@ -8,4 +8,4 @@ dbt Core v1.11.17: fixes for dbt deps git package credentials and snapshot/data 
 - No breaking changes, security fixes, or deprecations listed in these notes
 
 Source: https://github.com/dbt-labs/dbt/releases/tag/v1.11.17
-Permalink: https://kagamashi.github.io/releases/r/dbt-core/v1.11.17/
+Permalink: https://kagamashi.github.io/release-radar/r/dbt-core/v1.11.17/

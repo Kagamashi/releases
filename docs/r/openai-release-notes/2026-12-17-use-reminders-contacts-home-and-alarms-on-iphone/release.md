@@ -8,4 +8,4 @@ ChatGPT on iPhone gains Reminders, Contacts, Home and Alarms integrations for Pl
 - Enable by asking ChatGPT to connect an app, or via the Plugin directory by choosing an app and reviewing its requested permissions
 
 Source: https://openai.com/products/release-notes#CL-20261217-CHAT-683
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone/

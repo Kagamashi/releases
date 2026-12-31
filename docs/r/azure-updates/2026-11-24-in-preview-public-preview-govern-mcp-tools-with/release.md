@@ -8,4 +8,4 @@ Foundry Agent Service adds public preview support for routing MCP tool traffic t
 - Release notes are truncated; no further configuration details, limits, or GA timing are given
 
 Source: https://azure.microsoft.com/updates?id=581498
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/

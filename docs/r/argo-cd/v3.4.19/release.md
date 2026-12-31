@@ -21,4 +21,4 @@ Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and pro
 - Refuse helm post-renderer in kustomize helm wrapper (commit d8da2bc)
 
 Source: https://github.com/argoproj/argo-cd/releases/tag/v3.4.19
-Permalink: https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/
+Permalink: https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.19/

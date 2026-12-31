@@ -9,4 +9,4 @@ KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, a
 - Shares HTTP transports across scalers; treats negative external metric values as zero to avoid incorrect HPA scaling
 
 Source: https://github.com/kedacore/keda/releases/tag/v2.20.2
-Permalink: https://kagamashi.github.io/releases/r/keda/v2.20.2/
+Permalink: https://kagamashi.github.io/release-radar/r/keda/v2.20.2/

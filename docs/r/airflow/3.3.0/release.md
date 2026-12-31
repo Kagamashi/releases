@@ -13,4 +13,4 @@ Apache Airflow 3.3.0 adds asset partitioning, task state store, and pluggable re
 - OpenTelemetry timer and timing metrics are now recorded as Histograms instead of Gauges (#64207)
 
 Source: https://github.com/apache/airflow/releases/tag/3.3.0
-Permalink: https://kagamashi.github.io/releases/r/airflow/3.3.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow/3.3.0/

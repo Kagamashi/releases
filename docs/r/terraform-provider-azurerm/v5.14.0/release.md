@@ -12,4 +12,4 @@ terraform-provider-azurerm v5.14.0: new Entra ID project connection resource, Ke
 - azurerm_role_assignment name generation changed to deterministic (#32446); review state and plans for role assignments before upgrading
 
 Source: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.14.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.14.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.14.0/

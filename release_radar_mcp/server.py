@@ -1,0 +1,404 @@
+"""The Release Radar MCP server: three tools an agent can ask about tool versions.
+
+    list_tools()                     what is tracked, and where each one stands
+    get_latest_release(tool)         the newest stable release of one tool
+    check_version(tool, version)     am I outdated - and is what I run still supported
+
+Answers come from the data this repository already publishes (`docs/data/releases.json`,
+refreshed twice a day by GitHub Actions), so `list_tools` and `get_latest_release`
+make no network calls at all. `check_version` adds one cached endoflife.date lookup
+for the support verdict.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+from datetime import UTC, datetime
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import BaseModel, Field
+
+from freshener.models import ReleaseItem, Source
+from freshener.store import parse_iso
+
+from . import __version__
+from .catalog import Catalog, ResolutionError, Snapshot
+from .eol import EolClient, EolInfo
+from .versions import compare, normalize
+
+log = logging.getLogger(__name__)
+
+# How many intermediate releases to enumerate in a check_version answer. Enough to
+# see what is coming, short enough that the model does not drown in a changelog.
+MAX_MISSED = 10
+
+mcp = MCPServer(
+    "Release Radar",
+    version=__version__,
+    website_url="https://kagamashi.github.io/release-radar/",
+    instructions=(
+        "Answers questions about the current versions of infrastructure, data and AI "
+        "tooling - Kubernetes, Terraform, Databricks, Airflow, the cloud CLIs, the model "
+        "vendors and more. Use `list_tools` to discover what is tracked, "
+        "`get_latest_release` for the newest version of one tool, and `check_version` to "
+        "judge whether a version someone is running is current, behind, or past its "
+        "end of life. Version data is refreshed twice a day; every answer carries the "
+        "age of the data it came from."
+    ),
+)
+
+_catalog = Catalog(os.environ.get("FRESHENER_ROOT") or None)
+_eol: EolClient | None = None
+
+
+def _eol_client(snap: Snapshot) -> EolClient:
+    global _eol
+    if _eol is None:
+        _eol = EolClient(snap.config)
+    return _eol
+
+
+# --------------------------------------------------------------------- schemas
+class TrackedTool(BaseModel):
+    """One entry in the catalogue."""
+
+    id: str = Field(description="Stable id; pass this to the other tools.")
+    name: str
+    vendor: str
+    category: str
+    tags: list[str]
+    homepage: str = Field(description="Upstream project or changelog page.")
+    latest_version: str | None = Field(description="None when nothing has been seen yet.")
+    latest_released_at: str | None = Field(description="ISO-8601 UTC.")
+    permalink: str | None = Field(description="Release Radar page for that release.")
+    versioned: bool = Field(
+        description=(
+            "False for sources that publish dated changelog entries rather than "
+            "version numbers; check_version cannot compare those."
+        )
+    )
+
+
+class ReleaseSummary(BaseModel):
+    """The short form of a release, used for the ones you have missed."""
+
+    version: str
+    released_at: str
+    breaking: bool
+    security: bool
+    title: str
+
+
+class LatestRelease(BaseModel):
+    tool_id: str
+    name: str
+    vendor: str
+    version: str
+    released_at: str = Field(description="ISO-8601 UTC.")
+    url: str = Field(description="Upstream release notes.")
+    permalink: str = Field(description="Release Radar page, with the summary and flags.")
+    breaking: bool
+    security: bool
+    risk: str = Field(description="low | medium | high")
+    headline: str | None = Field(description="One-line summary, when one has been generated.")
+    tldr: list[str] = Field(description="3-5 bullets, when a summary has been generated.")
+    data_age_hours: float = Field(description="How long ago this release was published, in hours.")
+    checked_at: str = Field(description="When the pipeline last refreshed this data.")
+
+
+class EolStatus(BaseModel):
+    product: str = Field(description="The endoflife.date product this came from.")
+    cycle: str = Field(description="The release series, e.g. '1.16'.")
+    is_eol: bool
+    eol_from: str | None = Field(description="Date support ends or ended, when published.")
+    is_maintained: bool
+    is_lts: bool
+    latest_in_cycle: str | None
+
+
+class VersionCheck(BaseModel):
+    status: str = Field(
+        description=(
+            "latest | outdated | ahead | end_of_life | unknown. 'end_of_life' takes "
+            "precedence over 'outdated'. 'unknown' means the versions could not be "
+            "compared - act on `reason`, do not assume either way."
+        )
+    )
+    tool_id: str
+    name: str
+    current: str = Field(description="The version you asked about.")
+    latest: str | None
+    latest_released_at: str | None
+    releases_behind: int | None = Field(
+        description="How many tracked releases are newer. None when not comparable."
+    )
+    missed_releases: list[ReleaseSummary] = Field(
+        description=f"Up to {MAX_MISSED} releases between yours and the latest, newest first."
+    )
+    eol: EolStatus | None
+    permalink: str | None
+    advice: str = Field(description="One sentence a human can act on.")
+    reason: str | None = Field(description="Why the status is 'unknown', when it is.")
+
+
+# ----------------------------------------------------------------------- tools
+@mcp.tool()
+def list_tools() -> list[TrackedTool]:
+    """List every tool Release Radar tracks, with the newest release it has seen.
+
+    Call this first to discover valid ids, or when the user's wording does not
+    obviously map to a tool. Returns the whole catalogue - roughly 40 entries
+    across AI models, data orchestration, cloud, Kubernetes and IaC.
+    """
+    snap = _catalog.snapshot()
+    out: list[TrackedTool] = []
+    for source in snap.sources():
+        latest = snap.latest(source.id)
+        out.append(
+            TrackedTool(
+                id=source.id,
+                name=source.name,
+                vendor=source.display_vendor,
+                category=source.category,
+                tags=list(source.tags),
+                homepage=source.link,
+                latest_version=latest.version if latest else None,
+                latest_released_at=latest.published_at if latest else None,
+                permalink=snap.permalink(latest) if latest else None,
+                versioned=bool(latest and normalize(latest.version)),
+            )
+        )
+    out.sort(key=lambda t: (t.category, t.id))
+    return out
+
+
+@mcp.tool()
+def get_latest_release(tool: str) -> LatestRelease:
+    """Get the newest stable release of one tracked tool.
+
+    `tool` is matched against ids, GitHub repos, display names, vendors, tags and
+    categories, so "terraform", "hashicorp/terraform" and "Terraform" all reach the
+    same entry. Pre-releases, drafts and hotfix tags are excluded upstream, so what
+    comes back is the newest *stable* release.
+
+    A name that matches more than one tool (a category like "k8s", or a tag several
+    tools share) raises an error listing the candidates - call again with one of the
+    ids it names. A name that matches nothing raises with the closest ids.
+    """
+    source, snap = _resolve(tool)
+    item = snap.latest(source.id)
+    if item is None:
+        raise ToolError(
+            f"{source.id!r} is tracked but no release has been recorded yet. "
+            "This usually means the source was added recently or is currently failing."
+        )
+
+    summary = item.summary or {}
+    return LatestRelease(
+        tool_id=source.id,
+        name=source.name,
+        vendor=source.display_vendor,
+        version=item.version or item.title,
+        released_at=item.published_at,
+        url=item.url,
+        permalink=snap.permalink(item),
+        breaking=bool(item.flags.get("breaking")),
+        security=bool(item.flags.get("security")),
+        risk=item.risk,
+        headline=summary.get("headline") or None,
+        tldr=list(summary.get("tldr") or []),
+        data_age_hours=_age_hours(item.published_at),
+        checked_at=snap.generated_at,
+    )
+
+
+@mcp.tool()
+def check_version(tool: str, version: str) -> VersionCheck:
+    """Check whether a version someone is running is current, behind, or end-of-life.
+
+    `version` is the version string as they would report it - "1.16.0", "v1.16.0"
+    and "azure-cli-2.92.0" are all accepted.
+
+    The verdict combines two sources: how many tracked releases are newer, and
+    whether endoflife.date still considers that release series supported. A series
+    that is past its end of life returns `end_of_life` even when only a patch or
+    two behind - that is the more urgent fact.
+
+    When the versions cannot be compared - some sources publish dated changelog
+    entries rather than version numbers - the status is `unknown` and `reason`
+    explains why. Do not report that as "up to date".
+    """
+    source, snap = _resolve(tool)
+    items = snap.releases_by_source.get(source.id) or []
+    latest = items[0] if items else None
+    permalink = snap.permalink(latest) if latest else None
+    eol = _lookup_eol(snap, source, version)
+
+    base = {
+        "tool_id": source.id,
+        "name": source.name,
+        "current": version,
+        "latest": latest.version if latest else None,
+        "latest_released_at": latest.published_at if latest else None,
+        "permalink": permalink,
+        "eol": _eol_status(eol),
+    }
+
+    if latest is None:
+        return VersionCheck(
+            status="unknown",
+            releases_behind=None,
+            missed_releases=[],
+            advice=(
+                f"No releases recorded for {source.id} yet, so there is nothing to compare against."
+            ),
+            reason="The catalogue has no release for this source.",
+            **base,
+        )
+
+    order = compare(version, latest.version)
+    if order is None:
+        reason = f"{version!r} and {latest.version!r} are not both parseable as versions" + (
+            " - this source publishes dated changelog entries, not version numbers."
+            if normalize(latest.version) is None
+            else "."
+        )
+        return VersionCheck(
+            status="end_of_life" if eol and eol.is_eol else "unknown",
+            releases_behind=None,
+            missed_releases=[],
+            advice=(
+                _eol_advice(source, version, eol)
+                if eol and eol.is_eol
+                else f"Could not compare {version!r} against {latest.version!r}; "
+                f"check {permalink or source.link} by hand."
+            ),
+            reason=reason,
+            **base,
+        )
+
+    if order > 0:
+        return VersionCheck(
+            status="ahead",
+            releases_behind=0,
+            missed_releases=[],
+            advice=(
+                f"{version} is newer than the latest release Release Radar has seen "
+                f"({latest.version}). It may be a pre-release, or the catalogue may be "
+                "behind - it refreshes twice a day."
+            ),
+            reason=None,
+            **base,
+        )
+
+    missed = [i for i in items if (compare(i.version, version) or 0) > 0]
+    missed_models = [
+        ReleaseSummary(
+            version=i.version,
+            released_at=i.published_at,
+            breaking=bool(i.flags.get("breaking")),
+            security=bool(i.flags.get("security")),
+            title=i.title,
+        )
+        for i in missed[:MAX_MISSED]
+    ]
+
+    if eol and eol.is_eol:
+        return VersionCheck(
+            status="end_of_life",
+            releases_behind=len(missed),
+            missed_releases=missed_models,
+            advice=_eol_advice(source, version, eol),
+            reason=None,
+            **base,
+        )
+
+    if order == 0:
+        return VersionCheck(
+            status="latest",
+            releases_behind=0,
+            missed_releases=[],
+            advice=f"{source.name} {version} is the newest release tracked here.",
+            reason=None,
+            **base,
+        )
+
+    return VersionCheck(
+        status="outdated",
+        releases_behind=len(missed),
+        missed_releases=missed_models,
+        advice=_outdated_advice(source, version, latest, missed),
+        reason=None,
+        **base,
+    )
+
+
+# ------------------------------------------------------------------- internals
+def _resolve(tool: str) -> tuple[Source, Snapshot]:
+    try:
+        return _catalog.resolve(tool)
+    except ResolutionError as exc:
+        # ToolError text is meant for the model: it should be enough to retry with.
+        raise ToolError(str(exc)) from exc
+
+
+def _lookup_eol(snap: Snapshot, source: Source, version: str) -> EolInfo | None:
+    try:
+        return _eol_client(snap).lookup(source, version)
+    except Exception as exc:  # noqa: BLE001 - an EOL outage must not fail the call
+        log.warning("EOL lookup for %s %s failed: %s", source.id, version, exc)
+        return None
+
+
+def _eol_status(info: EolInfo | None) -> EolStatus | None:
+    if info is None:
+        return None
+    return EolStatus(
+        product=info.product,
+        cycle=info.cycle,
+        is_eol=info.is_eol,
+        eol_from=info.eol_from,
+        is_maintained=info.is_maintained,
+        is_lts=info.is_lts,
+        latest_in_cycle=info.latest_in_cycle,
+    )
+
+
+def _eol_advice(source: Source, version: str, eol: EolInfo) -> str:
+    when = f" on {eol.eol_from}" if eol.eol_from else ""
+    return (
+        f"{source.name} {version} is on the {eol.cycle} series, which reached end of life"
+        f"{when} and no longer receives security fixes. Plan an upgrade."
+    )
+
+
+def _outdated_advice(
+    source: Source, version: str, latest: ReleaseItem, missed: list[ReleaseItem]
+) -> str:
+    breaking = sum(1 for i in missed if i.flags.get("breaking"))
+    security = sum(1 for i in missed if i.flags.get("security"))
+    parts = [
+        f"{source.name} {version} is {len(missed)} release(s) behind {latest.version}"
+        f" ({latest.published_at[:10]})."
+    ]
+    if security:
+        parts.append(f"{security} of them carry security fixes - upgrade sooner rather than later.")
+    elif breaking:
+        parts.append(f"{breaking} contain breaking changes; read those notes before upgrading.")
+    else:
+        parts.append("None are flagged breaking or security-related.")
+    return " ".join(parts)
+
+
+def _age_hours(published_at: str) -> float:
+    moment = parse_iso(published_at)
+    if moment is None:
+        return 0.0
+    delta = datetime.now(UTC) - moment
+    return round(delta.total_seconds() / 3600, 1)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    mcp.run()

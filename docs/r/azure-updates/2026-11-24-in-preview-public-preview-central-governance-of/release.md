@@ -8,4 +8,4 @@ Azure Foundry Agent Service adds Azure Policy governance of hosted-agent outboun
 - Feature is in preview, so it is not covered by production SLAs
 
 Source: https://azure.microsoft.com/updates?id=581328
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/

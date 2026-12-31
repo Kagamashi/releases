@@ -13,4 +13,4 @@ Apache Iceberg 1.10.2: patch release fixing CVE-2025-67721 (aircompressor), Jack
 - GHSA-72hv-8253-57qq fixed by bumping com.fasterxml jackson from 2.19.2 to 2.21.2 (PR #15847)
 
 Source: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2
-Permalink: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.10.2/
+Permalink: https://kagamashi.github.io/release-radar/r/iceberg/apache-iceberg-1.10.2/

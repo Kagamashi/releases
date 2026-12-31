@@ -20,4 +20,4 @@ dbt Core v2.0.11: --state-mode rename, env var renames, BigQuery reservations, D
 - Harden Databricks logged-SQL credential redaction (notes are truncated; no further detail given)
 
 Source: https://github.com/dbt-labs/dbt/releases/tag/v2.0.11
-Permalink: https://kagamashi.github.io/releases/r/dbt-core/v2.0.11/
+Permalink: https://kagamashi.github.io/release-radar/r/dbt-core/v2.0.11/

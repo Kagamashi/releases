@@ -12,4 +12,4 @@
 - Default n8n app version moves from 1.x to 2.x for installs that do not set image.tag (n8n 2.0.0 removes npm from the n8nio/runners image; this affects only custom runners images, not this chart)
 
 Source: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.0
-Permalink: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/
+Permalink: https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.0/

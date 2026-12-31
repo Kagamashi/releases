@@ -24,4 +24,4 @@ Apache Airflow 3.3.1 released: pandas 3 XCom format change, team-scoped config m
 - Only resolve a team-namespaced environment secret for its own team (#70882)
 
 Source: https://github.com/apache/airflow/releases/tag/3.3.1
-Permalink: https://kagamashi.github.io/releases/r/airflow/3.3.1/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow/3.3.1/

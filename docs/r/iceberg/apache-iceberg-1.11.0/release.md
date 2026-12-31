@@ -13,4 +13,4 @@ Apache Iceberg 1.11.0 released: Spark 4.0.1 and Flink 2.1.0 support, REST/refs f
 - Removal of deprecations for 1.11.0 across AWS, Core, Data, and Spark modules (PR #14059)
 
 Source: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0
-Permalink: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.11.0/
+Permalink: https://kagamashi.github.io/release-radar/r/iceberg/apache-iceberg-1.11.0/

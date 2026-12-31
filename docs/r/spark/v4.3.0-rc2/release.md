@@ -2,4 +2,4 @@
 
 
 Source: https://github.com/apache/spark/releases/tag/v4.3.0-rc2
-Permalink: https://kagamashi.github.io/releases/r/spark/v4.3.0-rc2/
+Permalink: https://kagamashi.github.io/release-radar/r/spark/v4.3.0-rc2/

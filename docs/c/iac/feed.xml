@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Releases – IaC &amp; Platform</title>
-    <link>https://kagamashi.github.io/releases/c/iac/</link>
+    <title>Release Radar – IaC &amp; Platform</title>
+    <link>https://kagamashi.github.io/release-radar/c/iac/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Wed, 02 Dec 2026 13:43:10 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/releases/c/iac/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/release-radar/c/iac/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Terraform v1.17.3</title>
-      <link>https://kagamashi.github.io/releases/r/terraform/v1.17.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.3/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/terraform/v1.17.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/terraform/v1.17.3/</guid>
       <pubDate>Wed, 02 Dec 2026 13:43:10 +0000</pubDate>
       <category>iac</category>
       <description>Terraform v1.17.3: patch release with dependency bumps and Go 1.26.11 build upgrade</description>
     </item>
     <item>
       <title>Terraform v1.17.2</title>
-      <link>https://kagamashi.github.io/releases/r/terraform/v1.17.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/</guid>
       <pubDate>Wed, 11 Nov 2026 11:56:51 +0000</pubDate>
       <category>iac</category>
       <description>Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)</description>
     </item>
     <item>
       <title>Terraform v1.17.1</title>
-      <link>https://kagamashi.github.io/releases/r/terraform/v1.17.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/terraform/v1.17.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/terraform/v1.17.1/</guid>
       <pubDate>Wed, 28 Oct 2026 18:02:22 +0000</pubDate>
       <category>iac</category>
       <description>Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan policy evaluation, Stacks policy reporting)</description>
     </item>
     <item>
       <title>Terraform v1.16.7</title>
-      <link>https://kagamashi.github.io/releases/r/terraform/v1.16.7/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.16.7/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/terraform/v1.16.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/terraform/v1.16.7/</guid>
       <pubDate>Thu, 22 Oct 2026 09:30:19 +0000</pubDate>
       <category>iac</category>
       <description>Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026-111943</description>
     </item>
     <item>
       <title>Terraform v1.17.0</title>
-      <link>https://kagamashi.github.io/releases/r/terraform/v1.17.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/terraform/v1.17.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/terraform/v1.17.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/terraform/v1.17.0/</guid>
       <pubDate>Wed, 21 Oct 2026 17:32:54 +0000</pubDate>
       <category>iac</category>
       <description>Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA distrust (CVE-2026-111943)</description>

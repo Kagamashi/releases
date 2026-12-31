@@ -13,4 +13,4 @@ Transformers v5.26.0: new Qwen4, Qwen4 MoE, Molmo3, WeatherNext 2 and Liquid Cod
 - Indexer refactor (PR #51202); the notes do not detail the changed APIs
 
 Source: https://github.com/huggingface/transformers/releases/tag/v5.26.0
-Permalink: https://kagamashi.github.io/releases/r/transformers/v5.26.0/
+Permalink: https://kagamashi.github.io/release-radar/r/transformers/v5.26.0/

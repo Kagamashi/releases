@@ -19,4 +19,4 @@ KEDA v2.21.2 security release: fixes three advisories with behavior changes for 
 - GHSA-3873-j865-m24m: internal gRPC connection between operator and metrics server accepted certificates from any CA in the system certificate store
 
 Source: https://github.com/kedacore/keda/releases/tag/v2.21.2
-Permalink: https://kagamashi.github.io/releases/r/keda/v2.21.2/
+Permalink: https://kagamashi.github.io/release-radar/r/keda/v2.21.2/

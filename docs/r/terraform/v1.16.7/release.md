@@ -11,4 +11,4 @@ Terraform v1.16.7: panic fix in command/test and Go 1.26.10 rebuild for CVE-2026
 - CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through a set of compromised eMudhra intermediate CAs
 
 Source: https://github.com/hashicorp/terraform/releases/tag/v1.16.7
-Permalink: https://kagamashi.github.io/releases/r/terraform/v1.16.7/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform/v1.16.7/

@@ -31,4 +31,4 @@ vLLM v0.32.0: new /v1/systemone endpoint, FP8 KV default for GLM-5.x on SM100, s
 - Security dependency bumps: aiohttp>=3.14.3, pillow>=12.3.0, cryptography, urllib3, pyjwt and others (#59249, #59315, #59427)
 
 Source: https://github.com/vllm-project/vllm/releases/tag/v0.32.0
-Permalink: https://kagamashi.github.io/releases/r/vllm/v0.32.0/
+Permalink: https://kagamashi.github.io/release-radar/r/vllm/v0.32.0/

@@ -24,4 +24,4 @@ Delta Lake 4.5.0: Spark 4.3.0 support, Spark 4.0 removed, native S3 conditional 
 - UniForm Iceberg snapshot IDs are generated independently and no longer match Delta table versions
 
 Source: https://github.com/delta-io/delta/releases/tag/v4.5.0
-Permalink: https://kagamashi.github.io/releases/r/delta-lake/v4.5.0/
+Permalink: https://kagamashi.github.io/release-radar/r/delta-lake/v4.5.0/
