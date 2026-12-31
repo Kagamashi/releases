@@ -11,4 +11,4 @@ OpenAI self-serve fine-tuning API shut down: job creation and job history no lon
 - Self-serve fine-tuning API shut down: creating fine-tuning jobs and retrieving job history are no longer available.
 
 Source: https://openai.com/products/release-notes#CL-20261215-APIP-676
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/

@@ -9,4 +9,4 @@ Apache Airflow Helm Chart 1.21.0: workers config moved under workers.celery.* an
 - No security fixes listed in these notes
 
 Source: https://github.com/apache/airflow/releases/tag/helm-chart/1.21.0
-Permalink: https://kagamashi.github.io/releases/r/airflow-helm-chart/1.21.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow-helm-chart/1.21.0/

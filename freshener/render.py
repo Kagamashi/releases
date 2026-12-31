@@ -7,7 +7,7 @@ import logging
 import re
 import shutil
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
@@ -17,8 +17,8 @@ from markupsafe import Markup
 
 from . import __version__
 from .config import Config
-from .models import ReleaseItem
 from .enrich import fallback_highlights
+from .models import ReleaseItem
 from .store import Store, compute_stats, parse_iso, retained_for
 from .textutil import excerpt, render_body, strip_markdown, strip_markup
 
@@ -42,7 +42,7 @@ def fmt_relative(value: str) -> str:
     dt = parse_iso(value)
     if dt is None:
         return value
-    days = (datetime.now(timezone.utc) - dt).days
+    days = (datetime.now(UTC) - dt).days
     if days <= 0:
         return "today"
     if days == 1:
@@ -60,7 +60,7 @@ def fmt_relative(value: str) -> str:
 
 def fmt_rfc822(value: str) -> str:
     dt = parse_iso(value)
-    return format_datetime(dt or datetime.now(timezone.utc))
+    return format_datetime(dt or datetime.now(UTC))
 
 
 def search_blob(item: ReleaseItem) -> str:
@@ -171,10 +171,15 @@ class SiteRenderer:
         self._write(rel_path, self.env.get_template(template).render(**context))
 
     # -- pages -----------------------------------------------------------------
-    def build(self, store: Store, source_status: dict[str, dict[str, Any]]) -> dict[str, int]:
+    def build(
+        self,
+        store: Store,
+        source_status: dict[str, dict[str, Any]],
+        prune: bool = True,
+    ) -> dict[str, int]:
         cfg = self.cfg
         items = retained_for(store, cfg)
-        generated_at = datetime.now(timezone.utc)
+        generated_at = datetime.now(UTC)
         stats = compute_stats(items)
 
         sources_by_id = {s.id: s for s in cfg.sources}
@@ -202,7 +207,7 @@ class SiteRenderer:
             items=items,
             stats=stats,
             active_category=None,
-            page_title=cfg.site.get("title", "Releases"),
+            page_title=cfg.site.get("title", "Release Radar"),
             page_description=cfg.site.get("tagline", ""),
             canonical=f"{cfg.base_url}/",
             **common,
@@ -261,7 +266,9 @@ class SiteRenderer:
                 )
 
         model_items = [
-            i for i in items if i.category == "ai" and (i.flags.get("model") or i.flags.get("deprecation"))
+            i
+            for i in items
+            if i.category == "ai" and (i.flags.get("model") or i.flags.get("deprecation"))
         ]
         self._render(
             "models.html",
@@ -280,7 +287,7 @@ class SiteRenderer:
             self.env.get_template("feed.xml").render(
                 items=items[:50],
                 generated_at=generated_at,
-                feed_title=cfg.site.get("title", "Releases"),
+                feed_title=cfg.site.get("title", "Release Radar"),
                 feed_url=f"{cfg.base_url}/feed.xml",
                 link=f"{cfg.base_url}/",
             ),
@@ -296,6 +303,7 @@ class SiteRenderer:
         )
         self._write_sitemap(items, generated_at)
         self._copy_assets()
+        pruned = self._prune_release_pages(items) if prune else 0
 
         return {
             "releases": len(items),
@@ -303,7 +311,43 @@ class SiteRenderer:
             "categories": len(cfg.categories),
             "written": self.written,
             "unchanged": self.unchanged,
+            "pruned": pruned,
         }
+
+    def _prune_release_pages(self, items: list[ReleaseItem]) -> int:
+        """Delete `docs/r/<source>/<slug>/` directories no release maps to any more.
+
+        The counterpart to `ogimage.prune_images`. Without it, a page that ages out
+        of retention is simply never rewritten, so it keeps serving whatever absolute
+        URLs it was built with - which is how a rename leaves dead links behind
+        forever. Only directories under `docs/r/` are touched, and only when they
+        hold nothing but generated files.
+        """
+        root = self.cfg.paths.docs / "r"
+        if not root.exists():
+            return 0
+
+        keep = {(item.source_id, item.slug) for item in items}
+        generated = {"index.html", "release.md"}
+        pruned = 0
+        for source_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+            for slug_dir in sorted(p for p in source_dir.iterdir() if p.is_dir()):
+                if (source_dir.name, slug_dir.name) in keep:
+                    continue
+                # Refuse to delete anything we did not generate ourselves.
+                extra = {p.name for p in slug_dir.rglob("*") if p.is_file()} - generated
+                if extra:
+                    log.warning(
+                        "not pruning %s: unexpected file(s) %s",
+                        slug_dir.relative_to(self.cfg.paths.docs),
+                        ", ".join(sorted(extra)),
+                    )
+                    continue
+                shutil.rmtree(slug_dir)
+                pruned += 1
+            if not any(source_dir.iterdir()):
+                source_dir.rmdir()
+        return pruned
 
     def _write_sitemap(self, items: list[ReleaseItem], generated_at: datetime) -> None:
         base = self.cfg.base_url

@@ -12,4 +12,4 @@ Kubebuilder v4.15.0: Kubernetes 1.36 and Go 1.26 support, Helm enable→enabled 
 - helm/v2-alpha: feature toggle naming standardized from `enable` to `enabled` (#5736); requires running `kubebuilder edit --plugins=helm/v2-alpha --force` and renaming all `enable` occurrences to `enabled` in <path>/chart/values.yaml
 
 Source: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.15.0
-Permalink: https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/
+Permalink: https://kagamashi.github.io/release-radar/r/kubebuilder/v4.15.0/

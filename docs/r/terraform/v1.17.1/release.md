@@ -8,4 +8,4 @@ Terraform v1.17.1 released: three bug fixes (fmt file preservation, destroy-plan
 - Stacks: every policy result for a replaced resource instance is reported, not just one (#39453).
 
 Source: https://github.com/hashicorp/terraform/releases/tag/v1.17.1
-Permalink: https://kagamashi.github.io/releases/r/terraform/v1.17.1/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform/v1.17.1/

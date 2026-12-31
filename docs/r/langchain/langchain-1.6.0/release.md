@@ -9,4 +9,4 @@ LangChain 1.6.0 adds client-side tool search middleware and fallback_on for Mode
 - Bumps LangSmith and LangGraph SDK minimum versions in langchain-core (#42383)
 
 Source: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0
-Permalink: https://kagamashi.github.io/releases/r/langchain/langchain-1.6.0/
+Permalink: https://kagamashi.github.io/release-radar/r/langchain/langchain-1.6.0/

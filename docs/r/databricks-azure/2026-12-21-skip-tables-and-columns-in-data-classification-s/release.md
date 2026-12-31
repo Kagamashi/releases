@@ -9,4 +9,4 @@ Databricks Data Classification scans can skip tables and columns tagged system.d
 - Feature is in Beta
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/data-classification#skip-tables-and-columns-in-data-classification-scans-beta
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/

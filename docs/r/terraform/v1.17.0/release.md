@@ -16,4 +16,4 @@ Terraform v1.17.0: policy GA, -minimal-refresh, and Go 1.26.10 with eMudhra CA d
 - CVE-2026-111943: Go 1.26.10 no longer trusts certificates issued through compromised eMudhra intermediate CAs (#39417).
 
 Source: https://github.com/hashicorp/terraform/releases/tag/v1.17.0
-Permalink: https://kagamashi.github.io/releases/r/terraform/v1.17.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform/v1.17.0/

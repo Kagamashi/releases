@@ -25,4 +25,4 @@ vLLM v0.33.0: CUDA 12.9 and Medusa/MLP speculator removed, Ray executor cleanup,
 - Raised dependency floors for aiohttp, Pillow, MCP and multidict (#62835)
 
 Source: https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3
-Permalink: https://kagamashi.github.io/releases/r/vllm/v0.33.0rc3/
+Permalink: https://kagamashi.github.io/release-radar/r/vllm/v0.33.0rc3/

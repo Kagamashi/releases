@@ -12,4 +12,4 @@ openai-python v3.76.1: removes source fields from project rate limits responses 
 - Source fields removed from project rate limits responses (api, #4549). The notes do not name the fields; code that reads them will fail or get missing values.
 
 Source: https://github.com/openai/openai-python/releases/tag/v3.76.1
-Permalink: https://kagamashi.github.io/releases/r/openai-python/v3.76.1/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-python/v3.76.1/

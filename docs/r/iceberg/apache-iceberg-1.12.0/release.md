@@ -17,4 +17,4 @@ Apache Iceberg 1.12.0 removes Spark 3.4 support and deprecated partition stats r
 - Build: Netty pinned to 4.2.15.Final for Trivy fixes (#16749); the notes do not list CVE IDs.
 
 Source: https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0
-Permalink: https://kagamashi.github.io/releases/r/iceberg/apache-iceberg-1.12.0/
+Permalink: https://kagamashi.github.io/release-radar/r/iceberg/apache-iceberg-1.12.0/

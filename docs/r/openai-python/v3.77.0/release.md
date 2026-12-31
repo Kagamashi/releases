@@ -12,4 +12,4 @@ openai-python v3.77.0: models pagination, org/API-key settings APIs, and a type-
 - Responses (stable and beta): an explicit None for prompt_cache_breakpoint is now rejected by type checkers. The field stays optional, so omit it instead of passing None.
 
 Source: https://github.com/openai/openai-python/releases/tag/v3.77.0
-Permalink: https://kagamashi.github.io/releases/r/openai-python/v3.77.0/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-python/v3.77.0/

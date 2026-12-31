@@ -1,3 +1,3 @@
-"""Releases - aggregate, summarise and publish release notes."""
+"""Release Radar - aggregate, summarise and publish release notes."""
 
 __version__ = "2.0.0"

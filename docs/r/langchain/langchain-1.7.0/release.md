@@ -11,4 +11,4 @@ langchain 1.7.0: deprecates agent v3 event streaming hooks, fixes PII redaction 
 - fix(langchain): redact PIIMiddleware output before it streams or persists (#41580). The notes describe this as a redaction fix and do not list a CVE.
 
 Source: https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0
-Permalink: https://kagamashi.github.io/releases/r/langchain/langchain-1.7.0/
+Permalink: https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.0/

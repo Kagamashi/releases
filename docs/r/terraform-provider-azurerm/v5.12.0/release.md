@@ -9,4 +9,4 @@ terraform-provider-azurerm v5.12.0: new relay namespace data source, dependency 
 - Bug fixes for azurerm_ip_group listing, azurerm_api_management_diagnostic sampling_percentage of 0, azurerm_lb_backend_address_pool_address refresh, and azurerm_logic_app_standard app_settings deletion
 
 Source: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.12.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.12.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.12.0/

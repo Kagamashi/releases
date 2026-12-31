@@ -19,4 +19,4 @@ vLLM v0.34.0: extensible KV cache on by default, Model Runner V1 removed, block 
 - Keye-VL and Keye-VL-1.5 models removed (#64287).
 
 Source: https://github.com/vllm-project/vllm/releases/tag/v0.34.0
-Permalink: https://kagamashi.github.io/releases/r/vllm/v0.34.0/
+Permalink: https://kagamashi.github.io/release-radar/r/vllm/v0.34.0/

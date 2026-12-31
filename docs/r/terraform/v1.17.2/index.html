@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terraform v1.17.2</title>
 <meta name="description" content="What shipped, what breaks, what you need to do about it.">
-<link rel="canonical" href="https://kagamashi.github.io/releases/r/terraform/v1.17.2/"><meta property="og:type" content="article">
-<meta property="og:site_name" content="Releases">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
 <meta property="og:title" content="Terraform v1.17.2">
 <meta property="og:description" content="Terraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)">
-<meta property="og:url" content="https://kagamashi.github.io/releases/r/terraform/v1.17.2/"><meta property="og:image" content="https://kagamashi.github.io/releases/og/terraform--v1.17.2.png">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/terraform--v1.17.2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Releases" href="https://kagamashi.github.io/releases/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
 <link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
 <script>
@@ -33,7 +33,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../../../">
       <span class="brand-mark">RF</span>
-      <span class="brand-text">Releases</span>
+      <span class="brand-text">Release Radar</span>
     </a>
 
     <nav class="nav" aria-label="Categories">
@@ -104,7 +104,7 @@
       <a class="button button-ghost" href="release.md">Markdown</a>
       <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
     </div>
-    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.2** \u2014 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n- Patch release published 2026-11-11 with no breaking changes or security fixes listed\n- Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n- Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n- Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\n[Details](https://kagamashi.github.io/releases/r/terraform/v1.17.2/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.2)", "plain": "Terraform v1.17.2 - 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n* Patch release published 2026-11-11 with no breaking changes or security fixes listed\n* Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n* Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n* Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\nImpact: Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.\n\nDetails: https://kagamashi.github.io/releases/r/terraform/v1.17.2/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.2", "slack": "*Terraform v1.17.2* \u2014 11 Nov 2026\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\u2022 Patch release published 2026-11-11 with no breaking changes or security fixes listed\n\u2022 Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n\u2022 Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n\u2022 Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\u003chttps://kagamashi.github.io/releases/r/terraform/v1.17.2/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.2|Original release notes\u003e", "subject": "[Releases] Terraform v1.17.2", "title": "Terraform v1.17.2", "url": "https://kagamashi.github.io/releases/r/terraform/v1.17.2/"}</script>
+    <script type="application/json" id="share-payload">{"markdown": "**Terraform v1.17.2** \u2014 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n- Patch release published 2026-11-11 with no breaking changes or security fixes listed\n- Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n- Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n- Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\n[Details](https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/) \u00b7 [Original release notes](https://github.com/hashicorp/terraform/releases/tag/v1.17.2)", "plain": "Terraform v1.17.2 - 11 Nov 2026\n\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\n* Patch release published 2026-11-11 with no breaking changes or security fixes listed\n* Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n* Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n* Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\nImpact: Low-risk patch: upgrade to v1.17.2 at your normal cadence, and if you generate configuration from large HCP Terraform queries or hit provider dependency cycles, verify those workflows after the upgrade.\n\nDetails: https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/\nRelease notes: https://github.com/hashicorp/terraform/releases/tag/v1.17.2", "slack": "*Terraform v1.17.2* \u2014 11 Nov 2026\nTerraform v1.17.2: query performance improvement and two bug fixes (provider cycle, init log warnings)\n\u2022 Patch release published 2026-11-11 with no breaking changes or security fixes listed\n\u2022 Enhancement: reduced allocations and improved performance when generating configuration from large HCP Terraform queries (#39470)\n\u2022 Bug fix: providers referencing a managed resource with destroy=false could cause a cycle (#39507)\n\u2022 Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)\n\u003chttps://kagamashi.github.io/release-radar/r/terraform/v1.17.2/|Details\u003e \u00b7 \u003chttps://github.com/hashicorp/terraform/releases/tag/v1.17.2|Original release notes\u003e", "subject": "[Release Radar] Terraform v1.17.2", "title": "Terraform v1.17.2", "url": "https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/"}</script>
   </header>
 
   <section class="summary-grid">
@@ -183,9 +183,9 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
 <p>
-  <a href="https://kagamashi.github.io/releases/">All tracked releases</a> ·
-  <a href="https://kagamashi.github.io/releases/c/iac/">IaC &amp; Platform</a> ·
-  <a href="https://kagamashi.github.io/releases/feed.xml">RSS</a>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/iac/">IaC &amp; Platform</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
 </p>
   </div>
 </footer>

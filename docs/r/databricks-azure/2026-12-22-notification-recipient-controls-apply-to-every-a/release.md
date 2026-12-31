@@ -11,4 +11,4 @@ Notification recipient controls apply to all Azure Databricks accounts starting 
 - From February 1, 2027, notification recipient controls apply to every account, which can change who receives Azure Databricks email notifications
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-notification-recipient-controls-apply-to-every-a/

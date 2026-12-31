@@ -14,4 +14,4 @@ Airbyte v1.8.0: airbyte-webapp removed, Helm chart V2 introduced, pagination and
 - abctl must be compatible with Airbyte 1.8 when deploying with abctl
 
 Source: https://github.com/airbytehq/airbyte/releases/tag/v1.8.0
-Permalink: https://kagamashi.github.io/releases/r/airbyte/v1.8.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airbyte/v1.8.0/

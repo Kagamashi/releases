@@ -15,4 +15,4 @@ Transformers v5.27.0: adds Cohere ASR v2, four breaking changes (Granite docling
 - [CB] Measure forward passes to size the cache (#51031)
 
 Source: https://github.com/huggingface/transformers/releases/tag/v5.27.0
-Permalink: https://kagamashi.github.io/releases/r/transformers/v5.27.0/
+Permalink: https://kagamashi.github.io/release-radar/r/transformers/v5.27.0/

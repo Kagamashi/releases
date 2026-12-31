@@ -21,4 +21,4 @@ Argo CD v3.5.13: patch release with security hardening and bug fixes on release-
 - No CVE IDs are given in the release notes
 
 Source: https://github.com/argoproj/argo-cd/releases/tag/v3.5.13
-Permalink: https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/
+Permalink: https://kagamashi.github.io/release-radar/r/argo-cd/v3.5.13/

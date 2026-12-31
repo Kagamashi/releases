@@ -8,4 +8,4 @@ kustomize v5.8.2: adds edit add configuration and edit remove component commands
 - Many dependency bumps including Go 1.25.7 and 1.26.5, go-git, otel v1.40.0, golang.org/x/text, x/sys, and kyaml/api/cmd-config v0.21.2
 
 Source: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize/v5.8.2
-Permalink: https://kagamashi.github.io/releases/r/kustomize/v5.8.2/
+Permalink: https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/

@@ -14,4 +14,4 @@ Python Polars 2.2.0: out-of-core joins, many SQL and Iceberg additions, breaking
 - SQL DELETE now changes the registered table in a SQLContext (#30869)
 
 Source: https://github.com/pola-rs/polars/releases/tag/py-2.2.0
-Permalink: https://kagamashi.github.io/releases/r/polars/py-2.2.0/
+Permalink: https://kagamashi.github.io/release-radar/r/polars/py-2.2.0/

@@ -8,4 +8,4 @@ Azure Developer CLI extension for Document Intelligence and Content Understandin
 - Release notes are truncated and give no command reference, version number, or GA date
 
 Source: https://azure.microsoft.com/updates?id=581318
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/

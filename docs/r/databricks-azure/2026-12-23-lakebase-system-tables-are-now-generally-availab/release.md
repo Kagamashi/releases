@@ -8,4 +8,4 @@ Lakebase system tables reach GA: Postgres logs, query stats, and compute metrics
 - Reference: Lakebase system table reference in the Databricks docs
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakebase-system-tables-are-now-generally-available
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/

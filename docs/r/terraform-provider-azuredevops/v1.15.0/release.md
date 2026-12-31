@@ -8,4 +8,4 @@ Terraform Provider AzureDevOps v1.15.0: workitem description/additional_fields_j
 - No breaking changes, security fixes, or deprecations listed in these notes
 
 Source: https://github.com/microsoft/terraform-provider-azuredevops/releases/tag/v1.15.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azuredevops/v1.15.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azuredevops/v1.15.0/

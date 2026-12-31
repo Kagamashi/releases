@@ -9,4 +9,4 @@ dbt Core v1.12.7: freshness fallback, cache scoping, state/defer fixes, git deps
 - New behavior flag builtin_macros_prefer_overrides (default false) controls macro override precedence for builtin macros.
 
 Source: https://github.com/dbt-labs/dbt/releases/tag/v1.12.7
-Permalink: https://kagamashi.github.io/releases/r/dbt-core/v1.12.7/
+Permalink: https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.7/

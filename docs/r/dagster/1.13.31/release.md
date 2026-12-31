@@ -12,4 +12,4 @@ Dagster 1.13.31 (core) / 0.29.31 (libraries): one breaking change for EU Dagster
 - The dagster Claude Code plugin no longer reads the DAGSTER_CLOUD_MCP_URL environment variable; setting it no longer points the Dagster+ MCP server at the EU region. EU organizations must add the server directly with: claude mcp add --transport http dagster-plus https://mcp.agent.eu.dagster.cloud/mcp (otherwise the plugin connects to the US server and authentication fails)
 
 Source: https://github.com/dagster-io/dagster/releases/tag/1.13.31
-Permalink: https://kagamashi.github.io/releases/r/dagster/1.13.31/
+Permalink: https://kagamashi.github.io/release-radar/r/dagster/1.13.31/

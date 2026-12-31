@@ -8,4 +8,4 @@ Terraform v1.17.2: query performance improvement and two bug fixes (provider cyc
 - Bug fix: init no longer repeats unavailable-provider schema warnings in log output (#39517)
 
 Source: https://github.com/hashicorp/terraform/releases/tag/v1.17.2
-Permalink: https://kagamashi.github.io/releases/r/terraform/v1.17.2/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/

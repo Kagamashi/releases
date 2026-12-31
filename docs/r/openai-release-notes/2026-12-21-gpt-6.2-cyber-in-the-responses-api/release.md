@@ -8,4 +8,4 @@ OpenAI adds GPT-6.2 Cyber to the Responses API for approved organizations (2026-
 - Teams already on GPT-6 Cyber should confirm they have access to GPT-6.2 Cyber before switching models
 
 Source: https://openai.com/products/release-notes#CL-20261221-APIP-685
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-21-gpt-6.2-cyber-in-the-responses-api/

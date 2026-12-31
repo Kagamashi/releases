@@ -17,4 +17,4 @@ Databricks CLI v1.29.0: device code login, AI tools install changes, sandbox com
 - Bundle deployments with the default deployment history enabled now record history for enrolled workspaces unless opted out with `experimental.deployment_history: false`.
 
 Source: https://github.com/databricks/cli/releases/tag/v1.29.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-cli/v1.29.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-cli/v1.29.0/

@@ -9,4 +9,4 @@ OpenAI Python SDK v3.74.1: performance-only patch release, no breaking or securi
 - Inline media and uploads: large inline media encoded directly to bytes, upload parts released before the next chunk (#4503, #4486)
 
 Source: https://github.com/openai/openai-python/releases/tag/v3.74.1
-Permalink: https://kagamashi.github.io/releases/r/openai-python/v3.74.1/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-python/v3.74.1/

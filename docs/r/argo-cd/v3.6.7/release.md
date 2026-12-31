@@ -21,4 +21,4 @@ Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare re
 - No CVE identifiers are listed in the notes. A merge branch is named ghsa-patches-dec-15-2026-release-3.6, which suggests a GitHub security advisory batch, but this is not confirmed in the notes
 
 Source: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7
-Permalink: https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/
+Permalink: https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.7/

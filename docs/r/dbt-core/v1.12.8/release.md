@@ -9,4 +9,4 @@ dbt Core v1.12.8: JSON schema validation fixes for Databricks, BigQuery, Snowfla
 - No breaking changes, security fixes, or deprecations listed
 
 Source: https://github.com/dbt-labs/dbt/releases/tag/v1.12.8
-Permalink: https://kagamashi.github.io/releases/r/dbt-core/v1.12.8/
+Permalink: https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.8/

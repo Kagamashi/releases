@@ -18,4 +18,4 @@ Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; g
 - GitHub Actions workflows pinned to commit SHA hashes (#5555) and hardened (#5578), plus zero-trust top-level permissions (#5570)
 
 Source: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.14.0
-Permalink: https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/
+Permalink: https://kagamashi.github.io/release-radar/r/kubebuilder/v4.14.0/

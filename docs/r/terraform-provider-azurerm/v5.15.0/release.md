@@ -9,4 +9,4 @@ Terraform AzureRM provider v5.15.0: new CDN Front Door, HorizonDB, and Search re
 - Updates go-azure-sdk to v0.20261116.1144656 and postgresql API version to 2026-10-01
 
 Source: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.15.0
-Permalink: https://kagamashi.github.io/releases/r/terraform-provider-azurerm/v5.15.0/
+Permalink: https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.15.0/

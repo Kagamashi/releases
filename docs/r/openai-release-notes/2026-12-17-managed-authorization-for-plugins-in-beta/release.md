@@ -9,4 +9,4 @@ ChatGPT Business and Enterprise: Managed Authorization for plugins now in beta
 - Identity options vary by plugin: OpenAI-issued identity without SSO, or Okta Cross App Access with eligible Okta SAML SSO. Microsoft Entra Agent ID support is coming soon.
 
 Source: https://openai.com/products/release-notes#CL-20261217-CHAT-682
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-managed-authorization-for-plugins-in-beta/

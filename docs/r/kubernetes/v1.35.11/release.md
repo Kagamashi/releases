@@ -8,4 +8,4 @@ Kubernetes v1.35.11 released; notes contain no itemised changes, only links to t
 - Binary downloads are linked from the CHANGELOG
 
 Source: https://github.com/kubernetes/kubernetes/releases/tag/v1.35.11
-Permalink: https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/
+Permalink: https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.11/

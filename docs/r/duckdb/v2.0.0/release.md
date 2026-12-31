@@ -14,4 +14,4 @@ DuckDB v2.0.0 "Cyanoptera" released: delim joins become CTEs by default, implici
 - regexp_replace now raises an error on invalid replacement strings ("raise error on invalid regexp_replace replacement strings"); queries that previously passed silently may now fail.
 
 Source: https://github.com/duckdb/duckdb/releases/tag/v2.0.0
-Permalink: https://kagamashi.github.io/releases/r/duckdb/v2.0.0/
+Permalink: https://kagamashi.github.io/release-radar/r/duckdb/v2.0.0/

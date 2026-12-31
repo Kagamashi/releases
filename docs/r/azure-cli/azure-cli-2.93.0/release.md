@@ -8,4 +8,4 @@ Azure CLI 2.93.0 released: only SHA256 artifact hashes listed in the notes, no c
 - Verify downloaded artifacts against the listed SHA256 hashes before installing.
 
 Source: https://github.com/Azure/azure-cli/releases/tag/azure-cli-2.93.0
-Permalink: https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.93.0/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.93.0/

@@ -8,4 +8,4 @@ Lakewatch alerts can now route to Microsoft Teams and PagerDuty via workspace no
 - Lakewatch posts at most one Teams card per new alert and opens one PagerDuty incident per new alert
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#send-lakewatch-alerts-to-microsoft-teams-and-pagerduty
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-send-lakewatch-alerts-to-microsoft-teams-and-pag/

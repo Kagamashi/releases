@@ -8,4 +8,4 @@ Databricks Terraform Provider v1.150.0: new permissions args, job accelerator po
 - Documentation for those 13 resources now describes what destroy does
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.150.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.150.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.150.0/

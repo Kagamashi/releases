@@ -9,4 +9,4 @@ Ollama v0.40.24 adds MolmoWeb2 browser-agent models and tool-calling, macOS memo
 - Better memory tracking on macOS (#19897); `ollama launch pi` now sets up Pi via the Ollama plugin (#19798).
 
 Source: https://github.com/ollama/ollama/releases/tag/v0.40.24
-Permalink: https://kagamashi.github.io/releases/r/ollama/v0.40.24/
+Permalink: https://kagamashi.github.io/release-radar/r/ollama/v0.40.24/

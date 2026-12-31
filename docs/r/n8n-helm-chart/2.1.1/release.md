@@ -8,4 +8,4 @@
 - No breaking changes, security fixes, or deprecations listed in the notes
 
 Source: https://github.com/8gears/n8n-helm-chart/releases/tag/2.1.1
-Permalink: https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/
+Permalink: https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.1/

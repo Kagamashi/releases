@@ -2,4 +2,4 @@
 
 
 Source: https://github.com/trinodb/trino/releases/tag/484
-Permalink: https://kagamashi.github.io/releases/r/trino/484/
+Permalink: https://kagamashi.github.io/release-radar/r/trino/484/

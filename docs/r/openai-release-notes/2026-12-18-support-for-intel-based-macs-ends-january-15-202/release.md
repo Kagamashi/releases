@@ -7,4 +7,4 @@ OpenAI ends official support for Intel-based Macs on January 15, 2027
 - Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine
 
 Source: https://openai.com/products/release-notes#CL-20261218-CHAT-684
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/

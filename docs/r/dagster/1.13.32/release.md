@@ -25,4 +25,4 @@ Dagster 1.13.32 (core) / 0.29.32 (libraries): SSH host key verification now on b
 - [helm] Default PostgreSQL image is now postgres:14.25 and busybox is now busybox:1.37.0; chart no longer uses bitnami/minideb. An existing bundled PostgreSQL may report a collation version mismatch; reindex text indexes on persisted databases.
 
 Source: https://github.com/dagster-io/dagster/releases/tag/1.13.32
-Permalink: https://kagamashi.github.io/releases/r/dagster/1.13.32/
+Permalink: https://kagamashi.github.io/release-radar/r/dagster/1.13.32/

@@ -9,4 +9,4 @@ ChatGPT adds Apple Watch app for messaging, dictation and voice calls with a dot
 - Limited to eligible Plus, Pro, and Business users aged 18+; regular ChatGPT conversations are not available on watch
 
 Source: https://openai.com/products/release-notes#CL-20261217-CHAT-680
-Permalink: https://kagamashi.github.io/releases/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/
+Permalink: https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-17-your-dot-on-apple-watch/

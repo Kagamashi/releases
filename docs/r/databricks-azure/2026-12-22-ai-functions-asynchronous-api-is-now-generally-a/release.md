@@ -9,4 +9,4 @@ Databricks AI Functions Asynchronous API reaches GA, adds ai_decide support
 - AI Function tasks read from and write to Delta tables and handle batching automatically
 
 Source: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available
-Permalink: https://kagamashi.github.io/releases/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-22-ai-functions-asynchronous-api-is-now-generally-a/

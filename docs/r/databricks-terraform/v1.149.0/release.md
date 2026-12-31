@@ -14,4 +14,4 @@ Databricks Terraform provider v1.149.0: removes lakewatch content library rule a
 - Removed content_library_rules.revision attribute from data source databricks_lakewatch_content_library_rules
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.149.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.149.0/

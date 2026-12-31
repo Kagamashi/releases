@@ -16,4 +16,4 @@ Dagster 1.13.35 / 0.29.35: GraphQL partition cap, Redis 7 default in Helm, dbt/d
 - dagster-looker now requires python-liquid<3; environments resolving python-liquid 3 must pin or downgrade it.
 
 Source: https://github.com/dagster-io/dagster/releases/tag/1.13.35
-Permalink: https://kagamashi.github.io/releases/r/dagster/1.13.35/
+Permalink: https://kagamashi.github.io/release-radar/r/dagster/1.13.35/

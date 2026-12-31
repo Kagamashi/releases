@@ -2,4 +2,4 @@
 
 
 Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.355
-Permalink: https://kagamashi.github.io/releases/r/claude-code/v2.1.355/
+Permalink: https://kagamashi.github.io/release-radar/r/claude-code/v2.1.355/

@@ -2,4 +2,4 @@
 
 
 Source: https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/
-Permalink: https://kagamashi.github.io/releases/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/
+Permalink: https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/

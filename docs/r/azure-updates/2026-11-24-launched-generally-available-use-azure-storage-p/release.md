@@ -8,4 +8,4 @@ Azure AI Search and Foundry IQ now GA: use Azure Storage permissions to control 
 - Feature is generally available as of the 2026-11-24 changelog entry.
 
 Source: https://azure.microsoft.com/updates?id=581303
-Permalink: https://kagamashi.github.io/releases/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/

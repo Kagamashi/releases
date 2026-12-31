@@ -21,4 +21,4 @@ Databricks CLI v1.32.0: stricter bundle keys and plan output, dependency vulnera
 - Bump dependencies with known vulnerabilities (#9016). The notes list no CVE IDs.
 
 Source: https://github.com/databricks/cli/releases/tag/v1.32.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-cli/v1.32.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-cli/v1.32.0/

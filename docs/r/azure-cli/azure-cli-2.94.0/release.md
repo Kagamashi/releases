@@ -8,4 +8,4 @@ Azure CLI 2.94.0: notes list only artifact SHA256 hashes, no change details
 - The full changelog is at the linked MicrosoftDocs release-notes page, which was not included here
 
 Source: https://github.com/Azure/azure-cli/releases/tag/azure-cli-2.94.0
-Permalink: https://kagamashi.github.io/releases/r/azure-cli/azure-cli-2.94.0/
+Permalink: https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.94.0/

@@ -14,4 +14,4 @@ Databricks CLI v1.30.0: AI tools auto-update on first run, stricter api --json, 
 - Automatic update of previously installed Databricks AI tools on the first run of CLI 1.30.0 and newer is on by default, a changed default that runs without an explicit install command.
 
 Source: https://github.com/databricks/cli/releases/tag/v1.30.0
-Permalink: https://kagamashi.github.io/releases/r/databricks-cli/v1.30.0/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-cli/v1.30.0/

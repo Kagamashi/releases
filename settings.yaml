@@ -1,11 +1,11 @@
-# Global configuration for Releases.
+# Global configuration for Release Radar.
 
 site:
-  title: "Releases"
+  title: "Release Radar"
   tagline: "What shipped, what breaks, what you need to do about it."
   # Used for permalinks, og:url, RSS feeds and e-mail links.
-  base_url: "https://kagamashi.github.io/releases"
-  author: "Releases"
+  base_url: "https://kagamashi.github.io/release-radar"
+  author: "Release Radar"
 
 fetch:
   # Releases pulled per source on a normal run.
@@ -42,7 +42,7 @@ notify:
   daily_min_risk: "medium"
   # Weekday for the weekly digest (0 = Monday).
   weekly_weekday: 0
-  subject_prefix: "[Releases]"
+  subject_prefix: "[Release Radar]"
   # Releases listed in one e-mail; the rest become a "...and N more" link.
   max_items: 25
 

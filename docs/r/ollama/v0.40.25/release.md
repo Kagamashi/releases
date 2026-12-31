@@ -9,4 +9,4 @@ Ollama v0.40.25: mlxrunner updates, NemoChonk model support, headless Linux sign
 - llama.cpp bumped to b13494 (PR #20676); adds muse-glimmer-1.5 model (PR #20680)
 
 Source: https://github.com/ollama/ollama/releases/tag/v0.40.25
-Permalink: https://kagamashi.github.io/releases/r/ollama/v0.40.25/
+Permalink: https://kagamashi.github.io/release-radar/r/ollama/v0.40.25/

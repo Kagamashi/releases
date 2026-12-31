@@ -9,4 +9,4 @@ KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependen
 - Dependency updates retaining Kubernetes 1.36 and distroless base image digest bump
 
 Source: https://github.com/kedacore/keda/releases/tag/v2.21.1
-Permalink: https://kagamashi.github.io/releases/r/keda/v2.21.1/
+Permalink: https://kagamashi.github.io/release-radar/r/keda/v2.21.1/

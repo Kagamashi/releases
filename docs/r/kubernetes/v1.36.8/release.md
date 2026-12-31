@@ -8,4 +8,4 @@ Kubernetes v1.36.8 patch release; notes contain no itemised changes beyond a lin
 - No breaking changes, security fixes, or deprecations are stated in these notes
 
 Source: https://github.com/kubernetes/kubernetes/releases/tag/v1.36.8
-Permalink: https://kagamashi.github.io/releases/r/kubernetes/v1.36.8/
+Permalink: https://kagamashi.github.io/release-radar/r/kubernetes/v1.36.8/

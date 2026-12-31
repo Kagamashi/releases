@@ -1,256 +1,256 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Releases – Kubernetes</title>
-    <link>https://kagamashi.github.io/releases/c/k8s/</link>
+    <title>Release Radar – Kubernetes</title>
+    <link>https://kagamashi.github.io/release-radar/c/k8s/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
     <lastBuildDate>Thu, 17 Dec 2026 15:34:32 +0000</lastBuildDate>
-    <atom:link href="https://kagamashi.github.io/releases/c/k8s/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://kagamashi.github.io/release-radar/c/k8s/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Istio 1.32.2</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.32.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.32.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.32.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.32.2/</guid>
       <pubDate>Thu, 17 Dec 2026 15:34:32 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.31.6</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.31.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.31.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.31.6/</guid>
       <pubDate>Thu, 17 Dec 2026 15:34:02 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.30.10</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.30.10/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.30.10/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.30.10/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.30.10/</guid>
       <pubDate>Thu, 17 Dec 2026 15:33:41 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kubernetes v1.38.0</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.38.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.38.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.38.0/</guid>
       <pubDate>Wed, 16 Dec 2026 16:26:03 +0000</pubDate>
       <category>k8s</category>
       <description>Kubernetes v1.38.0 released; release notes list no specific changes, so check CHANGELOG-1.38.md</description>
     </item>
     <item>
       <title>KEDA v2.21.2</title>
-      <link>https://kagamashi.github.io/releases/r/keda/v2.21.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/keda/v2.21.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.21.2/</guid>
       <pubDate>Wed, 16 Dec 2026 10:14:37 +0000</pubDate>
       <category>k8s</category>
       <description>KEDA v2.21.2 security release: fixes three advisories with behavior changes for MySQL, restricted secrets, and custom TLS CA</description>
     </item>
     <item>
       <title>Argo CD v3.5.13</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.5.13/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.5.13/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.5.13/</guid>
       <pubDate>Tue, 15 Dec 2026 18:09:44 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.5.13: patch release with security hardening and bug fixes on release-3.5</description>
     </item>
     <item>
       <title>Argo CD v3.4.19</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.4.19/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.19/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.19/</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:04 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.4.19 patch release: security hardening (GHSA patches), appset and project fixes, behavior tightening</description>
     </item>
     <item>
       <title>Argo CD v3.6.7</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.7/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.7/</guid>
       <pubDate>Tue, 15 Dec 2026 17:59:32 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer</description>
     </item>
     <item>
       <title>Argo CD v3.6.6</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.6/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/</guid>
       <pubDate>Thu, 10 Dec 2026 00:04:47 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.6.6: bundled Helm 4.3.3 security fix stops resolving external $refs in values.schema.json</description>
     </item>
     <item>
       <title>Argo CD v3.4.18</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.4.18/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.18/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.18/</guid>
       <pubDate>Wed, 09 Dec 2026 23:50:14 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed</description>
     </item>
     <item>
       <title>Kubernetes v1.35.12</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.35.12/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.35.12/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.12/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.12/</guid>
       <pubDate>Wed, 09 Dec 2026 00:35:58 +0000</pubDate>
       <category>k8s</category>
       <description>Kubernetes v1.35.12 patch release; notes list no specific changes and point to the CHANGELOG</description>
     </item>
     <item>
       <title>Kubernetes v1.36.8</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.36.8/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.36.8/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.36.8/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.36.8/</guid>
       <pubDate>Wed, 09 Dec 2026 00:35:03 +0000</pubDate>
       <category>k8s</category>
       <description>Kubernetes v1.36.8 patch release; notes contain no itemised changes beyond a link to the CHANGELOG</description>
     </item>
     <item>
       <title>Kubernetes v1.37.4</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.37.4/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.37.4/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.4/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.4/</guid>
       <pubDate>Wed, 09 Dec 2026 00:34:31 +0000</pubDate>
       <category>k8s</category>
       <description>Kubernetes v1.37.4 patch release; notes contain no itemized changes, only a link to the CHANGELOG</description>
     </item>
     <item>
       <title>Istio 1.32.1</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.32.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.32.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.32.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.32.1/</guid>
       <pubDate>Wed, 02 Dec 2026 15:26:36 +0000</pubDate>
       <category>k8s</category>
       <description>Artifacts Release Notes</description>
     </item>
     <item>
       <title>Istio 1.31.5</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.31.5/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.5/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.31.5/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.31.5/</guid>
       <pubDate>Wed, 02 Dec 2026 15:26:18 +0000</pubDate>
       <category>k8s</category>
       <description>Artifacts Release Notes</description>
     </item>
     <item>
       <title>Kubernetes v1.35.11</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.35.11/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.11/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.11/</guid>
       <pubDate>Wed, 25 Nov 2026 14:57:49 +0000</pubDate>
       <category>k8s</category>
       <description>Kubernetes v1.35.11 released; notes contain no itemised changes, only links to the CHANGELOG</description>
     </item>
     <item>
       <title>KEDA v2.21.1</title>
-      <link>https://kagamashi.github.io/releases/r/keda/v2.21.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/keda/v2.21.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.21.1/</guid>
       <pubDate>Sun, 15 Nov 2026 23:50:50 +0000</pubDate>
       <category>k8s</category>
       <description>KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates</description>
     </item>
     <item>
       <title>Argo CD v3.6.1</title>
-      <link>https://kagamashi.github.io/releases/r/argo-cd/v3.6.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/argo-cd/v3.6.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.1/</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kubernetes v1.37.2</title>
-      <link>https://kagamashi.github.io/releases/r/kubernetes/v1.37.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubernetes/v1.37.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.2/</guid>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Istio 1.31.3</title>
-      <link>https://kagamashi.github.io/releases/r/istio/1.31.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/istio/1.31.3/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/istio/1.31.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.31.3/</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kustomize v5.8.3</title>
-      <link>https://kagamashi.github.io/releases/r/kustomize/v5.8.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/v5.8.3/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/</guid>
       <pubDate>Thu, 08 Oct 2026 11:49:11 +0000</pubDate>
       <category>k8s</category>
       <description>Kustomize v5.8.3: dependency cleanup and Go 1.27 bump, no functional changes</description>
     </item>
     <item>
       <title>Kustomize kyaml/v0.21.3</title>
-      <link>https://kagamashi.github.io/releases/r/kustomize/kyaml-v0.21.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/kyaml-v0.21.3/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kustomize/kyaml-v0.21.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/kyaml-v0.21.3/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
     </item>
     <item>
       <title>Kustomize v5.8.2</title>
-      <link>https://kagamashi.github.io/releases/r/kustomize/v5.8.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kustomize/v5.8.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/</guid>
       <pubDate>Wed, 30 Sep 2026 13:09:38 +0000</pubDate>
       <category>k8s</category>
       <description>kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps</description>
     </item>
     <item>
       <title>KEDA v2.21.0</title>
-      <link>https://kagamashi.github.io/releases/r/keda/v2.21.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.21.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/keda/v2.21.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.21.0/</guid>
       <pubDate>Wed, 23 Sep 2026 16:20:41 +0000</pubDate>
       <category>k8s</category>
       <description>KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scaler deprecated</description>
     </item>
     <item>
       <title>Kubebuilder v4.16.0</title>
-      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.16.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/</guid>
       <pubDate>Thu, 10 Sep 2026 10:25:59 +0000</pubDate>
       <category>k8s</category>
       <description>Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm chart breaking changes, controller-runtime v0.25.0</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.1</title>
-      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.1/</guid>
       <pubDate>Sat, 29 Aug 2026 15:57:45 +0000</pubDate>
       <category>k8s</category>
       <description>8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.1.0</title>
-      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.1.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.0/</guid>
       <pubDate>Fri, 21 Aug 2026 11:32:06 +0000</pubDate>
       <category>k8s</category>
       <description>8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored</description>
     </item>
     <item>
       <title>KEDA v2.20.2</title>
-      <link>https://kagamashi.github.io/releases/r/keda/v2.20.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/keda/v2.20.2/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/keda/v2.20.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.20.2/</guid>
       <pubDate>Fri, 31 Jul 2026 08:14:38 +0000</pubDate>
       <category>k8s</category>
       <description>KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events</description>
     </item>
     <item>
       <title>Kubebuilder v4.15.0</title>
-      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.15.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.15.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.15.0/</guid>
       <pubDate>Mon, 15 Jun 2026 08:25:53 +0000</pubDate>
       <category>k8s</category>
       <description>Kubebuilder v4.15.0: Kubernetes 1.36 and Go 1.26 support, Helm enable→enabled rename (breaking)</description>
     </item>
     <item>
       <title>Kubebuilder v4.14.0</title>
-      <link>https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/kubebuilder/v4.14.0/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.14.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.14.0/</guid>
       <pubDate>Thu, 30 Apr 2026 08:15:51 +0000</pubDate>
       <category>k8s</category>
       <description>Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening</description>
     </item>
     <item>
       <title>n8n Helm Chart 2.0.1</title>
-      <link>https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/releases/r/n8n-helm-chart/2.0.1/</guid>
+      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.0.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.0.1/</guid>
       <pubDate>Tue, 02 Dec 2025 23:47:52 +0000</pubDate>
       <category>k8s</category>
       <description>8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)</description>

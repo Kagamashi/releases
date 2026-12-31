@@ -12,4 +12,4 @@ DuckDB v1.5.5 bugfix release: out-of-bounds read fixes, dependency tracking, ALT
 - Out-of-bounds read fixes backported from #23100 (PR #23197), plus separate out-of-bounds read fixes in json path ReadKey lookahead, string to struct cast, dictionary string decompression, and empty byte array decimals. The notes list no CVE identifiers.
 
 Source: https://github.com/duckdb/duckdb/releases/tag/v1.5.5
-Permalink: https://kagamashi.github.io/releases/r/duckdb/v1.5.5/
+Permalink: https://kagamashi.github.io/release-radar/r/duckdb/v1.5.5/

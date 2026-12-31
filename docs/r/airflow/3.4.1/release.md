@@ -28,4 +28,4 @@ Apache Airflow 3.4.1: connection test API changes, new Dag bundles permission, s
 - Check login redirect targets the way a browser reads them (#77797)
 
 Source: https://github.com/apache/airflow/releases/tag/3.4.1
-Permalink: https://kagamashi.github.io/releases/r/airflow/3.4.1/
+Permalink: https://kagamashi.github.io/release-radar/r/airflow/3.4.1/

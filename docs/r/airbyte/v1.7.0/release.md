@@ -13,4 +13,4 @@ Airbyte 1.7: files and records in one connection, low-code CDK additions, airbyt
 - abctl 0.26.0: deploying in low resource mode now turns off the Connector Builder; re-deploy without --low-resource-mode and with suggested resources to use it.
 
 Source: https://github.com/airbytehq/airbyte/releases/tag/v1.7.0
-Permalink: https://kagamashi.github.io/releases/r/airbyte/v1.7.0/
+Permalink: https://kagamashi.github.io/release-radar/r/airbyte/v1.7.0/

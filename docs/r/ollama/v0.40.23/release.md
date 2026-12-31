@@ -9,4 +9,4 @@ Ollama v0.40.23 adds nemotron-3.5-decision, clef-2 and d3.1-nano decision models
 - Updated MLX and llama.cpp; new docs for audio transcription, Teams and API error codes
 
 Source: https://github.com/ollama/ollama/releases/tag/v0.40.23
-Permalink: https://kagamashi.github.io/releases/r/ollama/v0.40.23/
+Permalink: https://kagamashi.github.io/release-radar/r/ollama/v0.40.23/

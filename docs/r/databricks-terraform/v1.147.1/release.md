@@ -8,4 +8,4 @@ Databricks Terraform Provider v1.147.1: fixes spurious drift in databricks_model
 - No breaking changes, security fixes, or deprecations are listed in the notes.
 
 Source: https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1
-Permalink: https://kagamashi.github.io/releases/r/databricks-terraform/v1.147.1/
+Permalink: https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.147.1/
