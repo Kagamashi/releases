@@ -1,0 +1,36 @@
+# Install once per clone:  pre-commit install
+# Run over everything:     pre-commit run --all-files
+#
+# gitleaks also runs in CI over the full history (.github/workflows/tests.yaml).
+# The hook here is the cheaper half of the same guarantee: it catches a secret
+# before it becomes a commit object, which is the only point at which removing
+# one is still free.
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+        # docs/ is generated; the renderer decides what goes in it.
+        exclude: ^docs/
+      - id: trailing-whitespace
+        exclude: ^docs/
+      - id: check-yaml
+        # GitHub Actions expressions are not plain YAML scalars.
+        args: [--unsafe]
+      - id: check-added-large-files
+        # The Open Graph PNGs the build commits are a few hundred KB each.
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: detect-private-key

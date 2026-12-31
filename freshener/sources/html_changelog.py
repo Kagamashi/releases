@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from bs4 import BeautifulSoup
 
@@ -38,7 +38,7 @@ def _parse_date(text: str) -> datetime | None:
         if not match:
             continue
         try:
-            return datetime.strptime(match.group(1), fmt).replace(tzinfo=timezone.utc)
+            return datetime.strptime(match.group(1), fmt).replace(tzinfo=UTC)
         except ValueError:
             continue
     return None

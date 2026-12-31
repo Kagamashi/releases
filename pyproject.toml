@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "release-radar"
+version = "2.0.0"
+description = "Track what shipped in the tools you run - as a static site, and as an MCP server agents can query."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Mikolaj Borecki" }]
+keywords = ["mcp", "model-context-protocol", "releases", "changelog", "end-of-life"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Version Control",
+]
+# 3.11 is the floor the MCP Python SDK sets; CI exercises 3.12 and 3.13.
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# The site pipeline: fetch -> summarize -> build -> notify.
+pipeline = [
+  "requests>=2.34.2",
+  "PyYAML>=6.0.5",
+  "Jinja2>=3.1.6",
+  "feedparser>=6.0.14",
+  "Markdown>=3.11.5",
+  "bleach>=6.4.0",
+  "beautifulsoup4>=4.15.0",
+  "Pillow>=13.0.0",
+  "pydantic>=2.14.4",
+  "anthropic>=2.25.0",
+]
+# The MCP server. Deliberately a small surface: it reads the data the pipeline
+# already committed, so it needs neither Jinja2 nor Pillow nor the Claude SDK.
+mcp = [
+  "mcp>=2.4.1",
+  "packaging>=24.2",
+  "PyYAML>=6.0.5",
+  "requests>=2.34.2",
+]
+dev = [
+  "pytest>=9.0.1",
+  "anyio>=4.7.0",
+  "ruff>=0.14.0",
+]
+
+[project.scripts]
+release-radar-mcp = "release_radar_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://kagamashi.github.io/release-radar/"
+Source = "https://github.com/Kagamashi/release-radar"
+Issues = "https://github.com/Kagamashi/release-radar/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["freshener", "release_radar_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+filterwarnings = ["error::DeprecationWarning:freshener.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+# BLE is on deliberately. The pipeline swallows broad exceptions in a handful of
+# places so that one bad source cannot kill an unattended run; each of those sites
+# carries a `# noqa: BLE001` saying why. Enabling the rule keeps those comments
+# meaningful and stops a fifth one appearing without an argument for it.
+select = ["E", "F", "W", "I", "UP", "B", "BLE", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

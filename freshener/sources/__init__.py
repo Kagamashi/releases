@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from ..models import ReleaseItem, Source
-from .base import FetchContext, NotModified, SourceError
 from . import github, html_changelog, rss
+from .base import FetchContext, NotModified, SourceError
 
 ADAPTERS = {
     "github": github.fetch,

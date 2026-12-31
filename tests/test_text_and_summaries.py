@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from conftest import item
+
 from freshener import summarize
 from freshener.textutil import excerpt, markdown_to_html, render_body, sanitize_html
 

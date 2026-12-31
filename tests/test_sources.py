@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import pytest
-
 from conftest import FakeResponse, gh_release, load_fixture, make_ctx
+
 from freshener.models import Source
 from freshener.sources import github, rss
 from freshener.sources.base import NotModified, SourceError

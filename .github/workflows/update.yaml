@@ -37,21 +37,19 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: requirements.txt
+          enable-cache: true
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: uv sync --extra pipeline
 
       - name: Fetch releases
         env:
           # Raises the GitHub API limit from 60 to 5000 requests/hour.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -m freshener fetch ${{ inputs.backfill && '--backfill' || '' }}
+          uv run python -m freshener fetch ${{ inputs.backfill && '--backfill' || '' }}
 
       - name: Summarise new releases
         env:
@@ -62,10 +60,10 @@ jobs:
         # Without the secret this logs a warning and the build falls back to
         # the heuristic flags, so it must not fail the run.
         continue-on-error: true
-        run: python -m freshener summarize
+        run: uv run python -m freshener summarize
 
       - name: Build the site
-        run: python -m freshener build
+        run: uv run python -m freshener build
 
       - name: Commit changes
         id: commit
@@ -96,7 +94,7 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           DIGEST_SUBSCRIBERS: ${{ secrets.DIGEST_SUBSCRIBERS }}
         run: |
-          python -m freshener notify \
+          uv run python -m freshener notify \
             --frequency "${{ inputs.send_digest }}" \
             ${{ inputs.force_digest && '--force' || '' }}
 
@@ -117,7 +115,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python - <<'PY' > /tmp/failing.md
+          uv run python - <<'PY' > /tmp/failing.md
           import json, pathlib
           data = json.loads(pathlib.Path("state/last_run.json").read_text())
           failed = {k: v for k, v in data["status"].items() if v["status"] == "error"}
@@ -151,13 +149,11 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: requirements.txt
+          enable-cache: true
 
-      - run: pip install -r requirements.txt
+      - run: uv sync --extra pipeline
 
       - name: Send digests
         env:
@@ -172,8 +168,8 @@ jobs:
             echo "SMTP is not configured - skipping digests."
             exit 0
           fi
-          python -m freshener notify --frequency daily
-          python -m freshener notify --frequency weekly
+          uv run python -m freshener notify --frequency daily
+          uv run python -m freshener notify --frequency weekly
 
       - name: Commit digest markers
         run: |

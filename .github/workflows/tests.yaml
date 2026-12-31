@@ -16,19 +16,44 @@ permissions:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 is the supported target; 3.13 guards against the next release.
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
+          enable-cache: true
 
-      - run: pip install -r requirements-dev.txt
+      - name: Install dependencies
+        run: uv sync --all-extras --python ${{ matrix.python-version }}
+
+      - name: Lint
+        run: uv run ruff check .
 
       - name: Run the test suite (no network)
-        run: python -m pytest -q
+        run: uv run pytest -q
 
       - name: Validate the source catalogue
-        run: python -m freshener check
+        run: uv run python -m freshener check
+
+      - name: Smoke-test the MCP server
+        # Proves the server starts, registers its tools and answers over the
+        # protocol - the in-memory client does the same without a subprocess.
+        run: uv run python -c "from release_radar_mcp.server import mcp, list_tools; assert list_tools()"
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Secrets are usually introduced and then removed again, so a shallow
+          # clone is the one thing a scan must not have.
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

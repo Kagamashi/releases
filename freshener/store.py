@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timedelta, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from .config import Config
 from .models import ReleaseItem, Source, make_release_id, slugify
@@ -20,21 +21,21 @@ ALWAYS_KEEP_PER_SOURCE = 3
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def iso(value: datetime) -> str:
-    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def parse_iso(value: str) -> datetime | None:
     if not value:
         return None
     try:
-        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
     except ValueError:
         try:
-            return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
         except ValueError:
             return None
 
@@ -50,7 +51,7 @@ def migrate_v1(data: dict[str, Any], sources: list[Source]) -> list[ReleaseItem]
             continue
         try:
             published = datetime.strptime(row["published_at"], "%d-%m-%Y").replace(
-                tzinfo=timezone.utc
+                tzinfo=UTC
             )
         except (KeyError, ValueError):
             continue
@@ -83,7 +84,7 @@ class Store:
 
     # -- loading ---------------------------------------------------------------
     @classmethod
-    def load(cls, cfg: Config) -> "Store":
+    def load(cls, cfg: Config) -> Store:
         # history.json is the superset; releases.json is the trimmed public view.
         for path in (cfg.paths.history_json, cfg.paths.releases_json):
             if not path.exists():
@@ -202,7 +203,7 @@ class Store:
         return payload
 
 
-def retained_for(store: "Store", cfg: Config) -> list[ReleaseItem]:
+def retained_for(store: Store, cfg: Config) -> list[ReleaseItem]:
     """The public view of the store: retention policy + only enabled sources."""
     retention = cfg.settings["retention"]
     return store.retain(

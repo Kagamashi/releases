@@ -2,5 +2,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .preview/
 .DS_Store
+.env
+dist/
+
+# Client-side cache written by the MCP server, not pipeline state.
+state/eol_cache.json

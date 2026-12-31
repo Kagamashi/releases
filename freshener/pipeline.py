@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import requests
@@ -59,7 +59,7 @@ def run_fetch(
     dry_run: bool = False,
     no_cache: bool = False,
 ) -> FetchReport:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     report = FetchReport(started_at=iso(now))
 
     sources = cfg.enabled_sources()
@@ -104,7 +104,9 @@ def run_fetch(
             entry["message"] = str(exc)
             level = log.warning if source.fragile else log.error
             level("%-26s FAILED: %s", source.id, exc)
-        except Exception as exc:  # noqa: BLE001 - one bad source must not kill the run
+        # One bad source must not kill the run. log.exception() keeps the traceback,
+        # which is also why ruff's BLE001 does not need suppressing here.
+        except Exception as exc:
             entry["status"] = "error"
             entry["message"] = f"{type(exc).__name__}: {exc}"
             log.exception("%-26s crashed", source.id)
@@ -131,7 +133,7 @@ def run_fetch(
         cfg.paths.state / "last_run.json",
         {
             "started_at": report.started_at,
-            "finished_at": iso(datetime.now(timezone.utc)),
+            "finished_at": iso(datetime.now(UTC)),
             "summary": report.summary_line(),
             "new_ids": [i.id for i in report.new_items],
             "status": report.status,
