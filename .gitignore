@@ -10,3 +10,7 @@ dist/
 
 # Client-side cache written by the MCP server, not pipeline state.
 state/eol_cache.json
+
+# Written by `claude mcp add --scope project`; holds an absolute path to this
+# clone, so it is per-machine. The README quickstart regenerates it.
+.mcp.json

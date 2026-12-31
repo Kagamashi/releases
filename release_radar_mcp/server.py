@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from freshener.models import ReleaseItem, Source
 from freshener.store import parse_iso
 
+from . import __version__
 from .catalog import Catalog, ResolutionError, Snapshot
 from .eol import EolClient, EolInfo
 from .versions import compare, normalize
@@ -35,6 +36,8 @@ MAX_MISSED = 10
 
 mcp = MCPServer(
     "Release Radar",
+    version=__version__,
+    website_url="https://kagamashi.github.io/release-radar/",
     instructions=(
         "Answers questions about the current versions of infrastructure, data and AI "
         "tooling - Kubernetes, Terraform, Databricks, Airflow, the cloud CLIs, the model "
@@ -175,12 +178,14 @@ def list_tools() -> list[TrackedTool]:
 def get_latest_release(tool: str) -> LatestRelease:
     """Get the newest stable release of one tracked tool.
 
-    `tool` is matched against ids, GitHub repos ("hashicorp/terraform"), display
-    names, vendors and tags, so "terraform", "k8s" and "kubernetes/kubernetes" all
-    work. Pre-releases, drafts and hotfix tags are excluded upstream, so what comes
-    back is the newest *stable* release.
+    `tool` is matched against ids, GitHub repos, display names, vendors, tags and
+    categories, so "terraform", "hashicorp/terraform" and "Terraform" all reach the
+    same entry. Pre-releases, drafts and hotfix tags are excluded upstream, so what
+    comes back is the newest *stable* release.
 
-    Raises an error naming close matches when the tool is not tracked.
+    A name that matches more than one tool (a category like "k8s", or a tag several
+    tools share) raises an error listing the candidates - call again with one of the
+    ids it names. A name that matches nothing raises with the closest ids.
     """
     source, snap = _resolve(tool)
     item = snap.latest(source.id)

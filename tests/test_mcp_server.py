@@ -222,10 +222,30 @@ async def test_an_ambiguous_name_is_an_error_naming_the_candidates(client: Clien
 
 
 @pytest.mark.anyio
+async def test_a_category_name_lists_the_tools_in_it(client: Client) -> None:
+    # "data" is a category, not a tool. Naming its members beats "not tracked":
+    # it is how someone actually asks, and the reply is directly actionable.
+    result = await client.call_tool("get_latest_release", {"tool": "data"})
+    assert result.is_error
+    text = result.content[0].text
+    assert "demo-tool" in text and "other-tool" in text
+
+
+@pytest.mark.anyio
 async def test_an_unknown_tool_suggests_near_matches(client: Client) -> None:
     result = await client.call_tool("get_latest_release", {"tool": "demo-toool"})
     assert result.is_error
     assert "demo-tool" in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_a_name_with_no_near_match_says_so_plainly(client: Client) -> None:
+    result = await client.call_tool("get_latest_release", {"tool": "zzzzzzzz"})
+    assert result.is_error
+    text = result.content[0].text
+    # Never "Did you mean: none?" - that reads as a suggestion and is not one.
+    assert "none" not in text
+    assert "list_tools" in text
 
 
 # --------------------------------------------------------------- check_version

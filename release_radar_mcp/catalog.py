@@ -126,22 +126,32 @@ class Catalog:
             [s for s in sources if s.name.lower() == needle],
             [s for s in sources if s.display_vendor.lower() == needle],
             [s for s in sources if needle in {t.lower() for t in s.tags}],
+            # Category last among the exact tiers. "k8s" and "iac" are how people
+            # actually talk, and a list of the seven Kubernetes-adjacent tools is a
+            # far better answer than "not tracked".
+            [s for s in sources if s.category.lower() == needle],
             [s for s in sources if needle in s.id.lower() or needle in s.name.lower()],
         )
         for tier in tiers:
             if len(tier) == 1:
                 return tier[0], snap
             if len(tier) > 1:
-                names = ", ".join(sorted(s.id for s in tier)[:SUGGESTIONS])
+                ids = sorted(s.id for s in tier)
+                shown = ", ".join(ids[:SUGGESTIONS])
+                more = f" (and {len(ids) - SUGGESTIONS} more)" if len(ids) > SUGGESTIONS else ""
                 raise ResolutionError(
-                    f"{query!r} matches several tracked tools: {names}. "
+                    f"{query!r} matches several tracked tools: {shown}{more}. "
                     "Call it again with one of those ids."
                 )
 
+        close = self._close(needle, sources)
+        hint = (
+            f"Did you mean: {', '.join(close)}? "
+            if close
+            else "No tracked tool has a similar name. "
+        )
         raise ResolutionError(
-            f"{query!r} is not tracked. "
-            f"Did you mean: {', '.join(self._close(needle, sources)) or 'none'}? "
-            "Call `list_tools` for the full catalogue."
+            f"{query!r} is not tracked. {hint}Call `list_tools` for the full catalogue."
         )
 
     @staticmethod

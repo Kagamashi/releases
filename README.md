@@ -289,7 +289,7 @@ freshener/            pipeline package
   cli.py              python -m freshener …
 release_radar_mcp/    MCP server package
   server.py           the MCPServer object and its three tools
-  catalog.py          loads the catalogue, resolves "k8s" → kubernetes
+  catalog.py          loads the catalogue, resolves a name to one source
   versions.py         version normalisation and comparison
   eol.py              endoflife.date client + day-long on-disk cache
   cli.py              release-radar-mcp … (stdio / streamable-http)
