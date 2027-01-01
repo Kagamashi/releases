@@ -1,8 +1,7 @@
 # Where this stands
 
-Paused 2026-12-31, mid-project, deliberately — not blocked on anything. Picked up on
-2027-01-01 for the end-of-life audit and for making stale data visible; the refresh
-schedule is still off.
+The daily refresh is back on since 2027-01-01. New AI summaries are off until a key is set
+(`summaries.enabled` in `settings.yaml`), and so are scheduled e-mail digests.
 
 ## Status
 
@@ -30,8 +29,7 @@ mapped.
 
 `get_latest_release` and `check_version` return `checked_at`, the last successful check of
 that source according to `docs/data/status.json`, or `null` when it is not known. The
-`check_version` advice adds a caveat once that is more than 48 hours ago, so with the
-schedule off every answer will carry one from two days after the last manual run.
+`check_version` advice adds a caveat once that is more than 48 hours ago.
 
 Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extras,
 `requires-python >=3.11`, CI on 3.12 and 3.13, ruff, and gitleaks in both pre-commit and CI.
@@ -40,13 +38,12 @@ Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extr
 
 **Untested / unproven.**
 
-- `update.yaml` is now **manual dispatch only** (paused). The twice-daily cron is commented
-  out, so the site will go stale until it is switched back on.
+- The first scheduled run after the pause.
 
 ## Next steps
 
-1. **Re-enable the cron in `update.yaml`** when the project resumes.
-2. **PyPI** (#3), which unblocks the registry listing (#5).
+1. **PyPI** (#3), which unblocks the registry listing (#5).
+2. **AI summaries:** add a key to the repository secrets, then set `summaries.enabled: true`.
 
 ## Waiting for you
 
@@ -54,7 +51,6 @@ Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extr
 |---|---|
 | **#3 — where an installed wheel gets its catalogue.** A PyPI install has no `sources.yaml` or `releases.json`. | Fetch from Pages with a cached conditional request; bundle a snapshot only as cold-start fallback. A pinned snapshot is stale the day it ships, and for a "what's the latest version" tool that is a wrong answer, not a degraded one. Full reasoning in the #3 comment. |
 | **#7 — adopt `ruff format`?** It would rewrite 15 files of hand-formatted pipeline code. | Either adopt it in one isolated commit plus `.git-blame-ignore-revs`, or close it. Half-adopted is the only bad outcome. No urgency. |
-| **#6 — employer domains in old commit metadata.** | Leave as decided. Rewriting means force-pushing a published repo, and GitHub keeps the objects reachable anyway, so it does not even fully work. |
 | **Vendor changelogs can't be version-compared.** Six sources return `unknown`. | Don't strain `check_version`. If "am I on a deprecated model?" matters, add a fourth tool over the existing `model` / `deprecation` flags (#4). endoflife.date also has `claude` and `openai-api-models` products with per-model dates. |
 
 ## How to resume
@@ -71,7 +67,7 @@ uv run mcp dev release_radar_mcp/server.py      # Inspector
 claude mcp add --scope project release-radar -- uv run --directory "$PWD" release-radar-mcp
 ```
 
-Open issues: #3 PyPI · #4 catalogue + EOL coverage · #5 MCP registry · #6 commit metadata ·
+Open issues: #3 PyPI · #4 catalogue + EOL coverage · #5 MCP registry ·
 #7 ruff format.
 
-**Model:** any current Claude. Step 1 is routine; the #3 design work is worth Opus.
+**Model:** any current Claude. The #3 design work is worth Opus.

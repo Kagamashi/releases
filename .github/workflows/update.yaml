@@ -1,19 +1,14 @@
 name: Refresh releases
 
-# PAUSED 2026-12-31 - manual dispatch only.
+# Runs once a day. It commits to the default branch and republishes the GitHub
+# Pages site.
 #
-# This workflow is not read-only: it commits to the default branch, republishes
-# the GitHub Pages site and, on the schedule, can send e-mail digests. While the
-# project is paused, nothing should do any of that unattended.
-#
-# To resume, uncomment the two cron entries below. The `digest` job at the bottom
-# is gated on `github.event_name == 'schedule'`, so scheduled digests stay off
-# until they come back too; a one-off digest is still available through the
-# `send_digest` input here.
+# Scheduled e-mail digests are off: the `digest` job at the bottom runs only when
+# the repository variable SCHEDULED_DIGESTS is "true". A one-off digest is still
+# available through the `send_digest` input here.
 on:
-  # schedule:
-  #   - cron: "0 6 * * *"
-  #   - cron: "0 14 * * *"
+  schedule:
+    - cron: "23 5 * * *"
   workflow_dispatch:
     inputs:
       backfill:
@@ -30,7 +25,7 @@ on:
         type: boolean
         default: false
 
-# Two cron entries can otherwise overlap and race on the push.
+# A manual run and a scheduled one can otherwise overlap and race on the push.
 concurrency:
   group: refresh-releases
   cancel-in-progress: false
@@ -152,7 +147,7 @@ jobs:
   digest:
     # Scheduled digests: daily on every run, weekly gated inside the CLI.
     needs: refresh
-    if: github.event_name == 'schedule' && github.event.schedule == '0 6 * * *'
+    if: github.event_name == 'schedule' && vars.SCHEDULED_DIGESTS == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
