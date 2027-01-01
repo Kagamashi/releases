@@ -1,0 +1,100 @@
+name: Release the MCP server
+
+# Started by hand, never by a push or a tag. By default it only rehearses: it runs the
+# tests, builds the package and proves it, and publishes nothing.
+#
+# Publishing uses PyPI trusted publishing, so there is no token to store or leak. PyPI
+# accepts the upload only from this repository, this file name and the `pypi`
+# environment; docs/RELEASING.md has the values to enter there.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to publish"
+        type: choice
+        options:
+          - "nothing (rehearsal)"
+          - "PyPI"
+        default: "nothing (rehearsal)"
+      version:
+        description: "The version you mean to release, e.g. 2.0.0. Must match the code."
+        type: string
+        required: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yaml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Check the branch and the version
+        env:
+          # Through the environment, not pasted into the script: it is free text.
+          WANTED: ${{ inputs.version }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          version="$(python3 -c 'import release_radar_mcp as r; print(r.__version__)')"
+          if [ "$WANTED" != "$version" ]; then
+            echo "::error::You asked for $WANTED, but release_radar_mcp/__init__.py says $version."
+            exit 1
+          fi
+          if [ "$TARGET" != "nothing (rehearsal)" ] && [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Only main is published, and this run is on $GITHUB_REF."
+            exit 1
+          fi
+          status="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/release-radar-mcp/$version/json")"
+          echo "PyPI answers $status for version $version"
+          if [ "$TARGET" = "PyPI" ] && [ "$status" != "404" ]; then
+            echo "::error::Expected 404: a version can be uploaded to PyPI only once."
+            exit 1
+          fi
+
+      - name: Build the sdist, and the wheel from it
+        run: |
+          uv build
+          uvx twine check --strict dist/*
+
+      - name: Prove the files that will be uploaded
+        run: |
+          uv venv --python 3.12 proof
+          uv pip install --python proof dist/*.whl
+          proof/bin/python -I scripts/check_wheel.py downloaded
+          HTTPS_PROXY=http://127.0.0.1:9 proof/bin/python -I scripts/check_wheel.py bundled
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  pypi:
+    needs: [tests, build]
+    if: inputs.target == 'PyPI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/release-radar-mcp
+    permissions:
+      # Lets this one job prove to PyPI which workflow it is. No other job gets it, and
+      # this job runs no code from the repository.
+      id-token: write
+    steps:
+      # Pinned to commits, because whatever runs here can publish in our name.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
