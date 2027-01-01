@@ -46,6 +46,73 @@ jobs:
         # protocol - the in-memory client does the same without a subprocess.
         run: uv run python -c "from release_radar_mcp.server import mcp, list_tools; assert list_tools()"
 
+  wheel:
+    # What a user gets: the built package in an environment with nothing else in it,
+    # asked through a real MCP client. The pytest job cannot see a module missing from
+    # the wheel or a pipeline dependency the server has started to need.
+    name: wheel (${{ matrix.os }}, ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.11 is the oldest version the package says it supports.
+          - { os: ubuntu-latest, python-version: "3.11" }
+          - { os: ubuntu-latest, python-version: "3.13" }
+          # The cache lives somewhere else on these two.
+          - { os: macos-latest, python-version: "3.12" }
+          - { os: windows-latest, python-version: "3.12" }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Build the sdist, and the wheel from it
+        run: uv build
+
+      - name: Check the metadata PyPI will read
+        run: uvx twine check --strict dist/*
+
+      - name: Install the wheel into an empty environment
+        run: |
+          uv venv --python ${{ matrix.python-version }} proof
+          uv pip install --python proof dist/*.whl
+          echo "PROOF=$(ls proof/bin/python proof/Scripts/python.exe 2>/dev/null)" >> "$GITHUB_ENV"
+
+      # A proxy nobody listens on: every request fails at once, on every system. This
+      # one goes first because it does not depend on the site being up.
+      - name: Offline, without a cache
+        run: $PROOF -I scripts/check_wheel.py bundled
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+
+      # Against the live site, so one failure is tried again before it counts.
+      - name: Online
+        run: |
+          $PROOF -I scripts/check_wheel.py downloaded ||
+            { sleep 30; $PROOF -I scripts/check_wheel.py downloaded; }
+
+      - name: Offline, with a cache
+        run: $PROOF -I scripts/check_wheel.py cached
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+
+      # The same again with no network at all, where the failure is a name that does not
+      # resolve. Only Linux can do this to a single process.
+      - name: Offline, in a network namespace of its own
+        if: runner.os == 'Linux'
+        run: |
+          isolated() {
+            sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups \
+              env HOME="$HOME" "$PROOF" -I scripts/check_wheel.py "$1"
+          }
+          isolated cached
+          isolated bundled
+
   gitleaks:
     runs-on: ubuntu-latest
     steps:
