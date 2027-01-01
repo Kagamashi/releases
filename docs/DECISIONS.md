@@ -204,12 +204,21 @@ becomes version 5. A fourth tool built on them was considered in #4 and left out
 Added 2027-01-01, each fetched for real first. dbt and Trino were already tracked.
 
 - **Kafka and Flink** publish no GitHub Releases, so versions come from tags and there are no
-  notes to show.
+  notes to show. Their date is that of the tagged commit, one to two weeks before the
+  announcement: Kafka 4.4.0 reads 2026-10-06 and was announced on 2026-10-13.
 - **PostgreSQL** tags its GitHub mirror `REL_18_7`. The project's own `versions.rss` has plain
   version numbers, one entry per series, so the source reads that (`title_is_version`).
 - **Podman** lives at `podman-container-tools/podman` now; `containers/podman` only redirects.
 - **containerd, Podman and Grafana** patch several series on the same day. They fetch more
   items than the default five, so old series cannot push the newest one out.
+
+### No notes is not "no security fixes"
+
+The breaking and security flags come from the text of the release notes. Kafka, Flink, Spark and
+PostgreSQL have none here, and Kubernetes, Istio, Elasticsearch and Trino publish only a link. For those
+`check_version` used to say "None are flagged breaking or security-related", which is true and
+misleading: PostgreSQL 18.7 fixes dozens of CVEs. Now the advice says that there are no notes and
+where to read them, and every release carries `notes_available`.
 
 ### `unknown` is a real answer
 

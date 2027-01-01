@@ -309,7 +309,8 @@ sources:
     eol_product: none
 
   # Kafka and Flink tag their releases but publish no GitHub Releases, so there are no
-  # notes to show, only versions and dates.
+  # notes to show, only versions. The date is that of the tagged commit, which is up to two
+  # weeks before the announcement.
   - id: kafka
     name: Apache Kafka
     vendor: Apache
@@ -347,8 +348,8 @@ sources:
     tags: [database, sql, postgres]
     eol_product: postgresql
     homepage: https://www.postgresql.org
-    # The five supported series. The feed goes back to 2003.
-    max_items: 5
+    # Five supported series, and six for some weeks each autumn. The feed goes back to 2003.
+    max_items: 6
 
   - id: elasticsearch
     name: Elasticsearch

@@ -14,6 +14,7 @@ downloads it from the project's site, at most once an hour (see `remote.py`).
 from __future__ import annotations
 
 import logging
+import re
 from datetime import UTC, datetime, timedelta
 
 from mcp.server import MCPServer
@@ -98,6 +99,12 @@ class TrackedTool(BaseModel):
     )
 
 
+NOTES_AVAILABLE = (
+    "False when there are no release notes here, or only a link to them. `breaking` and "
+    "`security` come from the notes, so then false means unknown, not no."
+)
+
+
 class ReleaseSummary(BaseModel):
     """The short form of a release, used for the ones you have missed."""
 
@@ -105,6 +112,7 @@ class ReleaseSummary(BaseModel):
     released_at: str
     breaking: bool
     security: bool
+    notes_available: bool = Field(description=NOTES_AVAILABLE)
     title: str
 
 
@@ -118,6 +126,7 @@ class LatestRelease(BaseModel):
     permalink: str = Field(description="Release Radar page, with the summary and flags.")
     breaking: bool
     security: bool
+    notes_available: bool = Field(description=NOTES_AVAILABLE)
     risk: str = Field(description="low | medium | high")
     headline: str | None = Field(description="One-line summary, when one has been generated.")
     tldr: list[str] = Field(description="3-5 bullets, when a summary has been generated.")
@@ -236,6 +245,7 @@ def get_latest_release(tool: str) -> LatestRelease:
         permalink=snap.permalink(item),
         breaking=bool(item.flags.get("breaking")),
         security=bool(item.flags.get("security")),
+        notes_available=_has_notes(item),
         risk=item.risk,
         headline=summary.get("headline") or None,
         tldr=list(summary.get("tldr") or []),
@@ -352,6 +362,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             released_at=i.published_at,
             breaking=bool(i.flags.get("breaking")),
             security=bool(i.flags.get("security")),
+            notes_available=_has_notes(i),
             title=i.title,
         )
         for i in missed[:MAX_MISSED]
@@ -426,11 +437,26 @@ def _eol_advice(source: Source, version: str, eol: EolInfo) -> str:
     )
 
 
+_LINK = re.compile(r"\[[^\]]*\]\([^)]*\)|https?://\S+|<[^>]+>")
+_WORD = re.compile(r"[A-Za-z]{2,}")
+# What Kubernetes writes around its links: "See [...]. Additional binary downloads are
+# linked in the [...]". Istio, Elasticsearch and Trino write less.
+POINTER_WORDS = 13
+
+
+def _has_notes(item: ReleaseItem) -> bool:
+    """Whether there was anything to take the breaking and security flags from."""
+    text, links = _LINK.subn(" ", item.body)
+    words = len(_WORD.findall(text))
+    return words > (POINTER_WORDS if links else 0)
+
+
 def _outdated_advice(
     source: Source, version: str, latest: ReleaseItem, missed: list[ReleaseItem]
 ) -> str:
     breaking = sum(1 for i in missed if i.flags.get("breaking"))
     security = sum(1 for i in missed if i.flags.get("security"))
+    unread = sum(1 for i in missed if not _has_notes(i))
     parts = [
         f"{source.name} {version} is {len(missed)} release(s) behind {latest.version}"
         f" ({latest.published_at[:10]})."
@@ -439,8 +465,14 @@ def _outdated_advice(
         parts.append(f"{security} of them carry security fixes - upgrade sooner rather than later.")
     elif breaking:
         parts.append(f"{breaking} contain breaking changes; read those notes before upgrading.")
-    else:
+    elif not unread:
         parts.append("None are flagged breaking or security-related.")
+    if unread:
+        # Silence here would read as "we looked, and there is nothing".
+        parts.append(
+            f"Release Radar has no notes for {unread} of them, so it cannot tell whether they "
+            f"fix security problems or break anything. Read {latest.url} before deciding."
+        )
     return " ".join(parts)
 
 

@@ -107,6 +107,10 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
             title = _derive_title(body, title)
 
         version = title if source.title_is_version else ""
+        if version:
+            # What such a feed says about a version ("the latest in the 18 series") is true
+            # on the day it is read and wrong after the next release.
+            body = ""
         day = published.strftime("%Y-%m-%d")
         slug = slugify(version) if version else f"{day}-{slugify(title, 48)}"
         if slug in seen_slugs:
