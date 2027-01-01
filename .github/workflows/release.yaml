@@ -109,8 +109,9 @@ jobs:
       name: pypi
       url: https://pypi.org/p/release-radar-mcp
     permissions:
-      # Lets this one job prove to PyPI which workflow it is. No other job gets it, and
-      # this job runs no code from the repository.
+      # Lets this one job prove to PyPI which workflow it is. This job runs no code from
+      # the repository. The registry job has the permission too, but not the `pypi`
+      # environment, so PyPI would not accept it.
       id-token: write
     steps:
       # Pinned to commits, because whatever runs here can publish in our name.
@@ -153,4 +154,5 @@ jobs:
         run: |
           .github/scripts/get-mcp-publisher.sh
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish server.json
+          # Without the flag, a re-run after a lost answer would fail forever.
+          ./mcp-publisher publish --skip-existing server.json

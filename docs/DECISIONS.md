@@ -75,9 +75,10 @@ package of scrapers. CI installed every extra, so it saw neither.
 ### Releases are started by hand, and rehearse by default
 
 `.github/workflows/release.yaml` has no push or tag trigger. Its default target publishes
-nothing, so the whole build can be tried at any time. The job that publishes gets the OIDC
-permission alone, runs no code from the repository, and uses actions pinned to commits. There
-is no PyPI token anywhere. A tag is not created: PyPI's attestation already records the commit
+nothing, so the whole build can be tried at any time. The job that uploads
+to PyPI runs no code from the repository and uses actions pinned to commits. The registry job
+does run a script from it and has the OIDC permission as well, but not the `pypi` environment that
+PyPI asks for. There is no PyPI token anywhere. A tag is not created: PyPI's attestation already records the commit
 each file was built from.
 
 ### The registry entry is `io.github.Kagamashi/release-radar`, and lists a package
