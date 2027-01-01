@@ -36,6 +36,7 @@ from freshener.models import ReleaseItem, Source
 from freshener.store import SCHEMA_VERSION, iso, parse_iso
 
 from .catalog import Catalog, CatalogueUnavailable, Snapshot, group_by_source, parse_checks
+from .eol import RETRY_AFTER, TIMEOUT
 
 log = logging.getLogger(__name__)
 
@@ -47,10 +48,6 @@ CACHE_FORMAT = 1
 # The data changes once a day. Asking once an hour means a new release shows up within
 # the hour, and nearly every one of those requests is answered with an empty 304.
 DEFAULT_TTL_HOURS = 1.0
-# After a failure, leave the network alone for a while: without this, every call made
-# offline would sit through the same timeout again.
-RETRY_AFTER = 300.0
-TIMEOUT = 10
 
 
 def default_cache_dir() -> Path:
@@ -58,12 +55,15 @@ def default_cache_dir() -> Path:
     override = os.environ.get("RELEASE_RADAR_CACHE_DIR", "").strip()
     if override:
         return Path(override).expanduser()
-    if sys.platform == "win32":
-        base = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
-    elif sys.platform == "darwin":
-        base = Path.home() / "Library" / "Caches"
-    else:
-        base = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    try:
+        if sys.platform == "win32":
+            base = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
+        elif sys.platform == "darwin":
+            base = Path.home() / "Library" / "Caches"
+        else:
+            base = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    except RuntimeError:  # a container user without a home directory
+        base = tempfile.gettempdir()
     return Path(base) / "release-radar-mcp"
 
 
@@ -109,14 +109,19 @@ class RemoteCatalog(Catalog):
         self._bundled = bundled
         self._session = session or requests.Session()
         self._held: _Copy | None = None
-        self._recheck_at = 0.0  # on the monotonic clock
+        # Due when either clock says so. The monotonic one may stand still while a laptop
+        # sleeps; the wall clock can be set back.
+        self._recheck_at = 0.0
+        self._recheck_wall = 0.0
 
     def snapshot(self) -> Snapshot:
         with self._lock:
-            if self._snapshot is not None and time.monotonic() < self._recheck_at:
+            due = time.monotonic() >= self._recheck_at or time.time() >= self._recheck_wall
+            if self._snapshot is not None and not due:
                 return self._snapshot
             self._snapshot, wait = self._load()
             self._recheck_at = time.monotonic() + wait
+            self._recheck_wall = time.time() + wait
             return self._snapshot
 
     # -- choosing a copy -------------------------------------------------------
@@ -198,6 +203,12 @@ class RemoteCatalog(Catalog):
             log.warning("no usable check times (%s); keeping the previous ones", exc)
             self._keep_validators(ctx, held, "status")
         releases = self._get(ctx, "releases", held.releases if held else None)
+        # The CDN caches the two files separately, so the order alone is not enough.
+        if _older_than_its_status(releases, status):
+            log.warning("the site served older releases than its check times; not pairing them")
+            unchanged = held and held.releases.get("generated_at") == releases.get("generated_at")
+            status = held.status if held and unchanged else None
+            self._keep_validators(ctx, held if unchanged else None, "status")
         return _Copy(releases=releases, status=status, fetched_at=datetime.now(UTC), http=ctx.cache)
 
     def _get(self, ctx: FetchContext, name: str, held: Any) -> Any:
@@ -237,7 +248,7 @@ class RemoteCatalog(Catalog):
                 releases=data["releases"],
                 status=data["status"],
                 fetched_at=fetched_at,
-                http=data["http"],
+                http={name: dict(entry) for name, entry in data["http"].items()},
             )
             self._parse(held)  # an unusable copy is no copy
         except FileNotFoundError:
@@ -268,7 +279,7 @@ class RemoteCatalog(Catalog):
             except BaseException:
                 Path(temp).unlink(missing_ok=True)
                 raise
-        except OSError as exc:
+        except (OSError, ValueError) as exc:  # ValueError: text that UTF-8 cannot hold
             log.warning("could not write %s: %s", self.cache_path, exc)
 
     # -- parsing ---------------------------------------------------------------
@@ -283,12 +294,12 @@ class RemoteCatalog(Catalog):
             )
         try:
             sources = [_source(entry) for entry in data["sources"]]
-            items = [ReleaseItem.from_dict(entry) for entry in data["releases"]]
+            items = [_release(entry) for entry in data["releases"]]
             categories = list(data.get("categories") or [])
         except (KeyError, TypeError, AttributeError) as exc:
             raise ValueError(f"the catalogue is malformed: {exc!r}") from exc
-        if not sources:
-            raise ValueError("the catalogue lists no sources")
+        if not sources or not items:
+            raise ValueError("the catalogue is empty")
 
         config = Config(
             settings={
@@ -311,18 +322,55 @@ class RemoteCatalog(Catalog):
         )
 
 
+def _older_than_its_status(releases: dict[str, Any], status: Any) -> bool:
+    """Whether the check times belong to a later releases.json than this one."""
+    if not isinstance(status, dict):
+        return False
+    expected, found = status.get("releases_generated_at"), releases.get("generated_at")
+    # Both are written by `iso`, so they sort as text. A site without the field says nothing.
+    return isinstance(expected, str) and isinstance(found, str) and found < expected
+
+
+# The tools sort, compare and print these without looking at them again, so a wrong type
+# has to be found here, while there is still a good copy to keep.
+def _text(entry: dict[str, Any], *names: str) -> None:
+    for name in names:
+        if not isinstance(entry[name], str):
+            raise TypeError(f"{name} is not text: {entry[name]!r}")
+
+
+def _texts(value: Any) -> list[str]:
+    if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+        raise TypeError(f"not a list of texts: {value!r}")
+    return value
+
+
 def _source(entry: dict[str, Any]) -> Source:
+    optional = {name: entry.get(name) or "" for name in ("vendor", "link", "repo", "eol_product")}
+    _text(entry, "id", "name", "kind", "category")
+    _text(optional, *optional)
     return Source(
         id=entry["id"],
         name=entry["name"],
         kind=entry["kind"],
         category=entry["category"],
-        vendor=entry.get("vendor") or "",
-        tags=list(entry.get("tags") or []),
-        homepage=entry.get("link") or "",
-        repo=entry.get("repo") or "",
-        eol_product=entry.get("eol_product") or "",
+        vendor=optional["vendor"],
+        tags=_texts(entry.get("tags") or []),
+        homepage=optional["link"],
+        repo=optional["repo"],
+        eol_product=optional["eol_product"],
     )
+
+
+def _release(entry: dict[str, Any]) -> ReleaseItem:
+    item = ReleaseItem.from_dict(entry)
+    _text(vars(item), "id", "source_id", "version", "title", "url", "slug", "risk", "published_at")
+    _texts(item.tags)
+    if parse_iso(item.published_at) is None:
+        raise TypeError(f"published_at is not a time: {item.published_at!r}")
+    if not isinstance(item.flags, dict) or not isinstance(item.summary, dict | None):
+        raise TypeError(f"{item.id}: flags or summary is not an object")
+    return item
 
 
 def _read_json(path: Path) -> Any:

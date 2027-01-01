@@ -107,7 +107,7 @@ filterwarnings = ["error::DeprecationWarning:freshener.*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py311"
 extend-exclude = ["docs"]
 
 [tool.ruff.lint]

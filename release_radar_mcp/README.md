@@ -34,6 +34,8 @@ you or your question beyond what is listed here.
 | `kagamashi.github.io` | On the first question, then at most once an hour. | A plain download of the whole catalogue. Your question is not part of it. |
 | `endoflife.date` | On `check_version`, at most once a day per product. | The product name, for example `kubernetes`. Not your version. |
 
+A failed request is tried again sooner, but after a failed connection not for 5 minutes.
+
 Both answers are kept in your per-user cache directory (`RELEASE_RADAR_CACHE_DIR` changes where).
 Without a network the server answers from that cache, and from a snapshot bundled in the package
 if there is no cache yet. Every `get_latest_release` and `check_version` answer carries

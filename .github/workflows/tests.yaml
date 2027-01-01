@@ -19,8 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.12 is the supported target; 3.13 guards against the next release.
-        python-version: ["3.12", "3.13"]
+        # 3.12 is what the pipeline runs on. 3.11 is the oldest version the package
+        # promises to work with; 3.13 guards against the next release.
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v5
 

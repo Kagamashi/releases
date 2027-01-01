@@ -88,7 +88,8 @@ used only when nothing has been cached yet.
 
 Either way, `check_version` also asks [endoflife.date](https://endoflife.date) for the support
 verdict, at most once a day per product. It sends the product name, not your version. If that
-lookup fails the tool still answers; the `eol` field is simply `null`.
+lookup fails the tool still answers; the `eol` field is simply `null`. A failed request is tried
+again sooner than these limits, but after a failed connection not for 5 minutes.
 
 The installed server caches in the platform's per-user cache directory; `RELEASE_RADAR_CACHE_DIR`
 moves it. A clone keeps the endoflife.date cache in `state/eol_cache.json`.

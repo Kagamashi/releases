@@ -36,7 +36,7 @@ def parse_iso(value: str) -> datetime | None:
     except ValueError:
         try:
             return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
-        except ValueError:
+        except (ValueError, OverflowError):  # the year 1, west of Greenwich
             return None
 
 
@@ -203,7 +203,15 @@ class Store:
         # Per-run liveness lives in its own small file instead.
         _write_json(
             cfg.paths.status_json,
-            {"checked_at": generated_at, "sources": source_status},
+            {
+                "checked_at": generated_at,
+                # Which releases.json these check times belong to. The two files reach a
+                # reader through a CDN separately, so one can be older than the other.
+                "releases_generated_at": (load_json(cfg.paths.releases_json) or payload)[
+                    "generated_at"
+                ],
+                "sources": source_status,
+            },
         )
         return payload
 

@@ -37,7 +37,7 @@ class FetchContext:
     """Everything an adapter needs besides its own Source declaration."""
 
     session: requests.Session
-    timeout: int = 30
+    timeout: float | tuple[float, float] = 30  # or (connect, read)
     limit: int = 5
     github_token: str = ""
     cache: dict[str, Any] = field(default_factory=dict)

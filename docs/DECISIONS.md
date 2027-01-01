@@ -22,15 +22,20 @@ the name of the command, so `uvx release-radar-mcp` needs no `--from`.
 The recommendation from issue #3, as built in `release_radar_mcp/remote.py`:
 
 - It downloads `data/releases.json` and `data/status.json` from Pages, with `If-None-Match`,
-  at most once an hour. The data changes once a day; an hour bounds the extra delay, and a 304
-  costs nothing worth saving.
+  once an hour while it is in use. The data changes once a day; an hour bounds the extra delay,
+  and a 304 costs nothing worth saving.
 - Both documents and their ETags are one cache file, replaced in one step. Half of an update
   can therefore never be read, by this process or another.
 - `status.json` is fetched first and kept only if the releases arrive too. The reverse could
-  present old releases as checked today.
-- A download that is not our data (a captive portal, a future schema) never replaces the cache.
+  present old releases as checked today. The CDN caches the two files separately, so
+  `status.json` also names the `releases.json` it belongs to (`releases_generated_at`). Check
+  times that belong to a later file are dropped, and the check time reads as unknown.
+- A download that is not our data (a captive portal, a future schema, a field of the wrong type)
+  never replaces the cache.
 - Offline, the cache answers however old it is. The snapshot in the wheel is used only without
-  a cache, and is never written to it. After a failure the network is left alone for 5 minutes.
+  a cache, and is never written to it. After a failed connection the network is left alone for 5 minutes, and
+  the same goes for endoflife.date. Connecting is limited to 3 seconds per address: GitHub Pages
+  has four IPv4 addresses, so a network that drops packets costs about 12 seconds, not 40.
 - Nothing marks an answer as "cached". `checked_at` comes from the data itself, so it is right
   in every case, and the 48-hour caveat follows from it.
 
@@ -77,10 +82,10 @@ mcp = MCPServer("Release Radar")
 - <https://github.com/modelcontextprotocol/python-sdk>
 - <https://py.sdk.modelcontextprotocol.io/>
 
-### Python floor is 3.11, CI runs 3.12 and 3.13
+### Python floor is 3.11, CI runs 3.11 to 3.13
 
 The SDK requires 3.11+, so `requires-python = ">=3.11"`. 3.12 is the stated target and CI
-exercises it; 3.13 runs alongside as an early warning. `uv` fetches whichever is missing,
+exercises it and the floor; 3.13 runs alongside as an early warning. `uv` fetches whichever is missing,
 so no system Python is implied.
 
 - <https://pypi.org/pypi/mcp/json> (`requires_python: >=3.11`)

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 
 import pytest
+import requests
 from conftest import REPO_ROOT, FakeResponse, FakeSession, load_fixture
 
 from freshener.config import load_config
@@ -164,6 +165,24 @@ def test_an_outage_falls_back_to_the_expired_answer(make_client) -> None:
 
 def test_an_outage_with_nothing_cached_is_no_answer(make_client) -> None:
     assert make_client(FakeResponse(status_code=503)).lookup(source(), "1.15.2") is None
+
+
+def test_a_failed_connection_is_not_repeated_on_every_call(make_client, monkeypatch) -> None:
+    client = make_client()
+    calls = []
+
+    def refuse(url, **kwargs):
+        calls.append(url)
+        raise requests.ConnectTimeout("no route")
+
+    monkeypatch.setattr(client._session, "get", refuse)
+    for _ in range(3):
+        assert client.lookup(source(), "1.15.2") is None
+    assert len(calls) == 1
+
+    client._retry_at = 0.0
+    client.lookup(source(), "1.15.2")
+    assert len(calls) == 2
 
 
 def test_an_unreadable_body_does_not_poison_the_next_request(make_client) -> None:
