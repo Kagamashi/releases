@@ -41,6 +41,9 @@ def test_normalize_parses_real_tag_shapes(raw: str, expected: str) -> None:
         "2026-11-30T00:00:00Z",
         "latest",
         "stable",
+        # A version in front is not a component name: these are not 4.5 and 20260801.
+        "v4.53.2-Ernie-4.5-preview",
+        "v1.18.0-nightly-20260801",
     ],
 )
 def test_normalize_refuses_what_is_not_a_version(raw: str | None) -> None:

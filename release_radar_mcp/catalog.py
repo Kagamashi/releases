@@ -22,6 +22,8 @@ from freshener.config import Config, load_config
 from freshener.models import ReleaseItem, Source
 from freshener.store import Store, load_json, parse_iso, retained_for
 
+from .versions import normalize
+
 log = logging.getLogger(__name__)
 
 # How many candidates to name when a query is ambiguous or missed.
@@ -71,8 +73,7 @@ class Snapshot:
         return self.config.enabled_sources()
 
     def latest(self, source_id: str) -> ReleaseItem | None:
-        items = self.releases_by_source.get(source_id) or []
-        return items[0] if items else None
+        return newest_version(self.releases_by_source.get(source_id) or [])
 
     def check(self, source_id: str) -> SourceCheck:
         return self.checks.get(source_id) or SourceCheck()
@@ -120,6 +121,21 @@ def parse_checks(data: Any, origin: str) -> dict[str, SourceCheck]:
 
 def _moment(value: Any) -> datetime | None:
     return parse_iso(value) if isinstance(value, str) else None
+
+
+def newest_version(items: list[ReleaseItem]) -> ReleaseItem | None:
+    """The release to call "latest" out of a source's releases, given newest first.
+
+    That is the highest stable version, not the most recent publication. A project that
+    maintains several series ships backports: Elasticsearch 8.19.27 came out after 9.6.0,
+    and answering 8.19.27 would send people the wrong way. A pre-release counts only when
+    there is nothing else, and the date decides only when there are no versions to compare.
+    """
+    versions = [(version, item) for item in items if (version := normalize(item.version))]
+    if not versions:
+        return items[0] if items else None
+    candidates = [pair for pair in versions if not pair[0].is_prerelease] or versions
+    return max(candidates, key=lambda pair: pair[0])[1]
 
 
 def group_by_source(items: Iterable[ReleaseItem]) -> dict[str, list[ReleaseItem]]:
