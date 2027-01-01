@@ -52,7 +52,12 @@ recent release. On 2027-01-01 the server answered Elasticsearch 8.19.27 (9.6.0 e
 Argo CD 3.5.13 (3.6.7 existed), and told anyone on the real latest that they were "ahead".
 Helm, Grafana and containerd release the same way. So the server compares versions, skips
 pre-releases, and falls back to the date only for sources that have no versions at all.
-`missed_releases` is in the same order. The site still sorts by date: it is a news feed.
+`missed_releases` is in the same order and leaves out pre-releases too. The site still sorts by
+date: it is a news feed.
+
+Two limits. A stray tag with a high number would stay "latest" until it ages out; the answer to
+one is `tag_exclude` in `sources.yaml`. And the store keeps the newest 15 releases of a source by
+date, so a highest version followed by 15 backports would be lost. Neither happens today.
 
 ### One project, and the pipeline is a dependency group
 

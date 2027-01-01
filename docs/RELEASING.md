@@ -5,8 +5,18 @@ server's code changes.
 
 ## Once: tell PyPI to trust this repository
 
-Sign in to <https://pypi.org>, open <https://pypi.org/manage/account/publishing/>, and under
-"Add a new pending publisher" choose GitHub and enter exactly:
+**First**, create the environment on GitHub, under Settings → Environments → New environment:
+
+- Name: `pypi`
+- Required reviewers: yourself. Every upload then waits for your click.
+- Deployment branches and tags: selected branches, `main`.
+
+Do not skip this. PyPI checks the repository, the workflow file and the environment name, but not
+the branch. Without these two rules a changed copy of the workflow on any branch could publish,
+and nothing would wait for your approval.
+
+**Then** sign in to <https://pypi.org>, open <https://pypi.org/manage/account/publishing/>, and
+under "Add a new pending publisher" choose GitHub and enter exactly:
 
 | Field | Value |
 |---|---|
@@ -18,14 +28,6 @@ Sign in to <https://pypi.org>, open <https://pypi.org/manage/account/publishing/
 
 The project does not have to exist; the first upload creates it. A pending publisher does not
 reserve the name, so do this shortly before the first release.
-
-Then create the environment on GitHub, under Settings → Environments → New environment:
-
-- Name: `pypi`
-- Required reviewers: yourself. Every upload then waits for your click.
-- Deployment branches and tags: selected branches, `main`.
-
-Without this step GitHub creates an unprotected `pypi` environment on the first run.
 
 The [MCP registry](https://registry.modelcontextprotocol.io) needs no setup. It accepts the
 GitHub identity of the workflow run, which covers every name under `io.github.Kagamashi/`.
@@ -45,6 +47,9 @@ GitHub identity of the workflow run, which covers every name under `io.github.Ka
 
 If PyPI worked and the registry did not, use "Re-run failed jobs", or start a new run with the
 target `the MCP registry only`.
+
+If the `pypi` job fails, correct the cause and use "Re-run failed jobs" on that same run. A new
+run stops early if one of the two files has already arrived.
 
 If an upload was a mistake, yank the version on PyPI and release a higher one. A file cannot be
 replaced.
