@@ -28,7 +28,7 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
 
 ## Walls: what only you can do
 
-Both are parked until after 11 January 2027. Nothing is half done, so nothing breaks by waiting.
+All three are parked until after 11 January 2027. Nothing breaks by waiting.
 
 1. **PyPI** (#3). Follow [docs/RELEASING.md](docs/RELEASING.md):
    1. Done on 2027-01-01: the GitHub environment `pypi`, with the owner as reviewer and only `main`
@@ -52,9 +52,9 @@ arrive, it will announce some 40 to 60 of their older releases as new.
 
 ## First step next session
 
-Not before 11 January, unless the daily refresh fails. If the release is out: change the quickstart in `README.md` to `uvx release-radar-mcp`, and close #3
-and #5. If not: start with wall 1. Either way, check that a scheduled **Refresh releases** run is
-there and green.
+After 11 January, or sooner if the daily refresh fails. Check that the scheduled **Refresh
+releases** runs are there and green, then start with wall 1. Once the release is out, change the
+quickstart in `README.md` to `uvx release-radar-mcp` and close #3 and #5.
 
 `docs/DECISIONS.md` says why things are as they are. To check a change:
 
