@@ -14,7 +14,7 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
   notes, `check_version` says so instead of calling it harmless.
 - **Catalogue:** 46 sources, one of them switched off. All the others were fetched for real. 17 have
   an endoflife.date product, 29 are `none`.
-- **Site:** the daily refresh runs at 05:23 UTC. A run by hand on 2027-01-01 brought in the eight
+- **Site:** the daily refresh is scheduled for 05:23 UTC. A run by hand on 2027-01-01 brought in the eight
   new sources without a failure.
 - **Release workflow:** a rehearsal on `main` passed. It publishes nothing.
 
@@ -23,7 +23,8 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
 - **Publishing.** The upload to PyPI and the registry entry have never run. `server.json` passes
   the registry's own validator, offline.
 - **AI summaries on Azure.** The real SDK client was tested against a mocked endpoint only.
-- **The first scheduled refresh** since the pause. Only runs by hand have been seen to work.
+- **The new daily schedule.** It has not fired yet; since the pause only runs by hand have been
+  seen. The old schedule worked, but GitHub started its last runs about seven hours late.
 
 ## Walls: what only you can do
 
@@ -49,7 +50,8 @@ arrive, it will announce some 40 to 60 of their older releases as new.
 ## First step next session
 
 If the release is out: change the quickstart in `README.md` to `uvx release-radar-mcp`, and close #3
-and #5. If not: start with wall 1.
+and #5. If not: start with wall 1. Either way, check that a scheduled **Refresh releases** run is
+there and green.
 
 `docs/DECISIONS.md` says why things are as they are. To check a change:
 
