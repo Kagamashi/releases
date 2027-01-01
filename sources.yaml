@@ -27,6 +27,8 @@
 #   max_items         cap per fetch (noisy vendor feeds)
 #   title_strip       regex removed from entry titles
 #   title_from_body   derive a title from the body when the feed titles entries by date
+#   title_is_version  the feed titles each entry with just the version, e.g. "18.7";
+#                     entries titled anything else are skipped
 #   filter_any        regex over "title + tags" - only matching entries are kept
 #   exclude_any       regex over "title + tags" - matching entries are dropped
 #
@@ -306,6 +308,49 @@ sources:
     tags: [orchestration, python]
     eol_product: none
 
+  # Kafka and Flink tag their releases but publish no GitHub Releases, so there are no
+  # notes to show, only versions. The date is that of the tagged commit, which is up to two
+  # weeks before the announcement.
+  - id: kafka
+    name: Apache Kafka
+    vendor: Apache
+    kind: github
+    repo: apache/kafka
+    fallback_to_tags: true
+    # Without the anchors, release candidates and tags from 2012 match as well.
+    tag_include: '^\d+\.\d+\.\d+$'
+    category: data
+    tags: [streaming, jvm]
+    eol_product: apache-kafka
+    homepage: https://kafka.apache.org
+
+  - id: flink
+    name: Apache Flink
+    vendor: Apache
+    kind: github
+    repo: apache/flink
+    fallback_to_tags: true
+    tag_include: '^release-\d+\.\d+\.\d+$'
+    category: data
+    tags: [streaming, compute, jvm]
+    eol_product: apache-flink
+    homepage: https://flink.apache.org
+
+  # The GitHub mirror has tags like REL_18_7. The project's own feed has one entry per
+  # series, newest first, and real version numbers.
+  - id: postgresql
+    name: PostgreSQL
+    vendor: PostgreSQL
+    kind: rss
+    feed: https://www.postgresql.org/versions.rss
+    title_is_version: true
+    category: data
+    tags: [database, sql, postgres]
+    eol_product: postgresql
+    homepage: https://www.postgresql.org
+    # Five supported series, and six for some weeks each autumn. The feed goes back to 2003.
+    max_items: 6
+
   - id: elasticsearch
     name: Elasticsearch
     vendor: Elastic
@@ -394,6 +439,64 @@ sources:
     category: k8s
     tags: [gitops, cd]
     eol_product: argo-cd
+
+  # Maintains several series at once, like Grafana and Podman below. More items per
+  # fetch, so that a batch of patches to old series cannot push out the newest one.
+  - id: containerd
+    name: containerd
+    vendor: CNCF
+    kind: github
+    repo: containerd/containerd
+    # The repo also tags its API module, as api/v1.9.0.
+    tag_include: '^v\d'
+    category: k8s
+    tags: [runtime, containers]
+    eol_product: containerd
+    homepage: https://containerd.io
+    max_items: 10
+
+  - id: podman
+    name: Podman
+    vendor: Podman
+    kind: github
+    repo: podman-container-tools/podman
+    category: k8s
+    tags: [runtime, containers]
+    eol_product: podman
+    homepage: https://podman.io
+    max_items: 10
+
+  - id: helm
+    name: Helm
+    vendor: CNCF
+    kind: github
+    repo: helm/helm
+    category: k8s
+    # Not tagged "helm": the two chart sources are, and an exact id wins anyway.
+    tags: [packaging, cli]
+    eol_product: none
+    homepage: https://helm.sh
+
+  - id: prometheus
+    name: Prometheus
+    vendor: CNCF
+    kind: github
+    repo: prometheus/prometheus
+    category: k8s
+    tags: [monitoring, metrics]
+    eol_product: prometheus
+    homepage: https://prometheus.io
+
+  - id: grafana
+    name: Grafana
+    vendor: Grafana Labs
+    kind: github
+    repo: grafana/grafana
+    category: k8s
+    tags: [monitoring, dashboards]
+    eol_product: grafana
+    homepage: https://grafana.com/oss/grafana/
+    max_items: 15
 
   - id: kubebuilder
     name: Kubebuilder

@@ -184,19 +184,42 @@ over none; the tool call still succeeds.
 
 ### Every source declares its endoflife.date product, or `none`
 
-Audited 2027-01-01 against all 489 products. Ten of the 38 sources have an entry
+Audited 2027-01-01 against all 489 products. Seventeen of the 46 sources have an entry
 (`airflow` → `apache-airflow`, `spark` → `apache-spark`, and `dbt-core`, `duckdb`,
 `elasticsearch`, `kubernetes`, `keda`, `istio`, `argo-cd`, `terraform` under their own
-names). The other 28 are marked `eol_product: none`, and a test fails if a new source states
+names; then `kafka` → `apache-kafka`, `flink` → `apache-flink`, and `postgresql`,
+`containerd`, `podman`, `prometheus`, `grafana` under their own). The other 29, Helm and Trino
+among them, are marked `eol_product: none`, and a test fails if a new source states
 neither.
 
-The automatic lookup happened to get all ten right, but it follows an index we do not
+The automatic lookup happened to get the first ten right, but it follows an index we do not
 control: a new product or alias could attach itself to one of our sources unnoticed, and a
 confidently wrong end-of-life verdict is the worst thing this server can return.
 
 `claude` and `openai-api-models` exist there and are deliberately **not** mapped. Their
 cycles are model names, which `versions.normalize` would read as numbers — `claude-opus-4-5`
-becomes version 5. They are the right source for a separate model-lifecycle tool (#4).
+becomes version 5. A fourth tool built on them was considered in #4 and left out.
+
+### Where the newer entries come from
+
+Added 2027-01-01, each fetched for real first. dbt and Trino were already tracked.
+
+- **Kafka and Flink** publish no GitHub Releases, so versions come from tags and there are no
+  notes to show. Their date is that of the tagged commit, one to two weeks before the
+  announcement: Kafka 4.4.0 reads 2026-10-06 and was announced on 2026-10-13.
+- **PostgreSQL** tags its GitHub mirror `REL_18_7`. The project's own `versions.rss` has plain
+  version numbers, one entry per series, so the source reads that (`title_is_version`).
+- **Podman** lives at `podman-container-tools/podman` now; `containers/podman` only redirects.
+- **containerd, Podman and Grafana** patch several series on the same day. They fetch more
+  items than the default five, so old series cannot push the newest one out.
+
+### No notes is not "no security fixes"
+
+The breaking and security flags come from the text of the release notes. Kafka, Flink, Spark and
+PostgreSQL have none here, and Kubernetes, Istio, Elasticsearch and Trino publish only a link. For those
+`check_version` used to say "None are flagged breaking or security-related", which is true and
+misleading: PostgreSQL 18.7 fixes dozens of CVEs. Now the advice says that there are no notes and
+where to read them, and every release carries `notes_available`.
 
 ### `unknown` is a real answer
 

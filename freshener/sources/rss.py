@@ -22,6 +22,8 @@ DATE_ONLY_TITLE = re.compile(
     r"^(?:\d{4}-\d{2}-\d{2}|[A-Z][a-z]+ \d{1,2},? \d{4}|\d{1,2} [A-Z][a-z]+ \d{4})$"
 )
 TAG_RE = re.compile(r"<[^>]+>")
+# Final releases only: "19 Beta 1" must not become version 19.
+VERSION_TITLE = re.compile(r"^v?\d+(?:\.\d+)*$")
 
 
 def _derive_title(body: str, fallback: str) -> str:
@@ -90,6 +92,9 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
         if source.title_strip:
             title = re.sub(source.title_strip, "", title).strip(" -\u2013\u2014:")
 
+        if source.title_is_version and not VERSION_TITLE.match(title):
+            continue
+
         tags = _entry_tags(entry, source)
         haystack = f"{title} {' '.join(tags)}"
         if include and not include.search(haystack):
@@ -101,8 +106,13 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
         if source.title_from_body or DATE_ONLY_TITLE.match(title):
             title = _derive_title(body, title)
 
+        version = title if source.title_is_version else ""
+        if version:
+            # What such a feed says about a version ("the latest in the 18 series") is true
+            # on the day it is read and wrong after the next release.
+            body = ""
         day = published.strftime("%Y-%m-%d")
-        slug = f"{day}-{slugify(title, 48)}"
+        slug = slugify(version) if version else f"{day}-{slugify(title, 48)}"
         if slug in seen_slugs:
             continue
         seen_slugs.add(slug)
@@ -114,7 +124,7 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
                 source_name=source.name,
                 vendor=source.display_vendor,
                 category=source.category,
-                version="",
+                version=version,
                 slug=slug,
                 title=title,
                 url=entry.get("link") or source.homepage or source.feed,

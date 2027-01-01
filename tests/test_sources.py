@@ -105,6 +105,21 @@ def test_github_requires_owner_slash_repo():
         github.fetch(github_source(repo="tool"), make_ctx([]))
 
 
+def test_github_without_releases_is_never_answered_by_a_304():
+    """The empty release list keeps its ETag forever, while the tags move on."""
+    tags = [{"name": "4.4.0", "commit": {"sha": "abc"}}]
+    commit = {"commit": {"committer": {"date": "2026-10-06T10:00:00Z"}}}
+    cache = {"github:demo-tool:releases": {"etag": "empty"}}
+    ctx = make_ctx(
+        [FakeResponse(payload=[], headers={"ETag": "empty"}), FakeResponse(payload=tags),
+         FakeResponse(payload=commit)],
+        cache=cache,
+    )
+    items = github.fetch(github_source(id="demo-tool", fallback_to_tags=True), ctx)
+    assert [i.version for i in items] == ["4.4.0"]
+    assert all("If-None-Match" not in r["headers"] for r in ctx.session.requests)
+
+
 # ------------------------------------------------------------------------ RSS
 def test_rss_parses_entries_and_keeps_feed_categories():
     ctx = make_ctx([FakeResponse(body=load_fixture("demo_feed.xml"))], limit=5)
@@ -141,6 +156,20 @@ def test_rss_exclude_any_drops_matching_entries():
     items = rss.fetch(rss_source(exclude_any="maintenance"), ctx)
 
     assert not any("Quiet maintenance" in i.title for i in items)
+
+
+def test_rss_titles_can_be_the_versions():
+    entry = "<item><title>{}\n</title><description>The latest.</description><pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate></item>"
+    titles = ["19 Beta 1", "18.7", "17.12"]
+    feed = f"<rss version='2.0'><channel>{''.join(map(entry.format, titles))}</channel></rss>"
+    ctx = make_ctx([FakeResponse(body=feed.encode())], limit=5)
+
+    items = rss.fetch(rss_source(title_is_version=True), ctx)
+
+    # Two series released on the same day, and a beta that is not a version to run.
+    assert [(i.version, i.slug) for i in items] == [("18.7", "18.7"), ("17.12", "17.12")]
+    # "18.7 is the latest release in the 18 series" would be stored, and soon be false.
+    assert [i.body for i in items] == ["", ""]
 
 
 def test_rss_respects_max_items():

@@ -1,6 +1,6 @@
 """Version normalisation and comparison.
 
-The release store is not a package index. Across 38 sources a "version" is any of
+The release store is not a package index. Across the tracked sources a "version" is any of
 
     v1.17.3                 GitHub tag, the common case
     azure-cli-2.94.0        repo that prefixes every tag with the component name

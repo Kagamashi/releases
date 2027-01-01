@@ -78,7 +78,7 @@ def _release(source_id: str, name: str, version: str, published: str, **flags):
         "published_at": published,
         "slug": slug,
         "tags": [],
-        "body": "",
+        "body": flags.get("body", "Fixes a crash on start."),
         "body_format": "markdown",
         "compare_url": "",
         "first_seen_at": published,
@@ -300,6 +300,54 @@ def test_no_releases_means_no_latest() -> None:
 
 
 # --------------------------------------------------------------- check_version
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        ("", False),
+        ("[Release Notes](https://istio.io/news/releases/1.32.x/announcing-1.32.2/)", False),
+        ("Downloads: https://elastic.co/downloads\nRelease notes: https://www.elastic.co/x\n", False),
+        (
+            "See [kubernetes-announce@](https://groups.google.com/x). Additional binary downloads "
+            "are linked in the [CHANGELOG](https://github.com/x).\n\nSee the "
+            "[CHANGELOG](https://github.com/x) for more details.",
+            False,
+        ),
+        ("## What's changed\n\n- Bug fixes and reliability improvements\n", True),
+        ("Fixes CVE-2026-0001.", True),
+    ],
+)
+def test_a_link_to_the_notes_is_not_notes(body: str, expected: bool) -> None:
+    release = ReleaseItem.from_dict(_release("x", "X", "1.0", "2026-12-01T10:00:00Z", body=body))
+    assert srv._has_notes(release) is expected
+
+
+@pytest.mark.anyio
+async def test_missing_notes_are_not_reported_as_harmless(client: Client, project: Path) -> None:
+    def write(body: str) -> None:
+        releases = [
+            _release("other-tool", "Other Tool", "v3.2.0", "2026-12-20T10:00:00Z", body=body),
+            _release("other-tool", "Other Tool", "v3.1.0", "2026-12-01T10:00:00Z"),
+        ]
+        (project / "docs" / "data" / "releases.json").write_text(
+            json.dumps({"schema_version": 2, "releases": releases}), encoding="utf-8"
+        )
+
+    ask = {"tool": "other-tool", "version": "3.1.0"}
+    write("")
+    out = _payload(await client.call_tool("check_version", ask))
+    assert "None are flagged" not in out["advice"]
+    assert "no notes for 1 of them" in out["advice"]
+    assert "https://example.test/other-tool/v3.2.0" in out["advice"]
+    assert out["missed_releases"][0]["notes_available"] is False
+    latest = _payload(await client.call_tool("get_latest_release", {"tool": "other-tool"}))
+    assert latest["notes_available"] is False
+
+    write("Nothing but a fix for the progress bar.")
+    out = _payload(await client.call_tool("check_version", ask))
+    assert "None are flagged" in out["advice"] and "no notes" not in out["advice"]
+    assert out["missed_releases"][0]["notes_available"] is True
+
+
 @pytest.mark.anyio
 async def test_a_backport_is_neither_the_latest_nor_hides_it(
     client: Client, project: Path

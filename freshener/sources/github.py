@@ -72,7 +72,11 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
             # newest-first, so an unchanged first page means nothing new shipped.
             # Keyed by source id, not repo: two sources may read the same repo with
             # different tag filters (airflow core vs. airflow providers).
-            cache_key=f"github:{source.id}:releases" if page == 1 else "",
+            # Not for a repo without releases: its empty list never changes, and a 304
+            # for it would hide every new tag.
+            cache_key=(
+                f"github:{source.id}:releases" if page == 1 and not source.fallback_to_tags else ""
+            ),
         )
         batch = response.json()
         if not isinstance(batch, list):
