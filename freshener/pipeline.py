@@ -14,7 +14,8 @@ from .config import Config
 from .enrich import enrich
 from .models import ReleaseItem, Source
 from .sources import FetchContext, NotModified, SourceError, fetch_source
-from .store import Store, iso, load_json, save_json
+from .store import Store, iso, load_json, retained_for, save_json
+from .summarize import hydrate
 
 log = logging.getLogger(__name__)
 
@@ -127,6 +128,10 @@ def run_fetch(
         log.info("dry run - nothing written")
         return report
 
+    # A fetched release arrives with flags from its notes alone. Without the part its
+    # summary adds, this stage would change the files and `build` would change them back,
+    # so every run would publish a "new" releases.json.
+    hydrate(cfg, retained_for(store, cfg))
     store.write(cfg, report.status)
     save_json(cfg.paths.http_cache, ctx.cache)
     save_json(

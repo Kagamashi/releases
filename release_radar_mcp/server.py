@@ -442,11 +442,17 @@ _WORD = re.compile(r"[A-Za-z]{2,}")
 # What Kubernetes writes around its links: "See [...]. Additional binary downloads are
 # linked in the [...]". Istio, Elasticsearch and Trino write less.
 POINTER_WORDS = 13
+# A changelog entry, however short: a list item that says something besides its links.
+_ENTRY = re.compile(r"^\s*[-*+] .*[A-Za-z]{2,}\W+[A-Za-z]{2,}", re.MULTILINE)
 
 
 def _has_notes(item: ReleaseItem) -> bool:
     """Whether there was anything to take the breaking and security flags from."""
+    if item.flags.get("breaking") or item.flags.get("security"):
+        return True  # they came from somewhere
     text, links = _LINK.subn(" ", item.body)
+    if _ENTRY.search(text):
+        return True
     words = len(_WORD.findall(text))
     return words > (POINTER_WORDS if links else 0)
 

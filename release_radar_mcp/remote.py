@@ -364,7 +364,8 @@ def _source(entry: dict[str, Any]) -> Source:
 
 def _release(entry: dict[str, Any]) -> ReleaseItem:
     item = ReleaseItem.from_dict(entry)
-    _text(vars(item), "id", "source_id", "version", "title", "url", "slug", "risk", "published_at")
+    _text(vars(item), "id", "source_id", "version", "title", "url", "slug", "risk", "body")
+    _text(vars(item), "published_at")
     _texts(item.tags)
     if parse_iso(item.published_at) is None:
         raise TypeError(f"published_at is not a time: {item.published_at!r}")

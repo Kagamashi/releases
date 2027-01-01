@@ -1,73 +1,57 @@
 # Where this stands
 
-The daily refresh is back on since 2027-01-01. New AI summaries are off until a key is set
-(`summaries.enabled` in `settings.yaml`), and so are scheduled e-mail digests.
+2027-01-01. The MCP server can be installed from this repository with one command, and everything
+for PyPI and the MCP registry is ready except the steps only the owner can do.
 
-## Status
+## Works, verified
 
-**Works, verified.** Release Radar is now also an MCP server. `release_radar_mcp/` exposes
-`list_tools`, `get_latest_release` and `check_version` over the official MCP Python SDK
-(`MCPServer` — *not* FastMCP, which is now a separate third-party project). stdio and
-Streamable HTTP both exercised against a real client; `claude mcp add --scope project`
-checked end to end, and the `.mcp.json` it writes is the same shape VS Code's current
-portable format uses, so one command configures both.
+- **Installed server:** `uvx --from git+https://github.com/Kagamashi/release-radar release-radar-mcp`
+  reads the catalogue from GitHub Pages and keeps it in a cache on disk. Without a network it
+  uses the cache, and without a cache a bundled snapshot. A clone works from its own files.
+- **CI** installs the built wheel in an empty environment on Linux, macOS and Windows and calls all
+  three tools through a real MCP client: online, offline with a cache, offline without one.
+- **Answers:** "latest" is the highest stable version, not the newest date. When a release has no
+  notes, `check_version` says so instead of calling it harmless.
+- **Catalogue:** 46 sources, one of them switched off. All the others were fetched for real. 17 have
+  an endoflife.date product, 29 are `none`.
+- **Site:** the daily refresh runs at 05:23 UTC.
 
-The rename is fully repaired: no generated file still points at the old Pages URL
-(`grep -rl "github.io/releases/" docs/ --exclude=DECISIONS.md` returns nothing), and 438
-files carry the new one.
-`SiteRenderer.build` now prunes release pages that have aged out of retention — without it
-those keep dead absolute URLs forever, because the renderer never rewrites them.
-The live site serves from the new address: the home page and a release permalink both answer
-200, with canonical links on the new URL (checked over HTTP 2027-01-01).
+## Untested
 
-Every source now states its endoflife.date product: 10 are mapped, 28 are marked
-`eol_product: none` because no suitable entry exists, and a test fails if a new source
-states neither.
-`EolClient` is tested against a recorded response — TTL, 304, outage and cycle matching.
-See `docs/DECISIONS.md` for the audit and for why `claude` and `openai-api-models` are not
-mapped.
+- **Publishing.** The release workflow has never uploaded anything. `server.json` passes the
+  registry's own validator, offline.
+- **AI summaries on Azure.** The real SDK client was tested against a mocked endpoint only.
+- **The first scheduled refresh** since the pause, and the first one with the eight new sources.
 
-`get_latest_release` and `check_version` return `checked_at`, the last successful check of
-that source according to `docs/data/status.json`, or `null` when it is not known. The
-`check_version` advice adds a caveat once that is more than 48 hours ago.
+## Walls: what only you can do
 
-Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extras,
-`requires-python >=3.11`, CI on 3.12 and 3.13, ruff, and gitleaks in both pre-commit and CI.
+1. **PyPI** (#3). Follow [docs/RELEASING.md](docs/RELEASING.md):
+   1. On GitHub, create the environment `pypi` with yourself as reviewer and only `main` allowed.
+   2. On <https://pypi.org/manage/account/publishing/>, add a pending publisher: project
+      `release-radar-mcp`, owner `Kagamashi`, repository `release-radar`, workflow `release.yaml`,
+      environment `pypi`.
+   3. Run **Release the MCP server** on `main`, version `2.0.0`, first as a rehearsal and then with
+      the target `PyPI and the MCP registry`.
+2. **MCP registry** (#5). No setup of its own; the same run does it after PyPI.
+3. **AI summaries**, after 11 January. Details and costs are in the README, "AI summaries".
+   1. Deploy Claude Haiku 5.5 in Foundry. Keep the name `claude-haiku-5-5`, or put your name in
+      `summaries.model` in `settings.yaml`. Set a budget alert.
+   2. Add the repository secrets `ANTHROPIC_FOUNDRY_API_KEY` and `ANTHROPIC_FOUNDRY_RESOURCE` (the
+      resource name, not the URL). Leave `ANTHROPIC_API_KEY` unset.
+   3. Merge `summaries.enabled: true`, then run **Refresh releases** with `summary_limit: 2` and read
+      the results. Expect up to about 80 waiting by then. Each run takes 25 at most, for under $0.10.
 
-**Green:** 166 tests (no network), `ruff check` and `pre-commit run --all-files`.
+Scheduled e-mail digests are still off. If you send one in the first days after the new sources
+arrive, it will announce some 40 to 60 of their older releases as new.
 
-**Untested / unproven.**
+## First step next session
 
-- The first scheduled run after the pause.
+If the release is out: change the quickstart in `README.md` to `uvx release-radar-mcp`, and close #3
+and #5. If not: start with wall 1.
 
-## Next steps
-
-1. **PyPI** (#3), which unblocks the registry listing (#5).
-2. **AI summaries:** add a key to the repository secrets, then set `summaries.enabled: true`.
-
-## Waiting for you
-
-| Decision | Recommendation |
-|---|---|
-| **#3 — where an installed wheel gets its catalogue.** A PyPI install has no `sources.yaml` or `releases.json`. | Fetch from Pages with a cached conditional request; bundle a snapshot only as cold-start fallback. A pinned snapshot is stale the day it ships, and for a "what's the latest version" tool that is a wrong answer, not a degraded one. Full reasoning in the #3 comment. |
-| **#7 — adopt `ruff format`?** It would rewrite 15 files of hand-formatted pipeline code. | Either adopt it in one isolated commit plus `.git-blame-ignore-revs`, or close it. Half-adopted is the only bad outcome. No urgency. |
-| **Vendor changelogs can't be version-compared.** Six sources return `unknown`. | Don't strain `check_version`. If "am I on a deprecated model?" matters, add a fourth tool over the existing `model` / `deprecation` flags (#4). endoflife.date also has `claude` and `openai-api-models` products with per-model dates. |
-
-## How to resume
-
-Read in this order: `docs/DECISIONS.md` (why things are as they are, with sources),
-this file, then `release_radar_mcp/server.py` — the three tool docstrings are the contract.
-`catalog.py` holds the name-resolution tiers and `versions.py` the deliberate refusal to
-compare what it cannot parse.
+`docs/DECISIONS.md` says why things are as they are. To check a change:
 
 ```bash
 uv sync --all-groups
-uv run pytest -q && uv run ruff check .
-uv run mcp dev release_radar_mcp/server.py      # Inspector
-claude mcp add --scope project release-radar -- uv run --directory "$PWD" release-radar-mcp
+uv run pytest -q && uv run ruff check . && uv run python -m freshener check
 ```
-
-Open issues: #3 PyPI · #4 catalogue + EOL coverage · #5 MCP registry ·
-#7 ruff format.
-
-**Model:** any current Claude. The #3 design work is worth Opus.
