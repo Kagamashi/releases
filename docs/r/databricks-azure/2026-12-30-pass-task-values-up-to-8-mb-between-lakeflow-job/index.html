@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Databricks</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="Azure Databricks ">
+<meta property="og:description" content="Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task values to pass…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/databricks-azure--2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/data/">Data &amp; Orchestration</a>
+    <span aria-hidden="true">/</span>
+    <span>Azure Databricks</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">Data &amp; Orchestration</span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+<span class="chip chip-tag">lakehouse</span><span class="chip chip-tag">azure</span><span class="chip chip-tag">product</span><span class="chip chip-tag">jobs</span>    </div>
+
+    <h1>
+      Azure Databricks
+    </h1>
+    <p class="release-subtitle">Pass task values up to 8 MB between Lakeflow Jobs tasks</p>
+
+    <p class="release-meta">
+      <strong>Databricks</strong>
+      · published <time datetime="2026-12-30T00:00:00Z">30 Dec 2026</time>
+      (2 days ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Azure Databricks** \u2014 30 Dec 2026\n\nTask values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task\u2026\n\n\n[Details](https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/) \u00b7 [Original release notes](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks)", "plain": "Azure Databricks - 30 Dec 2026\n\nTask values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/\nRelease notes: https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks", "slack": "*Azure Databricks* \u2014 30 Dec 2026\nTask values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task\u2026\n\u003chttps://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/|Details\u003e \u00b7 \u003chttps://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks|Original release notes\u003e", "subject": "[Release Radar] Azure Databricks", "title": "Azure Databricks", "url": "https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above.</p>
+<p>See <a target="_blank" rel="noopener nofollow ugc" href="/azure/databricks/jobs/task-values">Use task values to pass information between tasks</a>.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">
+      <span>← Previous</span><strong>Lakeflow Designer updates for...</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Azure Databricks</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">Lakeflow Designer updates for December 29, 2026</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-29T00:00:00Z">29 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/">Cross-workspace access is now generally available</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-28T00:00:00Z">28 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-azure/2026-12-27-outlook-connector-ga/">Outlook connector (GA)</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-27T00:00:00Z">27 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/">Zerobus Ingest persistent streams are in Beta</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-23T00:00:00Z">23 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/">Upcoming upgrade from Beta cross-workspace settings</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-23T00:00:00Z">23 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/data/">Data &amp; Orchestration</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

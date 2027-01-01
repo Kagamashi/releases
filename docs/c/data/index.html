@@ -75,11 +75,11 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>39</dd>
+        <dd>36</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>15</dd>
+        <dd>13</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -165,9 +165,47 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels</li><li>databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id</li><li>13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">yesterday</time>
+    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">2 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-terraform/v1.150.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-30T00:00:00Z"
+         data-first-seen="2027-01-01T18:47:36Z"
+         data-flags=""
+         data-search="azure databricks databricks pass task values up to 8 mb between lakeflow jobs tasks lakehouse azure product jobs">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="../../r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Pass task values up to 8 MB between Lakeflow Jobs tasks</p>
+
+  <p class="card-excerpt">Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task values to pass information between tasks .</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-30T00:00:00Z" title="30 Dec 2026">2 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="../../r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/">Details &rarr;</a>
   </div>
 </article><article class="card"
          data-id="databricks-cli--v1.34.0"
@@ -203,7 +241,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-cli/v1.34.0/">Details &rarr;</a>
   </div>
@@ -242,7 +280,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Sort operator rows can now be SQL expressions, e.g. length(name)</li><li>&#39;All N columns&#39; option sorts by every input column</li><li>Existing Sort operators show an upgrade banner; row order can change after upgrading</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">Details &rarr;</a>
   </div>
@@ -281,7 +319,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>Cross-workspace access for serverless workloads is now generally available (GA).</li><li>Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.</li><li>Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">4 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/">Details &rarr;</a>
   </div>
@@ -319,7 +357,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
   <p class="card-excerpt">The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-27-outlook-connector-ga/">Details &rarr;</a>
   </div>
@@ -904,45 +942,6 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
     <a class="card-permalink" href="../../r/databricks-azure/2026-12-22-custom-model-serving-is-now-available-in-jioindi/">Details &rarr;</a>
   </div>
 </article><article class="card"
-         data-id="databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s"
-         data-source="databricks-azure"
-         data-source-name="Azure Databricks"
-         data-category="data"
-         data-vendor="Databricks"
-         data-risk="low"
-         data-date="2026-12-21T00:00:00Z"
-         data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="azure databricks databricks skip tables and columns in data classification scans (beta) lakehouse azure product unity catalog data classification databricks data classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (beta) data classification scans now honor the system tag system.data_classification_scan_strategy set to skip tag can be applied to a table, column, schema, or catalog skipped tables and columns are not scanned or classified existing classification results for skipped objects are kept feature is in beta">
-  <div class="card-top">
-    <div class="card-chips">
-      <span class="chip chip-category" style="--chip-color: #0ea5e9">
-        Data &amp; Orchestration
-      </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
-    </div>
-    <button class="star-button" type="button" data-star="databricks-azure"
-            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
-  </div>
-
-  <h3 class="card-heading">
-    <a href="../../r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">
-      <span class="card-product">Azure Databricks</span>
-    </a>
-  </h3>
-
-  <p class="card-title">Skip tables and columns in Data Classification scans (Beta)</p>
-
-  <ul class="card-tldr">
-<li>Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip</li><li>Tag can be applied to a table, column, schema, or catalog</li><li>Skipped tables and columns are not scanned or classified</li>  </ul>
-
-  <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
-    <span class="card-vendor">Databricks</span>
-    <a class="card-permalink" href="../../r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">Details &rarr;</a>
-  </div>
-</article><article class="card"
          data-id="dagster--1.13.35"
          data-source="dagster"
          data-source-name="Dagster"
@@ -1015,7 +1014,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <li>databricks_custom_app_integration.principal_id is now computed-only; HCL assignments must be removed or plans fail</li><li>New databricks_recipient authentication_type = &#34;EMAIL&#34; support, requiring the OpenSharing By Email preview</li><li>New resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="../../r/databricks-terraform/v1.148.0/">Details &rarr;</a>
   </div>
@@ -1977,7 +1976,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-11-02T00:00:00Z" title="02 Nov 2026">1 month ago</time>
+    <time datetime="2026-11-02T00:00:00Z" title="02 Nov 2026">2 months ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="../../r/elasticsearch/v9.5.6/">Details &rarr;</a>
   </div>
@@ -3343,7 +3342,7 @@ Databricks, Airflow, Airbyte, dbt, Spark and the rest of the data stack.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 31 Dec 2026 ·
+      Updated 01 Jan 2027 ·
       79 releases from 15 sources ·
       <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
     </p>

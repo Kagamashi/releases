@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T20:44:58Z",
+  "generated_at": "2027-01-01T18:47:54Z",
   "releases": [
     {
       "id": "openai-python--v3.77.0",
@@ -100,6 +100,37 @@
           "data engineers"
         ]
       }
+    },
+    {
+      "id": "databricks-azure--2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Pass task values up to 8 MB between Lakeflow Jobs tasks",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks",
+      "published_at": "2026-12-30T00:00:00Z",
+      "slug": "2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "jobs"
+      ],
+      "body": "<p>Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above.</p>\n<p>See <a href=\"/azure/databricks/jobs/task-values\">Use task values to pass information between tasks</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2027-01-01T18:47:36Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
     },
     {
       "id": "databricks-cli--v1.34.0",
@@ -1522,6 +1553,38 @@
       "body_format": "html",
       "compare_url": "",
       "first_seen_at": "2026-12-30T13:19:47Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
+    },
+    {
+      "id": "databricks-azure--2026-12-22-monitor-genie-agents-with-the-unified-trace-tabl",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Monitor Genie Agents with the unified trace table (Beta)",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#monitor-genie-agents-with-the-unified-trace-table-beta",
+      "published_at": "2026-12-22T00:00:00Z",
+      "slug": "2026-12-22-monitor-genie-agents-with-the-unified-trace-tabl",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "unity gateway",
+        "genie"
+      ],
+      "body": "<p>You can now view Genie Agent conversations in the Unity Gateway unified trace table and query prompts, responses, SQL, tool calls, errors, and latency by agent. This feature is in <a href=\"/azure/databricks/release-notes/release-types\">Beta</a>. See <a href=\"/azure/databricks/ai-gateway/genie-agent-traces\">Monitor Genie Agents with the unified trace table</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2027-01-01T18:47:36Z",
       "flags": {
         "breaking": false,
         "security": false,

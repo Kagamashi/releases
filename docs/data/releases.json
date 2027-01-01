@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T20:44:58Z",
+  "generated_at": "2027-01-01T18:47:54Z",
   "stats": {
     "total": 211,
-    "last_30_days": 121,
-    "breaking_30_days": 30,
+    "last_30_days": 114,
+    "breaking_30_days": 28,
     "security_30_days": 14,
     "sources": 37
   },
@@ -592,6 +592,37 @@
           "data engineers"
         ]
       }
+    },
+    {
+      "id": "databricks-azure--2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job",
+      "source_id": "databricks-azure",
+      "source_name": "Azure Databricks",
+      "vendor": "Databricks",
+      "category": "data",
+      "version": "",
+      "title": "Pass task values up to 8 MB between Lakeflow Jobs tasks",
+      "url": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks",
+      "published_at": "2026-12-30T00:00:00Z",
+      "slug": "2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job",
+      "tags": [
+        "lakehouse",
+        "azure",
+        "product",
+        "jobs"
+      ],
+      "body": "<p>Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above.</p>\n<p>See <a href=\"/azure/databricks/jobs/task-values\">Use task values to pass information between tasks</a>.</p>",
+      "body_format": "html",
+      "compare_url": "",
+      "first_seen_at": "2027-01-01T18:47:36Z",
+      "flags": {
+        "breaking": false,
+        "security": false,
+        "deprecation": false,
+        "major": false,
+        "model": false
+      },
+      "risk": "low",
+      "summary": null
     },
     {
       "id": "databricks-cli--v1.34.0",
@@ -2554,58 +2585,6 @@
           "data engineers",
           "platform",
           "security"
-        ]
-      }
-    },
-    {
-      "id": "databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s",
-      "source_id": "databricks-azure",
-      "source_name": "Azure Databricks",
-      "vendor": "Databricks",
-      "category": "data",
-      "version": "",
-      "title": "Skip tables and columns in Data Classification scans (Beta)",
-      "url": "https://learn.microsoft.com/azure/databricks/release-notes/data-classification#skip-tables-and-columns-in-data-classification-scans-beta",
-      "published_at": "2026-12-21T00:00:00Z",
-      "slug": "2026-12-21-skip-tables-and-columns-in-data-classification-s",
-      "tags": [
-        "lakehouse",
-        "azure",
-        "product",
-        "unity catalog",
-        "data classification"
-      ],
-      "body": "<p>Data Classification scans now skip tables and columns that have the <code>system.data_classification_scan_strategy</code> system tag set to <code>skip</code>. You can assign the tag to a table, column, schema, or catalog. Skipped tables and columns aren't scanned or classified, and their existing results are kept. This is a <a href=\"/azure/databricks/release-notes/release-types\">Beta</a> feature. See <a href=\"/azure/databricks/data-governance/unity-catalog/data-classification#skip-scanning\">Skip tables and columns in scans</a>.</p>",
-      "body_format": "html",
-      "compare_url": "",
-      "first_seen_at": "2026-12-26T18:34:47Z",
-      "flags": {
-        "breaking": false,
-        "security": false,
-        "deprecation": false,
-        "major": false,
-        "model": false
-      },
-      "risk": "low",
-      "summary": {
-        "headline": "Databricks Data Classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (Beta)",
-        "tldr": [
-          "Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip",
-          "Tag can be applied to a table, column, schema, or catalog",
-          "Skipped tables and columns are not scanned or classified",
-          "Existing classification results for skipped objects are kept",
-          "Feature is in Beta"
-        ],
-        "breaking": [],
-        "security": [],
-        "deprecations": [],
-        "upgrade_notes": "No migration is required. To exclude data from scans, assign the system.data_classification_scan_strategy tag with value skip to the relevant table, column, schema, or catalog. Note that the feature is Beta and results for skipped objects are retained, not cleared. See the 'Skip tables and columns in scans' documentation.",
-        "impact": "Teams using Data Classification can tag tables, columns, schemas, or catalogs with skip to reduce scan scope, but should be aware the feature is Beta and previously stored classification results remain after skipping.",
-        "risk": "low",
-        "audience": [
-          "data engineers",
-          "platform",
-          "governance"
         ]
       }
     },

@@ -75,11 +75,11 @@ What shipped, what breaks, what you need to do about it.    </p>
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>121</dd>
+        <dd>114</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
-        <dd>30</dd>
+        <dd>28</dd>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
@@ -165,7 +165,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Breaking for type-checked code: in Responses requests, an explicit None for prompt_cache_breakpoint is now rejected by type checkers; omit the field when not needed.</li><li>Models list endpoint gains cursor pagination (after, limit, order) and automatic iteration; next_page_info() still returns None, use include_cursor=True or has_next_page().</li><li>New organization profile, service tier, and API key creation settings endpoints, available in both sync and async clients.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T20:52:45Z" title="30 Dec 2026">today</time>
+    <time datetime="2026-12-30T20:52:45Z" title="30 Dec 2026">yesterday</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.77.0/">Details &rarr;</a>
   </div>
@@ -203,9 +203,47 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels</li><li>databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id</li><li>13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">yesterday</time>
+    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">2 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-terraform/v1.150.0/">Details &rarr;</a>
+  </div>
+</article><article class="card"
+         data-id="databricks-azure--2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job"
+         data-source="databricks-azure"
+         data-source-name="Azure Databricks"
+         data-category="data"
+         data-vendor="Databricks"
+         data-risk="low"
+         data-date="2026-12-30T00:00:00Z"
+         data-first-seen="2027-01-01T18:47:36Z"
+         data-flags=""
+         data-search="azure databricks databricks pass task values up to 8 mb between lakeflow jobs tasks lakehouse azure product jobs">
+  <div class="card-top">
+    <div class="card-chips">
+      <span class="chip chip-category" style="--chip-color: #0ea5e9">
+        Data &amp; Orchestration
+      </span>
+      <span class="chip chip-risk chip-risk-low">Low risk</span>
+      <span class="chip chip-new" hidden>New</span>
+    </div>
+    <button class="star-button" type="button" data-star="databricks-azure"
+            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
+  </div>
+
+  <h3 class="card-heading">
+    <a href="r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/">
+      <span class="card-product">Azure Databricks</span>
+    </a>
+  </h3>
+
+  <p class="card-title">Pass task values up to 8 MB between Lakeflow Jobs tasks</p>
+
+  <p class="card-excerpt">Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task values to pass information between tasks .</p>
+
+  <div class="card-meta">
+    <time datetime="2026-12-30T00:00:00Z" title="30 Dec 2026">2 days ago</time>
+    <span class="card-vendor">Databricks</span>
+    <a class="card-permalink" href="r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/">Details &rarr;</a>
   </div>
 </article><article class="card"
          data-id="databricks-cli--v1.34.0"
@@ -241,7 +279,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Many more commands (experiments, postgres, jobs list, volumes, UC commands) can opt into DATABRICKS_CLI_GO_SDK=modular; the classic SDK stays the default</li><li>bundle deploy gains safety checks: --plan now requires --force for saved plans with remote dashboard or Genie edits, and it fails on conflicting upload paths and reserved secret-variable references</li><li>bundle deploy and plan recover from interrupted creates/updates, wait for monitors and apps being deleted, and fail fast on NaN/inf and out-of-range numbers</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-29T16:07:01Z" title="29 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-cli/v1.34.0/">Details &rarr;</a>
   </div>
@@ -280,7 +318,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Sort operator rows can now be SQL expressions, e.g. length(name)</li><li>&#39;All N columns&#39; option sorts by every input column</li><li>Existing Sort operators show an upgrade banner; row order can change after upgrading</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">Details &rarr;</a>
   </div>
@@ -319,7 +357,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Cross-workspace access for serverless workloads is now generally available (GA).</li><li>Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.</li><li>Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">4 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/">Details &rarr;</a>
   </div>
@@ -357,7 +395,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-27-outlook-connector-ga/">Details &rarr;</a>
   </div>
@@ -395,7 +433,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds Qwen4 MoE, Amazon-FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex and other new models across NVIDIA, ROCm, XPU and CPU</li><li>Attention and KV cache: FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention (#69031), and --attention-backend CAKE (#71023)</li><li>Rust frontend adds Anthropic /v1/messages and /v1/responses/render, native gpt-oss Harmony renderer, and beam search (#64862)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">6 days ago</time>
+    <time datetime="2026-12-25T10:21:27Z" title="25 Dec 2026">1 week ago</time>
     <span class="card-vendor">vLLM</span>
     <a class="card-permalink" href="r/vllm/v0.36.0/">Details &rarr;</a>
   </div>
@@ -1993,45 +2031,6 @@ What shipped, what breaks, what you need to do about it.    </p>
     <a class="card-permalink" href="r/langchain/langchain-1.7.1/">Details &rarr;</a>
   </div>
 </article><article class="card"
-         data-id="databricks-azure--2026-12-21-skip-tables-and-columns-in-data-classification-s"
-         data-source="databricks-azure"
-         data-source-name="Azure Databricks"
-         data-category="data"
-         data-vendor="Databricks"
-         data-risk="low"
-         data-date="2026-12-21T00:00:00Z"
-         data-first-seen="2026-12-26T18:34:47Z"
-         data-flags=""
-         data-search="azure databricks databricks skip tables and columns in data classification scans (beta) lakehouse azure product unity catalog data classification databricks data classification scans can skip tables and columns tagged system.data_classification_scan_strategy=skip (beta) data classification scans now honor the system tag system.data_classification_scan_strategy set to skip tag can be applied to a table, column, schema, or catalog skipped tables and columns are not scanned or classified existing classification results for skipped objects are kept feature is in beta">
-  <div class="card-top">
-    <div class="card-chips">
-      <span class="chip chip-category" style="--chip-color: #0ea5e9">
-        Data &amp; Orchestration
-      </span>
-      <span class="chip chip-risk chip-risk-low">Low risk</span>
-      <span class="chip chip-new" hidden>New</span>
-    </div>
-    <button class="star-button" type="button" data-star="databricks-azure"
-            aria-label="Pin Azure Databricks to My stack" title="Pin to My stack">★</button>
-  </div>
-
-  <h3 class="card-heading">
-    <a href="r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">
-      <span class="card-product">Azure Databricks</span>
-    </a>
-  </h3>
-
-  <p class="card-title">Skip tables and columns in Data Classification scans (Beta)</p>
-
-  <ul class="card-tldr">
-<li>Data Classification scans now honor the system tag system.data_classification_scan_strategy set to skip</li><li>Tag can be applied to a table, column, schema, or catalog</li><li>Skipped tables and columns are not scanned or classified</li>  </ul>
-
-  <div class="card-meta">
-    <time datetime="2026-12-21T00:00:00Z" title="21 Dec 2026">1 week ago</time>
-    <span class="card-vendor">Databricks</span>
-    <a class="card-permalink" href="r/databricks-azure/2026-12-21-skip-tables-and-columns-in-data-classification-s/">Details &rarr;</a>
-  </div>
-</article><article class="card"
          data-id="openai-release-notes--2026-12-21-gpt-6.2-cyber-in-the-responses-api"
          data-source="openai-release-notes"
          data-source-name="OpenAI Release Notes"
@@ -2220,7 +2219,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Private network gateway for Azure Databricks is now generally available (GA).</li><li>It connects Azure Databricks serverless compute to resources in a customer&#39;s VNet and networks connected to it, through a single managed gateway.</li><li>No breaking changes, security fixes, or deprecations are listed in the notes.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T18:22:05Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T18:22:05Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Microsoft</span>
     <a class="card-permalink" href="r/azure-updates/2026-12-18-launched-generally-available-azure-databricks-pr/">Details &rarr;</a>
   </div>
@@ -2258,7 +2257,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.74.0 released 2026-12-18 with three feature entries and no fixes listed</li><li>api: adds Live speech eagerness, audio delegation and WebRTC video support</li><li>api: adds Responses tool updates and preserves replayed fields</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T17:09:18Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T17:09:18Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.74.0/">Details &rarr;</a>
   </div>
@@ -2296,7 +2295,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Look back on a year of progress at Google that transformed how people work, create, and solve problems.</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T16:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T16:00:00Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Google</span>
     <a class="card-permalink" href="r/google-deepmind/2026-12-18-googles-2026-year-in-review-research-breakthroug/">Details &rarr;</a>
   </div>
@@ -2334,7 +2333,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>databricks_custom_app_integration.principal_id is now computed-only; HCL assignments must be removed or plans fail</li><li>New databricks_recipient authentication_type = &#34;EMAIL&#34; support, requiring the OpenSharing By Email preview</li><li>New resources/data sources: databricks_zero_ops_agent and databricks_zero_ops_agent_notification_subscription; data source databricks_lakewatch_content_library_rule</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T07:12:18Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-terraform/v1.148.0/">Details &rarr;</a>
   </div>
@@ -2373,7 +2372,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Live 1.2 rolls out in ChatGPT Voice: audio-only on Free and Go; audio in Work on Plus and Pro plans</li><li>Plus and Pro can share camera or screen during voice chats, only in the ChatGPT iOS and Android apps</li><li>15 new voices added across eligible plans, including Free and Go</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-18-live-1.2-video-and-screen-sharing-in-chatgpt-voi/">Details &rarr;</a>
   </div>
@@ -2412,7 +2411,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>On 2027-01-15, official support ends for the ChatGPT desktop app, Codex CLI (including codex exec), and Codex IDE extension on Intel-based Macs</li><li>Existing installations will not be disabled</li><li>Mac owners on Apple silicon running an Intel build of ChatGPT or Codex can install the native version on the same machine</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T00:00:00Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-release-notes/2026-12-18-support-for-intel-based-macs-ends-january-15-202/">Details &rarr;</a>
   </div>
@@ -2450,7 +2449,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds MolmoWeb2 (Ai2 browser agents, 2B/4B/9B/27B) runnable locally, e.g. `ollama pull molmoweb2:9b`; it runs through Ai2&#39;s Chrome extension.</li><li>More reliable tool calling through the OpenAI-compatible API (PRs #20564, #20587).</li><li>Qwen models no longer error when a reply contains a malformed tool call and no tools were requested (#20597).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-17T22:05:01Z" title="17 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-17T22:05:01Z" title="17 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Ollama</span>
     <a class="card-permalink" href="r/ollama/v0.40.24/">Details &rarr;</a>
   </div>
@@ -3598,7 +3597,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Inkling 2 Loop message gates&#39; down_proj is excluded from quantization (#51740)</li><li>Inkling 2 relative bias and dynamic conv moved into named functions (#51374)</li><li>position_ids are now passed to attention masks for gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-11T15:38:15Z" title="11 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-11T15:38:15Z" title="11 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">Hugging Face</span>
     <a class="card-permalink" href="r/transformers/v5.27.1/">Details &rarr;</a>
   </div>
@@ -3636,7 +3635,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds client-side tool search middleware (feat(langchain), #42055), with embedding retriever (#42056), dispatch loading (#42057), search-only loading (#42208), and per-user search in ToolSearchMiddleware (#42213)</li><li>Adds a native tool search mode (#42248)</li><li>Adds fallback_on parameter to ModelFallbackMiddleware (#42349)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-10T21:20:06Z" title="10 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-10T21:20:06Z" title="10 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">LangChain</span>
     <a class="card-permalink" href="r/langchain/langchain-1.6.0/">Details &rarr;</a>
   </div>
@@ -4364,7 +4363,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds model support: Qwen4 (Qwen4ForCausalLM, Qwen4ForConditionalGeneration), Qwen4 MoE, Molmo3, WeatherNext 2 (0.25° and 1° Mini checkpoints), and Liquid Codec (LFM3-Audio speech codec)</li><li>Breaking-tagged changes: RotaryEmbedding canonical parents and renaming (#50537), and Indexer refactor (#51202)</li><li>Kernels: moves to mamba-ssm v6 and flash-attn4 v2, which no longer need pip-installed einops; fixes sonic-moe revision/version</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-04T02:09:29Z" title="04 Dec 2026">3 weeks ago</time>
+    <time datetime="2026-12-04T02:09:29Z" title="04 Dec 2026">4 weeks ago</time>
     <span class="card-vendor">Hugging Face</span>
     <a class="card-permalink" href="r/transformers/v5.26.0/">Details &rarr;</a>
   </div>
@@ -4785,7 +4784,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Kernels becomes a base dependency and use_kernels defaults to True in from_pretrained; pass use_kernels=False to restore previous behavior</li><li>Molmo2 video frame sampling and per-item pooling indices changed; cached results should be regenerated and batch-global offsets updated</li><li>ProcessorMixin sub-processor loading reworked (adds from_dict, deprecates non-keyword argument passing); custom processors must migrate</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">4 weeks ago</time>
+    <time datetime="2026-12-01T18:05:19Z" title="01 Dec 2026">1 month ago</time>
     <span class="card-vendor">Hugging Face</span>
     <a class="card-permalink" href="r/transformers/v5.25.0/">Details &rarr;</a>
   </div>
@@ -4825,7 +4824,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Release notes provided contain no feature, fix, or API changes; they cover only the title, a link to the docs release notes, and SHA256 hashes for the artifacts</li><li>Artifacts listed: Linux arm64 and x86_64 tarballs, macOS arm64 and x86_64 tarballs, x64 MSI and ZIP for Windows, and a generic MSI</li><li>No breaking changes, security fixes, or deprecations are stated in the provided text</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-11-30T23:33:41Z" title="30 Nov 2026">4 weeks ago</time>
+    <time datetime="2026-11-30T23:33:41Z" title="30 Nov 2026">1 month ago</time>
     <span class="card-vendor">Microsoft</span>
     <a class="card-permalink" href="r/azure-cli/azure-cli-2.94.0/">Details &rarr;</a>
   </div>
@@ -6022,7 +6021,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>CUDA 12.9 wheels and images are no longer published; CUDA 13.0 is the default, and ROCm 10.0 becomes the default ROCm image (ROCm 7.2 remains as -rocm72)</li><li>Medusa and the MLP speculator are removed, and the legacy Ray compiled-graph executor is gone (RayExecutorV2 is the only Ray executor)</li><li>Requests sent while generation is paused now return HTTP 503, and the NIXL connector requires NIXL 1.5 or newer</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-11-02T10:10:05Z" title="02 Nov 2026">1 month ago</time>
+    <time datetime="2026-11-02T10:10:05Z" title="02 Nov 2026">2 months ago</time>
     <span class="card-vendor">vLLM</span>
     <a class="card-permalink" href="r/vllm/v0.33.0rc3/">Details &rarr;</a>
   </div>
@@ -6059,7 +6058,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 
 
   <div class="card-meta">
-    <time datetime="2026-11-02T00:00:00Z" title="02 Nov 2026">1 month ago</time>
+    <time datetime="2026-11-02T00:00:00Z" title="02 Nov 2026">2 months ago</time>
     <span class="card-vendor">Elastic</span>
     <a class="card-permalink" href="r/elasticsearch/v9.5.6/">Details &rarr;</a>
   </div>
@@ -8376,7 +8375,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 31 Dec 2026 ·
+      Updated 01 Jan 2027 ·
       211 releases from 37 sources ·
       <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
     </p>
