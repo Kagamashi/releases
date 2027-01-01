@@ -29,10 +29,11 @@ __all__ = ["compare", "is_comparable", "normalize"]
 _LEADING_V = re.compile(r"^[vV](?=\d)")
 # "azure-cli-2.94.0" -> "2.94.0", "langchain==1.7.1" -> "1.7.1". Greedy over whole
 # separated words so a multi-word prefix goes in one pass; the lookahead keeps it
-# from eating a leading numeric component.
+# from eating a leading numeric component. The prefix must not be a version itself:
+# transformers' "v4.53.2-Ernie-4.5-preview" is not a 4.5.
 # Tried only after the whole string has failed to parse, so a legitimate version
 # that happens to contain a separator ("1.0.0-1") is never mangled by it.
-_WORD_PREFIX = re.compile(r"^(?:[A-Za-z0-9][A-Za-z0-9._]*(?:-|==|@))+(?=[vV]?\d)")
+_WORD_PREFIX = re.compile(r"^(?![vV]?\d+\.)(?:[A-Za-z0-9][A-Za-z0-9._]*(?:-|==|@))+(?=[vV]?\d)")
 # "2026-12-22-lakeflow-designer-updates" - a dated changelog entry, not a version.
 _DATE_SLUG = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[-T]|$)")
 
