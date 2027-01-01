@@ -240,9 +240,36 @@ export ANTHROPIC_FOUNDRY_API_KEY=...
 export ANTHROPIC_FOUNDRY_RESOURCE=my-resource   # https://my-resource.services.ai.azure.com/anthropic/
 ```
 
-`summaries.model` must then name a **deployment** in that resource, not an Anthropic model id —
-they match only if the deployment was named after the model. The same two names work as
-repository secrets.
+In CI the same two names are repository secrets. `ANTHROPIC_API_KEY` is then not needed, and is
+ignored if it is set.
+
+`summaries.model` is sent exactly as written, and Foundry reads it as a **deployment name**, not
+a model id. Foundry suggests the model id as the name when you deploy, so if you deploy Claude
+Haiku 5.5 and keep the name `claude-haiku-5-5`, `settings.yaml` needs no change. With another
+name, put that name in `summaries.model`. If the name matches no deployment, the run stops after
+one request and the log says so.
+
+This path is tested against a mocked endpoint only. It has not run against a real resource.
+
+### The first run, and what it can cost
+
+While summaries are off, new releases pile up. Once they are on, each run takes the newest
+`summaries.max_per_run` (25); if more are waiting, they follow on later days. To go slower at
+first:
+
+1. Merge `summaries.enabled: true`.
+2. **Actions → Refresh releases → Run workflow → `summary_limit: 2`**, and read the results.
+3. Let the daily run do the rest, or lower `max_per_run` first.
+
+The ceiling per run is `max_per_run` × (`max_input_chars` of notes + `max_output_tokens`). With
+the current settings and Haiku 5.5 at $0.10 / $0.50 per million tokens, that is under $0.10
+(counting three characters per token), and a typical run costs well below it. Three caveats:
+
+- An answer cut off at `max_output_tokens` is billed, discarded and tried again the next day.
+- A request that times out, is throttled or hits a server error is repeated up to twice.
+- `summary_limit` takes the place of `max_per_run`, so a higher number raises the ceiling.
+
+A budget alert on the Azure side is still worth having; this code cannot see the bill.
 
 ---
 

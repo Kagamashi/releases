@@ -15,6 +15,10 @@ on:
         description: "Pull deeper history for every source (slow, ignores caches)"
         type: boolean
         default: false
+      summary_limit:
+        description: "AI summaries at most in this run (empty: summaries.max_per_run)"
+        type: string
+        default: ""
       send_digest:
         description: "Send the e-mail digest after the refresh"
         type: choice
@@ -62,10 +66,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_FOUNDRY_API_KEY: ${{ secrets.ANTHROPIC_FOUNDRY_API_KEY }}
           ANTHROPIC_FOUNDRY_RESOURCE: ${{ secrets.ANTHROPIC_FOUNDRY_RESOURCE }}
+          LIMIT: ${{ inputs.summary_limit }}
         # Without the secret this logs a warning and the build falls back to
         # the heuristic flags, so it must not fail the run.
         continue-on-error: true
-        run: uv run python -m freshener summarize
+        # The site is built and committed after this, and the whole job has 30 minutes.
+        # Summaries that are finished by then are kept.
+        timeout-minutes: 10
+        run: uv run python -m freshener summarize ${LIMIT:+--limit "$LIMIT"}
 
       - name: Build the site
         run: uv run python -m freshener build

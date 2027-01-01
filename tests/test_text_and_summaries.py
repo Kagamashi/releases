@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+import httpx2  # what the anthropic SDK is built on
 import pytest
 from conftest import item
 
@@ -261,3 +262,119 @@ def test_a_single_bad_release_does_not_stop_the_others(cfg):
 
     counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
     assert counts["failed"] == 1 and counts["generated"] == 2
+
+
+# ------------------------------------------------- Foundry, through the real SDK
+def foundry_client(monkeypatch, respond):
+    """The client CI would build from its secrets, with only the network replaced."""
+    monkeypatch.setenv("ANTHROPIC_FOUNDRY_API_KEY", "fk-test")
+    monkeypatch.setenv("ANTHROPIC_FOUNDRY_RESOURCE", "my-resource")
+    # GitHub passes a secret that does not exist as an empty string.
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    monkeypatch.delenv("ANTHROPIC_FOUNDRY_BASE_URL", raising=False)
+    requests = []
+
+    def handle(request):
+        requests.append(request)
+        return respond(request)
+
+    transport = httpx2.Client(transport=httpx2.MockTransport(handle))
+    return summarize._default_client().copy(http_client=transport, max_retries=0), requests
+
+
+def foundry_message(text, stop_reason="end_turn"):
+    return httpx2.Response(
+        200,
+        json={
+            "id": "msg_1",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-haiku-5-5",
+            "content": [{"type": "thinking", "thinking": "", "signature": "x"},
+                        {"type": "text", "text": text}],
+            "stop_reason": stop_reason,
+            "stop_sequence": None,
+            "usage": {"input_tokens": 10, "output_tokens": 10},
+        },
+    )
+
+
+def test_a_foundry_summary_end_to_end(cfg, monkeypatch):
+    cfg.settings["summaries"]["model"] = "my-haiku-deployment"
+    client, requests = foundry_client(monkeypatch, lambda _: foundry_message(json.dumps(VALID)))
+    target = long_item()
+
+    counts = summarize.run_summaries(cfg, [target], _client_factory=lambda: client)
+
+    assert counts == {"cached": 0, "generated": 1, "skipped": 0, "failed": 0}
+    assert target.summary["headline"] == "Adds async ingest"
+    [request] = requests
+    assert str(request.url) == "https://my-resource.services.ai.azure.com/anthropic/v1/messages"
+    # Foundry documents both spellings of the key header.
+    assert "fk-test" in (request.headers.get("api-key"), request.headers.get("x-api-key"))
+    body = json.loads(request.content)
+    # The deployment name goes out exactly as settings.yaml has it.
+    assert body["model"] == "my-haiku-deployment"
+    assert body["output_config"]["format"]["schema"] == summarize.OUTPUT_SCHEMA
+    assert body["max_tokens"] == 4000
+
+
+@pytest.mark.parametrize(
+    ("status", "error", "says"),
+    [
+        (404, {"code": "DeploymentNotFound", "message": "no"}, "must be the deployment name"),
+        (400, {"code": "x", "message": "Invalid model parameter"}, "must be the deployment name"),
+        (401, {"code": "401", "message": "Access denied"}, "no usable Claude credentials"),
+        (429, {"code": "429", "message": "Slow down"}, "for the next run"),
+    ],
+)
+def test_a_foundry_setup_mistake_costs_one_request_not_the_batch(
+    cfg, monkeypatch, caplog, status, error, says
+):
+    answer = {"error": error}
+    client, requests = foundry_client(monkeypatch, lambda _: httpx2.Response(status, json=answer))
+    items = [long_item(id=f"demo-tool--{n}", version=f"v4.{n}") for n in range(4)]
+
+    counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
+
+    assert counts == {"cached": 0, "generated": 0, "skipped": 4, "failed": 0}
+    assert len(requests) == 1
+    assert says in caplog.text
+
+
+def test_an_unreachable_endpoint_does_not_hold_up_the_refresh(cfg, monkeypatch, caplog):
+    def refuse(request):
+        raise httpx2.ConnectError("no such host")
+
+    client, requests = foundry_client(monkeypatch, refuse)
+    items = [long_item(id=f"demo-tool--{n}", version=f"v7.{n}") for n in range(4)]
+    counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
+    assert counts["skipped"] == 4 and len(requests) == 1
+    assert "for the next run" in caplog.text
+
+
+def test_a_limited_run_takes_the_newest_first(cfg, monkeypatch):
+    client, _ = foundry_client(monkeypatch, lambda _: foundry_message(json.dumps(VALID)))
+    old = long_item(id="demo-tool--old", version="v8.0", published_at="2026-11-01T00:00:00Z")
+    new = long_item(id="demo-tool--new", version="v8.1", published_at="2026-12-01T00:00:00Z")
+    summarize.run_summaries(cfg, [old, new], limit=1, _client_factory=lambda: client)
+    assert new.summary is not None and old.summary is None
+
+
+def test_the_limit_bounds_the_requests_even_when_every_answer_is_useless(cfg, monkeypatch):
+    client, requests = foundry_client(monkeypatch, lambda _: foundry_message("{", "max_tokens"))
+    items = [long_item(id=f"demo-tool--{n}", version=f"v5.{n}") for n in range(9)]
+
+    counts = summarize.run_summaries(cfg, items, limit=3, _client_factory=lambda: client)
+
+    assert len(requests) == 3
+    assert counts["failed"] == 3
+
+
+@pytest.mark.parametrize("limit", [0, -1])
+def test_a_limit_of_nothing_sends_nothing(cfg, limit):
+    items = [long_item(id=f"demo-tool--{n}", version=f"v6.{n}") for n in range(3)]
+    counts = summarize.run_summaries(
+        cfg, items, limit=limit, _client_factory=lambda: pytest.fail("API must not be called")
+    )
+    assert counts["skipped"] == 3

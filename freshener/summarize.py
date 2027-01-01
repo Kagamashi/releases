@@ -180,6 +180,19 @@ def _is_credential_error(exc: Exception) -> bool:
     return any(hint in message for hint in CREDENTIAL_HINTS)
 
 
+def _is_unknown_model(exc: Exception) -> bool:
+    """The API does not know `summaries.model`. On Foundry: no deployment has that name."""
+    if type(exc).__name__ == "NotFoundError":
+        return True
+    # Foundry documents "Invalid model parameter" for this too, without a status code.
+    return type(exc).__name__ == "BadRequestError" and "invalid model" in str(exc).lower()
+
+
+def _is_out_of_reach(exc: Exception) -> bool:
+    """No connection, no answer in time, or throttled - after the SDK's own retries."""
+    return type(exc).__name__ in {"APIConnectionError", "APITimeoutError", "RateLimitError"}
+
+
 def _env(name: str) -> str:
     """Read an env var, tolerating the newline a pasted CI secret keeps.
 
@@ -253,7 +266,8 @@ def run_summaries(
         else:
             counts["skipped"] += 1
 
-    budget = limit if limit is not None else settings["max_per_run"]
+    # Never negative: a slice would read -1 as "all but one".
+    budget = max(0, limit if limit is not None else settings["max_per_run"])
     if len(pending) > budget:
         log.info("%d releases need a summary; capped at %d this run", len(pending), budget)
         counts["skipped"] += len(pending) - budget
@@ -288,6 +302,31 @@ def run_summaries(
                 log.warning(
                     "no usable Claude credentials (%s) - skipping %d summaries; "
                     "the site still builds from the heuristic flags",
+                    exc,
+                    remaining,
+                )
+                counts["skipped"] += remaining
+                break
+            # Neither does a model name that does not exist get better with the next item.
+            if _is_unknown_model(exc):
+                remaining = len(pending) - index
+                log.warning(
+                    "the API knows no model %r (%s) - skipping %d summaries; on Microsoft "
+                    "Foundry, summaries.model in settings.yaml must be the deployment name",
+                    settings["model"],
+                    exc,
+                    remaining,
+                )
+                counts["skipped"] += remaining
+                break
+            # Waiting out the same limit for every item could take the whole job, and
+            # the day's refresh with it. The rest are picked up by the next run.
+            if _is_out_of_reach(exc):
+                remaining = len(pending) - index
+                log.warning(
+                    "the API is out of reach or throttling (%s: %s) - leaving %d summaries "
+                    "for the next run",
+                    type(exc).__name__,
                     exc,
                     remaining,
                 )
