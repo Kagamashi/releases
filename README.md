@@ -32,8 +32,8 @@ Three tools, no API key, no account:
 
 | Tool | Answers |
 |---|---|
-| `list_tools()` | Everything tracked — ~40 tools across AI, data, cloud, Kubernetes and IaC — with the newest release of each. |
-| `get_latest_release(tool)` | The newest **stable** release of one tool: version, date, breaking/security flags and the TL;DR. |
+| `list_tools()` | Everything tracked — ~40 tools across AI, data, cloud, Kubernetes and IaC — with the highest stable version of each. |
+| `get_latest_release(tool)` | The highest **stable** version of one tool: version, date, breaking/security flags and the TL;DR. |
 | `check_version(tool, version)` | `latest` · `outdated` · `ahead` · `end_of_life` · `unknown` — plus what you missed and whether your release series is still supported. |
 
 ### 30-second quickstart

@@ -173,7 +173,7 @@ class VersionCheck(BaseModel):
 # ----------------------------------------------------------------------- tools
 @mcp.tool()
 def list_tools() -> list[TrackedTool]:
-    """List every tool Release Radar tracks, with the newest release it has seen.
+    """List every tool Release Radar tracks, with the highest stable version of each.
 
     Call this first to discover valid ids, or when the user's wording does not
     obviously map to a tool. Returns the whole catalogue - roughly 40 entries
@@ -333,11 +333,14 @@ def check_version(tool: str, version: str) -> VersionCheck:
 
     # Highest first, so that the latest leads and is never the one cut off. By date, a
     # run of backports to older series would come before it.
+    # Pre-releases are not something to have missed, unless there is nothing else.
+    stable_only = not normalize(latest.version).is_prerelease
     missed = sorted(
         (
             i
             for i in items
             if (compare(i.version, version) or 0) > 0
+            and not (stable_only and normalize(i.version).is_prerelease)
             and (compare(i.version, latest.version) or 0) <= 0
         ),
         key=lambda i: normalize(i.version),
