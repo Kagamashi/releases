@@ -41,9 +41,12 @@ stage depends on.
 
 The cost is staleness: twelve hours at most while the twice-daily schedule runs, unbounded
 while it is paused (since 2026-12-31). The answers say how old they are; see the next
-entry. A live GitHub fallback exists behind `--allow-live` /
-`RELEASE_RADAR_ALLOW_LIVE`; it is off by default because an offline tool that becomes a
-network client on a caller's behalf is a different thing from what the user installed.
+entry.
+
+There is no live GitHub fallback for tools outside the catalogue. A `--allow-live` flag once
+claimed to enable one, but nothing ever read it, so it was removed on 2027-01-01 rather than
+built: an offline tool that becomes a network client on a caller's behalf is a different
+thing from what the user installed. An untracked tool is an entry to add to `sources.yaml`.
 
 ### Answers carry the time the tool was last checked
 

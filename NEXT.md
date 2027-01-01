@@ -40,16 +40,13 @@ Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extr
 
 **Untested / unproven.**
 
-- `--allow-live` / `RELEASE_RADAR_ALLOW_LIVE` is accepted but nothing reads it: the live
-  GitHub fallback described in `docs/DECISIONS.md` does not exist.
 - `update.yaml` is now **manual dispatch only** (paused). The twice-daily cron is commented
   out, so the site will go stale until it is switched back on.
 
 ## Next steps
 
-1. **Implement or remove `--allow-live`.** Today it promises something that does not happen.
-2. **Re-enable the cron in `update.yaml`** when the project resumes.
-3. **PyPI** (#3), which unblocks the registry listing (#5).
+1. **Re-enable the cron in `update.yaml`** when the project resumes.
+2. **PyPI** (#3), which unblocks the registry listing (#5).
 
 ## Waiting for you
 
@@ -77,4 +74,4 @@ claude mcp add --scope project release-radar -- uv run --directory "$PWD" releas
 Open issues: #3 PyPI · #4 catalogue + EOL coverage · #5 MCP registry · #6 commit metadata ·
 #7 ruff format.
 
-**Model:** any current Claude. Steps 1–2 are routine; the #3 design work is worth Opus.
+**Model:** any current Claude. Step 1 is routine; the #3 design work is worth Opus.
