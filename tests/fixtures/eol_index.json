@@ -1,0 +1,58 @@
+{
+ "schema_version": "1.2.1",
+ "generated_at": "2027-01-01T00:08:28+00:00",
+ "total": 489,
+ "result": [
+  {
+   "name": "claude",
+   "aliases": [
+    "anthropic-claude"
+   ],
+   "label": "Anthropic Claude",
+   "category": "service",
+   "tags": [
+    "llm",
+    "service"
+   ],
+   "uri": "https://endoflife.date/api/v1/products/claude"
+  },
+  {
+   "name": "apache-airflow",
+   "aliases": [
+    "airflow"
+   ],
+   "label": "Apache Airflow",
+   "category": "framework",
+   "tags": [
+    "apache",
+    "framework",
+    "python-runtime"
+   ],
+   "uri": "https://endoflife.date/api/v1/products/apache-airflow"
+  },
+  {
+   "name": "kubernetes",
+   "aliases": [
+    "k8s"
+   ],
+   "label": "Kubernetes",
+   "category": "server-app",
+   "tags": [
+    "linux-foundation",
+    "server-app"
+   ],
+   "uri": "https://endoflife.date/api/v1/products/kubernetes"
+  },
+  {
+   "name": "terraform",
+   "aliases": [],
+   "label": "Hashicorp Terraform",
+   "category": "app",
+   "tags": [
+    "app",
+    "hashicorp"
+   ],
+   "uri": "https://endoflife.date/api/v1/products/terraform"
+  }
+ ]
+}

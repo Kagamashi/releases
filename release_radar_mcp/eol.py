@@ -37,6 +37,9 @@ API = "https://endoflife.date/api/v1"
 DEFAULT_TTL_HOURS = 24.0
 TIMEOUT = 10
 
+# `eol_product: none` in sources.yaml - someone checked, and there is no entry.
+NO_PRODUCT = "none"
+
 
 def _ttl_hours() -> float:
     raw = os.environ.get("RELEASE_RADAR_EOL_TTL_HOURS", "").strip()
@@ -127,6 +130,10 @@ class EolClient:
             return None
         except (SourceError, ValueError) as exc:
             log.warning("endoflife.date lookup failed for %s: %s", cache_key, exc)
+            if isinstance(exc, ValueError):
+                # The body was unreadable but its ETag is already recorded. Keeping
+                # it would earn a 304 next time for a payload we never stored.
+                ctx.cache.pop(f"eol:{cache_key}", None)
             # Stale beats nothing: an expired entry is still a real answer.
             return entry["payload"] if entry else None
 
@@ -136,8 +143,9 @@ class EolClient:
     # -- public API ------------------------------------------------------------
     def product_name(self, source: Source) -> str | None:
         """Which endoflife.date product, if any, covers this source."""
-        if source.eol_product:
-            return source.eol_product.strip() or None
+        declared = (source.eol_product or "").strip()
+        if declared:
+            return None if declared.lower() == NO_PRODUCT else declared
         index = self._alias_index()
         if index is None:
             # No index available (offline, first run): fall back to the plain id,

@@ -9,6 +9,11 @@
 #   tags        free-form labels, searchable on the site
 #   homepage    optional "learn more" link
 #   enabled     set to false to mute a source without deleting it
+#   eol_product endoflife.date product id, used by the MCP server's check_version.
+#               Names: https://endoflife.date/api/v1/products/ . Write `none` when
+#               the product is not tracked there - that is a checked fact and stops
+#               the server from guessing. Every entry states one or the other.
+#               Last audited in full 2027-01-01.
 #
 # kind: github
 #   repo              "owner/name"
@@ -41,6 +46,9 @@ sources:
     feed: https://claude.com/changelog/rss.xml
     category: ai
     tags: [claude, llm, api]
+    # endoflife.date has a `claude` product, but its cycles are model names, not
+    # versions: "claude-opus-4-5" would be compared as version 5.
+    eol_product: none
     homepage: https://claude.com/changelog
     max_items: 12
 
@@ -51,6 +59,8 @@ sources:
     feed: https://openai.com/products/release-notes/rss.xml
     category: ai
     tags: [gpt, llm, api]
+    # Same for `openai-api-models` - model names, not versions.
+    eol_product: none
     homepage: https://openai.com/products/release-notes/
     max_items: 12
 
@@ -64,6 +74,7 @@ sources:
     feed: https://docs.cloud.google.com/feeds/generative-ai-on-vertex-ai-release-notes.xml
     category: ai
     tags: [gemini, google-cloud, llm]
+    eol_product: none
     homepage: https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes
     # Every entry in this feed is titled with just its date - derive a real one.
     title_from_body: true
@@ -76,6 +87,7 @@ sources:
     feed: https://blog.google/technology/google-deepmind/rss/
     category: ai
     tags: [gemini, research, llm]
+    eol_product: none
     homepage: https://blog.google/technology/google-deepmind/
     # The blog also covers research and policy - keep the model announcements.
     filter_any: 'gemini|gemma|veo|imagen|nano banana|model|flash|pro |api'
@@ -89,6 +101,7 @@ sources:
     fallback_to_tags: true
     category: ai
     tags: [cli, agents]
+    eol_product: none
 
   - id: openai-python
     name: OpenAI Python SDK
@@ -97,6 +110,7 @@ sources:
     repo: openai/openai-python
     category: ai
     tags: [sdk, python]
+    eol_product: none
 
   - id: langchain
     name: LangChain
@@ -106,6 +120,7 @@ sources:
     tag_include: '^langchain=='
     category: ai
     tags: [framework, python]
+    eol_product: none
 
   - id: vllm
     name: vLLM
@@ -114,6 +129,7 @@ sources:
     repo: vllm-project/vllm
     category: ai
     tags: [inference, serving]
+    eol_product: none
 
   - id: ollama
     name: Ollama
@@ -122,6 +138,7 @@ sources:
     repo: ollama/ollama
     category: ai
     tags: [inference, local]
+    eol_product: none
 
   - id: transformers
     name: Transformers
@@ -130,6 +147,7 @@ sources:
     repo: huggingface/transformers
     category: ai
     tags: [library, python]
+    eol_product: none
 
   # ------------------------------------------------------- Data & orchestration
   # Databricks publishes the same release notes per cloud. Keep ONE enabled,
@@ -141,6 +159,7 @@ sources:
     feed: https://learn.microsoft.com/en-us/azure/databricks/feed.xml
     category: data
     tags: [lakehouse, azure]
+    eol_product: none
     homepage: https://learn.microsoft.com/en-us/azure/databricks/release-notes/
     max_items: 15
 
@@ -151,6 +170,7 @@ sources:
     feed: https://docs.databricks.com/aws/en/feed.xml
     category: data
     tags: [lakehouse, platform]
+    eol_product: none
     homepage: https://docs.databricks.com/aws/en/release-notes/product/
     max_items: 15
     # Duplicate of databricks-azure - flip these two if you move off Azure.
@@ -163,6 +183,7 @@ sources:
     repo: databricks/cli
     category: data
     tags: [cli, asset-bundles]
+    eol_product: none
 
   - id: databricks-terraform
     name: Databricks Terraform Provider
@@ -171,6 +192,7 @@ sources:
     repo: databricks/terraform-provider-databricks
     category: data
     tags: [terraform, iac]
+    eol_product: none
 
   # The repo tags core, the Helm chart, the SDKs and airflow-ctl together.
   # Core releases are the bare version numbers.
@@ -182,6 +204,7 @@ sources:
     tag_include: '^\d+\.\d+'
     category: data
     tags: [orchestration, python]
+    eol_product: apache-airflow
     homepage: https://airflow.apache.org
 
   - id: airflow-helm-chart
@@ -192,6 +215,7 @@ sources:
     tag_include: '^helm-chart/'
     category: data
     tags: [orchestration, helm]
+    eol_product: none
 
   - id: airbyte
     name: Airbyte
@@ -200,6 +224,7 @@ sources:
     repo: airbytehq/airbyte
     category: data
     tags: [ingestion, elt]
+    eol_product: none
     homepage: https://airbyte.com
 
   - id: dbt-core
@@ -209,6 +234,7 @@ sources:
     repo: dbt-labs/dbt-core
     category: data
     tags: [transformation, sql]
+    eol_product: dbt-core
 
   # Note: dbt-labs/dbt-databricks publishes neither GitHub Releases nor tags
   # (its versions only land on PyPI), and dbt-labs/dbt-adapters stopped cutting
@@ -223,6 +249,7 @@ sources:
     tag_include: '^v\d'
     category: data
     tags: [compute, jvm]
+    eol_product: apache-spark
 
   - id: delta-lake
     name: Delta Lake
@@ -231,6 +258,7 @@ sources:
     repo: delta-io/delta
     category: data
     tags: [table-format, lakehouse]
+    eol_product: none
 
   - id: iceberg
     name: Apache Iceberg
@@ -239,6 +267,7 @@ sources:
     repo: apache/iceberg
     category: data
     tags: [table-format, lakehouse]
+    eol_product: none
 
   - id: trino
     name: Trino
@@ -247,6 +276,7 @@ sources:
     repo: trinodb/trino
     category: data
     tags: [query-engine, sql]
+    eol_product: none
 
   - id: duckdb
     name: DuckDB
@@ -255,6 +285,7 @@ sources:
     repo: duckdb/duckdb
     category: data
     tags: [olap, embedded]
+    eol_product: duckdb
 
   - id: polars
     name: Polars (Python)
@@ -264,6 +295,7 @@ sources:
     tag_include: '^py-'
     category: data
     tags: [dataframes, python]
+    eol_product: none
 
   - id: dagster
     name: Dagster
@@ -272,6 +304,7 @@ sources:
     repo: dagster-io/dagster
     category: data
     tags: [orchestration, python]
+    eol_product: none
 
   - id: elasticsearch
     name: Elasticsearch
@@ -280,6 +313,7 @@ sources:
     repo: elastic/elasticsearch
     category: data
     tags: [search, storage]
+    eol_product: elasticsearch
 
   # ------------------------------------------------------------- Cloud & Azure
   - id: azure-cli
@@ -289,6 +323,7 @@ sources:
     repo: Azure/azure-cli
     category: cloud
     tags: [cli, azure]
+    eol_product: none
 
   - id: terraform-provider-azurerm
     name: Terraform Provider AzureRM
@@ -297,6 +332,7 @@ sources:
     repo: hashicorp/terraform-provider-azurerm
     category: cloud
     tags: [terraform, azure]
+    eol_product: none
 
   - id: terraform-provider-azuredevops
     name: Terraform Provider AzureDevOps
@@ -305,6 +341,7 @@ sources:
     repo: microsoft/terraform-provider-azuredevops
     category: cloud
     tags: [terraform, azure]
+    eol_product: none
 
   - id: azure-updates
     name: Azure Service Updates
@@ -313,6 +350,7 @@ sources:
     feed: https://www.microsoft.com/releasecommunications/api/v2/azure/rss
     category: cloud
     tags: [azure, platform]
+    eol_product: none
     homepage: https://azure.microsoft.com/updates
     # The raw feed covers all of Azure (200+ open items), so keep only what is
     # relevant to a data/AI platform. Widen this regex to follow more services.
@@ -327,6 +365,7 @@ sources:
     repo: kubernetes/kubernetes
     category: k8s
     tags: [orchestration, core]
+    eol_product: kubernetes
     homepage: https://kubernetes.io
 
   - id: keda
@@ -336,6 +375,7 @@ sources:
     repo: kedacore/keda
     category: k8s
     tags: [autoscaling]
+    eol_product: keda
 
   - id: istio
     name: Istio
@@ -344,6 +384,7 @@ sources:
     repo: istio/istio
     category: k8s
     tags: [service-mesh]
+    eol_product: istio
 
   - id: argo-cd
     name: Argo CD
@@ -352,6 +393,7 @@ sources:
     repo: argoproj/argo-cd
     category: k8s
     tags: [gitops, cd]
+    eol_product: argo-cd
 
   - id: kubebuilder
     name: Kubebuilder
@@ -360,6 +402,7 @@ sources:
     repo: kubernetes-sigs/kubebuilder
     category: k8s
     tags: [operators, sdk]
+    eol_product: none
 
   - id: kustomize
     name: Kustomize
@@ -369,6 +412,7 @@ sources:
     tag_include: '^kustomize/'
     category: k8s
     tags: [manifests, config]
+    eol_product: none
 
   - id: n8n-helm-chart
     name: n8n Helm Chart
@@ -377,6 +421,7 @@ sources:
     repo: 8gears/n8n-helm-chart
     category: k8s
     tags: [helm, automation]
+    eol_product: none
 
   # ------------------------------------------------------------ IaC & platform
   - id: terraform
@@ -386,4 +431,5 @@ sources:
     repo: hashicorp/terraform
     category: iac
     tags: [iac, core]
+    eol_product: terraform
     homepage: https://developer.hashicorp.com/terraform
