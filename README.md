@@ -12,10 +12,8 @@ It is also an **MCP server**, so an AI agent can ask the same questions you woul
 
 **Site:** https://kagamashi.github.io/release-radar/
 
-> **Paused.** Development stopped on 2026-12-31 and the twice-daily refresh is switched off
-> (`update.yaml` is manual dispatch only), so the site will go stale until it is switched
-> back on. [**NEXT.md**](NEXT.md) has the current status, the next steps and the open
-> decisions.
+> Release data is refreshed once a day. [**NEXT.md**](NEXT.md) has the current status and the
+> next steps.
 
 ---
 
@@ -95,7 +93,7 @@ uv run release-radar-mcp --transport streamable-http --port 3001   # http://127.
 | **A link per release** | `…/r/<source>/<version>/` — TL;DR, breaking changes, security, full notes, with an Open Graph preview image so it unfurls properly in Slack, Teams and Outlook. |
 | **Copy buttons** | Copy link · Copy for Slack · Copy for Teams · Share via e-mail — pre-formatted, no reformatting by hand. |
 | **E-mail digests** | Daily (breaking/security only, by default) and weekly, per recipient, straight from GitHub Actions over SMTP. |
-| **AI summaries** | Claude Haiku turns a 400-line changelog into 3–5 bullets, a breaking-change list and "what this means for us". Cached in the repo, so each release is paid for once. |
+| **AI summaries** | Claude Haiku turns a 400-line changelog into 3–5 bullets, a breaking-change list and "what this means for us". Cached in the repo, so each release is paid for once. Currently off for new releases (`summaries.enabled`). |
 | **Model tracker** | `…/models/` — AI model launches, GA promotions and shutdown dates in one table. |
 | **Feeds** | `feed.xml` for everything and one per category, so you can subscribe from Teams or an RSS reader. |
 | **JSON API** | `docs/data/releases.json` — normalised, schema-versioned, free to consume from anything else; `data/status.json` says when each source was last checked. |
@@ -114,8 +112,8 @@ sources.yaml ──► fetch ──► store ──► summarize ──► build
 ```
 
 Everything is a static artefact committed to the repo — there is no backend, no database
-and no hosting cost. GitHub Actions runs the pipeline — twice a day
-when the schedule is on, by manual dispatch only while the project is paused.
+and no hosting cost. GitHub Actions runs the pipeline once a
+day, and on demand.
 
 ---
 
@@ -194,6 +192,7 @@ export ANTHROPIC_API_KEY=sk-ant-...        # or: ant auth login
 python -m freshener summarize
 ```
 
+- Switch it on with `summaries.enabled: true` in `settings.yaml`. It is off at the moment.
 - Model and language live in `settings.yaml` (`summaries.model`, `summaries.language: en|pl`).
 - `summaries.max_per_run` (default 25) is a hard spend ceiling per run.
 - Results are cached in `data/summaries/<id>.json` and committed, so a release is never
@@ -270,7 +269,8 @@ With Gmail, `SMTP_PASSWORD` must be a 16-character [app password](https://myacco
 
 The daily digest only carries releases at or above `notify.daily_min_risk`; the weekly one
 carries everything and runs on `notify.weekly_weekday` (0 = Monday). Nothing is sent while
-`subscribers.yaml` is empty, so the workflow is safe to enable before SMTP exists.
+`subscribers.yaml` is empty. Scheduled digests also stay off until the repository variable
+`SCHEDULED_DIGESTS` is `true`.
 
 Send one manually: **Actions → Refresh releases → Run workflow → `send_digest: daily`**.
 
@@ -328,9 +328,9 @@ generated so Pages serves the files as-is.
 
 ## Operations
 
-- **Schedule:** currently off — `.github/workflows/update.yaml` is manual dispatch only.
-  With its two cron lines uncommented it runs at 06:00 and 14:00 UTC, with a `concurrency`
-  group so the two runs cannot race on the push.
+- **Schedule:** `.github/workflows/update.yaml` runs once a day at 05:23 UTC, with a
+  `concurrency` group so it cannot race a manual run on the push. Scheduled digests also
+  need the repository variable `SCHEDULED_DIGESTS` set to `true`.
 - **Failing sources** never break a run: the site keeps serving the last known good data,
   the footer says which sources are stale, and the workflow opens (or comments on) an issue
   labelled `source-failure`.
@@ -346,7 +346,7 @@ generated so Pages serves the files as-is.
 - **The build is reproducible on purpose.** Pages and data files are only rewritten when
   their content actually changes (timestamps are day-precision, the per-run check time
   lives in `docs/data/status.json`), so a run that finds nothing new produces an empty
-  diff instead of committing several megabytes twice a day.
+  diff instead of committing several megabytes every day.
 
 ---
 

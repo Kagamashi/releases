@@ -24,7 +24,8 @@ retention:
   history_per_source: 40
 
 summaries:
-  enabled: true
+  # Off for now: new releases get the heuristic flags only. Existing summaries stay.
+  enabled: false
   model: "claude-haiku-5-5"
   # Language of the generated summaries: "en" or "pl".
   language: "en"

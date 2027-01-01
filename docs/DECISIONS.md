@@ -39,9 +39,8 @@ That makes them free: no network, no `GITHUB_TOKEN`, no rate limit, and no way f
 of agent traffic to exhaust the 60-requests-an-hour anonymous GitHub budget that the fetch
 stage depends on.
 
-The cost is staleness: twelve hours at most while the twice-daily schedule runs, unbounded
-while it is paused (since 2026-12-31). The answers say how old they are; see the next
-entry.
+The cost is staleness: about a day at most while the daily schedule runs. The answers say
+how old they are; see the next entry.
 
 There is no live GitHub fallback for tools outside the catalogue. A `--allow-live` flag once
 claimed to enable one, but nothing ever read it, so it was removed on 2027-01-01 rather than
@@ -66,8 +65,8 @@ not known:
 - **The file is missing or malformed.** The tool call still succeeds.
 
 `check_version` adds a caveat to `advice` when the check is more than 48 hours old, failed,
-or unknown. The schedule's longest gap is 16 hours, so passing 48 takes three missed runs
-in a row: one failed run stays quiet, a paused schedule does not. The `status` itself does
+or unknown. The schedule runs once a day, so passing 48 takes at least two missed runs in
+a row: one failed run stays quiet, a stopped schedule does not. The `status` itself does
 not change, because "the newest release we know of" is still true and useful; the caveat
 says what it does not cover.
 
@@ -174,26 +173,6 @@ or credential file has ever been added. The only API-key-shaped string in the re
 
 gitleaks now runs in two places: a pre-commit hook (catches a secret while removing it is
 still free) and a CI job over the full history with `fetch-depth: 0`.
-
-### Commit metadata still carries two employer domains — accepted, not rewritten
-
-14 commits have an employer address in their author and committer fields:
-10 from December 2026 and 4 from February–March 2025. Repository *content* is clean — every
-address in a tracked file is `example.com` or `example.test`.
-
-Removing them means rewriting the history of a public repository and force-pushing: every
-SHA changes, every clone, fork and permalink breaks, and GitHub keeps unreferenced objects
-reachable for a while regardless. The decision is to **leave the objects alone** and set
-`git config user.email` per clone, so no further commit can carry one.
-
-A `.mailmap` was added first and then removed. It would have made `git log`, `git shortlog`
-and `git blame` render the canonical name — but a mailmap can only map an address by naming
-it, so it put both employer domains in plaintext in a tracked file at HEAD. That is a
-greppable file where there had only been commit metadata: worse in form, for a cosmetic gain
-on 14 old commits. Not worth the trade.
-
-This is a deliberate decision, not an oversight, and it is tracked as an open issue so it
-can be revisited rather than forgotten.
 
 ### Configuration goes through `.env`
 
