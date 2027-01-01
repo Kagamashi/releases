@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T18:47:54Z",
+  "generated_at": "2027-01-01T19:14:32Z",
   "stats": {
     "total": 211,
     "last_30_days": 114,
@@ -57,7 +57,9 @@
         "api"
       ],
       "link": "https://claude.com/changelog",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "openai-release-notes",
@@ -70,7 +72,9 @@
         "api"
       ],
       "link": "https://openai.com/products/release-notes/",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "gemini-vertex",
@@ -83,7 +87,9 @@
         "llm"
       ],
       "link": "https://docs.cloud.google.com/vertex-ai/generative-ai/release-notes",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "google-deepmind",
@@ -96,7 +102,9 @@
         "llm"
       ],
       "link": "https://blog.google/technology/google-deepmind/",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "claude-code",
@@ -108,7 +116,9 @@
         "agents"
       ],
       "link": "https://github.com/anthropics/claude-code",
-      "kind": "github"
+      "kind": "github",
+      "repo": "anthropics/claude-code",
+      "eol_product": "none"
     },
     {
       "id": "openai-python",
@@ -120,7 +130,9 @@
         "python"
       ],
       "link": "https://github.com/openai/openai-python",
-      "kind": "github"
+      "kind": "github",
+      "repo": "openai/openai-python",
+      "eol_product": "none"
     },
     {
       "id": "langchain",
@@ -132,7 +144,9 @@
         "python"
       ],
       "link": "https://github.com/langchain-ai/langchain",
-      "kind": "github"
+      "kind": "github",
+      "repo": "langchain-ai/langchain",
+      "eol_product": "none"
     },
     {
       "id": "vllm",
@@ -144,7 +158,9 @@
         "serving"
       ],
       "link": "https://github.com/vllm-project/vllm",
-      "kind": "github"
+      "kind": "github",
+      "repo": "vllm-project/vllm",
+      "eol_product": "none"
     },
     {
       "id": "ollama",
@@ -156,7 +172,9 @@
         "local"
       ],
       "link": "https://github.com/ollama/ollama",
-      "kind": "github"
+      "kind": "github",
+      "repo": "ollama/ollama",
+      "eol_product": "none"
     },
     {
       "id": "transformers",
@@ -168,7 +186,9 @@
         "python"
       ],
       "link": "https://github.com/huggingface/transformers",
-      "kind": "github"
+      "kind": "github",
+      "repo": "huggingface/transformers",
+      "eol_product": "none"
     },
     {
       "id": "databricks-azure",
@@ -180,7 +200,9 @@
         "azure"
       ],
       "link": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "databricks-cli",
@@ -192,7 +214,9 @@
         "asset-bundles"
       ],
       "link": "https://github.com/databricks/cli",
-      "kind": "github"
+      "kind": "github",
+      "repo": "databricks/cli",
+      "eol_product": "none"
     },
     {
       "id": "databricks-terraform",
@@ -204,7 +228,9 @@
         "iac"
       ],
       "link": "https://github.com/databricks/terraform-provider-databricks",
-      "kind": "github"
+      "kind": "github",
+      "repo": "databricks/terraform-provider-databricks",
+      "eol_product": "none"
     },
     {
       "id": "airflow",
@@ -216,7 +242,9 @@
         "python"
       ],
       "link": "https://airflow.apache.org",
-      "kind": "github"
+      "kind": "github",
+      "repo": "apache/airflow",
+      "eol_product": "apache-airflow"
     },
     {
       "id": "airflow-helm-chart",
@@ -228,7 +256,9 @@
         "helm"
       ],
       "link": "https://github.com/apache/airflow",
-      "kind": "github"
+      "kind": "github",
+      "repo": "apache/airflow",
+      "eol_product": "none"
     },
     {
       "id": "airbyte",
@@ -240,7 +270,9 @@
         "elt"
       ],
       "link": "https://airbyte.com",
-      "kind": "github"
+      "kind": "github",
+      "repo": "airbytehq/airbyte",
+      "eol_product": "none"
     },
     {
       "id": "dbt-core",
@@ -252,7 +284,9 @@
         "sql"
       ],
       "link": "https://github.com/dbt-labs/dbt-core",
-      "kind": "github"
+      "kind": "github",
+      "repo": "dbt-labs/dbt-core",
+      "eol_product": "dbt-core"
     },
     {
       "id": "spark",
@@ -264,7 +298,9 @@
         "jvm"
       ],
       "link": "https://github.com/apache/spark",
-      "kind": "github"
+      "kind": "github",
+      "repo": "apache/spark",
+      "eol_product": "apache-spark"
     },
     {
       "id": "delta-lake",
@@ -276,7 +312,9 @@
         "lakehouse"
       ],
       "link": "https://github.com/delta-io/delta",
-      "kind": "github"
+      "kind": "github",
+      "repo": "delta-io/delta",
+      "eol_product": "none"
     },
     {
       "id": "iceberg",
@@ -288,7 +326,9 @@
         "lakehouse"
       ],
       "link": "https://github.com/apache/iceberg",
-      "kind": "github"
+      "kind": "github",
+      "repo": "apache/iceberg",
+      "eol_product": "none"
     },
     {
       "id": "trino",
@@ -300,7 +340,9 @@
         "sql"
       ],
       "link": "https://github.com/trinodb/trino",
-      "kind": "github"
+      "kind": "github",
+      "repo": "trinodb/trino",
+      "eol_product": "none"
     },
     {
       "id": "duckdb",
@@ -312,7 +354,9 @@
         "embedded"
       ],
       "link": "https://github.com/duckdb/duckdb",
-      "kind": "github"
+      "kind": "github",
+      "repo": "duckdb/duckdb",
+      "eol_product": "duckdb"
     },
     {
       "id": "polars",
@@ -324,7 +368,9 @@
         "python"
       ],
       "link": "https://github.com/pola-rs/polars",
-      "kind": "github"
+      "kind": "github",
+      "repo": "pola-rs/polars",
+      "eol_product": "none"
     },
     {
       "id": "dagster",
@@ -336,7 +382,9 @@
         "python"
       ],
       "link": "https://github.com/dagster-io/dagster",
-      "kind": "github"
+      "kind": "github",
+      "repo": "dagster-io/dagster",
+      "eol_product": "none"
     },
     {
       "id": "elasticsearch",
@@ -348,7 +396,9 @@
         "storage"
       ],
       "link": "https://github.com/elastic/elasticsearch",
-      "kind": "github"
+      "kind": "github",
+      "repo": "elastic/elasticsearch",
+      "eol_product": "elasticsearch"
     },
     {
       "id": "azure-cli",
@@ -360,7 +410,9 @@
         "azure"
       ],
       "link": "https://github.com/Azure/azure-cli",
-      "kind": "github"
+      "kind": "github",
+      "repo": "Azure/azure-cli",
+      "eol_product": "none"
     },
     {
       "id": "terraform-provider-azurerm",
@@ -372,7 +424,9 @@
         "azure"
       ],
       "link": "https://github.com/hashicorp/terraform-provider-azurerm",
-      "kind": "github"
+      "kind": "github",
+      "repo": "hashicorp/terraform-provider-azurerm",
+      "eol_product": "none"
     },
     {
       "id": "terraform-provider-azuredevops",
@@ -384,7 +438,9 @@
         "azure"
       ],
       "link": "https://github.com/microsoft/terraform-provider-azuredevops",
-      "kind": "github"
+      "kind": "github",
+      "repo": "microsoft/terraform-provider-azuredevops",
+      "eol_product": "none"
     },
     {
       "id": "azure-updates",
@@ -396,7 +452,9 @@
         "platform"
       ],
       "link": "https://azure.microsoft.com/updates",
-      "kind": "rss"
+      "kind": "rss",
+      "repo": "",
+      "eol_product": "none"
     },
     {
       "id": "kubernetes",
@@ -408,7 +466,9 @@
         "core"
       ],
       "link": "https://kubernetes.io",
-      "kind": "github"
+      "kind": "github",
+      "repo": "kubernetes/kubernetes",
+      "eol_product": "kubernetes"
     },
     {
       "id": "keda",
@@ -419,7 +479,9 @@
         "autoscaling"
       ],
       "link": "https://github.com/kedacore/keda",
-      "kind": "github"
+      "kind": "github",
+      "repo": "kedacore/keda",
+      "eol_product": "keda"
     },
     {
       "id": "istio",
@@ -430,7 +492,9 @@
         "service-mesh"
       ],
       "link": "https://github.com/istio/istio",
-      "kind": "github"
+      "kind": "github",
+      "repo": "istio/istio",
+      "eol_product": "istio"
     },
     {
       "id": "argo-cd",
@@ -442,7 +506,9 @@
         "cd"
       ],
       "link": "https://github.com/argoproj/argo-cd",
-      "kind": "github"
+      "kind": "github",
+      "repo": "argoproj/argo-cd",
+      "eol_product": "argo-cd"
     },
     {
       "id": "kubebuilder",
@@ -454,7 +520,9 @@
         "sdk"
       ],
       "link": "https://github.com/kubernetes-sigs/kubebuilder",
-      "kind": "github"
+      "kind": "github",
+      "repo": "kubernetes-sigs/kubebuilder",
+      "eol_product": "none"
     },
     {
       "id": "kustomize",
@@ -466,7 +534,9 @@
         "config"
       ],
       "link": "https://github.com/kubernetes-sigs/kustomize",
-      "kind": "github"
+      "kind": "github",
+      "repo": "kubernetes-sigs/kustomize",
+      "eol_product": "none"
     },
     {
       "id": "n8n-helm-chart",
@@ -478,7 +548,9 @@
         "automation"
       ],
       "link": "https://github.com/8gears/n8n-helm-chart",
-      "kind": "github"
+      "kind": "github",
+      "repo": "8gears/n8n-helm-chart",
+      "eol_product": "none"
     },
     {
       "id": "terraform",
@@ -490,7 +562,9 @@
         "core"
       ],
       "link": "https://developer.hashicorp.com/terraform",
-      "kind": "github"
+      "kind": "github",
+      "repo": "hashicorp/terraform",
+      "eol_product": "terraform"
     }
   ],
   "releases": [

@@ -1,4 +1,9 @@
-"""Shared HTTP plumbing for source adapters."""
+"""Shared HTTP plumbing: conditional GETs for the source adapters and the MCP server.
+
+It sits outside `sources/` on purpose. Importing anything from that package loads
+every adapter, and with them BeautifulSoup and feedparser, which an installed MCP
+server does not have.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +14,7 @@ from typing import Any
 
 import requests
 
-from .. import __version__
+from . import __version__
 
 log = logging.getLogger(__name__)
 

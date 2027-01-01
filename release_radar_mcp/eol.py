@@ -25,8 +25,8 @@ from typing import Any
 import requests
 
 from freshener.config import Config
+from freshener.http_client import FetchContext, NotModified, SourceError
 from freshener.models import Source
-from freshener.sources.base import FetchContext, NotModified, SourceError
 from freshener.store import load_json, save_json
 
 from .versions import normalize

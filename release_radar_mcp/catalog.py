@@ -1,9 +1,10 @@
 """The tracked-tool catalogue, and turning what an agent typed into one of its entries.
 
-Everything here reads the artefacts the pipeline already commits - `sources.yaml`
-for the catalogue, `docs/data/releases.json` for the releases and
-`docs/data/status.json` for when each source was last checked - so a tool call costs
-a dict lookup, not a network round trip, an API token or a rate-limit budget.
+`Catalog` reads the artefacts the pipeline already commits - `sources.yaml` for the
+catalogue, `docs/data/releases.json` for the releases and `docs/data/status.json` for
+when each source was last checked - so in a checkout a tool call costs a dict lookup,
+not a network round trip, an API token or a rate-limit budget. An installed server has
+no checkout; `remote.py` gives it the same data from the published site.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import difflib
 import logging
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -33,6 +35,10 @@ FAILED = "error"
 
 class ResolutionError(LookupError):
     """A tool name could not be resolved to exactly one tracked source."""
+
+
+class CatalogueUnavailable(RuntimeError):
+    """There is no catalogue to answer from: no network, no cache, no snapshot."""
 
 
 @dataclass(frozen=True)
@@ -77,20 +83,25 @@ class Snapshot:
 
 
 def load_checks(path: Path) -> dict[str, SourceCheck]:
-    """Read `status.json`, keeping whatever is usable and never raising.
+    """Read `status.json`, keeping whatever is usable and never raising."""
+    try:
+        data = load_json(path)
+    except (OSError, ValueError) as exc:
+        log.warning("cannot read %s: %s", path, exc)
+        return {}
+    return parse_checks(data, str(path))
+
+
+def parse_checks(data: Any, origin: str) -> dict[str, SourceCheck]:
+    """The check times in a parsed `status.json`. `origin` only names it in the log.
 
     A source with no entry stays absent rather than inheriting the run's own time:
     `fetch --source <id>` rewrites this file with only the sources it touched, so
     absence means "the last run did not check this". The run's time stands in only
     for a source that run did cover but whose own timestamp is unreadable.
     """
-    try:
-        data = load_json(path)
-    except (OSError, ValueError) as exc:
-        log.warning("cannot read %s: %s", path, exc)
-        return {}
     if not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
-        log.warning("%s is missing or malformed; check times are unknown", path)
+        log.warning("%s is missing or malformed; check times are unknown", origin)
         return {}
 
     run_at = _moment(data.get("checked_at"))
@@ -109,6 +120,16 @@ def load_checks(path: Path) -> dict[str, SourceCheck]:
 
 def _moment(value: Any) -> datetime | None:
     return parse_iso(value) if isinstance(value, str) else None
+
+
+def group_by_source(items: Iterable[ReleaseItem]) -> dict[str, list[ReleaseItem]]:
+    """Releases keyed by source id, newest first."""
+    by_source: dict[str, list[ReleaseItem]] = {}
+    for item in items:
+        by_source.setdefault(item.source_id, []).append(item)
+    for group in by_source.values():
+        group.sort(key=lambda i: i.published_at, reverse=True)
+    return by_source
 
 
 class Catalog:
@@ -147,13 +168,7 @@ class Catalog:
             if self._snapshot is not None and stamp == self._stamp:
                 return self._snapshot
 
-            store = Store.load(cfg)
-            by_source: dict[str, list[ReleaseItem]] = {}
-            for item in retained_for(store, cfg):
-                by_source.setdefault(item.source_id, []).append(item)
-            for items in by_source.values():
-                items.sort(key=lambda i: i.published_at, reverse=True)
-
+            by_source = group_by_source(retained_for(Store.load(cfg), cfg))
             self._snapshot = Snapshot(
                 config=cfg,
                 releases_by_source=by_source,

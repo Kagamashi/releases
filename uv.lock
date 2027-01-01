@@ -9,11 +9,11 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version < '3.11.5' and sys_platform != 'win32'",
 ]
 
@@ -1300,21 +1300,22 @@ wheels = [
 ]
 
 [[package]]
-name = "release-radar"
-version = "2.0.0"
+name = "release-radar-mcp"
 source = { editable = "." }
+default-groups = []
+dependencies = [
+    { name = "mcp" },
+    { name = "packaging" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "requests" },
+]
 
-[package.optional-dependencies]
+[package.dev-dependencies]
 dev = [
     { name = "anyio" },
     { name = "pytest" },
     { name = "ruff" },
-]
-mcp = [
-    { name = "mcp" },
-    { name = "packaging" },
-    { name = "pyyaml" },
-    { name = "requests" },
 ]
 pipeline = [
     { name = "anthropic" },
@@ -1324,32 +1325,32 @@ pipeline = [
     { name = "jinja2" },
     { name = "markdown" },
     { name = "pillow" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "requests" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "anthropic", marker = "extra == 'pipeline'", specifier = ">=2.25.0" },
-    { name = "anyio", marker = "extra == 'dev'", specifier = ">=4.7.0" },
-    { name = "beautifulsoup4", marker = "extra == 'pipeline'", specifier = ">=4.15.0" },
-    { name = "bleach", marker = "extra == 'pipeline'", specifier = ">=6.4.0" },
-    { name = "feedparser", marker = "extra == 'pipeline'", specifier = ">=6.0.14" },
-    { name = "jinja2", marker = "extra == 'pipeline'", specifier = ">=3.1.6" },
-    { name = "markdown", marker = "extra == 'pipeline'", specifier = ">=3.11.5" },
-    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.4.1" },
-    { name = "packaging", marker = "extra == 'mcp'", specifier = ">=24.2" },
-    { name = "pillow", marker = "extra == 'pipeline'", specifier = ">=13.0.0" },
-    { name = "pydantic", marker = "extra == 'pipeline'", specifier = ">=2.14.4" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.0.1" },
-    { name = "pyyaml", marker = "extra == 'mcp'", specifier = ">=6.0.5" },
-    { name = "pyyaml", marker = "extra == 'pipeline'", specifier = ">=6.0.5" },
-    { name = "requests", marker = "extra == 'mcp'", specifier = ">=2.34.2" },
-    { name = "requests", marker = "extra == 'pipeline'", specifier = ">=2.34.2" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.14.0" },
+    { name = "mcp", specifier = ">=2.4.1" },
+    { name = "packaging", specifier = ">=24.2" },
+    { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
+    { name = "requests", specifier = ">=2.34.2" },
 ]
-provides-extras = ["pipeline", "mcp", "dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "anyio", specifier = ">=4.7.0" },
+    { name = "pytest", specifier = ">=9.0.1" },
+    { name = "ruff", specifier = ">=0.14.0" },
+]
+pipeline = [
+    { name = "anthropic", specifier = ">=2.25.0" },
+    { name = "beautifulsoup4", specifier = ">=4.15.0" },
+    { name = "bleach", specifier = ">=6.4.0" },
+    { name = "feedparser", specifier = ">=6.0.14" },
+    { name = "jinja2", specifier = ">=3.1.6" },
+    { name = "markdown", specifier = ">=3.11.5" },
+    { name = "pillow", specifier = ">=13.0.0" },
+]
 
 [[package]]
 name = "requests"
@@ -1372,8 +1373,8 @@ version = "2026.9.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version < '3.11.5' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz", hash = "sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12", size = 63948, upload-time = "2026-10-04T16:32:36.469Z" }
@@ -1688,9 +1689,9 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz", hash = "sha256:7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290", size = 206795, upload-time = "2026-12-19T16:47:36.533Z" }

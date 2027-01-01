@@ -6,6 +6,60 @@ re-check before relying on it.
 
 ---
 
+## 2027-01-01 — Packaging the server
+
+### The package is `release-radar-mcp`, not `release-radar`
+
+`release-radar` returns 404 on PyPI and still cannot be registered. PyPI compares new names
+with separators removed and look-alike characters merged, and `releaseradar` exists. Checked
+against the full index of 985,304 names: `release-radar-mcp` collides with nothing. It is also
+the name of the command, so `uvx release-radar-mcp` needs no `--from`.
+
+- <https://github.com/pypi/warehouse/blob/main/warehouse/migrations/versions/d18d443f89f0_ultranormalize_name_function.py>
+
+### An installed server reads the published site
+
+The recommendation from issue #3, as built in `release_radar_mcp/remote.py`:
+
+- It downloads `data/releases.json` and `data/status.json` from Pages, with `If-None-Match`,
+  at most once an hour. The data changes once a day; an hour bounds the extra delay, and a 304
+  costs nothing worth saving.
+- Both documents and their ETags are one cache file, replaced in one step. Half of an update
+  can therefore never be read, by this process or another.
+- `status.json` is fetched first and kept only if the releases arrive too. The reverse could
+  present old releases as checked today.
+- A download that is not our data (a captive portal, a future schema) never replaces the cache.
+- Offline, the cache answers however old it is. The snapshot in the wheel is used only without
+  a cache, and is never written to it. After a failure the network is left alone for 5 minutes.
+- Nothing marks an answer as "cached". `checked_at` comes from the data itself, so it is right
+  in every case, and the 48-hour caveat follows from it.
+
+To make this work, each entry under `sources` in `releases.json` now also carries `repo` and
+`eol_product`. The schema version stays 2: nothing was removed or changed.
+
+A checkout is recognised by `sources.yaml` and `docs/data/` next to the code. It behaves as
+before, without the network.
+
+### One project, and the pipeline is a dependency group
+
+Splitting the repository into two projects would mean a second `pyproject.toml` and a third for
+the code they share. Instead the one project is the server: its dependencies are the server's,
+and the wheel lists the four `freshener` modules it needs by name. The pipeline's dependencies
+moved from an extra to a dependency group, which is not published at all. An extra would have
+offered `release-radar-mcp[pipeline]`, which installs libraries for code that is not there.
+
+Two things were broken before and are fixed by this. In a fresh clone the README quickstart
+failed with `No module named 'mcp'`, because the default install had no dependencies. And the
+`mcp` extra alone failed with `No module named 'bs4'`, because the HTTP helper lived inside the
+package of scrapers. CI installed every extra, so it saw neither.
+
+### The first version will be 2.0.0
+
+The version in `release_radar_mcp/__init__.py`, which the build reads. It is the server's
+version: a change to the site alone does not need a release.
+
+---
+
 ## 2026-12-31 — Release Radar as an MCP server
 
 ### The official SDK's class is `MCPServer`, not `FastMCP`
@@ -35,7 +89,7 @@ so no system Python is implied.
 
 `list_tools` and `get_latest_release` answer from `docs/data/releases.json` — which the
 pipeline already maintains — via `freshener`'s own `Store` and `retained_for`.
-That makes them free: no network, no `GITHUB_TOKEN`, no rate limit, and no way for a burst
+In a checkout that makes them free: no network, no `GITHUB_TOKEN`, no rate limit, and no way for a burst
 of agent traffic to exhaust the 60-requests-an-hour anonymous GitHub budget that the fetch
 stage depends on.
 

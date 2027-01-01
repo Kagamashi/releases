@@ -171,6 +171,11 @@ class Store:
                 "tags": s.tags,
                 "link": s.link,
                 "kind": s.kind,
+                # Not used by the site. An installed MCP server has no sources.yaml
+                # and reads these here: the repo to resolve "owner/name", the product
+                # to look up end-of-life dates.
+                "repo": s.repo,
+                "eol_product": s.eol_product,
             }
             for s in cfg.enabled_sources()
         ]

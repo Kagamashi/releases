@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 
 from freshener.config import load_config
+from freshener.http_client import FetchContext
 from freshener.models import ReleaseItem
-from freshener.sources.base import FetchContext
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = Path(__file__).parent / "fixtures"

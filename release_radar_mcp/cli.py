@@ -30,7 +30,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--root",
         default=None,
-        help="Project root to read sources.yaml and docs/data from (default: the repository).",
+        help=(
+            "Project root to read sources.yaml and docs/data from. Default: the "
+            "repository this runs from, or the published site when installed."
+        ),
     )
     parser.add_argument("-v", "--verbose", action="store_true")
     return parser
