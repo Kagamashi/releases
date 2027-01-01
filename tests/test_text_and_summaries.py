@@ -322,14 +322,16 @@ def test_a_foundry_summary_end_to_end(cfg, monkeypatch):
 @pytest.mark.parametrize(
     ("status", "error", "says"),
     [
-        (404, "not_found_error", "must be the deployment name"),
-        (401, "authentication_error", "no usable Claude credentials"),
+        (404, {"code": "DeploymentNotFound", "message": "no"}, "must be the deployment name"),
+        (400, {"code": "x", "message": "Invalid model parameter"}, "must be the deployment name"),
+        (401, {"code": "401", "message": "Access denied"}, "no usable Claude credentials"),
+        (429, {"code": "429", "message": "Slow down"}, "for the next run"),
     ],
 )
 def test_a_foundry_setup_mistake_costs_one_request_not_the_batch(
     cfg, monkeypatch, caplog, status, error, says
 ):
-    answer = {"type": "error", "error": {"type": error, "message": "no"}}
+    answer = {"error": error}
     client, requests = foundry_client(monkeypatch, lambda _: httpx2.Response(status, json=answer))
     items = [long_item(id=f"demo-tool--{n}", version=f"v4.{n}") for n in range(4)]
 
@@ -338,6 +340,25 @@ def test_a_foundry_setup_mistake_costs_one_request_not_the_batch(
     assert counts == {"cached": 0, "generated": 0, "skipped": 4, "failed": 0}
     assert len(requests) == 1
     assert says in caplog.text
+
+
+def test_an_unreachable_endpoint_does_not_hold_up_the_refresh(cfg, monkeypatch, caplog):
+    def refuse(request):
+        raise httpx2.ConnectError("no such host")
+
+    client, requests = foundry_client(monkeypatch, refuse)
+    items = [long_item(id=f"demo-tool--{n}", version=f"v7.{n}") for n in range(4)]
+    counts = summarize.run_summaries(cfg, items, _client_factory=lambda: client)
+    assert counts["skipped"] == 4 and len(requests) == 1
+    assert "for the next run" in caplog.text
+
+
+def test_a_limited_run_takes_the_newest_first(cfg, monkeypatch):
+    client, _ = foundry_client(monkeypatch, lambda _: foundry_message(json.dumps(VALID)))
+    old = long_item(id="demo-tool--old", version="v8.0", published_at="2026-11-01T00:00:00Z")
+    new = long_item(id="demo-tool--new", version="v8.1", published_at="2026-12-01T00:00:00Z")
+    summarize.run_summaries(cfg, [old, new], limit=1, _client_factory=lambda: client)
+    assert new.summary is not None and old.summary is None
 
 
 def test_the_limit_bounds_the_requests_even_when_every_answer_is_useless(cfg, monkeypatch):

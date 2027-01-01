@@ -254,20 +254,23 @@ This path is tested against a mocked endpoint only. It has not run against a rea
 
 ### The first run, and what it can cost
 
-While summaries are off, releases pile up. Once they are on, each run takes the newest
-`summaries.max_per_run` (25) and leaves the rest to the next one, so the backlog clears over a few
-days. To go slower at first:
+While summaries are off, new releases pile up. Once they are on, each run takes the newest
+`summaries.max_per_run` (25); if more are waiting, they follow on later days. To go slower at
+first:
 
 1. Merge `summaries.enabled: true`.
-2. **Actions → Refresh releases → Run workflow → `summary_limit: 2`**, and read the two results.
+2. **Actions → Refresh releases → Run workflow → `summary_limit: 2`**, and read the results.
 3. Let the daily run do the rest, or lower `max_per_run` first.
 
 The ceiling per run is `max_per_run` × (`max_input_chars` of notes + `max_output_tokens`). With
 the current settings and Haiku 5.5 at $0.10 / $0.50 per million tokens, that is under $0.10
-(counting three characters per token), and a typical run costs well below it. Two caveats: an answer that is cut off at `max_output_tokens` is
-billed, discarded and tried again the next day, and a request that fails with a server error is
-repeated up to twice. A budget alert on the Azure side is still worth having; this code cannot see
-the bill.
+(counting three characters per token), and a typical run costs well below it. Three caveats:
+
+- An answer cut off at `max_output_tokens` is billed, discarded and tried again the next day.
+- A request that times out, is throttled or hits a server error is repeated up to twice.
+- `summary_limit` takes the place of `max_per_run`, so a higher number raises the ceiling.
+
+A budget alert on the Azure side is still worth having; this code cannot see the bill.
 
 ---
 

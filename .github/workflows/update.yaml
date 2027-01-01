@@ -70,6 +70,9 @@ jobs:
         # Without the secret this logs a warning and the build falls back to
         # the heuristic flags, so it must not fail the run.
         continue-on-error: true
+        # The site is built and committed after this, and the whole job has 30 minutes.
+        # Summaries that are finished by then are kept.
+        timeout-minutes: 10
         run: uv run python -m freshener summarize ${LIMIT:+--limit "$LIMIT"}
 
       - name: Build the site

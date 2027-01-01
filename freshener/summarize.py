@@ -182,7 +182,15 @@ def _is_credential_error(exc: Exception) -> bool:
 
 def _is_unknown_model(exc: Exception) -> bool:
     """The API does not know `summaries.model`. On Foundry: no deployment has that name."""
-    return type(exc).__name__ == "NotFoundError"
+    if type(exc).__name__ == "NotFoundError":
+        return True
+    # Foundry documents "Invalid model parameter" for this too, without a status code.
+    return type(exc).__name__ == "BadRequestError" and "invalid model" in str(exc).lower()
+
+
+def _is_out_of_reach(exc: Exception) -> bool:
+    """No connection, no answer in time, or throttled - after the SDK's own retries."""
+    return type(exc).__name__ in {"APIConnectionError", "APITimeoutError", "RateLimitError"}
 
 
 def _env(name: str) -> str:
@@ -306,6 +314,19 @@ def run_summaries(
                     "the API knows no model %r (%s) - skipping %d summaries; on Microsoft "
                     "Foundry, summaries.model in settings.yaml must be the deployment name",
                     settings["model"],
+                    exc,
+                    remaining,
+                )
+                counts["skipped"] += remaining
+                break
+            # Waiting out the same limit for every item could take the whole job, and
+            # the day's refresh with it. The rest are picked up by the next run.
+            if _is_out_of_reach(exc):
+                remaining = len(pending) - index
+                log.warning(
+                    "the API is out of reach or throttling (%s: %s) - leaving %d summaries "
+                    "for the next run",
+                    type(exc).__name__,
                     exc,
                     remaining,
                 )
