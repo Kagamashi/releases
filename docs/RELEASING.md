@@ -46,10 +46,12 @@ GitHub identity of the workflow run, which covers every name under `io.github.Ka
 5. After the first release, change the quickstart in `README.md` to `uvx release-radar-mcp`.
 
 If PyPI worked and the registry did not, use "Re-run failed jobs", or start a new run with the
-target `the MCP registry only`.
+target `the MCP registry only`. That target does not ask for approval: it publishes at once.
 
 If the `pypi` job fails, correct the cause and use "Re-run failed jobs" on that same run. A new
 run stops early if one of the two files has already arrived.
 
 If an upload was a mistake, yank the version on PyPI and release a higher one. A file cannot be
-replaced.
+replaced. The registry does not notice a yank. Hide the entry there with
+`mcp-publisher login github` and then `mcp-publisher status --status deleted --message "…"
+io.github.Kagamashi/release-radar <version>`.
