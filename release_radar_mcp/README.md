@@ -10,8 +10,8 @@ Claude: 1.30 is past end of life and gets no further security fixes. That one ne
 
 | Tool | Answers |
 |---|---|
-| `list_tools()` | Everything tracked, with the newest release of each. |
-| `get_latest_release(tool)` | The newest stable release of one tool: version, date, breaking and security flags. |
+| `list_tools()` | Everything tracked, with the highest stable version of each. |
+| `get_latest_release(tool)` | The highest stable version of one tool: version, date, breaking and security flags. |
 | `check_version(tool, version)` | `latest`, `outdated`, `ahead`, `end_of_life` or `unknown`, plus what you missed. |
 
 ## Install

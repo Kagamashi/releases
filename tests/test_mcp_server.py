@@ -309,12 +309,15 @@ async def test_a_backport_is_neither_the_latest_nor_hides_it(
         for n in range(1, 13)
     ]
     candidate = _release("demo-tool", "Demo Tool", "v2.1.0-rc1", "2026-12-30T10:00:00Z")
+    older = _release("demo-tool", "Demo Tool", "v2.0.0-rc2", "2026-12-01T10:00:00Z")
     (project / "docs" / "data" / "releases.json").write_text(
-        json.dumps({"schema_version": 2, "releases": [candidate, *backports, *RELEASES]}),
+        json.dumps({"schema_version": 2, "releases": [candidate, older, *backports, *RELEASES]}),
         encoding="utf-8",
     )
     latest = _payload(await client.call_tool("get_latest_release", {"tool": "demo-tool"}))
     assert latest["version"] == "v2.0.1"
+    listed = _payload(await client.call_tool("list_tools", {}))["result"]
+    assert {t["id"]: t["latest_version"] for t in listed}["demo-tool"] == "v2.0.1"
 
     current = {"tool": "demo-tool", "version": "2.0.1"}
     assert _payload(await client.call_tool("check_version", current))["status"] == "latest"
@@ -322,7 +325,7 @@ async def test_a_backport_is_neither_the_latest_nor_hides_it(
     old = {"tool": "demo-tool", "version": "1.2.0"}
     out = _payload(await client.call_tool("check_version", old))
     assert out["status"] == "outdated"
-    # Twelve backports and two newer releases; the pre-release is not one of them.
+    # Twelve backports and two newer releases; neither pre-release is one of them.
     assert out["releases_behind"] == 14
     assert [r["version"] for r in out["missed_releases"]][:3] == ["v2.0.1", "v2.0.0", "v1.2.12"]
 
