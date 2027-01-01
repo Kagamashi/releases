@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Kagamashi/release-radar",
+  "title": "Release Radar",
+  "description": "Latest versions of the tools you run, and whether yours is outdated. Downloads its data on use.",
+  "websiteUrl": "https://kagamashi.github.io/release-radar/",
+  "repository": {
+    "url": "https://github.com/Kagamashi/release-radar",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "release-radar-mcp",
+      "version": "2.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

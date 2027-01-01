@@ -50,3 +50,6 @@ The data is published at <https://kagamashi.github.io/release-radar/> and refres
 Source, issues and the list of tracked tools: <https://github.com/Kagamashi/release-radar>.
 
 MIT licence.
+
+<!-- The MCP registry reads this line to check that the package and its entry belong together. -->
+<!-- mcp-name: io.github.Kagamashi/release-radar -->

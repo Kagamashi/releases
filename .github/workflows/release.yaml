@@ -5,7 +5,8 @@ name: Release the MCP server
 #
 # Publishing uses PyPI trusted publishing, so there is no token to store or leak. PyPI
 # accepts the upload only from this repository, this file name and the `pypi`
-# environment; docs/RELEASING.md has the values to enter there.
+# environment; docs/RELEASING.md has the values to enter there. The MCP registry accepts
+# the GitHub identity of the same run, so it needs nothing set up at all.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +15,8 @@ on:
         type: choice
         options:
           - "nothing (rehearsal)"
-          - "PyPI"
+          - "PyPI and the MCP registry"
+          - "the MCP registry only"
         default: "nothing (rehearsal)"
       version:
         description: "The version you mean to release, e.g. 2.0.0. Must match the code."
@@ -59,10 +61,20 @@ jobs:
             echo "::error::Only main is published, and this run is on $GITHUB_REF."
             exit 1
           fi
+          # Three places name the version. test_registry.py compares them as well.
+          listed="$(jq -r '[.version, .packages[0].version] | unique | join(" ")' server.json)"
+          if [ "$listed" != "$version" ]; then
+            echo "::error::server.json says $listed, and the code says $version."
+            exit 1
+          fi
           status="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/release-radar-mcp/$version/json")"
           echo "PyPI answers $status for version $version"
-          if [ "$TARGET" = "PyPI" ] && [ "$status" != "404" ]; then
+          if [ "$TARGET" = "PyPI and the MCP registry" ] && [ "$status" != "404" ]; then
             echo "::error::Expected 404: a version can be uploaded to PyPI only once."
+            exit 1
+          fi
+          if [ "$TARGET" = "the MCP registry only" ] && [ "$status" != "200" ]; then
+            echo "::error::Expected 200: the registry lists a version that is on PyPI."
             exit 1
           fi
 
@@ -78,6 +90,11 @@ jobs:
           proof/bin/python -I scripts/check_wheel.py downloaded
           HTTPS_PROXY=http://127.0.0.1:9 proof/bin/python -I scripts/check_wheel.py bundled
 
+      - name: Validate server.json
+        run: |
+          .github/scripts/get-mcp-publisher.sh
+          ./mcp-publisher validate --offline server.json
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
@@ -86,14 +103,15 @@ jobs:
 
   pypi:
     needs: [tests, build]
-    if: inputs.target == 'PyPI' && github.ref == 'refs/heads/main'
+    if: inputs.target == 'PyPI and the MCP registry' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/p/release-radar-mcp
     permissions:
-      # Lets this one job prove to PyPI which workflow it is. No other job gets it, and
-      # this job runs no code from the repository.
+      # Lets this one job prove to PyPI which workflow it is. This job runs no code from
+      # the repository. The registry job has the permission too, but not the `pypi`
+      # environment, so PyPI would not accept it.
       id-token: write
     steps:
       # Pinned to commits, because whatever runs here can publish in our name.
@@ -103,3 +121,38 @@ jobs:
           path: dist
 
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  registry:
+    needs: [tests, build, pypi]
+    # After a successful upload, or with the upload skipped because it happened earlier.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main'
+      && needs.tests.result == 'success' && needs.build.result == 'success'
+      && ((inputs.target == 'PyPI and the MCP registry' && needs.pypi.result == 'success')
+      || inputs.target == 'the MCP registry only')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Proves to the registry that this run belongs to the owner of io.github.Kagamashi.
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Wait until PyPI serves this version
+        # The registry reads the package's description from PyPI to check who owns it.
+        run: |
+          version="$(jq -r '.packages[0].version' server.json)"
+          for attempt in $(seq 30); do
+            curl -sf -o /dev/null "https://pypi.org/pypi/release-radar-mcp/$version/json" && exit 0
+            echo "Not there yet ($attempt)"
+            sleep 10
+          done
+          echo "::error::PyPI does not serve $version after five minutes. Run this job again."
+          exit 1
+
+      - name: Publish to the MCP registry
+        run: |
+          .github/scripts/get-mcp-publisher.sh
+          ./mcp-publisher login github-oidc
+          # Without the flag, a re-run after a lost answer would fail forever.
+          ./mcp-publisher publish --skip-existing server.json

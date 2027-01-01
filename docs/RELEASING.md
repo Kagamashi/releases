@@ -29,18 +29,29 @@ under "Add a new pending publisher" choose GitHub and enter exactly:
 The project does not have to exist; the first upload creates it. A pending publisher does not
 reserve the name, so do this shortly before the first release.
 
+The [MCP registry](https://registry.modelcontextprotocol.io) needs no setup. It accepts the
+GitHub identity of the workflow run, which covers every name under `io.github.Kagamashi/`.
+
 ## Every release
 
-1. Raise `__version__` in `release_radar_mcp/__init__.py` and merge it to `main`. The first
-   release can go out as it is, `2.0.0`. PyPI accepts each version only once.
+1. Raise the version in `release_radar_mcp/__init__.py` and twice in `server.json`, and merge
+   it to `main`. A test fails if they differ. The first release can go out as it is, `2.0.0`.
+   PyPI accepts each version only once.
 2. Actions → **Release the MCP server** → Run workflow, on `main`, with that version and the
    target `nothing (rehearsal)`. This runs the tests, builds the package and calls the three
    tools through a real MCP client.
-3. Run it again with the target `PyPI`, and approve the deployment.
-4. Check it: `uvx release-radar-mcp@latest --version`.
+3. Run it again with the target `PyPI and the MCP registry`, and approve the deployment.
+4. Check it: `uvx release-radar-mcp@latest --version`, and
+   <https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Kagamashi>.
+5. After the first release, change the quickstart in `README.md` to `uvx release-radar-mcp`.
+
+If PyPI worked and the registry did not, use "Re-run failed jobs", or start a new run with the
+target `the MCP registry only`. That target does not ask for approval: it publishes at once.
 
 If the `pypi` job fails, correct the cause and use "Re-run failed jobs" on that same run. A new
 run stops early if one of the two files has already arrived.
 
 If an upload was a mistake, yank the version on PyPI and release a higher one. A file cannot be
-replaced.
+replaced. The registry does not notice a yank. Hide the entry there with
+`mcp-publisher login github` and then `mcp-publisher status --status deleted --message "…"
+io.github.Kagamashi/release-radar <version>`.
