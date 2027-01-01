@@ -9,6 +9,8 @@ on:
       - "state/**"
   pull_request:
   workflow_dispatch:
+  # The release workflow runs all of this first.
+  workflow_call:
 
 permissions:
   contents: read

@@ -72,6 +72,14 @@ failed with `No module named 'mcp'`, because the default install had no dependen
 `mcp` extra alone failed with `No module named 'bs4'`, because the HTTP helper lived inside the
 package of scrapers. CI installed every extra, so it saw neither.
 
+### Releases are started by hand, and rehearse by default
+
+`.github/workflows/release.yaml` has no push or tag trigger. Its default target publishes
+nothing, so the whole build can be tried at any time. The job that publishes gets the OIDC
+permission alone, runs no code from the repository, and uses actions pinned to commits. There
+is no PyPI token anywhere. A tag is not created: PyPI's attestation already records the commit
+each file was built from.
+
 ### The first version will be 2.0.0
 
 The version in `release_radar_mcp/__init__.py`, which the build reads. It is the server's

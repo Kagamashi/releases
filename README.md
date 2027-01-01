@@ -375,6 +375,8 @@ generated so Pages serves the files as-is.
   installs it into an empty environment on Linux, macOS and Windows and calls all three tools
   through a real MCP client: online, offline with a cache, and offline without one
   (`scripts/check_wheel.py`). That job does use the network.
+- **Releasing the MCP server** is a workflow started by hand that publishes nothing by
+  default: [docs/RELEASING.md](docs/RELEASING.md).
 - **Secrets:** `pre-commit install` once per clone wires up gitleaks, ruff and the usual
   hygiene hooks. Configuration goes through `.env` (see `.env.example`), never the repo.
 - **The build is reproducible on purpose.** Pages and data files are only rewritten when
