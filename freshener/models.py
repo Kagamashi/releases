@@ -44,10 +44,10 @@ class Source:
     enabled: bool = True
     fragile: bool = False
 
-    # The endoflife.date product id, when it differs from `id` (or when the
-    # automatic alias lookup would guess wrong). Empty means "resolve it from the
-    # endoflife.date index"; a product that simply isn't tracked there yields no
-    # EOL data and the MCP server says so rather than inventing a verdict.
+    # The endoflife.date product id, or "none" when the product is known not to be
+    # tracked there. Every entry in sources.yaml states one or the other. Empty
+    # means "nobody has checked": the MCP server then guesses from the
+    # endoflife.date index, which can change without this repository noticing.
     eol_product: str = ""
 
     # kind: github

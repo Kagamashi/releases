@@ -34,13 +34,15 @@ so no system Python is implied.
 ### The server reads committed data, not live APIs
 
 `list_tools` and `get_latest_release` answer from `docs/data/releases.json` — which the
-pipeline already refreshes twice a day — via `freshener`'s own `Store` and `retained_for`.
+pipeline already maintains — via `freshener`'s own `Store` and `retained_for`.
 That makes them free: no network, no `GITHUB_TOKEN`, no rate limit, and no way for a burst
 of agent traffic to exhaust the 60-requests-an-hour anonymous GitHub budget that the fetch
 stage depends on.
 
-The cost is staleness bounded by twelve hours, which every answer reports (`data_age_hours`,
-`checked_at`) rather than hiding. A live GitHub fallback exists behind `--allow-live` /
+The cost is staleness: twelve hours at most while the twice-daily schedule runs, unbounded
+while it is paused (since 2026-12-31). `get_latest_release` returns
+`checked_at`, the date of the newest release in the data: a lower bound on the last run, not
+the run itself. A live GitHub fallback exists behind `--allow-live` /
 `RELEASE_RADAR_ALLOW_LIVE`; it is off by default because an offline tool that becomes a
 network client on a caller's behalf is a different thing from what the user installed.
 
@@ -60,6 +62,22 @@ conditional requests through `freshener.sources.base.FetchContext` (which alread
 `state/eol_cache.json` — git-ignored, because it is a client cache, not pipeline state.
 A failure, timeout or outage degrades to `eol: null` and a stale cache entry is preferred
 over none; the tool call still succeeds.
+
+### Every source declares its endoflife.date product, or `none`
+
+Audited 2027-01-01 against all 489 products. Ten of the 38 sources have an entry
+(`airflow` → `apache-airflow`, `spark` → `apache-spark`, and `dbt-core`, `duckdb`,
+`elasticsearch`, `kubernetes`, `keda`, `istio`, `argo-cd`, `terraform` under their own
+names). The other 28 are marked `eol_product: none`, and a test fails if a new source states
+neither.
+
+The automatic lookup happened to get all ten right, but it follows an index we do not
+control: a new product or alias could attach itself to one of our sources unnoticed, and a
+confidently wrong end-of-life verdict is the worst thing this server can return.
+
+`claude` and `openai-api-models` exist there and are deliberately **not** mapped. Their
+cycles are model names, which `versions.normalize` would read as numbers — `claude-opus-4-5`
+becomes version 5. They are the right source for a separate model-lifecycle tool (#4).
 
 ### `unknown` is a real answer
 

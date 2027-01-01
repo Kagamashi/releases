@@ -110,7 +110,8 @@ sources.yaml ──► fetch ──► store ──► summarize ──► build
 ```
 
 Everything is a static artefact committed to the repo — there is no backend, no database
-and no hosting cost. GitHub Actions runs the pipeline twice a day.
+and no hosting cost. GitHub Actions runs the pipeline — twice a day
+when the schedule is on, by manual dispatch only while the project is paused.
 
 ---
 
@@ -158,6 +159,7 @@ One entry in [`sources.yaml`](sources.yaml) — nothing else to change.
     repo: acme/my-tool
     category: data              # must exist in settings.yaml
     tags: [orchestration]
+    eol_product: none           # endoflife.date product id, or none if it has no entry
 ```
 
 **`kind: github`** — reads GitHub Releases. Drafts, pre-releases and hotfixes are skipped.
@@ -322,8 +324,9 @@ generated so Pages serves the files as-is.
 
 ## Operations
 
-- **Schedule:** `.github/workflows/update.yaml` runs at 06:00 and 14:00 UTC, with a
-  `concurrency` group so the two runs cannot race on the push.
+- **Schedule:** currently off — `.github/workflows/update.yaml` is manual dispatch only.
+  With its two cron lines uncommented it runs at 06:00 and 14:00 UTC, with a `concurrency`
+  group so the two runs cannot race on the push.
 - **Failing sources** never break a run: the site keeps serving the last known good data,
   the footer says which sources are stale, and the workflow opens (or comments on) an issue
   labelled `source-failure`.

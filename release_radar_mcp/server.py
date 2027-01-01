@@ -5,7 +5,7 @@
     check_version(tool, version)     am I outdated - and is what I run still supported
 
 Answers come from the data this repository already publishes (`docs/data/releases.json`,
-refreshed twice a day by GitHub Actions), so `list_tools` and `get_latest_release`
+as of the last "Refresh releases" run), so `list_tools` and `get_latest_release`
 make no network calls at all. `check_version` adds one cached endoflife.date lookup
 for the support verdict.
 """
@@ -44,8 +44,9 @@ mcp = MCPServer(
         "vendors and more. Use `list_tools` to discover what is tracked, "
         "`get_latest_release` for the newest version of one tool, and `check_version` to "
         "judge whether a version someone is running is current, behind, or past its "
-        "end of life. Version data is refreshed twice a day; every answer carries the "
-        "age of the data it came from."
+        "end of life. Version data is only as fresh as the last pipeline run, which "
+        "may be days ago: `checked_at` in `get_latest_release` is the date of the newest "
+        "release in the data, so the last run was no earlier than that."
     ),
 )
 
@@ -105,7 +106,12 @@ class LatestRelease(BaseModel):
     headline: str | None = Field(description="One-line summary, when one has been generated.")
     tldr: list[str] = Field(description="3-5 bullets, when a summary has been generated.")
     data_age_hours: float = Field(description="How long ago this release was published, in hours.")
-    checked_at: str = Field(description="When the pipeline last refreshed this data.")
+    checked_at: str = Field(
+        description=(
+            "Date of the newest release in the whole catalogue. The pipeline last ran "
+            "no earlier than this; it may have run later and found nothing new."
+        )
+    )
 
 
 class EolStatus(BaseModel):
@@ -287,7 +293,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             advice=(
                 f"{version} is newer than the latest release Release Radar has seen "
                 f"({latest.version}). It may be a pre-release, or the catalogue may be "
-                "behind - it refreshes twice a day."
+                f"behind - the newest release it holds is from {snap.generated_at[:10]}."
             ),
             reason=None,
             **base,
