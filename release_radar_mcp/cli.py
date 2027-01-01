@@ -32,15 +32,6 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Project root to read sources.yaml and docs/data from (default: the repository).",
     )
-    parser.add_argument(
-        "--allow-live",
-        action="store_true",
-        help=(
-            "Permit live upstream lookups for tools absent from the catalogue. "
-            "Off by default: it turns an offline server into one that makes network "
-            "calls on a caller's behalf."
-        ),
-    )
     parser.add_argument("-v", "--verbose", action="store_true")
     return parser
 
@@ -52,8 +43,6 @@ def main(argv: list[str] | None = None) -> int:
     # and FRESHENER_ROOT is how freshener.config locates the project.
     if args.root:
         os.environ["FRESHENER_ROOT"] = args.root
-    if args.allow_live:
-        os.environ["RELEASE_RADAR_ALLOW_LIVE"] = "1"
 
     # stdout is the wire on stdio - every log record must go to stderr.
     logging.basicConfig(
