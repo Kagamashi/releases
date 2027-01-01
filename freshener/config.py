@@ -83,6 +83,10 @@ class Paths:
         return self.data / "history.json"
 
     @property
+    def status_json(self) -> Path:
+        return self.data / "status.json"
+
+    @property
     def summaries(self) -> Path:
         return self.root / "data" / "summaries"
 

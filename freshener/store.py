@@ -197,7 +197,7 @@ class Store:
         )
         # Per-run liveness lives in its own small file instead.
         _write_json(
-            cfg.paths.data / "status.json",
+            cfg.paths.status_json,
             {"checked_at": generated_at, "sources": source_status},
         )
         return payload

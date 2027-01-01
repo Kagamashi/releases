@@ -9,11 +9,13 @@ is not what these tests are about.
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 from mcp import Client
 
+from freshener.store import iso
 from release_radar_mcp import server as srv
 from release_radar_mcp.catalog import Catalog
 from release_radar_mcp.eol import EolInfo
@@ -112,6 +114,20 @@ RELEASES = [
 ]
 
 
+def _ago(**delta) -> str:
+    return iso(datetime.now(UTC) - timedelta(**delta))
+
+
+def _status(checked_at: str | None, status: str = "ok") -> dict:
+    return {"status": status, "checked_at": checked_at, "items": 5, "new": 0, "message": ""}
+
+
+def _write_status(project: Path, payload) -> None:
+    """Write status.json: a dict as JSON, a string verbatim (for malformed files)."""
+    text = payload if isinstance(payload, str) else json.dumps(payload)
+    (project / "docs" / "data" / "status.json").write_text(text, encoding="utf-8")
+
+
 class FakeEol:
     """Stands in for EolClient. Returns whatever the test queued, never calls out."""
 
@@ -144,6 +160,15 @@ def project(tmp_path: Path) -> Path:
             }
         ),
         encoding="utf-8",
+    )
+    # Healthy by default: every source checked an hour ago.
+    checked = _ago(hours=1)
+    _write_status(
+        tmp_path,
+        {
+            "checked_at": checked,
+            "sources": {s: _status(checked) for s in ("demo-tool", "other-tool", "demo-feed")},
+        },
     )
     return tmp_path
 
@@ -341,3 +366,176 @@ async def test_catalogue_reloads_when_the_data_file_changes(client: Client, proj
 
     after = _payload(await client.call_tool("get_latest_release", {"tool": "demo-tool"}))
     assert after["version"] == "v2.1.0"
+
+
+# ------------------------------------------------------------------- freshness
+CAVEAT = "may be missing"
+
+
+async def _both(client: Client, tool: str = "demo-tool", version: str = "2.0.1"):
+    latest = _payload(await client.call_tool("get_latest_release", {"tool": tool}))
+    check = _payload(await client.call_tool("check_version", {"tool": tool, "version": version}))
+    return latest, check
+
+
+@pytest.mark.anyio
+async def test_both_tools_return_the_sources_own_check_time(client: Client, project: Path) -> None:
+    # Not the run's time, not another source's, and not the newest release's date.
+    mine = _ago(hours=5)
+    _write_status(
+        project,
+        {
+            "checked_at": _ago(hours=1),
+            "sources": {"demo-tool": _status(mine), "other-tool": _status(_ago(hours=2))},
+        },
+    )
+    latest, check = await _both(client)
+    assert latest["checked_at"] == mine
+    assert check["checked_at"] == mine
+    assert check["status"] == "latest"
+    assert CAVEAT not in check["advice"]
+
+
+@pytest.mark.anyio
+async def test_a_304_counts_as_a_successful_check(client: Client, project: Path) -> None:
+    when = _ago(hours=3)
+    _write_status(
+        project, {"checked_at": when, "sources": {"demo-tool": _status(when, "not_modified")}}
+    )
+    latest, check = await _both(client)
+    assert latest["checked_at"] == check["checked_at"] == when
+    assert CAVEAT not in check["advice"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("version", "status"),
+    [("2.0.1", "latest"), ("1.1.0", "outdated"), ("9.9.9", "ahead"), ("nightly", "unknown")],
+)
+async def test_old_data_is_called_out_whatever_the_verdict(
+    client: Client, project: Path, version: str, status: str
+) -> None:
+    when = _ago(days=12, hours=1)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(when)}})
+    _, check = await _both(client, version=version)
+    assert check["status"] == status
+    assert "12 days ago" in check["advice"]
+    assert when[:10] in check["advice"]
+    assert CAVEAT in check["advice"]
+
+
+@pytest.mark.anyio
+async def test_old_data_is_called_out_on_an_end_of_life_verdict(
+    client: Client, project: Path, eol: FakeEol
+) -> None:
+    eol.answers["demo-tool"] = EolInfo(
+        product="demo-tool",
+        cycle="1.1",
+        is_eol=True,
+        eol_from="2026-01-01",
+        is_maintained=False,
+        is_lts=False,
+        latest_in_cycle="1.1.9",
+        link=None,
+    )
+    when = _ago(days=12, hours=1)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(when)}})
+    _, check = await _both(client, version="1.1.0")
+    assert check["status"] == "end_of_life"
+    assert "end of life" in check["advice"] and "12 days ago" in check["advice"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(("hours", "stale"), [(47, False), (49, True)])
+async def test_the_caveat_starts_after_two_days(
+    client: Client, project: Path, hours: int, stale: bool
+) -> None:
+    when = _ago(hours=hours)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(when)}})
+    _, check = await _both(client)
+    assert (CAVEAT in check["advice"]) is stale
+
+
+@pytest.mark.anyio
+async def test_a_failed_check_is_not_reported_as_a_check(client: Client, project: Path) -> None:
+    # The pipeline stamps failures too, but the releases on disk were not refreshed.
+    when = _ago(hours=1)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(when, "error")}})
+    latest, check = await _both(client)
+    assert latest["checked_at"] is None
+    assert check["checked_at"] is None
+    assert "failed" in check["advice"] and when[:10] in check["advice"]
+
+
+@pytest.mark.anyio
+async def test_a_source_the_last_run_skipped_does_not_borrow_its_time(
+    client: Client, project: Path
+) -> None:
+    # `fetch --source other-tool` leaves a status file naming only that source.
+    when = _ago(hours=1)
+    _write_status(project, {"checked_at": when, "sources": {"other-tool": _status(when)}})
+    latest, check = await _both(client)
+    assert latest["checked_at"] is None
+    assert check["checked_at"] is None
+    assert "not known when" in check["advice"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("own", [None, "yesterday", 5])
+async def test_the_run_time_stands_in_for_an_unreadable_source_time(
+    client: Client, project: Path, own
+) -> None:
+    when = _ago(hours=1)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(own)}})
+    latest, check = await _both(client)
+    assert latest["checked_at"] == check["checked_at"] == when
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    "payload",
+    [
+        None,
+        "",
+        "{not json",
+        "[]",
+        {"checked_at": "2026-12-31T20:50:29Z"},
+        {"checked_at": 5, "sources": []},
+        {"checked_at": None, "sources": {"demo-tool": "ok"}},
+        {"checked_at": None, "sources": {"demo-tool": {"status": "ok"}}},
+        {"checked_at": "2026-12-31T20:50:29Z", "sources": {"demo-tool": {"status": ["ok"]}}},
+    ],
+)
+async def test_an_unusable_status_file_means_unknown_not_an_error(
+    client: Client, project: Path, payload
+) -> None:
+    if payload is None:
+        (project / "docs" / "data" / "status.json").unlink()
+    else:
+        _write_status(project, payload)
+    latest, check = await _both(client)
+    assert latest["version"] == "v2.0.1"
+    assert latest["checked_at"] is None
+    assert check["status"] == "latest"
+    assert check["checked_at"] is None
+    assert "not known when" in check["advice"]
+
+
+@pytest.mark.anyio
+async def test_a_status_file_that_is_not_text_means_unknown(client: Client, project: Path) -> None:
+    (project / "docs" / "data" / "status.json").write_bytes(b"\xff\xfe\x00")
+    latest, _ = await _both(client)
+    assert latest["checked_at"] is None
+
+
+@pytest.mark.anyio
+async def test_check_time_reloads_when_only_the_status_file_changes(
+    client: Client, project: Path
+) -> None:
+    # A run that finds nothing new rewrites status.json and leaves releases.json alone.
+    before, _ = await _both(client)
+    when = _ago(minutes=1)
+    _write_status(project, {"checked_at": when, "sources": {"demo-tool": _status(when)}})
+    after, _ = await _both(client)
+    assert before["checked_at"] != when
+    assert after["checked_at"] == when

@@ -14,17 +14,17 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
 
 from freshener.models import ReleaseItem, Source
-from freshener.store import parse_iso
+from freshener.store import iso, parse_iso
 
 from . import __version__
-from .catalog import Catalog, ResolutionError, Snapshot
+from .catalog import Catalog, ResolutionError, Snapshot, SourceCheck
 from .eol import EolClient, EolInfo
 from .versions import compare, normalize
 
@@ -33,6 +33,12 @@ log = logging.getLogger(__name__)
 # How many intermediate releases to enumerate in a check_version answer. Enough to
 # see what is coming, short enough that the model does not drown in a changelog.
 MAX_MISSED = 10
+
+# How old the last check may be before check_version says so in its advice. The
+# schedule runs at 06:00 and 14:00 UTC, so healthy data is at most about 16 hours old.
+# Passing 48 hours takes three missed runs in a row: one failed or delayed run does not
+# put a caveat on every answer, but a paused schedule does after two days.
+STALE_AFTER = timedelta(hours=48)
 
 mcp = MCPServer(
     "Release Radar",
@@ -44,9 +50,11 @@ mcp = MCPServer(
         "vendors and more. Use `list_tools` to discover what is tracked, "
         "`get_latest_release` for the newest version of one tool, and `check_version` to "
         "judge whether a version someone is running is current, behind, or past its "
-        "end of life. Version data is only as fresh as the last pipeline run, which "
-        "may be days ago: `checked_at` in `get_latest_release` is the date of the newest "
-        "release in the data, so the last run was no earlier than that."
+        "end of life. Version data is only as fresh as the last time the pipeline "
+        "checked that tool, which may be days or weeks ago: both `get_latest_release` "
+        "and `check_version` return that time as `checked_at`. Anything released since "
+        "is missing from the answer, so when `checked_at` is old or null, say so "
+        "instead of presenting the version as current."
     ),
 )
 
@@ -62,6 +70,13 @@ def _eol_client(snap: Snapshot) -> EolClient:
 
 
 # --------------------------------------------------------------------- schemas
+CHECKED_AT = (
+    "When this tool's upstream was last successfully checked, ISO-8601 UTC. Releases "
+    "published after this are not in the answer. None when that is not known: the last "
+    "check failed, or none is recorded."
+)
+
+
 class TrackedTool(BaseModel):
     """One entry in the catalogue."""
 
@@ -106,12 +121,7 @@ class LatestRelease(BaseModel):
     headline: str | None = Field(description="One-line summary, when one has been generated.")
     tldr: list[str] = Field(description="3-5 bullets, when a summary has been generated.")
     data_age_hours: float = Field(description="How long ago this release was published, in hours.")
-    checked_at: str = Field(
-        description=(
-            "Date of the newest release in the whole catalogue. The pipeline last ran "
-            "no earlier than this; it may have run later and found nothing new."
-        )
-    )
+    checked_at: str | None = Field(description=CHECKED_AT)
 
 
 class EolStatus(BaseModel):
@@ -145,7 +155,14 @@ class VersionCheck(BaseModel):
     )
     eol: EolStatus | None
     permalink: str | None
-    advice: str = Field(description="One sentence a human can act on.")
+    checked_at: str | None = Field(description=CHECKED_AT)
+    advice: str = Field(
+        description=(
+            "What a human should do, in a sentence or two. Ends with a caveat when the "
+            f"data is more than {STALE_AFTER.days} days old or its age is unknown; pass "
+            "that on."
+        )
+    )
     reason: str | None = Field(description="Why the status is 'unknown', when it is.")
 
 
@@ -216,7 +233,7 @@ def get_latest_release(tool: str) -> LatestRelease:
         headline=summary.get("headline") or None,
         tldr=list(summary.get("tldr") or []),
         data_age_hours=_age_hours(item.published_at),
-        checked_at=snap.generated_at,
+        checked_at=_checked_at(snap.check(source.id)),
     )
 
 
@@ -235,12 +252,20 @@ def check_version(tool: str, version: str) -> VersionCheck:
     When the versions cannot be compared - some sources publish dated changelog
     entries rather than version numbers - the status is `unknown` and `reason`
     explains why. Do not report that as "up to date".
+
+    The comparison with the newest release, a `latest` verdict included, is as of
+    `checked_at`. When that is old or unknown, `advice` says so.
     """
     source, snap = _resolve(tool)
     items = snap.releases_by_source.get(source.id) or []
     latest = items[0] if items else None
     permalink = snap.permalink(latest) if latest else None
     eol = _lookup_eol(snap, source, version)
+    check = snap.check(source.id)
+    caveat = _freshness_caveat(check)
+
+    def advise(text: str) -> str:
+        return f"{text} {caveat}" if caveat else text
 
     base = {
         "tool_id": source.id,
@@ -250,6 +275,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
         "latest_released_at": latest.published_at if latest else None,
         "permalink": permalink,
         "eol": _eol_status(eol),
+        "checked_at": _checked_at(check),
     }
 
     if latest is None:
@@ -257,7 +283,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             status="unknown",
             releases_behind=None,
             missed_releases=[],
-            advice=(
+            advice=advise(
                 f"No releases recorded for {source.id} yet, so there is nothing to compare against."
             ),
             reason="The catalogue has no release for this source.",
@@ -275,7 +301,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             status="end_of_life" if eol and eol.is_eol else "unknown",
             releases_behind=None,
             missed_releases=[],
-            advice=(
+            advice=advise(
                 _eol_advice(source, version, eol)
                 if eol and eol.is_eol
                 else f"Could not compare {version!r} against {latest.version!r}; "
@@ -290,10 +316,9 @@ def check_version(tool: str, version: str) -> VersionCheck:
             status="ahead",
             releases_behind=0,
             missed_releases=[],
-            advice=(
+            advice=advise(
                 f"{version} is newer than the latest release Release Radar has seen "
-                f"({latest.version}). It may be a pre-release, or the catalogue may be "
-                f"behind - the newest release it holds is from {snap.generated_at[:10]}."
+                f"({latest.version}). It may be a pre-release, or the catalogue may be behind."
             ),
             reason=None,
             **base,
@@ -316,7 +341,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             status="end_of_life",
             releases_behind=len(missed),
             missed_releases=missed_models,
-            advice=_eol_advice(source, version, eol),
+            advice=advise(_eol_advice(source, version, eol)),
             reason=None,
             **base,
         )
@@ -326,7 +351,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
             status="latest",
             releases_behind=0,
             missed_releases=[],
-            advice=f"{source.name} {version} is the newest release tracked here.",
+            advice=advise(f"{source.name} {version} is the newest release tracked here."),
             reason=None,
             **base,
         )
@@ -335,7 +360,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
         status="outdated",
         releases_behind=len(missed),
         missed_releases=missed_models,
-        advice=_outdated_advice(source, version, latest, missed),
+        advice=advise(_outdated_advice(source, version, latest, missed)),
         reason=None,
         **base,
     )
@@ -396,6 +421,29 @@ def _outdated_advice(
     else:
         parts.append("None are flagged breaking or security-related.")
     return " ".join(parts)
+
+
+def _checked_at(check: SourceCheck) -> str | None:
+    return iso(check.checked_at) if check.checked_at else None
+
+
+def _freshness_caveat(check: SourceCheck) -> str | None:
+    """What to add to the advice when the data may no longer be current."""
+    if check.failed:
+        when = f" on {iso(check.attempted_at)[:10]}" if check.attempted_at else ""
+        return f"The last check for new releases{when} failed, so newer ones may be missing."
+    if check.checked_at is None:
+        return (
+            "It is not known when this tool was last checked for new releases, "
+            "so newer ones may be missing."
+        )
+    age = datetime.now(UTC) - check.checked_at
+    if age <= STALE_AFTER:
+        return None
+    return (
+        f"This tool was last checked for new releases {age.days} days ago "
+        f"({iso(check.checked_at)[:10]}), so newer ones may be missing."
+    )
 
 
 def _age_hours(published_at: str) -> float:

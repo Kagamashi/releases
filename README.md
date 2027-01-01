@@ -72,6 +72,10 @@ no network, no token, no rate limit. Only `check_version` reaches out, once, to
 `state/eol_cache.json`. If that lookup fails the tool still answers; the `eol` field is
 simply `null`.
 
+Reading from disk means the data can be old. `get_latest_release` and `check_version` both
+return `checked_at`, when that tool was last successfully checked (`null` if unknown), and
+the `check_version` advice says so once that is more than two days ago.
+
 Where a version cannot be compared — six sources publish dated changelog entries rather
 than version numbers — the status is `unknown` with a reason, never a guessed "outdated".
 
