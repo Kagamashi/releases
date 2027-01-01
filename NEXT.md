@@ -14,14 +14,16 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
   notes, `check_version` says so instead of calling it harmless.
 - **Catalogue:** 46 sources, one of them switched off. All the others were fetched for real. 17 have
   an endoflife.date product, 29 are `none`.
-- **Site:** the daily refresh runs at 05:23 UTC.
+- **Site:** the daily refresh runs at 05:23 UTC. A run by hand on 2027-01-01 brought in the eight
+  new sources without a failure.
+- **Release workflow:** a rehearsal on `main` passed. It publishes nothing.
 
 ## Untested
 
-- **Publishing.** The release workflow has never uploaded anything. `server.json` passes the
-  registry's own validator, offline.
+- **Publishing.** The upload to PyPI and the registry entry have never run. `server.json` passes
+  the registry's own validator, offline.
 - **AI summaries on Azure.** The real SDK client was tested against a mocked endpoint only.
-- **The first scheduled refresh** since the pause, and the first one with the eight new sources.
+- **The first scheduled refresh** since the pause. Only runs by hand have been seen to work.
 
 ## Walls: what only you can do
 
@@ -30,8 +32,8 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
    2. On <https://pypi.org/manage/account/publishing/>, add a pending publisher: project
       `release-radar-mcp`, owner `Kagamashi`, repository `release-radar`, workflow `release.yaml`,
       environment `pypi`.
-   3. Run **Release the MCP server** on `main`, version `2.0.0`, first as a rehearsal and then with
-      the target `PyPI and the MCP registry`.
+   3. Run **Release the MCP server** on `main`, version `2.0.0`, with the target `PyPI and the MCP
+      registry`, and approve it.
 2. **MCP registry** (#5). No setup of its own; the same run does it after PyPI.
 3. **AI summaries**, after 11 January. Details and costs are in the README, "AI summaries".
    1. Deploy Claude Haiku 5.5 in Foundry. Keep the name `claude-haiku-5-5`, or put your name in
