@@ -370,7 +370,7 @@ generated so Pages serves the files as-is.
 - **Retention** is set in `settings.yaml`: `docs/data/releases.json` holds 180 days
   (15 per source) and `docs/data/history.json` a year (40 per source). The three newest
   entries of every source are always kept, so a dormant tool still shows its current version.
-- **Tests:** `uv run pytest -q` — no network, run on every PR against Python 3.12 and 3.13,
+- **Tests:** `uv run pytest -q` — no network, run on every PR against Python 3.11 to 3.13,
   alongside `ruff check` and a gitleaks scan of the full history. A second job builds the wheel,
   installs it into an empty environment on Linux, macOS and Windows and calls all three tools
   through a real MCP client: online, offline with a cache, and offline without one
