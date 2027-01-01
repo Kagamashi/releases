@@ -314,11 +314,19 @@ def test_no_releases_means_no_latest() -> None:
         ),
         ("## What's changed\n\n- Bug fixes and reliability improvements\n", True),
         ("Fixes CVE-2026-0001.", True),
+        (
+            "## [3.76.0](https://github.com/x) (2026-12-23)\n\n* **api:** show inherited limits "
+            "([#1](https://github.com/x))",
+            True,
+        ),
     ],
 )
 def test_a_link_to_the_notes_is_not_notes(body: str, expected: bool) -> None:
     release = ReleaseItem.from_dict(_release("x", "X", "1.0", "2026-12-01T10:00:00Z", body=body))
     assert srv._has_notes(release) is expected
+    # Grafana's security releases are a heading, a link and a list of CVE numbers.
+    release.flags["security"] = True
+    assert srv._has_notes(release) is True
 
 
 @pytest.mark.anyio

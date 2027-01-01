@@ -12,7 +12,8 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
   three tools through a real MCP client: online, offline with a cache, offline without one.
 - **Answers:** "latest" is the highest stable version, not the newest date. When a release has no
   notes, `check_version` says so instead of calling it harmless.
-- **Catalogue:** 46 sources, each fetched for real; 17 have an endoflife.date product, 29 are `none`.
+- **Catalogue:** 46 sources, one of them switched off. All the others were fetched for real. 17 have
+  an endoflife.date product, 29 are `none`.
 - **Site:** the daily refresh runs at 05:23 UTC.
 
 ## Untested
@@ -41,7 +42,7 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
       the results. Expect up to about 80 waiting by then. Each run takes 25 at most, for under $0.10.
 
 Scheduled e-mail digests are still off. If you send one in the first days after the new sources
-arrive, it will list about 50 of their older releases as new.
+arrive, it will announce some 40 to 60 of their older releases as new.
 
 ## First step next session
 

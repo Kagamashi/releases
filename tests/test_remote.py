@@ -384,6 +384,7 @@ class NotJson(FakeResponse):
         _ok(_with_release(source_id=["demo-tool"])),
         _ok(_with_release(version=3.0)),
         _ok(_with_release(flags=None)),
+        _ok(_with_release(body=None)),
         _ok(_with_release(tags=[None])),
         _ok(_with_release(summary="text")),
         _ok(_with_source(name=None)),
@@ -393,7 +394,7 @@ class NotJson(FakeResponse):
     ids=[
         "html", "list", "empty", "schema", "no-sources", "bad-source", "bad-item", "null",
         "no-releases", "no-date", "number-date", "overflowing-date", "list-id", "number-version",
-        "null-flags", "null-tag", "text-summary", "null-name", "text-tags", "number-repo",
+        "null-flags", "null-body", "null-tag", "text-summary", "null-name", "text-tags", "number-repo",
     ],
 )
 def test_an_unusable_download_never_replaces_the_cache(open_remote, cache: Path, answer) -> None:
