@@ -15,9 +15,10 @@ from pathlib import Path
 import pytest
 from mcp import Client
 
+from freshener.models import ReleaseItem
 from freshener.store import iso
 from release_radar_mcp import server as srv
-from release_radar_mcp.catalog import Catalog
+from release_radar_mcp.catalog import Catalog, newest_version
 from release_radar_mcp.eol import EolInfo
 
 SETTINGS = """
@@ -273,7 +274,59 @@ async def test_a_name_with_no_near_match_says_so_plainly(client: Client) -> None
     assert "list_tools" in text
 
 
+@pytest.mark.parametrize(
+    ("newest_first", "expected"),
+    [
+        (["v8.19.27", "v9.5.9", "v9.6.0", "v9.4.10"], "v9.6.0"),  # a backport came later
+        (["v0.37.0rc1", "v0.36.0"], "v0.36.0"),  # pre-releases are not "stable"
+        (["v2.0.0rc2", "v2.0.0rc1"], "v2.0.0rc2"),  # unless there is nothing else
+        (["nightly", "v1.0.0"], "v1.0.0"),
+        (["", ""], ""),
+    ],
+)
+def test_latest_is_the_highest_stable_version(newest_first: list[str], expected: str) -> None:
+    items = [
+        ReleaseItem.from_dict(_release("demo-tool", "Demo Tool", v, f"2026-12-{20 - n}T10:00:00Z"))
+        for n, v in enumerate(newest_first)
+    ]
+    found = newest_version(items)
+    assert found.version == expected
+    if not expected:  # dated entries: the newest one
+        assert found is items[0]
+
+
+def test_no_releases_means_no_latest() -> None:
+    assert newest_version([]) is None
+
+
 # --------------------------------------------------------------- check_version
+@pytest.mark.anyio
+async def test_a_backport_is_neither_the_latest_nor_hides_it(
+    client: Client, project: Path
+) -> None:
+    backports = [
+        _release("demo-tool", "Demo Tool", f"v1.2.{n}", f"2026-12-{20 + n // 2}T{10 + n % 2}:00:00Z")
+        for n in range(1, 13)
+    ]
+    candidate = _release("demo-tool", "Demo Tool", "v2.1.0-rc1", "2026-12-30T10:00:00Z")
+    (project / "docs" / "data" / "releases.json").write_text(
+        json.dumps({"schema_version": 2, "releases": [candidate, *backports, *RELEASES]}),
+        encoding="utf-8",
+    )
+    latest = _payload(await client.call_tool("get_latest_release", {"tool": "demo-tool"}))
+    assert latest["version"] == "v2.0.1"
+
+    current = {"tool": "demo-tool", "version": "2.0.1"}
+    assert _payload(await client.call_tool("check_version", current))["status"] == "latest"
+
+    old = {"tool": "demo-tool", "version": "1.2.0"}
+    out = _payload(await client.call_tool("check_version", old))
+    assert out["status"] == "outdated"
+    # Twelve backports and two newer releases; the pre-release is not one of them.
+    assert out["releases_behind"] == 14
+    assert [r["version"] for r in out["missed_releases"]][:3] == ["v2.0.1", "v2.0.0", "v1.2.12"]
+
+
 @pytest.mark.anyio
 async def test_current_version_is_reported_as_latest(client: Client) -> None:
     out = _payload(

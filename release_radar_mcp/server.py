@@ -149,10 +149,13 @@ class VersionCheck(BaseModel):
     latest: str | None
     latest_released_at: str | None
     releases_behind: int | None = Field(
-        description="How many tracked releases are newer. None when not comparable."
+        description=("How many tracked releases have a higher version. None when not comparable.")
     )
     missed_releases: list[ReleaseSummary] = Field(
-        description=f"Up to {MAX_MISSED} releases between yours and the latest, newest first."
+        description=(
+            "The tracked releases above yours, up to the latest. At most "
+            f"{MAX_MISSED}, highest first."
+        )
     )
     eol: EolStatus | None
     permalink: str | None
@@ -207,8 +210,8 @@ def get_latest_release(tool: str) -> LatestRelease:
 
     `tool` is matched against ids, GitHub repos, display names, vendors, tags and
     categories, so "terraform", "hashicorp/terraform" and "Terraform" all reach the
-    same entry. Pre-releases, drafts and hotfix tags are excluded upstream, so what
-    comes back is the newest *stable* release.
+    same entry. What comes back is the highest *stable* version, which is not always the
+    most recently published one: projects keep patching older series after a new one.
 
     A name that matches more than one tool (a category like "k8s", or a tag several
     tools share) raises an error listing the candidates - call again with one of the
@@ -262,7 +265,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
     """
     source, snap = _resolve(tool)
     items = snap.releases_by_source.get(source.id) or []
-    latest = items[0] if items else None
+    latest = snap.latest(source.id)
     permalink = snap.permalink(latest) if latest else None
     eol = _lookup_eol(snap, source, version)
     check = snap.check(source.id)
@@ -328,7 +331,18 @@ def check_version(tool: str, version: str) -> VersionCheck:
             **base,
         )
 
-    missed = [i for i in items if (compare(i.version, version) or 0) > 0]
+    # Highest first, so that the latest leads and is never the one cut off. By date, a
+    # run of backports to older series would come before it.
+    missed = sorted(
+        (
+            i
+            for i in items
+            if (compare(i.version, version) or 0) > 0
+            and (compare(i.version, latest.version) or 0) <= 0
+        ),
+        key=lambda i: normalize(i.version),
+        reverse=True,
+    )
     missed_models = [
         ReleaseSummary(
             version=i.version,

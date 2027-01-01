@@ -45,6 +45,15 @@ To make this work, each entry under `sources` in `releases.json` now also carrie
 A checkout is recognised by `sources.yaml` and `docs/data/` next to the code. It behaves as
 before, without the network.
 
+### "Latest" is the highest stable version, not the newest date
+
+Projects that maintain several series publish backports, and a backport is often the most
+recent release. On 2027-01-01 the server answered Elasticsearch 8.19.27 (9.6.0 existed) and
+Argo CD 3.5.13 (3.6.7 existed), and told anyone on the real latest that they were "ahead".
+Helm, Grafana and containerd release the same way. So the server compares versions, skips
+pre-releases, and falls back to the date only for sources that have no versions at all.
+`missed_releases` is in the same order. The site still sorts by date: it is a news feed.
+
 ### One project, and the pipeline is a dependency group
 
 Splitting the repository into two projects would mean a second `pyproject.toml` and a third for
