@@ -1,7 +1,8 @@
 # Where this stands
 
 Paused 2026-12-31, mid-project, deliberately — not blocked on anything. Picked up on
-2027-01-01 for the end-of-life audit only; the refresh schedule is still off.
+2027-01-01 for the end-of-life audit and for making stale data visible; the refresh
+schedule is still off.
 
 ## Status
 
@@ -27,16 +28,18 @@ states neither.
 See `docs/DECISIONS.md` for the audit and for why `claude` and `openai-api-models` are not
 mapped.
 
+`get_latest_release` and `check_version` return `checked_at`, the last successful check of
+that source according to `docs/data/status.json`, or `null` when it is not known. The
+`check_version` advice adds a caveat once that is more than 48 hours ago, so with the
+schedule off every answer will carry one from two days after the last manual run.
+
 Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extras,
 `requires-python >=3.11`, CI on 3.12 and 3.13, ruff, and gitleaks in both pre-commit and CI.
 
-**Green:** 141 tests (no network), `ruff check` and `pre-commit run --all-files`.
+**Green:** 166 tests (no network), `ruff check` and `pre-commit run --all-files`.
 
 **Untested / unproven.**
 
-- `checked_at` is the date of the newest release in the data, not the time of the last
-  pipeline run, and `check_version` does not return it at all. While the schedule is off, a
-  `latest` verdict can be stale without saying so.
 - `--allow-live` / `RELEASE_RADAR_ALLOW_LIVE` is accepted but nothing reads it: the live
   GitHub fallback described in `docs/DECISIONS.md` does not exist.
 - `update.yaml` is now **manual dispatch only** (paused). The twice-daily cron is commented
@@ -44,11 +47,9 @@ Tooling is one `pyproject.toml` + `uv.lock` with `pipeline` / `mcp` / `dev` extr
 
 ## Next steps
 
-1. **Make staleness visible.** Return the real time of the last run from `get_latest_release`
-   and `check_version` (`docs/data/status.json` says when each source was last checked).
-2. **Implement or remove `--allow-live`.** Today it promises something that does not happen.
-3. **Re-enable the cron in `update.yaml`** when the project resumes.
-4. **PyPI** (#3), which unblocks the registry listing (#5).
+1. **Implement or remove `--allow-live`.** Today it promises something that does not happen.
+2. **Re-enable the cron in `update.yaml`** when the project resumes.
+3. **PyPI** (#3), which unblocks the registry listing (#5).
 
 ## Waiting for you
 
@@ -76,4 +77,4 @@ claude mcp add --scope project release-radar -- uv run --directory "$PWD" releas
 Open issues: #3 PyPI · #4 catalogue + EOL coverage · #5 MCP registry · #6 commit metadata ·
 #7 ruff format.
 
-**Model:** any current Claude. Steps 1–3 are routine; the #3 design work is worth Opus.
+**Model:** any current Claude. Steps 1–2 are routine; the #3 design work is worth Opus.

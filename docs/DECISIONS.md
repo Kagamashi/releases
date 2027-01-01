@@ -40,11 +40,33 @@ of agent traffic to exhaust the 60-requests-an-hour anonymous GitHub budget that
 stage depends on.
 
 The cost is staleness: twelve hours at most while the twice-daily schedule runs, unbounded
-while it is paused (since 2026-12-31). `get_latest_release` returns
-`checked_at`, the date of the newest release in the data: a lower bound on the last run, not
-the run itself. A live GitHub fallback exists behind `--allow-live` /
+while it is paused (since 2026-12-31). The answers say how old they are; see the next
+entry. A live GitHub fallback exists behind `--allow-live` /
 `RELEASE_RADAR_ALLOW_LIVE`; it is off by default because an offline tool that becomes a
 network client on a caller's behalf is a different thing from what the user installed.
+
+### Answers carry the time the tool was last checked
+
+Decided 2027-01-01. `get_latest_release` and `check_version` return `checked_at`, read from
+`docs/data/status.json`. It used to be the date of the newest release in the catalogue, and
+only in `get_latest_release`, so `check_version` could answer `latest` from old data without
+any sign of it.
+
+It is the time of the last *successful* check of that one source, and `null` when that is
+not known:
+
+- **The last check failed.** The pipeline stamps failed attempts too, but the releases on
+  disk were not refreshed. Returning that time would make stale data look fresh.
+- **The source is not in the file.** `fetch --source <id>` rewrites `status.json` with only
+  the sources it touched, so the run's top-level time says nothing about the others. That
+  time is used only for a source the run did cover but whose own timestamp is unreadable.
+- **The file is missing or malformed.** The tool call still succeeds.
+
+`check_version` adds a caveat to `advice` when the check is more than 48 hours old, failed,
+or unknown. The schedule's longest gap is 16 hours, so passing 48 takes three missed runs
+in a row: one failed run stays quiet, a paused schedule does not. The `status` itself does
+not change, because "the newest release we know of" is still true and useful; the caveat
+says what it does not cover.
 
 ### Only `check_version` goes to the network, and never fatally
 

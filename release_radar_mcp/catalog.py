@@ -1,8 +1,9 @@
 """The tracked-tool catalogue, and turning what an agent typed into one of its entries.
 
 Everything here reads the artefacts the pipeline already commits - `sources.yaml`
-for the catalogue and `docs/data/releases.json` for the releases - so a tool call
-costs a dict lookup, not a network round trip, an API token or a rate-limit budget.
+for the catalogue, `docs/data/releases.json` for the releases and
+`docs/data/status.json` for when each source was last checked - so a tool call costs
+a dict lookup, not a network round trip, an API token or a rate-limit budget.
 """
 
 from __future__ import annotations
@@ -11,20 +12,45 @@ import difflib
 import logging
 import threading
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from freshener.config import Config, load_config
 from freshener.models import ReleaseItem, Source
-from freshener.store import Store, retained_for
+from freshener.store import Store, load_json, parse_iso, retained_for
 
 log = logging.getLogger(__name__)
 
 # How many candidates to name when a query is ambiguous or missed.
 SUGGESTIONS = 6
 
+# The pipeline statuses that mean upstream answered. "not_modified" is a 304: a
+# real check that confirmed there is nothing new.
+CHECKED = ("ok", "not_modified")
+FAILED = "error"
+
 
 class ResolutionError(LookupError):
     """A tool name could not be resolved to exactly one tracked source."""
+
+
+@dataclass(frozen=True)
+class SourceCheck:
+    """The pipeline's most recent attempt to check one source.
+
+    The pipeline stamps an attempt whether or not it worked, and a failed one leaves
+    the old releases in place. So the time of a failure is kept apart: it must never
+    be reported as the time the data was last known to be current.
+    """
+
+    attempted_at: datetime | None = None
+    failed: bool = False
+
+    @property
+    def checked_at(self) -> datetime | None:
+        """When upstream was last seen to answer, or None when that is not known."""
+        return None if self.failed else self.attempted_at
 
 
 @dataclass(frozen=True)
@@ -33,7 +59,7 @@ class Snapshot:
 
     config: Config
     releases_by_source: dict[str, list[ReleaseItem]]
-    generated_at: str
+    checks: dict[str, SourceCheck]
 
     def sources(self) -> list[Source]:
         return self.config.enabled_sources()
@@ -42,9 +68,47 @@ class Snapshot:
         items = self.releases_by_source.get(source_id) or []
         return items[0] if items else None
 
+    def check(self, source_id: str) -> SourceCheck:
+        return self.checks.get(source_id) or SourceCheck()
+
     def permalink(self, item: ReleaseItem) -> str:
         base = self.config.base_url
         return f"{base}/{item.path}" if base else item.path
+
+
+def load_checks(path: Path) -> dict[str, SourceCheck]:
+    """Read `status.json`, keeping whatever is usable and never raising.
+
+    A source with no entry stays absent rather than inheriting the run's own time:
+    `fetch --source <id>` rewrites this file with only the sources it touched, so
+    absence means "the last run did not check this". The run's time stands in only
+    for a source that run did cover but whose own timestamp is unreadable.
+    """
+    try:
+        data = load_json(path)
+    except (OSError, ValueError) as exc:
+        log.warning("cannot read %s: %s", path, exc)
+        return {}
+    if not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
+        log.warning("%s is missing or malformed; check times are unknown", path)
+        return {}
+
+    run_at = _moment(data.get("checked_at"))
+    checks: dict[str, SourceCheck] = {}
+    for source_id, entry in data["sources"].items():
+        # An outcome we do not recognise is neither a success nor a failure: leave the
+        # source out, so it reads as unknown.
+        if not isinstance(entry, dict) or entry.get("status") not in (*CHECKED, FAILED):
+            continue
+        checks[source_id] = SourceCheck(
+            attempted_at=_moment(entry.get("checked_at")) or run_at,
+            failed=entry["status"] == FAILED,
+        )
+    return checks
+
+
+def _moment(value: Any) -> datetime | None:
+    return parse_iso(value) if isinstance(value, str) else None
 
 
 class Catalog:
@@ -69,6 +133,7 @@ class Catalog:
             cfg.paths.root / "settings.yaml",
             cfg.paths.releases_json,
             cfg.paths.history_json,
+            cfg.paths.status_json,
         )
 
     @staticmethod
@@ -89,12 +154,10 @@ class Catalog:
             for items in by_source.values():
                 items.sort(key=lambda i: i.published_at, reverse=True)
 
-            latest_run = max(
-                (i.published_at for items in by_source.values() for i in items),
-                default="",
-            )
             self._snapshot = Snapshot(
-                config=cfg, releases_by_source=by_source, generated_at=latest_run
+                config=cfg,
+                releases_by_source=by_source,
+                checks=load_checks(cfg.paths.status_json),
             )
             self._stamp = stamp
             log.info(
