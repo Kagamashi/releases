@@ -3,51 +3,35 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "release-radar"
-version = "2.0.0"
-description = "Track what shipped in the tools you run - as a static site, and as an MCP server agents can query."
-readme = "README.md"
+# What is published is the MCP server; the site pipeline next to it never leaves this
+# repository. The plain name "release-radar" is not available: PyPI compares names
+# without separators and "releaseradar" exists.
+name = "release-radar-mcp"
+dynamic = ["version"]
+description = "MCP server that tells an agent the latest version of the tools you run, and whether yours is outdated or end-of-life."
+readme = "release_radar_mcp/README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Mikolaj Borecki" }]
 keywords = ["mcp", "model-context-protocol", "releases", "changelog", "end-of-life"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Software Development :: Version Control",
 ]
-# 3.11 is the floor the MCP Python SDK sets; CI exercises 3.12 and 3.13.
+# 3.11 is the floor the MCP Python SDK sets.
 requires-python = ">=3.11"
-dependencies = []
-
-[project.optional-dependencies]
-# The site pipeline: fetch -> summarize -> build -> notify.
-pipeline = [
-  "requests>=2.34.2",
-  "PyYAML>=6.0.5",
-  "Jinja2>=3.1.6",
-  "feedparser>=6.0.14",
-  "Markdown>=3.11.5",
-  "bleach>=6.4.0",
-  "beautifulsoup4>=4.15.0",
-  "Pillow>=13.0.0",
-  "pydantic>=2.14.4",
-  "anthropic>=2.25.0",
-]
-# The MCP server. Deliberately a small surface: it reads the data the pipeline
-# already committed, so it needs neither Jinja2 nor Pillow nor the Claude SDK.
-mcp = [
+# The server's dependencies and nothing else. Whatever the pipeline needs goes in the
+# group below, which is not part of the published metadata.
+dependencies = [
   "mcp>=2.4.1",
   "packaging>=24.2",
+  "pydantic>=2.14.4",
   "PyYAML>=6.0.5",
   "requests>=2.34.2",
-]
-dev = [
-  "pytest>=9.0.1",
-  "anyio>=4.7.0",
-  "ruff>=0.14.0",
 ]
 
 [project.scripts]
@@ -58,8 +42,63 @@ Homepage = "https://kagamashi.github.io/release-radar/"
 Source = "https://github.com/Kagamashi/release-radar"
 Issues = "https://github.com/Kagamashi/release-radar/issues"
 
+[dependency-groups]
+# The site pipeline: fetch -> summarize -> build -> notify.
+pipeline = [
+  "Jinja2>=3.1.6",
+  "feedparser>=6.0.14",
+  "Markdown>=3.11.5",
+  "bleach>=6.4.0",
+  "beautifulsoup4>=4.15.0",
+  "Pillow>=13.0.0",
+  "anthropic>=2.25.0",
+]
+dev = [
+  "pytest>=9.0.1",
+  "anyio>=4.7.0",
+  "ruff>=0.14.0",
+]
+
+[tool.uv]
+# `uv run release-radar-mcp` in a fresh clone installs the server and nothing more.
+# Everything else is asked for by name, or with `uv sync --all-groups`.
+default-groups = []
+
+[tool.hatch.version]
+path = "release_radar_mcp/__init__.py"
+
+[tool.hatch.build]
+# An editable install points at the checkout, where the whole of `freshener` lives.
+dev-mode-dirs = ["."]
+
 [tool.hatch.build.targets.wheel]
-packages = ["freshener", "release_radar_mcp"]
+# The server shares four modules with the pipeline. They are listed one by one so that
+# the scrapers and the renderer, and their dependencies, stay out of the wheel.
+only-include = [
+  "release_radar_mcp",
+  "freshener/__init__.py",
+  "freshener/config.py",
+  "freshener/http_client.py",
+  "freshener/models.py",
+  "freshener/store.py",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The cold-start fallback, used when the first download fails. See remote.py.
+"docs/data/releases.json" = "release_radar_mcp/snapshot/releases.json"
+"docs/data/status.json" = "release_radar_mcp/snapshot/status.json"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "release_radar_mcp",
+  "freshener/__init__.py",
+  "freshener/config.py",
+  "freshener/http_client.py",
+  "freshener/models.py",
+  "freshener/store.py",
+  "docs/data/releases.json",
+  "docs/data/status.json",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -68,7 +107,7 @@ filterwarnings = ["error::DeprecationWarning:freshener.*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py311"
 extend-exclude = ["docs"]
 
 [tool.ruff.lint]

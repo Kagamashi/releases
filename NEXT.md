@@ -61,7 +61,7 @@ this file, then `release_radar_mcp/server.py` — the three tool docstrings are 
 compare what it cannot parse.
 
 ```bash
-uv sync --all-extras
+uv sync --all-groups
 uv run pytest -q && uv run ruff check .
 uv run mcp dev release_radar_mcp/server.py      # Inspector
 claude mcp add --scope project release-radar -- uv run --directory "$PWD" release-radar-mcp

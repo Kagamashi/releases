@@ -10,7 +10,8 @@ endoflife.date is a free, community-run service. We are polite about it: one
 process-wide session, conditional requests via the pipeline's existing ETag
 plumbing, and an on-disk cache with a day-long TTL, so a busy agent costs it at
 most one request per product per day. A failure here never fails a tool call -
-the EOL field simply comes back null.
+the EOL field simply comes back null - and when the connection itself fails, the
+next few minutes of calls do not wait for it again.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from __future__ import annotations
 import logging
 import os
 import threading
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -25,8 +27,8 @@ from typing import Any
 import requests
 
 from freshener.config import Config
+from freshener.http_client import FetchContext, NotModified, SourceError
 from freshener.models import Source
-from freshener.sources.base import FetchContext, NotModified, SourceError
 from freshener.store import load_json, save_json
 
 from .versions import normalize
@@ -35,7 +37,11 @@ log = logging.getLogger(__name__)
 
 API = "https://endoflife.date/api/v1"
 DEFAULT_TTL_HOURS = 24.0
-TIMEOUT = 10
+# To connect, and to wait for data. Connecting is tried once per address a host has, so
+# on a network that drops packets the first number is multiplied by four or eight.
+TIMEOUT = (3, 10)
+# How long to leave the network alone after a connection failed.
+RETRY_AFTER = 300.0
 
 # `eol_product: none` in sources.yaml - someone checked, and there is no entry.
 NO_PRODUCT = "none"
@@ -76,6 +82,7 @@ class EolClient:
         self._session = requests.Session()
         self._cache: dict[str, Any] | None = None
         self._aliases: dict[str, str] | None = None
+        self._retry_at = 0.0  # on the monotonic clock
 
     # -- cache -----------------------------------------------------------------
     def _load_cache(self) -> dict[str, Any]:
@@ -110,6 +117,8 @@ class EolClient:
         entry = cache.get(cache_key)
         if self._fresh(entry):
             return entry["payload"]
+        if time.monotonic() < self._retry_at:
+            return entry["payload"] if entry else None
 
         # Reuse the pipeline's HTTP plumbing: conditional requests, a user agent
         # that identifies the software and nothing about its operator, and the
@@ -134,6 +143,8 @@ class EolClient:
                 # The body was unreadable but its ETag is already recorded. Keeping
                 # it would earn a 304 next time for a payload we never stored.
                 ctx.cache.pop(f"eol:{cache_key}", None)
+            if isinstance(exc.__cause__, requests.RequestException):
+                self._retry_at = time.monotonic() + RETRY_AFTER
             # Stale beats nothing: an expired entry is still a real answer.
             return entry["payload"] if entry else None
 

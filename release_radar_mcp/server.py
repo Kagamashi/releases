@@ -5,15 +5,15 @@
     check_version(tool, version)     am I outdated - and is what I run still supported
 
 Answers come from the data this repository already publishes (`docs/data/releases.json`,
-as of the last "Refresh releases" run), so `list_tools` and `get_latest_release`
-make no network calls at all. `check_version` adds one cached endoflife.date lookup
-for the support verdict.
+as of the last "Refresh releases" run). In a checkout that is a file on disk, so
+`list_tools` and `get_latest_release` make no network calls at all. An installed server
+downloads it from the project's site, at most once an hour (see `remote.py`).
+`check_version` adds one cached endoflife.date lookup for the support verdict.
 """
 
 from __future__ import annotations
 
 import logging
-import os
 from datetime import UTC, datetime, timedelta
 
 from mcp.server import MCPServer
@@ -24,8 +24,9 @@ from freshener.models import ReleaseItem, Source
 from freshener.store import iso, parse_iso
 
 from . import __version__
-from .catalog import Catalog, ResolutionError, Snapshot, SourceCheck
+from .catalog import CatalogueUnavailable, ResolutionError, Snapshot, SourceCheck
 from .eol import EolClient, EolInfo
+from .remote import open_catalog
 from .versions import compare, normalize
 
 log = logging.getLogger(__name__)
@@ -35,9 +36,9 @@ log = logging.getLogger(__name__)
 MAX_MISSED = 10
 
 # How old the last check may be before check_version says so in its advice. The
-# schedule runs at 06:00 and 14:00 UTC, so healthy data is at most about 16 hours old.
-# Passing 48 hours takes three missed runs in a row: one failed or delayed run does not
-# put a caveat on every answer, but a paused schedule does after two days.
+# schedule runs once a day, so healthy data is at most about 24 hours old. Passing 48
+# hours takes two missed runs in a row: one failed or delayed run does not put a caveat
+# on every answer, but a paused schedule does after two days.
 STALE_AFTER = timedelta(hours=48)
 
 mcp = MCPServer(
@@ -58,7 +59,7 @@ mcp = MCPServer(
     ),
 )
 
-_catalog = Catalog(os.environ.get("FRESHENER_ROOT") or None)
+_catalog = open_catalog()
 _eol: EolClient | None = None
 
 
@@ -175,7 +176,10 @@ def list_tools() -> list[TrackedTool]:
     obviously map to a tool. Returns the whole catalogue - roughly 40 entries
     across AI models, data orchestration, cloud, Kubernetes and IaC.
     """
-    snap = _catalog.snapshot()
+    try:
+        snap = _catalog.snapshot()
+    except CatalogueUnavailable as exc:
+        raise ToolError(str(exc)) from exc
     out: list[TrackedTool] = []
     for source in snap.sources():
         latest = snap.latest(source.id)
@@ -370,7 +374,7 @@ def check_version(tool: str, version: str) -> VersionCheck:
 def _resolve(tool: str) -> tuple[Source, Snapshot]:
     try:
         return _catalog.resolve(tool)
-    except ResolutionError as exc:
+    except (ResolutionError, CatalogueUnavailable) as exc:
         # ToolError text is meant for the model: it should be enough to retry with.
         raise ToolError(str(exc)) from exc
 

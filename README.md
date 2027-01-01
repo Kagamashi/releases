@@ -38,14 +38,24 @@ Three tools, no API key, no account:
 
 ### 30-second quickstart
 
+With [uv](https://docs.astral.sh/uv/) installed, one command and no clone:
+
+```bash
+claude mcp add release-radar -- uvx --from git+https://github.com/Kagamashi/release-radar release-radar-mcp
+```
+
+The package is not on PyPI yet. Once it is, `uvx release-radar-mcp` is enough.
+
+**An installed server makes network calls**: see [what it costs to answer](#what-it-costs-to-answer).
+To keep the catalogue on your own disk, run it from a clone instead:
+
 ```bash
 git clone https://github.com/Kagamashi/release-radar && cd release-radar
 claude mcp add --scope project release-radar -- uv run --directory "$PWD" release-radar-mcp
 ```
 
 That writes `.mcp.json` in the repository root. **VS Code reads the same file**, so one
-command sets up both — no second config to keep in sync. If you only want VS Code, write it
-by hand:
+command configures both — reload and approve the server when prompted. To write it by hand:
 
 ```json
 {
@@ -64,14 +74,28 @@ Then ask: *"Is my Airflow 2.9 still supported?"* · *"What changed in vLLM since
 
 ### What it costs to answer
 
-`list_tools` and `get_latest_release` read `docs/data/releases.json` straight off disk —
-no network, no token, no rate limit. Only `check_version` reaches out, once, to
-[endoflife.date](https://endoflife.date) for the support verdict, cached for a day in
-`state/eol_cache.json`. If that lookup fails the tool still answers; the `eol` field is
-simply `null`.
+No account, no API key, no rate limit. Where the catalogue comes from depends on how the
+server was started:
 
-Reading from disk means the data can be old. `get_latest_release` and `check_version` both
-return `checked_at`, when that tool was last successfully checked (`null` if unknown), and
+| Started from | Catalogue | Network calls |
+|---|---|---|
+| An installed package (`uvx`, `pip`) | `releases.json` and `status.json` from this project's GitHub Pages site, cached on disk | On the first question, then at most once an hour, as a conditional request |
+| A clone (`uv run --directory …`) | `docs/data/` on disk | None |
+
+The download is the whole catalogue, so the site never learns what you asked. Without a network,
+an installed server answers from its cache, however old. A snapshot bundled in the package is
+used only when nothing has been cached yet.
+
+Either way, `check_version` also asks [endoflife.date](https://endoflife.date) for the support
+verdict, at most once a day per product. It sends the product name, not your version. If that
+lookup fails the tool still answers; the `eol` field is simply `null`. A failed request is tried
+again sooner than these limits, but after a failed connection not for 5 minutes.
+
+The installed server caches in the platform's per-user cache directory; `RELEASE_RADAR_CACHE_DIR`
+moves it. A clone keeps the endoflife.date cache in `state/eol_cache.json`.
+
+The data can be old in both cases. `get_latest_release` and `check_version` return
+`checked_at`, when that tool was last successfully checked (`null` if unknown), and
 the `check_version` advice says so once that is more than two days ago.
 
 Where a version cannot be compared — six sources publish dated changelog entries rather
@@ -120,7 +144,7 @@ day, and on demand.
 ## Quick start (local)
 
 ```bash
-uv sync --all-extras                      # creates .venv, installs everything, pins via uv.lock
+uv sync --all-groups                      # creates .venv, installs everything, pins via uv.lock
 
 uv run python -m freshener check          # validate the config, print what is tracked
 GITHUB_TOKEN=$(gh auth token) \
@@ -128,12 +152,13 @@ GITHUB_TOKEN=$(gh auth token) \
 uv run python -m freshener build          # render docs/
 uv run python -m http.server -d docs 8000 # open http://localhost:8000
 
-uv run pytest -q                          # 117 tests, no network
+uv run pytest -q                          # no network
 uv run ruff check .
 ```
 
-Dependencies live in `pyproject.toml` under three extras — `pipeline` (the site),
-`mcp` (the server) and `dev` — with exact versions in `uv.lock`. Install
+Dependencies live in `pyproject.toml`, with exact versions in `uv.lock`. The project's own
+dependencies are the MCP server's, because that is what gets published. The site's are in the
+`pipeline` group and the tooling in `dev`; neither is part of the package. Install
 [uv](https://docs.astral.sh/uv/) first; it fetches the right Python itself.
 
 Commands:
@@ -291,7 +316,8 @@ same content as plain markdown for tickets and PR descriptions.
 
 ```
 freshener/            pipeline package
-  sources/            github.py · rss.py · html_changelog.py (+ base.py HTTP plumbing)
+  sources/            github.py · rss.py · html_changelog.py
+  http_client.py      conditional GETs, shared with the MCP server
   models.py           ReleaseItem / Source
   store.py            merge, first_seen_at, retention, JSON output
   enrich.py           breaking / security / deprecation heuristics
@@ -302,7 +328,8 @@ freshener/            pipeline package
   cli.py              python -m freshener …
 release_radar_mcp/    MCP server package
   server.py           the MCPServer object and its three tools
-  catalog.py          loads the catalogue, resolves a name to one source
+  catalog.py          loads the catalogue from a checkout, resolves a name to one source
+  remote.py           the same catalogue from the published site, for an installed server
   versions.py         version normalisation and comparison
   eol.py              endoflife.date client + day-long on-disk cache
   cli.py              release-radar-mcp … (stdio / streamable-http)
@@ -319,7 +346,11 @@ tests/                pytest, no network
 
 The MCP server reads the pipeline's output rather than reimplementing it: it imports
 `load_config`, `Store` and `retained_for` from `freshener` and adds nothing to the fetch
-path. Adding a source to `sources.yaml` therefore adds it to the server too.
+path. Adding a source to `sources.yaml` therefore adds it to the server too — at once in a
+checkout, and after the next daily refresh for installed servers.
+
+The wheel holds `release_radar_mcp` and the four `freshener` modules it shares, listed one by
+one in `pyproject.toml`. If the server starts importing a fifth, add it there.
 
 GitHub Pages is configured as **branch `main`, folder `/docs`**. `docs/.nojekyll` is
 generated so Pages serves the files as-is.

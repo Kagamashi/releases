@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from ..http_client import FetchContext, NotModified, SourceError
 from ..models import ReleaseItem, Source
 from . import github, html_changelog, rss
-from .base import FetchContext, NotModified, SourceError
 
 ADAPTERS = {
     "github": github.fetch,

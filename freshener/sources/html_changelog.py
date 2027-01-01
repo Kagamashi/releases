@@ -17,8 +17,8 @@ from datetime import UTC, datetime
 
 from bs4 import BeautifulSoup
 
+from ..http_client import FetchContext, SourceError, iso_utc
 from ..models import ReleaseItem, Source, make_release_id, slugify
-from .base import FetchContext, SourceError, iso_utc
 
 log = logging.getLogger(__name__)
 
