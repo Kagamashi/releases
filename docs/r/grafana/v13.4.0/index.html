@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana v13.4.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="Grafana v13.4.0">
+<meta property="og:description" content="Download page What&#39;s new highlights Security · Security: Fix CVE-2026-88965 Features and enhancements · Alerting: Ignore Threshold expression evaluators in rule fingerprint #136385, @yuri-tceretian…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/grafana--v13.4.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Grafana</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-breaking">Breaking change</span><span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">monitoring</span><span class="chip chip-tag">dashboards</span>    </div>
+
+    <h1>
+      Grafana
+<span class="release-version">v13.4.0</span>    </h1>
+    <p class="release-subtitle">13.4.0</p>
+
+    <p class="release-meta">
+      <strong>Grafana Labs</strong>
+      · published <time datetime="2026-12-08T15:30:18Z">08 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/grafana/grafana/releases/tag/v13.4.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/grafana/grafana/compare/v13.3.3...v13.4.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Grafana v13.4.0** \u2014 08 Dec 2026\n\nDownload page What\u0027s new highlights Security \u00b7 Security: Fix CVE-2026-88965 Features and enhancements \u00b7 Alerting: Ignore Threshold expression evaluators in rule fingerprint\u2026\n\n\n**Breaking changes**\n- Annotations: Drop deprecated alertId annotations query parameter and add support for alertUID #135813, @khalilhaji\n\n**Security**\n- Security: Fix CVE-2026-88965\n\n[Details](https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/) \u00b7 [Original release notes](https://github.com/grafana/grafana/releases/tag/v13.4.0)", "plain": "Grafana v13.4.0 - 08 Dec 2026\n\nDownload page What\u0027s new highlights Security \u00b7 Security: Fix CVE-2026-88965 Features and enhancements \u00b7 Alerting: Ignore Threshold expression evaluators in rule fingerprint\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/\nRelease notes: https://github.com/grafana/grafana/releases/tag/v13.4.0", "slack": "*Grafana v13.4.0* \u2014 08 Dec 2026\nDownload page What\u0027s new highlights Security \u00b7 Security: Fix CVE-2026-88965 Features and enhancements \u00b7 Alerting: Ignore Threshold expression evaluators in rule fingerprint\u2026\n:warning: Breaking: Annotations: Drop deprecated alertId annotations query parameter and add support for alertUID #135813, @khalilhaji\n:lock: Security: Security: Fix CVE-2026-88965\n\u003chttps://kagamashi.github.io/release-radar/r/grafana/v13.4.0/|Details\u003e \u00b7 \u003chttps://github.com/grafana/grafana/releases/tag/v13.4.0|Original release notes\u003e", "subject": "[Release Radar] Grafana v13.4.0", "title": "Grafana v13.4.0", "url": "https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-breaking">
+        <h2>Breaking changes</h2>
+        <ul><li>Annotations: Drop deprecated alertId annotations query parameter and add support for alertUID #135813, @khalilhaji</li></ul>
+      </div>
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>Security: Fix CVE-2026-88965</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p><a target="_blank" rel="noopener nofollow ugc" href="https://grafana.com/grafana/download/13.4.0" rel="nofollow">Download page</a><br>
+<a target="_blank" rel="noopener nofollow ugc" href="https://grafana.com/docs/grafana/latest/whatsnew/" rel="nofollow">What's new highlights</a></p>
+<h6>Security</h6>
+<ul>
+<li>Security: Fix CVE-2026-88965</li>
+</ul>
+<h6>Features and enhancements</h6>
+<ul>
+<li><strong>Alerting:</strong> Ignore Threshold expression evaluators in rule fingerprint <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136385" rel="nofollow">#136385</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/yuri-tceretian" rel="nofollow">@yuri-tceretian</a></li>
+<li><strong>AuthN:</strong> Fetch tenant quota settings (Enterprise)</li>
+<li><strong>BrowseDashboards:</strong> Stop the request per selected search result <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139695" rel="nofollow">#139695</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Combobox:</strong> Truncate clipped values with an ellipsis <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/135856" rel="nofollow">#135856</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Command palette:</strong> Ignore Shift+Enter for result activation <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137579" rel="nofollow">#137579</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Dashboards:</strong> Keep ad hoc multi-value operators after a version restore, JSON save or discard <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137380" rel="nofollow">#137380</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Dashboards:</strong> Restore deleted dashboards when their legacy ID was taken <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138152" rel="nofollow">#138152</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Data Source:</strong> Add series_limit option to fail Prometheus queries with too many series <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137921" rel="nofollow">#137921</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/adamyeats" rel="nofollow">@adamyeats</a></li>
+<li><strong>Folders:</strong> Enable starred folders for all users <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136846" rel="nofollow">#136846</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Folders:</strong> Remove the foldersAppPlatformAPI feature toggle <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136936" rel="nofollow">#136936</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Git Sync:</strong> Track queue entries separately and exclude retry backoff <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/134741" rel="nofollow">#134741</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Home:</strong> Show your next on-call shift up to six months ahead <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139206" rel="nofollow">#139206</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Homepage:</strong> Show the redesigned homepage to all users <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136272" rel="nofollow">#136272</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Log Details Stack Trace:</strong> Add support to display full screen <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137088" rel="nofollow">#137088</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Log Details:</strong> Fully deprecate displayed fields controls - #136291 <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136332" rel="nofollow">#136332</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Log Line:</strong> Show in the list when a log line containts log-related fields or a stack trace <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136039" rel="nofollow">#136039</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Logs Panel:</strong> Extract infinite scroll log line renderer for better performance <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136345" rel="nofollow">#136345</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Logs Table:</strong> Show in the list when a log line containts log-related fields or a stack trace <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136161" rel="nofollow">#136161</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Logs:</strong> Add support for infinite scrolling in the top direction <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138121" rel="nofollow">#138121</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/matyax" rel="nofollow">@matyax</a></li>
+<li><strong>Middleware:</strong> Stop logging gzip warnings for 304 and 204 responses <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136097" rel="nofollow">#136097</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/lazerg" rel="nofollow">@lazerg</a></li>
+<li><strong>Notebooks:</strong> Open a new notebook from the kind registry in edit mode <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139573" rel="nofollow">#139573</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Playlists:</strong> Add per-dashboard interval support <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137146" rel="nofollow">#137146</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/evictorero" rel="nofollow">@evictorero</a></li>
+<li><strong>Plugins:</strong> Preinstall Grafana Assistant Onboarding app <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139549" rel="nofollow">#139549</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/svennergr" rel="nofollow">@svennergr</a></li>
+<li><strong>Plugins:</strong> add callAppPluginProxy <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137300" rel="nofollow">#137300</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hugohaggmark" rel="nofollow">@hugohaggmark</a></li>
+<li><strong>Plugins:</strong> add getAppPluginHealth <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136816" rel="nofollow">#136816</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hugohaggmark" rel="nofollow">@hugohaggmark</a></li>
+<li><strong>Provisioning:</strong> Always create and maintain folder metadata <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/134727" rel="nofollow">#134727</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Provisioning:</strong> Don't prompt about unsaved changes when deleting a repository <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139311" rel="nofollow">#139311</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Provisioning:</strong> Filter repository resources by type <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137985" rel="nofollow">#137985</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/amalavet" rel="nofollow">@amalavet</a></li>
+<li><strong>Provisioning:</strong> Preserve existing folder identities when creating children <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137429" rel="nofollow">#137429</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Provisioning:</strong> Remove obsolete folder metadata flag plumbing <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/134728" rel="nofollow">#134728</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Provisioning:</strong> Retire provisioningFolderMetadata feature flag <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/134729" rel="nofollow">#134729</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Provisioning:</strong> Show live resource summary during initial sync <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137553" rel="nofollow">#137553</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ferruvich" rel="nofollow">@ferruvich</a></li>
+<li><strong>Provisioning:</strong> Stop the unsaved changes prompt after saving a new dashboard <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139378" rel="nofollow">#139378</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/amalavet" rel="nofollow">@amalavet</a></li>
+<li><strong>Provisioning:</strong> allow same-host URL change on connection-backed repositories <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137070" rel="nofollow">#137070</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/MissingRoberto" rel="nofollow">@MissingRoberto</a></li>
+<li><strong>Query Editor:</strong> Promote queryEditorNext to GA <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137627" rel="nofollow">#137627</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Develer" rel="nofollow">@Develer</a></li>
+<li><strong>Server:</strong> Prefer the system time zone database over a bundled copy <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139395" rel="nofollow">#139395</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hairyhenderson" rel="nofollow">@hairyhenderson</a></li>
+<li><strong>Stars:</strong> Expose the stars service and star button to plugins <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138612" rel="nofollow">#138612</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Stars:</strong> Show starred objects of other app platform kinds <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136105" rel="nofollow">#136105</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Trace view:</strong> Show a collapsible summary for the erroring span <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/135276" rel="nofollow">#135276</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/joey-grafana" rel="nofollow">@joey-grafana</a></li>
+<li><strong>Tracing:</strong> Deprecate Jaeger text-map propagation <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139747" rel="nofollow">#139747</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/AshrithaSB" rel="nofollow">@AshrithaSB</a></li>
+<li><strong>Tracing:</strong> Deprecate the Jaeger exporter <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139739" rel="nofollow">#139739</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/hairyhenderson" rel="nofollow">@hairyhenderson</a></li>
+</ul>
+<h6>Bug fixes</h6>
+<ul>
+<li><strong>(fix) Provisioning:</strong> Original dashboard should not be overriden after save as copy <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139556" rel="nofollow">#139556</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/floriecai" rel="nofollow">@floriecai</a></li>
+<li><strong>API server:</strong> Fix frontend crash when a discovery version has no resources <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138984" rel="nofollow">#138984</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Dashboard Import:</strong> Fix importing v2 dashboards by <a target="_blank" rel="noopener nofollow ugc" href="http://Grafana.com" rel="nofollow">Grafana.com</a> ID <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137389" rel="nofollow">#137389</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Dashboards:</strong> Fix panic in v2 conversion for group by variables without a data source type <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137555" rel="nofollow">#137555</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/leventebalogh" rel="nofollow">@leventebalogh</a></li>
+<li><strong>Expressions:</strong> Set <code>X-Grafana-From-Expr</code> on data source requests <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136342" rel="nofollow">#136342</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Expressions:</strong> Skip empty data source queries that no expression uses <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136665" rel="nofollow">#136665</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Graphite:</strong> Resolve <code>#A</code> references in <code>interpolateVariablesInQueries</code> <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136024" rel="nofollow">#136024</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Homepage:</strong> Fix firing alerts failing to load for users in many teams <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138866" rel="nofollow">#138866</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>Provisioning:</strong> Fix bulk delete and move of provisioned search results <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139712" rel="nofollow">#139712</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/Clarity-89" rel="nofollow">@Clarity-89</a></li>
+<li><strong>SQL Expressions:</strong> Interpolate each data source's queries together <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/134874" rel="nofollow">#134874</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>SQL Expressions:</strong> Keep every row from queries that return more than one frame type <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136380" rel="nofollow">#136380</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>SQL Expressions:</strong> Return NULL from JSON functions, and isolate node panics <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136341" rel="nofollow">#136341</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/nicwestvold" rel="nofollow">@nicwestvold</a></li>
+<li><strong>Scopes:</strong> Fix removed scopes coming back on dashboards with scope-dependent variables <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/135784" rel="nofollow">#135784</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ericrshields" rel="nofollow">@ericrshields</a></li>
+<li><strong>Unified search:</strong> Fix empty results when all query words are under 3 chars <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/137304" rel="nofollow">#137304</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/RafaelPaulovic" rel="nofollow">@RafaelPaulovic</a></li>
+</ul>
+<h6>Breaking changes</h6>
+<ul>
+<li><strong>Annotations:</strong> Drop deprecated alertId annotations query parameter and add support for alertUID <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/135813" rel="nofollow">#135813</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/khalilhaji" rel="nofollow">@khalilhaji</a></li>
+</ul>
+<h6>Plugin development fixes &amp; changes</h6>
+<ul>
+<li><strong>Collapse:</strong> Forward data attributes to the toggle button <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/139035" rel="nofollow">#139035</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ckbedwell" rel="nofollow">@ckbedwell</a></li>
+<li><strong>Combobox:</strong> Forward data attributes to the combobox input <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138991" rel="nofollow">#138991</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ckbedwell" rel="nofollow">@ckbedwell</a></li>
+<li><strong>ConfirmButton:</strong> Forward data attributes to the trigger button <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138236" rel="nofollow">#138236</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ckbedwell" rel="nofollow">@ckbedwell</a></li>
+<li><strong>ConfirmModal:</strong> Forward data attributes to the dialog element <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138992" rel="nofollow">#138992</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ckbedwell" rel="nofollow">@ckbedwell</a></li>
+<li><strong>Kinds:</strong> Let app plugins add their kinds to the kind registry <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/136375" rel="nofollow">#136375</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/amalavet" rel="nofollow">@amalavet</a></li>
+<li><strong>Menu:</strong> Forward data attributes on Menu.Item to the menuitem element <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/grafana/grafana/pull/138235" rel="nofollow">#138235</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/ckbedwell" rel="nofollow">@ckbedwell</a></li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/grafana/v13.3.3/">
+      <span>← Previous</span><strong>v13.3.3</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/grafana/v12.4.18/">
+      <span>Next →</span><strong>v12.4.18</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Grafana</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/grafana/v13.1.13/">v13.1.13</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T18:05:42Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/grafana/v13.3.4/">v13.3.4</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T14:37:02Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/grafana/v13.4.1/">v13.4.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T14:37:00Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/grafana/v13.2.9/">v13.2.9</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T14:36:49Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/grafana/v13.0.16/">v13.0.16</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T14:33:15Z">22 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

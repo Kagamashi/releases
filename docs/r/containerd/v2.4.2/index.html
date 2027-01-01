@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>containerd v2.4.2</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="containerd v2.4.2">
+<meta property="og:description" content="Welcome to the v2.4.2 release of containerd! The second patch release for containerd 2.4 contains various fixes and updates including security patches. Security Updates · containerd · CVE-2026-95839…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/containerd--v2.4.2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>containerd</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">runtime</span><span class="chip chip-tag">containers</span>    </div>
+
+    <h1>
+      containerd
+<span class="release-version">v2.4.2</span>    </h1>
+    <p class="release-subtitle">containerd 2.4.2</p>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-10-13T22:35:06Z">13 Oct 2026</time>
+      (2 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/releases/tag/v2.4.2" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/compare/v2.0.14...v2.4.2" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**containerd v2.4.2** \u2014 13 Oct 2026\n\nWelcome to the v2.4.2 release of containerd! The second patch release for containerd 2.4 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n\n\n**Security**\n- containerd\n- CVE-2026-95839\n- GHSA-8647-2jxj-p2rc\n\n[Details](https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/) \u00b7 [Original release notes](https://github.com/containerd/containerd/releases/tag/v2.4.2)", "plain": "containerd v2.4.2 - 13 Oct 2026\n\nWelcome to the v2.4.2 release of containerd! The second patch release for containerd 2.4 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/\nRelease notes: https://github.com/containerd/containerd/releases/tag/v2.4.2", "slack": "*containerd v2.4.2* \u2014 13 Oct 2026\nWelcome to the v2.4.2 release of containerd! The second patch release for containerd 2.4 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n:lock: Security: containerd\n:lock: Security: CVE-2026-95839\n\u003chttps://kagamashi.github.io/release-radar/r/containerd/v2.4.2/|Details\u003e \u00b7 \u003chttps://github.com/containerd/containerd/releases/tag/v2.4.2|Original release notes\u003e", "subject": "[Release Radar] containerd v2.4.2", "title": "containerd v2.4.2", "url": "https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>containerd</li><li>CVE-2026-95839</li><li>GHSA-8647-2jxj-p2rc</li><li>GHSA-hc94-p972-ch66</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Welcome to the v2.4.2 release of containerd!</p>
+<p>The second patch release for containerd 2.4 contains various fixes<br>
+and updates including security patches.</p>
+<h6>Security Updates</h6>
+<ul>
+<li><strong>containerd</strong></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f" rel="nofollow"><strong>CVE-2026-95839</strong></a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc" rel="nofollow"><strong>GHSA-8647-2jxj-p2rc</strong></a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-hc94-p972-ch66" rel="nofollow"><strong>GHSA-hc94-p972-ch66</strong></a></li>
+</ul>
+<h6>Highlights</h6>
+<h4>Container Runtime Interface (CRI)</h4>
+<ul>
+<li>Apply hardening to not follow symlinks for container log files (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14302" rel="nofollow">#14302</a>)</li>
+</ul>
+<h4>Image Distribution</h4>
+<ul>
+<li>Fix excessive memory usage during image pulls when registry downloads outpace content writes (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14342" rel="nofollow">#14342</a>)</li>
+<li>Apply hardening to reject image references with ".." path components (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14282" rel="nofollow">#14282</a>)</li>
+</ul>
+<h4>Runtime</h4>
+<ul>
+<li>Apply hardening to allowlist socket domains in the default seccomp profile (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14247" rel="nofollow">#14247</a>)</li>
+</ul>
+<p>Please try out the release binaries and report any issues at<br>
+<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/issues" rel="nofollow">https://github.com/containerd/containerd/issues</a>.</p>
+<h6>Contributors</h6>
+<ul>
+<li>Samuel Karp</li>
+<li>Maksym Pavlenko</li>
+<li>Sebastiaan van Stijn</li>
+<li>Derek McGowan</li>
+<li>LEI WANG</li>
+<li>Paweł Gronowski</li>
+<li>Phil Estes</li>
+<li>Wei Fu</li>
+<li>syed abdul khaliq</li>
+</ul>
+<h6>Changes</h6>
+<details><summary>25 commits</summary>
+<p>
+
+  * [`4b342aeaf`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/4b342aeaf5002282e7f4c6b159c0d55309bfd56e" rel="nofollow">https://github.com/containerd/containerd/commit/4b342aeaf5002282e7f4c6b159c0d55309bfd56e</a>) Prepare release notes for v2.4.2
+* Update to go1.26.9 / go1.27.2 (security) ([#14350](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14350" rel="nofollow">https://github.com/containerd/containerd/pull/14350</a>))
+  * [`9c06c813e`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/9c06c813e23fc4082c2fcc2a97cf18f40406f71d" rel="nofollow">https://github.com/containerd/containerd/commit/9c06c813e23fc4082c2fcc2a97cf18f40406f71d</a>) Update to go1.26.9 / go1.27.2
+* ci: update to golangci-lint v2.14.0 (go1.27.2 compatibility) ([#14347](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14347" rel="nofollow">https://github.com/containerd/containerd/pull/14347</a>))
+  * [`3fb9faa68`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/3fb9faa68ea106ae120e9e74aeeaa521b42100f4" rel="nofollow">https://github.com/containerd/containerd/commit/3fb9faa68ea106ae120e9e74aeeaa521b42100f4</a>) ci: update to golangci-lint v2.14.0 (go1.27.2 compatibility)
+  * [`187caba38`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/187caba386bf88ce652ef5b9b667e2ee9a04508b" rel="nofollow">https://github.com/containerd/containerd/commit/187caba386bf88ce652ef5b9b667e2ee9a04508b</a>) Merge commit from fork
+  * [`44fd201a8`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/44fd201a89b74fb0f7f41b95ec4622ebd38571f0" rel="nofollow">https://github.com/containerd/containerd/commit/44fd201a89b74fb0f7f41b95ec4622ebd38571f0</a>) remotes/docker: bound parallel fetch readers
+  * [`fc7adbfab`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/fc7adbfab11e97687e26e1b71307418289b65a47" rel="nofollow">https://github.com/containerd/containerd/commit/fc7adbfab11e97687e26e1b71307418289b65a47</a>) Merge commit from fork
+  * [`a2eb01f66`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a2eb01f667b320b00ec218216f26f7b79197d4cd" rel="nofollow">https://github.com/containerd/containerd/commit/a2eb01f667b320b00ec218216f26f7b79197d4cd</a>) images: skip malformed digests when computing referrer labels
+  * [`39cff482d`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/39cff482d1bf65e208730311f49ed2a1da9a8599" rel="nofollow">https://github.com/containerd/containerd/commit/39cff482d1bf65e208730311f49ed2a1da9a8599</a>) Merge commit from fork
+  * [`7f0c0b822`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/7f0c0b822e20abc52d21b71aa211f991a816b913" rel="nofollow">https://github.com/containerd/containerd/commit/7f0c0b822e20abc52d21b71aa211f991a816b913</a>) content, remotes: bound reads to expected size
+* remotes/docker: throttle worker chunk buffers ([#14342](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14342" rel="nofollow">https://github.com/containerd/containerd/pull/14342</a>))
+  * [`6a78f854a`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6a78f854af4ba1366fb95f0d66324e3e10e250d1" rel="nofollow">https://github.com/containerd/containerd/commit/6a78f854af4ba1366fb95f0d66324e3e10e250d1</a>) remotes/docker: limit chunk buffers per layer
+* cri: should not follow log file ([#14302](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14302" rel="nofollow">https://github.com/containerd/containerd/pull/14302</a>))
+  * [`098de667d`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/098de667dd0b4e83dc135f87420f55a4f05a190d" rel="nofollow">https://github.com/containerd/containerd/commit/098de667dd0b4e83dc135f87420f55a4f05a190d</a>) cri: should not follow log file
+* reference: reject `..` path components that rewrite the host ([#14282](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14282" rel="nofollow">https://github.com/containerd/containerd/pull/14282</a>))
+  * [`6b631559b`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6b631559bd8fa7cd368ad0db7d97b1b46c2e0457" rel="nofollow">https://github.com/containerd/containerd/commit/6b631559bd8fa7cd368ad0db7d97b1b46c2e0457</a>) reference: reject `..` path components that rewrite the host
+* seccomp: Use an allow-list for socket domains ([#14247](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14247" rel="nofollow">https://github.com/containerd/containerd/pull/14247</a>))
+  * [`7936ee578`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/7936ee5789f2e915ad9f3d2bed5493e4dd28378b" rel="nofollow">https://github.com/containerd/containerd/commit/7936ee5789f2e915ad9f3d2bed5493e4dd28378b</a>) seccomp: Use an allow-list for socket domains
+* update runc binary to v1.5.2 ([#14241](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14241" rel="nofollow">https://github.com/containerd/containerd/pull/14241</a>))
+  * [`54a82dcf0`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/54a82dcf0b7a7776ea03f96a80ee10d0213e23b5" rel="nofollow">https://github.com/containerd/containerd/commit/54a82dcf0b7a7776ea03f96a80ee10d0213e23b5</a>) update runc binary to v1.5.2
+* Conditional actions ([#14237](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14237" rel="nofollow">https://github.com/containerd/containerd/pull/14237</a>))
+  * [`6e3b0d040`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6e3b0d040da5d7af3bcf60ff4b622f5f65cd14b9" rel="nofollow">https://github.com/containerd/containerd/commit/6e3b0d040da5d7af3bcf60ff4b622f5f65cd14b9</a>) Makefile: remove go mod download from integration
+  * [`694cfb371`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/694cfb371c6313e4821d13cbcf8f65e0f1711e52" rel="nofollow">https://github.com/containerd/containerd/commit/694cfb371c6313e4821d13cbcf8f65e0f1711e52</a>) ci: skip linters steps in private repositories
+  * [`ca0452717`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ca04527178f9546b1d8e5378730d317bd9ae6e5c" rel="nofollow">https://github.com/containerd/containerd/commit/ca04527178f9546b1d8e5378730d317bd9ae6e5c</a>) workflows: skip non-CI jobs in private forks
+</p>
+</details>
+
+<h6>Dependency Changes</h6>
+<p>This release has no dependency changes</p>
+<p>Previous release can be found at <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/releases/tag/v2.4.1" rel="nofollow">v2.4.1</a></p>
+<h6>Which file should I download?</h6>
+<ul>
+<li><code>containerd-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz</code>:         ✅Recommended. Dynamically linked with glibc 2.35 (Ubuntu 22.04).</li>
+<li><code>containerd-static-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz</code>:  Statically linked. Expected to be used on Linux distributions that do not use glibc &gt;= 2.35. Not position-independent.</li>
+</ul>
+<p>In addition to containerd, typically you will have to install <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/opencontainers/runc/releases" rel="nofollow">runc</a><br>
+and <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containernetworking/plugins/releases" rel="nofollow">CNI plugins</a> from their official sites too.</p>
+<p>See also the <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/blob/main/docs/getting-started.md" rel="nofollow">Getting Started</a> documentation.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/containerd/v2.0.14/">
+      <span>← Previous</span><strong>v2.0.14</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/containerd/v2.2.10/">
+      <span>Next →</span><strong>v2.2.10</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from containerd</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/containerd/v2.0.15/">v2.0.15</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:39:18Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.9/">v2.3.9</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:32:23Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.4/">v2.4.4</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:31:15Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.3/">v2.4.3</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-03T05:42:43Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.8/">v2.3.8</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-03T05:39:33Z">03 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

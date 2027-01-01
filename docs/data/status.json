@@ -1,10 +1,11 @@
 {
-  "checked_at": "2027-01-01T19:14:32Z",
+  "checked_at": "2027-01-01T21:09:49Z",
+  "releases_generated_at": "2027-01-01T21:09:48Z",
   "sources": {
     "anthropic-changelog": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 12,
       "new": 0,
       "message": ""
@@ -12,7 +13,7 @@
     "openai-release-notes": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 12,
       "new": 0,
       "message": ""
@@ -20,7 +21,7 @@
     "gemini-vertex": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 12,
       "new": 0,
       "message": ""
@@ -28,7 +29,7 @@
     "google-deepmind": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 10,
       "new": 0,
       "message": ""
@@ -36,7 +37,7 @@
     "claude-code": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -44,7 +45,7 @@
     "openai-python": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -52,7 +53,7 @@
     "langchain": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -60,7 +61,7 @@
     "vllm": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -68,7 +69,7 @@
     "ollama": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -76,23 +77,23 @@
     "transformers": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
     },
     "databricks-azure": {
-      "status": "ok",
+      "status": "not_modified",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
-      "items": 15,
-      "new": 2,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 0,
+      "new": 0,
       "message": ""
     },
     "databricks-cli": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -100,7 +101,7 @@
     "databricks-terraform": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -108,7 +109,7 @@
     "airflow": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -116,7 +117,7 @@
     "airflow-helm-chart": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -124,7 +125,7 @@
     "airbyte": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -132,7 +133,7 @@
     "dbt-core": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -140,7 +141,7 @@
     "spark": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -148,7 +149,7 @@
     "delta-lake": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -156,7 +157,7 @@
     "iceberg": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -164,7 +165,7 @@
     "trino": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -172,7 +173,7 @@
     "duckdb": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -180,7 +181,7 @@
     "polars": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -188,15 +189,39 @@
     "dagster": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
+      "message": ""
+    },
+    "kafka": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 5,
+      "new": 3,
+      "message": ""
+    },
+    "flink": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 5,
+      "new": 3,
+      "message": ""
+    },
+    "postgresql": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 6,
+      "new": 6,
       "message": ""
     },
     "elasticsearch": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -204,7 +229,7 @@
     "azure-cli": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -212,7 +237,7 @@
     "terraform-provider-azurerm": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -220,7 +245,7 @@
     "terraform-provider-azuredevops": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -228,7 +253,7 @@
     "azure-updates": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 15,
       "new": 0,
       "message": ""
@@ -236,7 +261,7 @@
     "kubernetes": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -244,7 +269,7 @@
     "keda": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -252,7 +277,7 @@
     "istio": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -260,15 +285,55 @@
     "argo-cd": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
+      "message": ""
+    },
+    "containerd": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 10,
+      "new": 10,
+      "message": ""
+    },
+    "podman": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 10,
+      "new": 10,
+      "message": ""
+    },
+    "helm": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 5,
+      "new": 5,
+      "message": ""
+    },
+    "prometheus": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 5,
+      "new": 5,
+      "message": ""
+    },
+    "grafana": {
+      "status": "ok",
+      "fragile": false,
+      "checked_at": "2027-01-01T21:09:24Z",
+      "items": 15,
+      "new": 15,
       "message": ""
     },
     "kubebuilder": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -276,7 +341,7 @@
     "kustomize": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -284,7 +349,7 @@
     "n8n-helm-chart": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""
@@ -292,7 +357,7 @@
     "terraform": {
       "status": "ok",
       "fragile": false,
-      "checked_at": "2027-01-01T18:47:36Z",
+      "checked_at": "2027-01-01T21:09:24Z",
       "items": 5,
       "new": 0,
       "message": ""

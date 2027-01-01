@@ -23,14 +23,23 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-zerobus-ingest-persistent-streams-are-in-beta/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-upcoming-upgrade-from-beta-cross-workspace-setti/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-azure/2026-12-23-lakebase-system-tables-are-now-generally-availab/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.3.9/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.4.4/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/openai-python/v3.75.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-how-we-got-gemini-back-to-the-frontier/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/claude-code/v2.1.356/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.1.13/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-the-experimental-advisor-in-claude-code-turns-of/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-console-api-keys-can-now-only-view-and-test-tele/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-cli/v1.33.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.3.4/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.4.1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.2.9/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.0.16/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/anthropic-changelog/2026-12-22-projects-can-now-message-each-other/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-22-bringing-real-time-security-oversight-to-ai-agen/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v12.4.18/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/elasticsearch/v8.19.27/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.149.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/elasticsearch/v9.5.9/</loc><lastmod>2027-01-01</lastmod></url>
@@ -90,6 +99,7 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-gemini-4-is-helping-scientists-accelerate-th/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/elasticsearch/v9.5.8/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/google-deepmind/2026-12-15-how-scientists-really-use-ai-according-to-new-da/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/flink/release-2.4.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.7.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-self-serve-fine-tuning-api-shutdown/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/openai-release-notes/2026-12-15-organization-webhook-management-with-admin-api-k/</loc><lastmod>2027-01-01</lastmod></url>
@@ -98,11 +108,13 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/airflow/3.4.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/delta-lake/v4.5.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/transformers/v5.27.1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.6.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dagster/1.13.33/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-cli/v1.31.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/argo-cd/v3.4.18/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/prometheus/v3.13.7/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.147.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.147.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.5.3/</loc><lastmod>2027-01-01</lastmod></url>
@@ -110,17 +122,28 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/kubernetes/v1.36.8/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kubernetes/v1.37.4/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/langchain/langchain-1.5.3.dev2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.3.3/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.2.8/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.1.12/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.0.15/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v12.4.17/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/vllm/v0.35.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.94.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-12-07-in-preview-public-preview-submit-databricks-supp/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/transformers/v5.27.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/elasticsearch/v9.6.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/helm/v3.22.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/helm/v4.3.3/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/ollama/v0.40.22/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dagster/1.13.32/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/transformers/v5.26.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.16.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-cli/v1.30.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dbt-core/v2.0.15/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/prometheus/v3.13.6/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.4.3/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.3.8/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/transformers/v5.25.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/databricks-terraform/v1.146.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/istio/1.32.1/</loc><lastmod>2027-01-01</lastmod></url>
@@ -132,14 +155,21 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.94.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-30-in-preview-public-preview-ipv6-support-for-azure/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-30-announcing-azure-file-sync-in-australia-central/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/flink/release-2.2.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/flink/release-2.3.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kubernetes/v1.35.11/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/polars/py-2.2.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.3.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.0.14/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/grafana/v13.2.7/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v6.2.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-optimize-agents-from-i/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-govern-mcp-tools-with/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-launched-generally-available-use-azure-storage-p/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-azure-developer-cli-ex/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-cost-controls-for-mode/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-24-in-preview-public-preview-central-governance-of/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v5.8.11/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.15.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-23-in-preview-public-preview-enterprise-knowledge-g/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-updates/2026-11-23-in-preview-public-preview-updated-guardrails-exp/</loc><lastmod>2027-01-01</lastmod></url>
@@ -148,15 +178,25 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/elasticsearch/v9.4.10/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/duckdb/v2.0.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dagster/1.13.31/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/19.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/vllm/v0.34.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/keda/v2.21.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.93.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.14.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/helm/v4.3.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dbt-core/v1.12.7/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/18.7/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/17.12/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/16.16/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/15.20/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/postgresql/14.25/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform/v1.17.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v6.2.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v5.8.10/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/airflow/3.4.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dbt-core/v1.11.17/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform-provider-azurerm/v5.13.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/prometheus/v3.16.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/dbt-core/v2.0.11/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.92.0/</loc><lastmod>2027-01-01</lastmod></url>
@@ -172,20 +212,37 @@
   <url><loc>https://kagamashi.github.io/release-radar/r/istio/1.31.3/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/spark/v4.2.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/terraform/v1.17.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/prometheus/v3.15.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/duckdb/v2.0.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/vllm/v0.32.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/trino/484/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/helm/v3.22.1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/helm/v4.3.1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.3.7/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.2.10/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.4.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v2.0.14/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/spark/v4.3.0-rc2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v6.1.4/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v5.8.9/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/kafka/4.3.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kustomize/kyaml-v0.21.3/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/kafka/4.4.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/polars/py-2.0.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/azure-cli/azure-cli-2.91.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/delta-lake/v4.4.1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/iceberg/apache-iceberg-1.12.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v5.8.8/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v6.1.3/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/duckdb/v1.5.6/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/keda/v2.21.0/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/kafka/4.2.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/airflow/3.3.2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v5.8.7/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://kagamashi.github.io/release-radar/r/podman/v6.1.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/polars/py-1.44.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://kagamashi.github.io/release-radar/r/spark/v4.3.0-rc1/</loc><lastmod>2027-01-01</lastmod></url>

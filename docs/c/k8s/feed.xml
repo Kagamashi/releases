@@ -5,8 +5,80 @@
     <link>https://kagamashi.github.io/release-radar/c/k8s/</link>
     <description>What shipped, what breaks, what you need to do about it.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 15:34:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:39:18 +0000</lastBuildDate>
     <atom:link href="https://kagamashi.github.io/release-radar/c/k8s/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>containerd v2.0.15</title>
+      <link>https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/</guid>
+      <pubDate>Tue, 22 Dec 2026 21:39:18 +0000</pubDate>
+      <category>k8s</category>
+      <description>Welcome to the v2.0.15 release of containerd! The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches. Security Updates · containerd · CVE-2026-53490 · CVE-2026-156993 · CVE-2026-156994 Highlights Container Runtime Interface (CRI) · Fix data…</description>
+    </item>
+    <item>
+      <title>containerd v2.3.9</title>
+      <link>https://kagamashi.github.io/release-radar/r/containerd/v2.3.9/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/containerd/v2.3.9/</guid>
+      <pubDate>Tue, 22 Dec 2026 21:32:23 +0000</pubDate>
+      <category>k8s</category>
+      <description>Welcome to the v2.3.9 release of containerd! The ninth patch release for containerd 2.3 contains various fixes and updates including security patches. Security Updates · containerd · CVE-2026-53490 · CVE-2026-156993 · CVE-2026-156994 Highlights Container Runtime Interface (CRI) · Fix data race…</description>
+    </item>
+    <item>
+      <title>containerd v2.4.4</title>
+      <link>https://kagamashi.github.io/release-radar/r/containerd/v2.4.4/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/containerd/v2.4.4/</guid>
+      <pubDate>Tue, 22 Dec 2026 21:31:15 +0000</pubDate>
+      <category>k8s</category>
+      <description>Welcome to the v2.4.4 release of containerd! The fourth patch release for containerd 2.4 contains various fixes and updates including security patches. Security Updates · containerd · CVE-2026-53490 · CVE-2026-156993 · CVE-2026-156994 Highlights Container Runtime Interface (CRI) · Fix data race…</description>
+    </item>
+    <item>
+      <title>Grafana v13.1.13</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.1.13/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.1.13/</guid>
+      <pubDate>Tue, 22 Dec 2026 18:05:42 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111019 · Security: Fix CVE-2026-111023 · Security: Fix CVE-2026-119063 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix…</description>
+    </item>
+    <item>
+      <title>Grafana v13.3.4</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.3.4/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.3.4/</guid>
+      <pubDate>Tue, 22 Dec 2026 14:37:02 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111023 · Security: Fix CVE-2026-119063 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix CVE-2026-130404 · Security: Fix…</description>
+    </item>
+    <item>
+      <title>Grafana v13.4.1</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.4.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.4.1/</guid>
+      <pubDate>Tue, 22 Dec 2026 14:37:00 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-119063 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix CVE-2026-130404 · Security: Fix…</description>
+    </item>
+    <item>
+      <title>Grafana v13.2.9</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.2.9/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.2.9/</guid>
+      <pubDate>Tue, 22 Dec 2026 14:36:49 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111023 · Security: Fix CVE-2026-119063 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix CVE-2026-130404 · Security: Fix…</description>
+    </item>
+    <item>
+      <title>Grafana v13.0.16</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.0.16/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.0.16/</guid>
+      <pubDate>Tue, 22 Dec 2026 14:33:15 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111019 · Security: Fix CVE-2026-111023 · Security: Fix CVE-2026-119063 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix…</description>
+    </item>
+    <item>
+      <title>Grafana v12.4.18</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v12.4.18/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v12.4.18/</guid>
+      <pubDate>Tue, 22 Dec 2026 14:28:19 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-110329 · Security: Fix CVE-2026-111019 · Security: Fix CVE-2026-121466 · Security: Fix CVE-2026-130388 · Security: Fix CVE-2026-130389 · Security: Fix CVE-2026-142621</description>
+    </item>
     <item>
       <title>Istio 1.32.2</title>
       <link>https://kagamashi.github.io/release-radar/r/istio/1.32.2/</link>
@@ -72,6 +144,14 @@
       <description>Argo CD v3.6.7: security-related fixes for badge, extension headers, git bare repos, PodLogs, and Helm post-renderer</description>
     </item>
     <item>
+      <title>Prometheus v3.17.0</title>
+      <link>https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:08:54 +0000</pubDate>
+      <category>k8s</category>
+      <description>TL;DR &lt;img width=&#34;1344&#34; height=&#34;756&#34; alt=&#34;image&#34; src=&#34; /&gt; &lt;img width=&#34;3200&#34; height=&#34;1800&#34; alt=&#34;image&#34; src=&#34; /&gt; CHANGELOG · [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). #20156 · [SECURITY] Dependencies: Bump golang.org/x/net to v0.62.0 (CVE-2026-78661 / GO-2026-6860, CVE-2026-97045 /…</description>
+    </item>
+    <item>
       <title>Argo CD v3.6.6</title>
       <link>https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/argo-cd/v3.6.6/</guid>
@@ -86,6 +166,14 @@
       <pubDate>Wed, 09 Dec 2026 23:50:14 +0000</pubDate>
       <category>k8s</category>
       <description>Argo CD v3.4.18: three bug fixes, dependency and CI updates; no breaking changes or CVEs listed</description>
+    </item>
+    <item>
+      <title>Prometheus v3.13.7</title>
+      <link>https://kagamashi.github.io/release-radar/r/prometheus/v3.13.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/prometheus/v3.13.7/</guid>
+      <pubDate>Wed, 09 Dec 2026 17:47:15 +0000</pubDate>
+      <category>k8s</category>
+      <description>[BUGFIX] Container images: Set --platform on per-arch Docker builds so non-amd64 images build and publish properly. #19437</description>
     </item>
     <item>
       <title>Kubernetes v1.35.12</title>
@@ -112,6 +200,94 @@
       <description>Kubernetes v1.37.4 patch release; notes contain no itemized changes, only a link to the CHANGELOG</description>
     </item>
     <item>
+      <title>Grafana v13.4.0</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.4.0/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:30:18 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-88965 Features and enhancements · Alerting: Ignore Threshold expression evaluators in rule fingerprint #136385, @yuri-tceretian · AuthN: Fetch tenant quota settings (Enterprise) · BrowseDashboards: Stop the request per selected…</description>
+    </item>
+    <item>
+      <title>Grafana v13.3.3</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.3.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.3.3/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:26:47 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-88965 Bug fixes · Homepage: Fix firing alerts failing to load for users in many teams #139098, [@grafana-writer[bot]](https://github.com/grafana-writer[bot])</description>
+    </item>
+    <item>
+      <title>Grafana v13.2.8</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.2.8/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.2.8/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:20:54 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-88965 Bug fixes · Dashboards: Keep tags set on a new dashboard when saving it #131499, [@grafana-writer[bot]](https://github.com/grafana-writer[bot])</description>
+    </item>
+    <item>
+      <title>Grafana v13.1.12</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.1.12/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.1.12/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:16:36 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-88965 · Security: Fix CVE-2026-89048</description>
+    </item>
+    <item>
+      <title>Grafana v13.0.15</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.0.15/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.0.15/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:07:53 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-88965 · Security: Fix CVE-2026-89048</description>
+    </item>
+    <item>
+      <title>Grafana v12.4.17</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v12.4.17/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v12.4.17/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:03:55 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-111006 · Security: Fix CVE-2026-88965 · Security: Fix CVE-2026-89048</description>
+    </item>
+    <item>
+      <title>Helm v3.22.2</title>
+      <link>https://kagamashi.github.io/release-radar/r/helm/v3.22.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/helm/v3.22.2/</guid>
+      <pubDate>Sun, 06 Dec 2026 22:46:42 +0000</pubDate>
+      <category>k8s</category>
+      <description>Helm v3.22.2 is a security release. Users are encouraged to upgrade to mitigate reported security vulnerabilities. The community keeps growing, and we&#39;d love to see you there! · Join the discussion in Kubernetes Slack: · for questions and just to hang out · for discussing PRs, code, and bugs ·…</description>
+    </item>
+    <item>
+      <title>Helm v4.3.3</title>
+      <link>https://kagamashi.github.io/release-radar/r/helm/v4.3.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/helm/v4.3.3/</guid>
+      <pubDate>Sun, 06 Dec 2026 22:37:48 +0000</pubDate>
+      <category>k8s</category>
+      <description>Helm v4.3.3 is a security release. Users are encouraged to upgrade to mitigate reported security vulnerabilities. The community keeps growing, and we&#39;d love to see you there! · Join the discussion in Kubernetes Slack: · for questions and just to hang out · for discussing PRs, code, and bugs ·…</description>
+    </item>
+    <item>
+      <title>Prometheus v3.13.6</title>
+      <link>https://kagamashi.github.io/release-radar/r/prometheus/v3.13.6/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/prometheus/v3.13.6/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:50:22 +0000</pubDate>
+      <category>k8s</category>
+      <description>[SECURITY] Build with Go 1.26.11 to fix a vulnerability in net/http (GO-2026-6859). · [SECURITY] Bump golang.org/x/net to v0.62.0 to fix HTML parsing vulnerabilities (GO-2026-6860, GO-2026-6866). · [SECURITY] Bump OpenTelemetry to v1.47.0 to fix an AttributeValueLengthLimit bypass and W3C baggage…</description>
+    </item>
+    <item>
+      <title>containerd v2.4.3</title>
+      <link>https://kagamashi.github.io/release-radar/r/containerd/v2.4.3/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/containerd/v2.4.3/</guid>
+      <pubDate>Thu, 03 Dec 2026 05:42:43 +0000</pubDate>
+      <category>k8s</category>
+      <description>Welcome to the v2.4.3 release of containerd! The third patch release for containerd 2.4 contains various fixes and updates. Highlights Container Runtime Interface (CRI) · Fix image pulls being cancelled for no progress while layers are being unpacked (#14618) Image Distribution · Fix image pulls…</description>
+    </item>
+    <item>
+      <title>containerd v2.3.8</title>
+      <link>https://kagamashi.github.io/release-radar/r/containerd/v2.3.8/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/containerd/v2.3.8/</guid>
+      <pubDate>Thu, 03 Dec 2026 05:39:33 +0000</pubDate>
+      <category>k8s</category>
+      <description>Welcome to the v2.3.8 release of containerd! The eighth patch release for containerd 2.3 contains various fixes and updates. Highlights Container Runtime Interface (CRI) · Fix image pulls being cancelled for no progress while layers are being unpacked (#14619) Image Distribution · Fix image pulls…</description>
+    </item>
+    <item>
       <title>Istio 1.32.1</title>
       <link>https://kagamashi.github.io/release-radar/r/istio/1.32.1/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.32.1/</guid>
@@ -136,12 +312,84 @@
       <description>Kubernetes v1.35.11 released; notes contain no itemised changes, only links to the CHANGELOG</description>
     </item>
     <item>
+      <title>Grafana v13.3.2</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.3.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.3.2/</guid>
+      <pubDate>Tue, 24 Nov 2026 17:58:42 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-107561 · Security: Fix CVE-2026-88960 Features and enhancements · Provisioning: Preserve existing folder identities when creating children #137552, [@grafana-writer[bot]](https://github.com/grafana-writer[bot])</description>
+    </item>
+    <item>
+      <title>Grafana v13.0.14</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.0.14/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.0.14/</guid>
+      <pubDate>Tue, 24 Nov 2026 17:55:58 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-107561 · Security: Fix CVE-2026-88943 · Security: Fix CVE-2026-88960 · Security: Fix CVE-2026-107561 · Security: Fix CVE-2026-88943 · Security: Fix CVE-2026-88960 · Security: Fix CVE-2026-107561 · Security: Fix CVE-2026-88943 ·…</description>
+    </item>
+    <item>
+      <title>Grafana v13.2.7</title>
+      <link>https://kagamashi.github.io/release-radar/r/grafana/v13.2.7/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/grafana/v13.2.7/</guid>
+      <pubDate>Tue, 24 Nov 2026 17:50:09 +0000</pubDate>
+      <category>k8s</category>
+      <description>Download page What&#39;s new highlights Security · Security: Fix CVE-2026-107561 · Security: Fix CVE-2026-88943 · Security: Fix CVE-2026-88960</description>
+    </item>
+    <item>
+      <title>Podman v6.2.1</title>
+      <link>https://kagamashi.github.io/release-radar/r/podman/v6.2.1/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/podman/v6.2.1/</guid>
+      <pubDate>Tue, 24 Nov 2026 17:00:07 +0000</pubDate>
+      <category>k8s</category>
+      <description>Bugfixes · Fixed a bug where ConfigMaps and Secrets mounted as executable were not being able to be executed immediately on pod launch when using podman kube play. · Fixed a bug where the Docker compatible image inspect responses returning an empty author for images with an author set. · Fixed a…</description>
+    </item>
+    <item>
+      <title>Podman v5.8.11</title>
+      <link>https://kagamashi.github.io/release-radar/r/podman/v5.8.11/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/podman/v5.8.11/</guid>
+      <pubDate>Tue, 24 Nov 2026 16:38:17 +0000</pubDate>
+      <category>k8s</category>
+      <description>Bugfixes · Fixed a bug where read-only containers using secrets could fail to start (#30301). · Fixed a bug where podman exec could fail to set oom_score_adj as rootless user (#30245). · Fixed a bug where the podman machine start command could create a VM that cannot be connected to on Windows if…</description>
+    </item>
+    <item>
       <title>KEDA v2.21.1</title>
       <link>https://kagamashi.github.io/release-radar/r/keda/v2.21.1/</link>
       <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.21.1/</guid>
       <pubDate>Sun, 15 Nov 2026 23:50:50 +0000</pubDate>
       <category>k8s</category>
       <description>KEDA v2.21.1: patch release with scaler and HPA fixes, Go toolchain and dependency updates</description>
+    </item>
+    <item>
+      <title>Helm v4.3.2</title>
+      <link>https://kagamashi.github.io/release-radar/r/helm/v4.3.2/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/helm/v4.3.2/</guid>
+      <pubDate>Fri, 13 Nov 2026 04:53:35 +0000</pubDate>
+      <category>k8s</category>
+      <description>Helm v4.3.2 is a patch release. Users are encouraged to upgrade for the best experience. The community keeps growing, and we&#39;d love to see you there! · Join the discussion in Kubernetes Slack: · for questions and just to hang out · for discussing PRs, code, and bugs · Hang out at the Public…</description>
+    </item>
+    <item>
+      <title>Podman v6.2.0</title>
+      <link>https://kagamashi.github.io/release-radar/r/podman/v6.2.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/podman/v6.2.0/</guid>
+      <pubDate>Tue, 10 Nov 2026 20:01:54 +0000</pubDate>
+      <category>k8s</category>
+      <description>Security · Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. · Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation GHSA-pggw-qqjf-6cxw.…</description>
+    </item>
+    <item>
+      <title>Podman v5.8.10</title>
+      <link>https://kagamashi.github.io/release-radar/r/podman/v5.8.10/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/podman/v5.8.10/</guid>
+      <pubDate>Tue, 10 Nov 2026 19:52:42 +0000</pubDate>
+      <category>k8s</category>
+      <description>Security · Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. · Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation GHSA-pggw-qqjf-6cxw.…</description>
+    </item>
+    <item>
+      <title>Prometheus v3.16.0</title>
+      <link>https://kagamashi.github.io/release-radar/r/prometheus/v3.16.0/</link>
+      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/prometheus/v3.16.0/</guid>
+      <pubDate>Thu, 05 Nov 2026 16:06:52 +0000</pubDate>
+      <category>k8s</category>
+      <description>[CHANGE] API: The experimental search endpoints now clamp batch_size to 1000. #19731 · [CHANGE] Configuration: Default --web.external-url to https when --web.config.file enables TLS. #19241 · [CHANGE] PromQL: Subquery samples are now included in the query TotalSamples and TotalSamplesPerStep…</description>
     </item>
     <item>
       <title>Argo CD v3.6.1</title>
@@ -158,102 +406,6 @@
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       <category>k8s</category>
       <description></description>
-    </item>
-    <item>
-      <title>Istio 1.31.3</title>
-      <link>https://kagamashi.github.io/release-radar/r/istio/1.31.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/istio/1.31.3/</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <category>k8s</category>
-      <description></description>
-    </item>
-    <item>
-      <title>Kustomize v5.8.3</title>
-      <link>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/v5.8.3/</guid>
-      <pubDate>Thu, 08 Oct 2026 11:49:11 +0000</pubDate>
-      <category>k8s</category>
-      <description>Kustomize v5.8.3: dependency cleanup and Go 1.27 bump, no functional changes</description>
-    </item>
-    <item>
-      <title>Kustomize kyaml/v0.21.3</title>
-      <link>https://kagamashi.github.io/release-radar/r/kustomize/kyaml-v0.21.3/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/kyaml-v0.21.3/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <category>k8s</category>
-      <description></description>
-    </item>
-    <item>
-      <title>Kustomize v5.8.2</title>
-      <link>https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kustomize/v5.8.2/</guid>
-      <pubDate>Wed, 30 Sep 2026 13:09:38 +0000</pubDate>
-      <category>k8s</category>
-      <description>kustomize v5.8.2: adds edit add configuration and edit remove component commands, loads OpenAPI schema from embedded bundle, dependency bumps</description>
-    </item>
-    <item>
-      <title>KEDA v2.21.0</title>
-      <link>https://kagamashi.github.io/release-radar/r/keda/v2.21.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.21.0/</guid>
-      <pubDate>Wed, 23 Sep 2026 16:20:41 +0000</pubDate>
-      <category>k8s</category>
-      <description>KEDA v2.21.0 released: three breaking changes, CVE-2026-77524 fix, Liiklus scaler deprecated</description>
-    </item>
-    <item>
-      <title>Kubebuilder v4.16.0</title>
-      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.16.0/</guid>
-      <pubDate>Thu, 10 Sep 2026 10:25:59 +0000</pubDate>
-      <category>k8s</category>
-      <description>Kubebuilder v4.16.0: webhook NetworkPolicy and envtest teardown fixes, Helm chart breaking changes, controller-runtime v0.25.0</description>
-    </item>
-    <item>
-      <title>n8n Helm Chart 2.1.1</title>
-      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.1/</guid>
-      <pubDate>Sat, 29 Aug 2026 15:57:45 +0000</pubDate>
-      <category>k8s</category>
-      <description>8gears n8n Helm chart 2.1.1: readiness/startup probe fixes and n8n bumped to 2.36.8</description>
-    </item>
-    <item>
-      <title>n8n Helm Chart 2.1.0</title>
-      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.1.0/</guid>
-      <pubDate>Fri, 21 Aug 2026 11:32:06 +0000</pubDate>
-      <category>k8s</category>
-      <description>8gears n8n Helm chart 2.1.0: bundled n8n moves from 1.122.4 to 2.35.7 by default; pathType Prefix default restored</description>
-    </item>
-    <item>
-      <title>KEDA v2.20.2</title>
-      <link>https://kagamashi.github.io/release-radar/r/keda/v2.20.2/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/keda/v2.20.2/</guid>
-      <pubDate>Fri, 31 Jul 2026 08:14:38 +0000</pubDate>
-      <category>k8s</category>
-      <description>KEDA v2.20.2: patch release fixing nil-pointer panics, gRPC reconnect backoff, and RBAC for events</description>
-    </item>
-    <item>
-      <title>Kubebuilder v4.15.0</title>
-      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.15.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.15.0/</guid>
-      <pubDate>Mon, 15 Jun 2026 08:25:53 +0000</pubDate>
-      <category>k8s</category>
-      <description>Kubebuilder v4.15.0: Kubernetes 1.36 and Go 1.26 support, Helm enable→enabled rename (breaking)</description>
-    </item>
-    <item>
-      <title>Kubebuilder v4.14.0</title>
-      <link>https://kagamashi.github.io/release-radar/r/kubebuilder/v4.14.0/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/kubebuilder/v4.14.0/</guid>
-      <pubDate>Thu, 30 Apr 2026 08:15:51 +0000</pubDate>
-      <category>k8s</category>
-      <description>Kubebuilder v4.14.0: helm/v2-alpha RBAC rename breaks existing Helm scaffolds; gRPC CVE bump and CI hardening</description>
-    </item>
-    <item>
-      <title>n8n Helm Chart 2.0.1</title>
-      <link>https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.0.1/</link>
-      <guid isPermaLink="true">https://kagamashi.github.io/release-radar/r/n8n-helm-chart/2.0.1/</guid>
-      <pubDate>Tue, 02 Dec 2025 23:47:52 +0000</pubDate>
-      <category>k8s</category>
-      <description>8gears n8n Helm chart 2.0.1: ingress pathType no longer hardcoded to Prefix (breaking)</description>
     </item>
   </channel>
 </rss>

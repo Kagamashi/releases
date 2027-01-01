@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus v3.17.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="Prometheus v3.17.0">
+<meta property="og:description" content="TL;DR &lt;img width=&#34;1344&#34; height=&#34;756&#34; alt=&#34;image&#34; src=&#34; /&gt; &lt;img width=&#34;3200&#34; height=&#34;1800&#34; alt=&#34;image&#34; src=&#34; /&gt; CHANGELOG · [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). #20156 · [SECURITY]…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/prometheus--v3.17.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Prometheus</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">monitoring</span><span class="chip chip-tag">metrics</span>    </div>
+
+    <h1>
+      Prometheus
+<span class="release-version">v3.17.0</span>    </h1>
+    <p class="release-subtitle">3.17.0 / 2026-12-10</p>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-12-11T09:08:54Z">11 Dec 2026</time>
+      (3 weeks ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/prometheus/prometheus/releases/tag/v3.17.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/prometheus/prometheus/compare/v3.13.7...v3.17.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Prometheus v3.17.0** \u2014 11 Dec 2026\n\nTL;DR \u003cimg width=\"1344\" height=\"756\" alt=\"image\" src=\" /\u003e \u003cimg width=\"3200\" height=\"1800\" alt=\"image\" src=\" /\u003e CHANGELOG \u00b7 [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943).\u2026\n\n\n[Details](https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/) \u00b7 [Original release notes](https://github.com/prometheus/prometheus/releases/tag/v3.17.0)", "plain": "Prometheus v3.17.0 - 11 Dec 2026\n\nTL;DR \u003cimg width=\"1344\" height=\"756\" alt=\"image\" src=\" /\u003e \u003cimg width=\"3200\" height=\"1800\" alt=\"image\" src=\" /\u003e CHANGELOG \u00b7 [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943).\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/\nRelease notes: https://github.com/prometheus/prometheus/releases/tag/v3.17.0", "slack": "*Prometheus v3.17.0* \u2014 11 Dec 2026\nTL;DR \u003cimg width=\"1344\" height=\"756\" alt=\"image\" src=\" /\u003e \u003cimg width=\"3200\" height=\"1800\" alt=\"image\" src=\" /\u003e CHANGELOG \u00b7 [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943).\u2026\n\u003chttps://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/|Details\u003e \u00b7 \u003chttps://github.com/prometheus/prometheus/releases/tag/v3.17.0|Original release notes\u003e", "subject": "[Release Radar] Prometheus v3.17.0", "title": "Prometheus v3.17.0", "url": "https://kagamashi.github.io/release-radar/r/prometheus/v3.17.0/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>TL;DR</h6>
+<p><img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/b6bc79e7-01ce-4c2a-90b9-d653125f5e2f"><br>
+<img width="3200" height="1800" alt="image" src="https://github.com/user-attachments/assets/81880ca2-458b-49fb-ac11-d2755297e8c9"></p>
+<h6>CHANGELOG</h6>
+<ul>
+<li>[SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). #20156</li>
+<li>[SECURITY] Dependencies: Bump <code><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/net" rel="nofollow">golang.org/x/net</a></code> to v0.62.0 (CVE-2026-78661 / GO-2026-6860, CVE-2026-97045 / GO-2026-6866). #20211</li>
+<li>[SECURITY] UI: Fix open redirect in the <code>/graph</code> compatibility redirect, where <code>..</code> segments in the query string were resolved into the redirect target. #20055</li>
+<li>[CHANGE] Kubernetes SD: <code>__meta_kubernetes_service_loadbalancer_ip</code> is again populated only from <code>spec.loadBalancerIP</code>, reverting the change from 3.15. It is deprecated in favor of <code>__meta_kubernetes_service_loadbalancer_ips</code> and will be removed in Prometheus 4.0. #20411</li>
+<li>[CHANGE] OTLP: Deprecate the <code>otlp-deltatocumulative</code> feature flag in favor of <code>otlp-native-delta-ingestion</code>. #19950</li>
+<li>[CHANGE] PromQL: Reject an empty data label selector in the experimental <code>info</code> function. Write <code>info(v)</code> instead of <code>info(v, {})</code>. #19820</li>
+<li>[CHANGE] Relabel: Validate static <code>replacement</code> values for <code>target_label: __type__</code> against known OpenMetrics metric types. #20101</li>
+<li>[CHANGE] Rules: Strip reserved <code>__type__</code> and <code>__unit__</code> schema labels from <code>Alert.Labels</code>, <code>ALERTS</code>, and <code>ALERTS_FOR_STATE</code>, including when explicitly set in alerting rule or group <code>labels</code>. #20407</li>
+<li>[FEATURE] API: Add <code>metadata-default-time-range</code> feature flag. With it, the series, label names, label values and search endpoints apply a default time range when <code>start</code> or <code>end</code> is omitted, and return a warning. #20308</li>
+<li>[FEATURE] API: Add a <code>search_expr</code> parameter with <code>AND</code>, <code>OR</code> and <code>NOT</code> to the experimental search endpoints. #20460</li>
+<li>[FEATURE] AWS SD: Add MQ role (<code>mq</code>) for discovering Amazon MQ brokers. #19750</li>
+<li>[FEATURE] Azure SD: Add <code>__meta_azure_machine_state</code> label with the VM power state. It is fetched with one additional subscription-wide request per refresh. #17851</li>
+<li>[FEATURE] Kubernetes SD: Add <code>__meta_kubernetes_service_loadbalancer_ips</code> with the comma-separated IPs from <code>status.loadBalancer.ingress</code>. #20411</li>
+<li>[FEATURE] PromQL: Accept unquoted Unicode and dotted names by default; <code>--enable-feature=promql-unquoted-utf8-names</code> now enables unquoted printing only, while quoted printing remains the default for compatibility with earlier 3.x releases. #20169 #20345</li>
+<li>[FEATURE] PromQL: Add bitwise binary operators <code>bitand</code>, <code>bitor</code>, and <code>bitxor</code>. #19827</li>
+<li>[FEATURE] PromQL: Query native histograms with custom buckets (NHCB) as classic histograms behind <code>--enable-feature=promql-native-histograms-as-classic</code>. #18048</li>
+<li>[FEATURE] Relabel: Allow reading and modifying metric metadata via <code>__type__</code>, <code>__unit__</code>, and <code>__help__</code> labels in <code>metric_relabel_configs</code> behind <code>--enable-feature=metadata-relabeling</code>. Pre-existing use of these reserved label names as temporary labels in <code>metric_relabel_configs</code> will interact with this feature when enabled. #20101</li>
+<li>[FEATURE] Remote Write: Add experimental <code>mode</code> configuration field (<code>stateless</code>, <code>stateless-st</code>) for Remote-Write 2.0 mode negotiation and data filtering. #20098</li>
+<li>[FEATURE] Remote Write: Add experimental <code>queue_config.shard_by_labels</code> to shard remote-write queues by configured label values. #20714</li>
+<li>[FEATURE] Rules: Add <code>--enable-feature=auto-recording-metadata</code> to automatically deduce series metadata for recording rules. #20274</li>
+<li>[FEATURE] Rules: Add optional <code>metadata</code> configuration block (<code>help</code>, <code>type</code>, and <code>unit</code>) to recording rules and append configured metadata when <code>metadata-wal-records</code> or <code>type-and-unit-labels</code> is enabled. #20243</li>
+<li>[FEATURE] UI: Support unquoted Unicode and dotted PromQL names. #20170</li>
+<li>[ENHANCEMENT] API: The experimental search endpoints add a <code>returned</code> field to the success trailer holding the number of results in the response. #20436</li>
+<li>[ENHANCEMENT] Remote write: Add <code>prometheus_remote_storage_samples_metadata_total</code> and <code>prometheus_remote_storage_histograms_metadata_total</code> metrics, with a <code>field</code> label (<code>type</code>, <code>unit</code>, <code>help</code>), counting samples and histograms sent via Remote Write 2.0 whose series have that metadata field set. #20107</li>
+<li>[ENHANCEMENT] Remote write: Coalesce exemplars onto matching <code>io.prometheus.write.v2.TimeSeries</code> entries within a batch across all Remote-Write 2.0 modes (<code>none</code>, <code>stateless</code>, and <code>stateless-st</code>), enabling exemplar delivery in <code>stateless</code> and <code>stateless-st</code>. Unmatched exemplars are still sent detached in <code>none</code> mode instead of dropped. #20070</li>
+<li>[ENHANCEMENT] Scrape: Support <code>OpenMetricsText2.0.0-rc</code> (<code>application/openmetrics-text;version=2.0.0-rc</code>) when <code>--enable-feature=openmetrics2</code> is enabled. #20091</li>
+<li>[ENHANCEMENT] TSDB, Agent: Write the zero sample for a start timestamp (<code>created-timestamp-zero-ingestion</code>) with that start timestamp, like the samples that follow. This keeps XOR2 chunks about three times smaller. #20074</li>
+<li>[ENHANCEMENT] TSDB: Add <code>prometheus_tsdb_duplicate_samples_total</code> and per-series commit statistics for duplicate-timestamp samples discarded during ingestion. #19711</li>
+<li>[ENHANCEMENT] TSDB: Add <code>prometheus_tsdb_head_chunk_reads_of_removed_series_total</code> to count skipped reads of chunks belonging to series evicted from the head by <code>CompactSelectedSeries</code> or <code>CompactStaleHead</code>. #20204</li>
+<li>[ENHANCEMENT] TSDB: Make postings context-aware to allow cancellation of queries during long postings iterations. #20406</li>
+<li>[ENHANCEMENT] TSDB: Prevent frequent compaction notifications from starving periodic block reloads and mmap. #20161</li>
+<li>[ENHANCEMENT] UI: Emphasize the focused graph series with a thicker line when hovering over the graph or its legend. #20470</li>
+<li>[ENHANCEMENT] promtool: <code>tsdb analyze --extended</code> now also reports disk usage by metric name. #16701</li>
+<li>[PERF] Agent: Clear pointer references in pooled appender slices and preallocate <code>sampleSeries</code>. #20320</li>
+<li>[PERF] PromQL: Avoid per-step float slice shifts in <code>matrixIterSlice</code> and scan sliding windows incrementally in <code>rate</code>, <code>increase</code>, <code>resets</code>, and <code>changes</code>. #20353</li>
+<li>[PERF] PromQL: Evaluate simple unary float functions in place on matrices and evaluate <code>timestamp</code> and <code>start_timestamp</code> over vector selectors without <code>rangeEval</code>. #20355</li>
+<li>[PERF] PromQL: Reduce allocations in <code>quantile</code>, <code>quantile_over_time</code> and <code>mad_over_time</code> with float-only quantile scratch storage. #20341</li>
+<li>[PERF] PromQL: Reuse scalar argument vectors across range-function steps. #19389</li>
+<li>[PERF] Remote read: Reuse the label buffer when streaming chunked read responses, reducing allocations per series. #20199</li>
+<li>[PERF] Remote write: Free stale series from memory immediately when a lagging WAL watcher restarts from a new checkpoint. #20090</li>
+<li>[PERF] Scrape: Acquire storage appenders only after reading the target HTTP response. #20319</li>
+<li>[PERF] Scrape: Intern metric family metadata in <code>scrapeCache</code> using <code>unique.Handle</code>. #20322</li>
+<li>[PERF] Scrape: Reduce <code>scrapeCache</code> memory usage by storing series cache entries by <code>uint64</code> hash and value instead of <code>string</code> keys and pointers. #20316</li>
+<li>[PERF] Scrape: Replace <code>seriesCur</code> and <code>seriesPrev</code> staleness maps in <code>scrapeCache</code> with <code>[]uint64</code> metric-hash slices. #20321</li>
+<li>[PERF] Scrape: Reuse existing storage <code>labels.Labels</code> on cold scrape cache misses across TSDB and Agent mode. #20318</li>
+<li>[PERF] Storage: Reduce allocations when encoding histogram series into chunks. #20225</li>
+<li>[PERF] TSDB: Avoid reordering postings lists when many series are created concurrently. #20009</li>
+<li>[PERF] TSDB: Faster writes to XOR and histogram chunks. #20404</li>
+<li>[PERF] TSDB: Intern metadata strings when decoding WAL metadata records. #20126</li>
+<li>[PERF] TSDB: Skip postings lookups for label values that the search filter rejects, when <code>/api/v1/search/label_values</code> has both <code>search[]</code> and <code>match[]</code>. #20234</li>
+<li>[PERF] TSDB: Skip the ID-index lookup for zero-reference AppenderV2 samples. #20186</li>
+<li>[BUGFIX] AWS SD: Emit ElastiCache serverless cache usage limit and reader endpoint labels under their documented names. #20185</li>
+<li>[BUGFIX] Agent: Fix a deadlock on shutdown when it coincides with a WAL truncation. #20301</li>
+<li>[BUGFIX] Agent: Preserve metadata for stale samples when metadata WAL records are enabled. #20196</li>
+<li>[BUGFIX] Agent: Stop re-sending samples from a failed commit and growing memory while WAL writes fail. #20105</li>
+<li>[BUGFIX] Discovery: Keep <code>prometheus_sd_refresh_*</code> metrics when a reload changes a scrape job that still uses them, and properly remove <code>prometheus_sd_refresh_*</code> metrics of <code>aws_sd</code> jobs removed on reload. #19878</li>
+<li>[BUGFIX] Federation: Fix federated NHCBs from PromQL results occasionally being rejected by the receiver with a negative <code>+Inf</code> bucket due to floating point rounding. #20307</li>
+<li>[BUGFIX] File SD: Prevent a deadlock on Windows when a watched directory receives a burst of filesystem events during refresh. #20102</li>
+<li>[BUGFIX] Hetzner SD: Do not set <code>&lt;nil&gt;</code> as the address and public IP labels of hcloud servers without a public IP. #20544</li>
+<li>[BUGFIX] Histograms: Preserve integer cumulative bucket counts when converting native histograms with custom buckets to classic histograms. #20330</li>
+<li>[BUGFIX] Linode SD: Fix <code>__meta_linode_specs_transfer_bytes</code> reporting values 1,024 times too small. #20206</li>
+<li>[BUGFIX] OTLP: Copy the zero threshold of exponential histograms when converting them to native histograms, instead of always using <code>1e-128</code>. This avoids a zero bucket that overlaps populated buckets. #20400</li>
+<li>[BUGFIX] OTLP: Do not abort an entire OTLP payload ingestion if one metric has an unsupported temporality, such as delta without native delta ingestion. Regression in v3.7.0. #20536</li>
+<li>[BUGFIX] OTLP: Do not skip the <code>target_info</code> metric when <code>keep_identifying_resource_attributes</code> is enabled and the resource only has identifying attributes. #20401</li>
+<li>[BUGFIX] OTLP: Return an error when committing ingested samples fails, so senders retry instead of receiving a false 200 OK. #20351</li>
+<li>[BUGFIX] OVHcloud SD: Discover VPS servers that have a keyboard layout (<code>keymap</code>) set. They were skipped with a "Could not get details" warning. #20394</li>
+<li>[BUGFIX] OpenMetrics parser: Unescape exemplar label values instead of storing them with escape sequences intact. #20302</li>
+<li>[BUGFIX] PromQL: Align duration <code>min_of</code> and <code>max_of</code> NaN handling with scalar functions. #20309</li>
+<li>[BUGFIX] PromQL: Experimental <code>max_of()</code> and <code>min_of()</code> functions only return <code>NaN</code> if both arguments are <code>NaN</code>, consistent with the <code>max</code> and <code>min</code> aggregators. #20265</li>
+<li>[BUGFIX] PromQL: Fix missing samples and false "conflicting counter resets" warnings in <code>histogram_count()</code>, <code>histogram_sum()</code> and <code>histogram_avg()</code> of histograms added or subtracted with <code>+</code> or <code>-</code>. #20099</li>
+<li>[BUGFIX] PromQL: Preserve equal subnormal samples during quantile interpolation, including the median used by <code>mad_over_time</code>. #20180</li>
+<li>[BUGFIX] PromQL: Preserve milliseconds when printing duration expressions such as <code>(1s1ms)</code>, which recording and alerting rules print and re-parse. #20392</li>
+<li>[BUGFIX] PromQL: Put a signed left operand of <code>^</code> in parentheses when printing a query, so that <code>inf ^ 2</code> no longer prints as <code>+Inf ^ 2</code>. #19821</li>
+<li>[BUGFIX] PromQL: Stop native-histogram-to-classic conversion between samples when a query is cancelled or times out. #20288</li>
+<li>[BUGFIX] Relabeling: Fix quoted <code>null</code> and <code>~</code> regexps corrupting the default regexp. #20295</li>
+<li>[BUGFIX] Remote Write 2.0: Fall back to cached WAL metadata for metric type and unit when <code>--enable-feature=type-and-unit-labels</code> is enabled and <code>__type__</code> or <code>__unit__</code> labels are empty. #20223</li>
+<li>[BUGFIX] Remote write: Fix a panic on config reload after an earlier reload failed. #20106</li>
+<li>[BUGFIX] Rules: Do not log a "multiple document" warning for a rule file whose only document has a YAML syntax error. #20250</li>
+<li>[BUGFIX] Scrape: Fix a possible panic in the experimental start timestamp synthesis when a target exposes a native histogram with an invalid bucket layout. #20109</li>
+<li>[BUGFIX] Scrape: Parse a protobuf float native histogram whose only observations are in a zero bucket with a zero threshold of 0 as a native histogram, not a classic one. #19868</li>
+<li>[BUGFIX] Scrape: Unescape label names and values of OpenMetrics exemplars. #20299</li>
+<li>[BUGFIX] Scrape: Update target metadata cache using post-relabel metric names and exclude metrics dropped by <code>metric_relabel_configs</code>. #20103</li>
+<li>[BUGFIX] Search API: Honor request cancellation during metric name and label searches, and report deadline errors as timeouts. #19991</li>
+<li>[BUGFIX] TSDB: Avoid a panic when merging tombstones with intervals ending at the maximum timestamp. #19919</li>
+<li>[BUGFIX] TSDB: Close the last head chunk file when reading its header fails during startup repair. #20002</li>
+<li>[BUGFIX] TSDB: Do not drop exemplars or report unknown series references when a full-range tombstone is replayed before its series' exemplars are processed. #20469</li>
+<li>[BUGFIX] TSDB: Don't store start timestamps in chunks when the <code>st-storage</code> feature is disabled. With XOR2 or ST-capable histogram chunks, they were stored until the next WAL replay. #20073</li>
+<li>[BUGFIX] TSDB: Ensure streamed remote reads respect head isolation for in-order samples. #20184</li>
+<li>[BUGFIX] TSDB: Keep head chunk file numbering monotonic across truncation, so out-of-order samples are not lost after a restart on a low-volume server. #20149</li>
+<li>[BUGFIX] TSDB: Log compaction cancellation at info level instead of error during clean shutdown. #20520</li>
+<li>[BUGFIX] TSDB: Preserve WAL series declarations needed for sample replay after stale or selected series compaction with exemplars. #20467</li>
+<li>[BUGFIX] TSDB: Prevent queries from failing with "not found" errors when <code>CompactSelectedSeries</code> or <code>CompactStaleHead</code> removes series from the head during a query. #20204</li>
+<li>[BUGFIX] TSDB: Prevent sample loss during WAL replay when a series is recreated during eviction. #20415</li>
+<li>[BUGFIX] TSDB: Prevent sample loss on WAL replay when concurrent appenders use newly created series. #20565</li>
+<li>[BUGFIX] TSDB: Retry deleting an empty head chunk file on Windows when the OS briefly reports a sharing violation. #18543</li>
+<li>[BUGFIX] TSDB: Stop counting in-order histogram exact duplicates as out-of-order sample rejections. #19711</li>
+<li>[BUGFIX] TSDB: Validate appends correctly when recovery leaves a series with only memory-mapped chunks, so out-of-order samples are no longer silently dropped and conflicting values are rejected. #19722</li>
+<li>[BUGFIX] UI: Accept trailing-dot floats, uppercase and underscored hexadecimal literals, and case-insensitive duration keywords in the query editor. #20456</li>
+<li>[BUGFIX] UI: Escape line breaks in label values and string literals when building PromQL, so the tree view and the metrics explorer no longer produce invalid queries for strings containing newlines. #20602</li>
+<li>[BUGFIX] UI: Escape line breaks in label values inserted by autocompletion, so the resulting query stays valid. #20610</li>
+<li>[BUGFIX] UI: Fix crashes and invalid chart dimensions when displaying histograms containing only a zero bucket. #20203</li>
+<li>[BUGFIX] UI: Fix false type errors in the PromQL editor for <code>pi()</code>, and align the <code>histogram_quantiles</code> argument limit and the <code>cosh</code>/<code>sinh</code> names with the PromQL parser. #20499</li>
+<li>[BUGFIX] UI: Fix syntax highlighting of several PromQL functions, <code>count_values</code> and the <code>fill</code> modifiers in the query editor. #20488</li>
+<li>[BUGFIX] UI: Show durations that round up to a full minute or hour correctly, e.g. "1m" instead of "60s" and "1h" instead of "59m 60s". #20607</li>
+<li>[BUGFIX] promtool: Send the correct metadata type for gauge histograms with <code>push metrics</code>. #20352</li>
+<li>[BUGFIX] promtool: <code>tsdb dump</code> and <code>tsdb dump-openmetrics</code> now report errors reading a series' samples, such as a corrupt chunk, instead of stopping early and exiting successfully. #20251</li>
+</ul>
+<h6>Contributors</h6>
+<p>Thanks to all 71 contributors who made this release possible:</p>
+<p>@0z5a, @56quarters, @aamoghS, @adityacosmos24, @aknuds1, @ArthurSens, @AynSiddiqui, @ayushbuilds-code, @BahaaMattar, @bboreham, @bwplotka, @CJstate, @dashpole, @daverigby, @davidquan1, @divyanshAgarwal123, @dmatth1, @donaldraph, @duricanikolic, @electron0zero, @fallintoplace, @FayezBast, @g4lb, @gauvainw, @git-jxj, @guidonguido, @h8y3, @hnrydvd, @Huang-404-Q, @inanna-malick, @ismailtrm, @jooola, @juliusmh, @juliusv, @kamothi, @karpovantonme, @kgeckhart, @krajorama, @locker95, @machine424, @MasatoNagashima, @matt-gp, @MaxFreedomPollard, @pedro-stanaka, @PrimeFold, @r0h1tb, @Ramya-9353, @rawsun007, @rbizos, @rida-ghreizy, @Rohilalala, @roidelapluie, @roth-wine, @ruziba3vich, @senutpal, @shanejonas, @shilohlee98, @SoloJacobs, @subhammahanty235, @Sun-Wukhan, @SuperQ, @tcp13equals2, @tejasvasingh2004, @vicwicker, @vigohan95, @waltherlee, @wbollock, @xixi-box, @ywwg, @ZainnQureshii, @zenador</p>
+<p>Welcome to our 36 first-time contributors:</p>
+<p>@0z5a, @adityacosmos24, @AynSiddiqui, @ayushbuilds-code, @BahaaMattar, @CJstate, @daverigby, @davidquan1, @divyanshAgarwal123, @donaldraph, @FayezBast, @g4lb, @gauvainw, @guidonguido, @h8y3, @hnrydvd, @Huang-404-Q, @ismailtrm, @karpovantonme, @MasatoNagashima, @MaxFreedomPollard, @PrimeFold, @rawsun007, @rida-ghreizy, @Rohilalala, @roth-wine, @ruziba3vich, @senutpal, @shanejonas, @subhammahanty235, @Sun-Wukhan, @tejasvasingh2004, @vigohan95, @waltherlee, @xixi-box, @ZainnQureshii</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/prometheus/v3.13.7/">
+      <span>← Previous</span><strong>v3.13.7</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Prometheus</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/prometheus/v3.13.7/">v3.13.7</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-09T17:47:15Z">09 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/prometheus/v3.13.6/">v3.13.6</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-03T09:50:22Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/prometheus/v3.16.0/">v3.16.0</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-11-05T16:06:52Z">05 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/prometheus/v3.15.1/">v3.15.1</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-21T16:15:57Z">21 Oct 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

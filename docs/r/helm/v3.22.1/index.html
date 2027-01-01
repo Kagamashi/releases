@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helm v3.22.1</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/helm/v3.22.1/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="Helm v3.22.1">
+<meta property="og:description" content="Helm v3.22.1 is a patch release. Users are encouraged to upgrade for the best experience. The community keeps growing, and we&#39;d love to see you there! · Join the discussion in Kubernetes Slack: ·…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/helm/v3.22.1/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/helm--v3.22.1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Helm</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">packaging</span><span class="chip chip-tag">cli</span>    </div>
+
+    <h1>
+      Helm
+<span class="release-version">v3.22.1</span>    </h1>
+    <p class="release-subtitle">Helm v3.22.1</p>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-10-15T17:02:01Z">15 Oct 2026</time>
+      (2 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/helm/helm/releases/tag/v3.22.1" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/helm/helm/compare/v4.3.1...v3.22.1" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Helm v3.22.1** \u2014 15 Oct 2026\n\nHelm v3.22.1 is a patch release. Users are encouraged to upgrade for the best experience. The community keeps growing, and we\u0027d love to see you there! \u00b7 Join the discussion in\u2026\n\n\n[Details](https://kagamashi.github.io/release-radar/r/helm/v3.22.1/) \u00b7 [Original release notes](https://github.com/helm/helm/releases/tag/v3.22.1)", "plain": "Helm v3.22.1 - 15 Oct 2026\n\nHelm v3.22.1 is a patch release. Users are encouraged to upgrade for the best experience. The community keeps growing, and we\u0027d love to see you there! \u00b7 Join the discussion in\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/helm/v3.22.1/\nRelease notes: https://github.com/helm/helm/releases/tag/v3.22.1", "slack": "*Helm v3.22.1* \u2014 15 Oct 2026\nHelm v3.22.1 is a patch release. Users are encouraged to upgrade for the best experience. The community keeps growing, and we\u0027d love to see you there! \u00b7 Join the discussion in\u2026\n\u003chttps://kagamashi.github.io/release-radar/r/helm/v3.22.1/|Details\u003e \u00b7 \u003chttps://github.com/helm/helm/releases/tag/v3.22.1|Original release notes\u003e", "subject": "[Release Radar] Helm v3.22.1", "title": "Helm v3.22.1", "url": "https://kagamashi.github.io/release-radar/r/helm/v3.22.1/"}</script>
+  </header>
+
+
+  <details class="release-body" open>
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Helm v3.22.1 is a patch release. Users are encouraged to upgrade for the best experience.</p>
+<p>The community keeps growing, and we'd love to see you there!</p>
+<ul>
+<li>Join the discussion in <a target="_blank" rel="noopener nofollow ugc" href="https://kubernetes.slack.com" rel="nofollow">Kubernetes Slack</a>:</li>
+<li>for questions and just to hang out</li>
+<li>for discussing PRs, code, and bugs</li>
+<li>Hang out at the Public Developer Call: Thursday, 9:30 Pacific via <a target="_blank" rel="noopener nofollow ugc" href="https://zoom-lfx.platform.linuxfoundation.org/meeting/91295593969?password=17825db5-c698-44cc-9f00-ef1f61f5d3fb" rel="nofollow">Zoom</a></li>
+<li>Test, debug, and contribute charts: <a target="_blank" rel="noopener nofollow ugc" href="https://artifacthub.io/packages/search?kind=0" rel="nofollow">ArtifactHub/packages</a></li>
+</ul>
+<h5>Notable Changes</h5>
+<ul>
+<li>Bumps dependencies to remove Go package vulnerabilities</li>
+<li>Updates the <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io" rel="nofollow">k8s.io</a> Go packages</li>
+</ul>
+<h5>Installation and Upgrading</h5>
+<p>Download Helm v3.22.1. The common platform binaries are here:</p>
+<ul>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-darwin-amd64.tar.gz" rel="nofollow">MacOS amd64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-darwin-amd64.tar.gz.sha256sum" rel="nofollow">checksum</a> / cf850a81b908f8eef0331e6b18776da2767bcac639ca84472311dad20008495c)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-darwin-arm64.tar.gz" rel="nofollow">MacOS arm64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-darwin-arm64.tar.gz.sha256sum" rel="nofollow">checksum</a> / e73da8a0b0d5193774fdff17ce6319c7436bb22ee229b45fd64f3c40368c753a)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-amd64.tar.gz" rel="nofollow">Linux amd64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-amd64.tar.gz.sha256sum" rel="nofollow">checksum</a> / 896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-arm.tar.gz" rel="nofollow">Linux arm</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-arm.tar.gz.sha256sum" rel="nofollow">checksum</a> / a1563d16cf9537db798116d5647ad0ef8cf963fa7cbbe24d8db534250273cccc)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-arm64.tar.gz" rel="nofollow">Linux arm64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-arm64.tar.gz.sha256sum" rel="nofollow">checksum</a> / 4c29e286b279d170fa048ddfc3e4e83dcd069ca9c52102766ba672d7149e694d)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-386.tar.gz" rel="nofollow">Linux i386</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-386.tar.gz.sha256sum" rel="nofollow">checksum</a> / 67b35ee3d31fa93b7ca5884e71beef3c3b5d9bab46ead792081ed2b6131d73c5)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-ppc64le.tar.gz" rel="nofollow">Linux ppc64le</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-ppc64le.tar.gz.sha256sum" rel="nofollow">checksum</a> / 48a9711b69f0b63504f710ba18766dd5f5424fe380e67304aa3c89e1c0b97b5c)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-s390x.tar.gz" rel="nofollow">Linux s390x</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-s390x.tar.gz.sha256sum" rel="nofollow">checksum</a> / ef039296b433a0a6965fdf55f4ee0ad50e3d94bb70a77e4896309406c9bc8fab)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-riscv64.tar.gz" rel="nofollow">Linux riscv64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-linux-riscv64.tar.gz.sha256sum" rel="nofollow">checksum</a> / 960ca50df1eb70a50a8cb90fc67573cf047239fc0b72f63514a534e4f2e2ef32)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-windows-amd64.zip" rel="nofollow">Windows amd64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-windows-amd64.zip.sha256sum" rel="nofollow">checksum</a> / 32ce9f4509b81782c9740898c43946e1f97c4d93ec5d10222c9b6eeec21ea043)</li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-windows-arm64.zip" rel="nofollow">Windows arm64</a> (<a target="_blank" rel="noopener nofollow ugc" href="https://get.helm.sh/helm-v3.22.1-windows-arm64.zip.sha256sum" rel="nofollow">checksum</a> / 10104b049309d4c751bca88254843e16edd84141411f63503f10845ea33cbd2f)</li>
+</ul>
+<p>This release was signed with <code>208D D36E D5BB 3745 A167 43A4 C7C6 FBB5 B91C 1155</code> and can be found at @scottrigby <a target="_blank" rel="noopener nofollow ugc" href="https://keybase.io/r6by" rel="nofollow">keybase account</a>. Please use the attached signatures for verifying this release using <code>gpg</code>.</p>
+<p>The <a target="_blank" rel="noopener nofollow ugc" href="https://helm.sh/docs/intro/quickstart/" rel="nofollow">Quickstart Guide</a> will get you going from there. For <strong>upgrade instructions</strong> or detailed installation notes, check the <a target="_blank" rel="noopener nofollow ugc" href="https://helm.sh/docs/intro/install/" rel="nofollow">install guide</a>. You can also use a <a target="_blank" rel="noopener nofollow ugc" href="https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3" rel="nofollow">script to install</a> on any system with <code>bash</code>.</p>
+<h5>What's Next</h5>
+<ul>
+<li>4.3.2 and 3.22.2 are the next patch releases scheduled for November 11, 2026</li>
+<li>4.4.0 is the next minor release scheduled for January 13, 2027. There will be no further Helm 3 minor releases (see <a target="_blank" rel="noopener nofollow ugc" href="https://helm.sh/blog/helm-v3-end-of-life" rel="nofollow">https://helm.sh/blog/helm-v3-end-of-life</a>)</li>
+</ul>
+<h5>Changelog</h5>
+<ul>
+<li>chore(deps): bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/distribution/distribution/v3" rel="nofollow">github.com/distribution/distribution/v3</a> (#32697) d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3 (dependabot[bot])</li>
+<li>[v3] chore(deps): bump <a target="_blank" rel="noopener nofollow ugc" href="http://k8s.io" rel="nofollow">k8s.io</a> group to v0.37.1 (#32761) 2c7472f482d9fe255e5cd51feb51eaab18df198f (Scott Rigby)</li>
+<li>[v3] chore(deps): bump <a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/exporters/otlp/otlptrace" rel="nofollow">go.opentelemetry.io/otel/exporters/otlp/otlptrace</a> otlptracegrpc and otlptracehttp to v1.45.0 (#32760) 8d91c8f55d86b62091d25f9f688bc26d51a98dbb (Scott Rigby)</li>
+<li>chore(deps): bump <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/net" rel="nofollow">golang.org/x/net</a> to v0.60.0 for GO-2026-6617 GO-2026-6612 GO-2026-6611 GO-2026-6610 GO-2026-6603 (#32759) 13edc4f2fd73578fc517f7050e3ca4ef6af7e289 (Scott Rigby)</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/helm/v4.3.1/">
+      <span>← Previous</span><strong>v4.3.1</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/helm/v4.3.2/">
+      <span>Next →</span><strong>v4.3.2</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Helm</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/helm/v3.22.2/">v3.22.2</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-06T22:46:42Z">06 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/helm/v4.3.3/">v4.3.3</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-06T22:37:48Z">06 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/helm/v4.3.2/">v4.3.2</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-11-13T04:53:35Z">13 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/helm/v4.3.1/">v4.3.1</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-10-15T01:08:37Z">15 Oct 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

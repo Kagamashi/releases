@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>containerd v1.7.36</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="containerd v1.7.36">
+<meta property="og:description" content="Welcome to the v1.7.36 release of containerd! The thirty-sixth patch release for containerd 1.7 contains various fixes and updates including a security patch. Security Updates · containerd ·…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/containerd--v1.7.36.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>containerd</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-tag">runtime</span><span class="chip chip-tag">containers</span>    </div>
+
+    <h1>
+      containerd
+<span class="release-version">v1.7.36</span>    </h1>
+    <p class="release-subtitle">containerd 1.7.36</p>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-09-24T23:43:50Z">24 Sep 2026</time>
+      (3 months ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/releases/tag/v1.7.36" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/compare/v2.4.1...v1.7.36" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**containerd v1.7.36** \u2014 24 Sep 2026\n\nWelcome to the v1.7.36 release of containerd! The thirty-sixth patch release for containerd 1.7 contains various fixes and updates including a security patch. Security Updates \u00b7\u2026\n\n\n**Security**\n- containerd\n- CVE-2026-53493\n\n[Details](https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/) \u00b7 [Original release notes](https://github.com/containerd/containerd/releases/tag/v1.7.36)", "plain": "containerd v1.7.36 - 24 Sep 2026\n\nWelcome to the v1.7.36 release of containerd! The thirty-sixth patch release for containerd 1.7 contains various fixes and updates including a security patch. Security Updates \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/\nRelease notes: https://github.com/containerd/containerd/releases/tag/v1.7.36", "slack": "*containerd v1.7.36* \u2014 24 Sep 2026\nWelcome to the v1.7.36 release of containerd! The thirty-sixth patch release for containerd 1.7 contains various fixes and updates including a security patch. Security Updates \u00b7\u2026\n:lock: Security: containerd\n:lock: Security: CVE-2026-53493\n\u003chttps://kagamashi.github.io/release-radar/r/containerd/v1.7.36/|Details\u003e \u00b7 \u003chttps://github.com/containerd/containerd/releases/tag/v1.7.36|Original release notes\u003e", "subject": "[Release Radar] containerd v1.7.36", "title": "containerd v1.7.36", "url": "https://kagamashi.github.io/release-radar/r/containerd/v1.7.36/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>containerd</li><li>CVE-2026-53493</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Welcome to the v1.7.36 release of containerd!</p>
+<p>The thirty-sixth patch release for containerd 1.7 contains various fixes<br>
+and updates including a security patch.</p>
+<h6>Security Updates</h6>
+<ul>
+<li><strong>containerd</strong></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-pg57-6jwg-q645" rel="nofollow"><strong>CVE-2026-53493</strong></a></li>
+</ul>
+<h6>Highlights</h6>
+<h4>Image Storage</h4>
+<ul>
+<li>Ensure all layers are fetched when multiple manifests in an index share a config descriptor (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14142" rel="nofollow">#14142</a>)</li>
+</ul>
+<h4>Runtime</h4>
+<ul>
+<li>Mask /proc/interrupts and CPU thermal throttle sysfs paths in Linux containers by default (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14184" rel="nofollow">#14184</a>)</li>
+</ul>
+<p>Please try out the release binaries and report any issues at<br>
+<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/issues" rel="nofollow">https://github.com/containerd/containerd/issues</a>.</p>
+<h6>Contributors</h6>
+<ul>
+<li>Samuel Karp</li>
+<li>Chris Henzie</li>
+<li>Derek McGowan</li>
+</ul>
+<h6>Changes</h6>
+<details><summary>9 commits</summary>
+<p>
+
+  * [`b0ab39c205`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/b0ab39c2051a116f090708a7280dbbc749ca19d7" rel="nofollow">https://github.com/containerd/containerd/commit/b0ab39c2051a116f090708a7280dbbc749ca19d7</a>) Prepare release notes for v1.7.36
+  * [`670a5de22f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/670a5de22fe8175987bde6ad6c422683a233e509" rel="nofollow">https://github.com/containerd/containerd/commit/670a5de22fe8175987bde6ad6c422683a233e509</a>) Merge commit from fork
+  * [`a3a39e5873`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a3a39e587332b3046724be2fb4447efb6c13b5a8" rel="nofollow">https://github.com/containerd/containerd/commit/a3a39e587332b3046724be2fb4447efb6c13b5a8</a>) Bound Walk references
+  * [`ffc673f859`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ffc673f85906b174b9192f86f4485f7a16434bdc" rel="nofollow">https://github.com/containerd/containerd/commit/ffc673f85906b174b9192f86f4485f7a16434bdc</a>) Bound Dispatch concurrency and references
+* pkg/oci: mask thermal interrupt info ([#14184](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14184" rel="nofollow">https://github.com/containerd/containerd/pull/14184</a>))
+  * [`19334a4d7e`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/19334a4d7ed59334d9d68f57b0f1cd827f32c64d" rel="nofollow">https://github.com/containerd/containerd/commit/19334a4d7ed59334d9d68f57b0f1cd827f32c64d</a>) pkg/oci: mask thermal interrupt info
+* core/unpack: fetch layers of every config-sharing manifest ([#14142](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14142" rel="nofollow">https://github.com/containerd/containerd/pull/14142</a>))
+  * [`4684c683c2`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/4684c683c213e5b32990851ce0ea9e07f5fe70b7" rel="nofollow">https://github.com/containerd/containerd/commit/4684c683c213e5b32990851ce0ea9e07f5fe70b7</a>) core/unpack: fetch layers of every config-sharing manifest
+  * [`7fba9f7c3c`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/7fba9f7c3cb413600e6eea1f9b732cd84b657b38" rel="nofollow">https://github.com/containerd/containerd/commit/7fba9f7c3cb413600e6eea1f9b732cd84b657b38</a>) Create new imagetest package
+</p>
+</details>
+
+<h6>Dependency Changes</h6>
+<p>This release has no dependency changes</p>
+<p>Previous release can be found at <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/releases/tag/v1.7.35" rel="nofollow">v1.7.35</a></p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link release-nav-next" href="../../../r/containerd/v2.0.14/">
+      <span>Next →</span><strong>v2.0.14</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from containerd</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/containerd/v2.0.15/">v2.0.15</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:39:18Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.9/">v2.3.9</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:32:23Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.4/">v2.4.4</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:31:15Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.3/">v2.4.3</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-03T05:42:43Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.8/">v2.3.8</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-03T05:39:33Z">03 Dec 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

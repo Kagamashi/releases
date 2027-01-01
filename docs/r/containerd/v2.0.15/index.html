@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>containerd v2.0.15</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="containerd v2.0.15">
+<meta property="og:description" content="Welcome to the v2.0.15 release of containerd! The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches. Security Updates · containerd ·…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/containerd--v2.0.15.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>containerd</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">runtime</span><span class="chip chip-tag">containers</span>    </div>
+
+    <h1>
+      containerd
+<span class="release-version">v2.0.15</span>    </h1>
+    <p class="release-subtitle">containerd 2.0.15</p>
+
+    <p class="release-meta">
+      <strong>CNCF</strong>
+      · published <time datetime="2026-12-22T21:39:18Z">22 Dec 2026</time>
+      (1 week ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/releases/tag/v2.0.15" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/containerd/containerd/compare/v2.3.9...v2.0.15" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**containerd v2.0.15** \u2014 22 Dec 2026\n\nWelcome to the v2.0.15 release of containerd! The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n\n\n**Security**\n- containerd\n- CVE-2026-53490\n- CVE-2026-156993\n\n[Details](https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/) \u00b7 [Original release notes](https://github.com/containerd/containerd/releases/tag/v2.0.15)", "plain": "containerd v2.0.15 - 22 Dec 2026\n\nWelcome to the v2.0.15 release of containerd! The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/\nRelease notes: https://github.com/containerd/containerd/releases/tag/v2.0.15", "slack": "*containerd v2.0.15* \u2014 22 Dec 2026\nWelcome to the v2.0.15 release of containerd! The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches. Security Updates \u00b7\u2026\n:lock: Security: containerd\n:lock: Security: CVE-2026-53490\n\u003chttps://kagamashi.github.io/release-radar/r/containerd/v2.0.15/|Details\u003e \u00b7 \u003chttps://github.com/containerd/containerd/releases/tag/v2.0.15|Original release notes\u003e", "subject": "[Release Radar] containerd v2.0.15", "title": "containerd v2.0.15", "url": "https://kagamashi.github.io/release-radar/r/containerd/v2.0.15/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>containerd</li><li>CVE-2026-53490</li><li>CVE-2026-156993</li><li>CVE-2026-156994</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><p>Welcome to the v2.0.15 release of containerd!</p>
+<p>The fifteenth patch release for containerd 2.0 contains various fixes and updates including security patches.</p>
+<h6>Security Updates</h6>
+<ul>
+<li><strong>containerd</strong></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-f8w3-6xjc-xvf6" rel="nofollow"><strong>CVE-2026-53490</strong></a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-mg9q-2m7w-vv47" rel="nofollow"><strong>CVE-2026-156993</strong></a></li>
+<li><a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/security/advisories/GHSA-pg7v-24wh-2qrv" rel="nofollow"><strong>CVE-2026-156994</strong></a></li>
+</ul>
+<h6>Highlights</h6>
+<h4>Container Runtime Interface (CRI)</h4>
+<ul>
+<li>Fix data race across concurrent image pulls and reuse HTTP connections when using deprecated registry.mirrors configuration (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14819" rel="nofollow">#14819</a>)</li>
+<li>Fix bug where configured pod_annotations and sandbox annotations were not passed to the sandbox controller (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14786" rel="nofollow">#14786</a>)</li>
+<li>Fix runtime_platforms migration from config v2 to v3 (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14425" rel="nofollow">#14425</a>)</li>
+</ul>
+<h4>Image Distribution</h4>
+<ul>
+<li>Fix HTTP registry hosts with dial_timeout attempting HTTPS first (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14842" rel="nofollow">#14842</a>)</li>
+<li>Fix image pulls attempting registry hosts configured without pull capability (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14664" rel="nofollow">#14664</a>)</li>
+<li>Fix image push hanging indefinitely when registry authorization fails (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14515" rel="nofollow">#14515</a>)</li>
+</ul>
+<h4>Image Storage</h4>
+<ul>
+<li>Fix errors reading unset runtime options or sandbox spec (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14402" rel="nofollow">#14402</a>)</li>
+</ul>
+<h4>Runtime</h4>
+<ul>
+<li>Fix bug where shim state was not cleaned up and task exit and delete events were not published when a sandbox API shim disconnected (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14742" rel="nofollow">#14742</a>)</li>
+<li>Apply hardening to deny AF_ALG and AF_VSOCK sockets in the default AppArmor profile (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14681" rel="nofollow">#14681</a>)</li>
+<li>Fix default AppArmor profile denying signals and ptrace between processes of the same container when profiles are stacked (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14589" rel="nofollow">#14589</a>)</li>
+</ul>
+<h4>Snapshotters</h4>
+<ul>
+<li>Fix overlay directory removal and rename failures in rootless mode with tmpfs root on Linux 6.6+ (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14611" rel="nofollow">#14611</a>)</li>
+<li>Avoid overriding user-configured index mount option in overlayfs snapshotter (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14490" rel="nofollow">#14490</a>)</li>
+</ul>
+<p>Please try out the release binaries and report any issues at <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/issues" rel="nofollow">https://github.com/containerd/containerd/issues</a>.</p>
+<h6>Contributors</h6>
+<ul>
+<li>Samuel Karp</li>
+<li>Maksym Pavlenko</li>
+<li>Akihiro Suda</li>
+<li>Chris Henzie</li>
+<li>Phil Estes</li>
+<li>Sebastiaan van Stijn</li>
+<li>Jin Dong</li>
+<li>Mike Brown</li>
+<li>Paweł Gronowski</li>
+<li>Sebastien Tardif</li>
+<li>Sergey Kanzhelev</li>
+<li>Wei Fu</li>
+<li>AprilNEA</li>
+<li>Harsh Rawat</li>
+<li>Ivan Hell</li>
+<li>Kazuyoshi Kato</li>
+<li>Tõnis Tiigi</li>
+<li>jony montana</li>
+<li>ningmingxiao</li>
+</ul>
+<h6>Changes</h6>
+<details><summary>76 commits</summary>
+<p>
+
+* Prepare release notes for v2.0.15 ([#14849](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14849" rel="nofollow">https://github.com/containerd/containerd/pull/14849</a>))
+  * [`ac3d9297a4`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ac3d9297a4a3279ad99d64ccb1f1c54ffd2e7426" rel="nofollow">https://github.com/containerd/containerd/commit/ac3d9297a4a3279ad99d64ccb1f1c54ffd2e7426</a>) Prepare release notes for v2.0.15
+  * [`898fa535c0`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/898fa535c0d242b91db4d5524caa1509cf1ecfa4" rel="nofollow">https://github.com/containerd/containerd/commit/898fa535c0d242b91db4d5524caa1509cf1ecfa4</a>) bump <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/containerd/callscreen@v0.1.0" rel="nofollow">github.com/containerd/callscreen@v0.1.0</a>
+  * [`0903ba05f2`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/0903ba05f2f86254e729e933e4b3cadb3b954e5b" rel="nofollow">https://github.com/containerd/containerd/commit/0903ba05f2f86254e729e933e4b3cadb3b954e5b</a>) remotes/docker/config: use strconv.FormatBool
+  * [`b93db26ee4`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/b93db26ee4eeab694017f0229f4bfe1798d75caa" rel="nofollow">https://github.com/containerd/containerd/commit/b93db26ee4eeab694017f0229f4bfe1798d75caa</a>) Merge commit from fork
+  * [`663f02ff2f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/663f02ff2f29ac35218dc33c3fcc46df66cd3b52" rel="nofollow">https://github.com/containerd/containerd/commit/663f02ff2f29ac35218dc33c3fcc46df66cd3b52</a>) client: restrict checkpoint runtime selection
+  * [`7e57911c11`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/7e57911c11238d91337bbcb48daa557c90b55477" rel="nofollow">https://github.com/containerd/containerd/commit/7e57911c11238d91337bbcb48daa557c90b55477</a>) Merge commit from fork
+  * [`228f3ab28a`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/228f3ab28a2b671bba048fe2204fb9e78fa56a5d" rel="nofollow">https://github.com/containerd/containerd/commit/228f3ab28a2b671bba048fe2204fb9e78fa56a5d</a>) core/unpack: bound layer fetch concurrency
+  * [`ddd7d5bc4f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ddd7d5bc4f50b65144dbaae9b8cff05ed9611cb3" rel="nofollow">https://github.com/containerd/containerd/commit/ddd7d5bc4f50b65144dbaae9b8cff05ed9611cb3</a>) core/unpack: bound queued layer references
+  * [`70046e05ff`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/70046e05ff64abea6b47daa3c419fe04d0e0b196" rel="nofollow">https://github.com/containerd/containerd/commit/70046e05ff64abea6b47daa3c419fe04d0e0b196</a>) core/images: move traversal limits to an internal package
+  * [`66c8bf8da1`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/66c8bf8da1193d8345e2aabe4c6e2344a3a61157" rel="nofollow">https://github.com/containerd/containerd/commit/66c8bf8da1193d8345e2aabe4c6e2344a3a61157</a>) Merge commit from fork
+  * [`bc646768d4`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/bc646768d40d434ff7fece47d4354087b69a5dc3" rel="nofollow">https://github.com/containerd/containerd/commit/bc646768d40d434ff7fece47d4354087b69a5dc3</a>) containerd-stress: screen image pulls
+  * [`c863769180`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/c863769180cd4977161d89495cb6013ac063b9de" rel="nofollow">https://github.com/containerd/containerd/commit/c863769180cd4977161d89495cb6013ac063b9de</a>) ctr: screen registry requests by default
+  * [`85624fa4c7`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/85624fa4c7a43a2708820b3cc870e14d0eb2aa8e" rel="nofollow">https://github.com/containerd/containerd/commit/85624fa4c7a43a2708820b3cc870e14d0eb2aa8e</a>) cri: add enforce_local_pull_destination_policy
+  * [`3536619368`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/35366193681147b94c8e5fbf973109e98eda15fe" rel="nofollow">https://github.com/containerd/containerd/commit/35366193681147b94c8e5fbf973109e98eda15fe</a>) transfer: add enforce_destination_policy config
+  * [`bdeb292609`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/bdeb29260954929861f486538cc3e94b8f386794" rel="nofollow">https://github.com/containerd/containerd/commit/bdeb29260954929861f486538cc3e94b8f386794</a>) remotes/docker: add destination policy support
+* [hosts] wrong explicitTLS value when dialTimeout is set ([#14842](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14842" rel="nofollow">https://github.com/containerd/containerd/pull/14842</a>))
+  * [`7ef429a509`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/7ef429a509b8e6c21fe119a981cc21361f3bc36a" rel="nofollow">https://github.com/containerd/containerd/commit/7ef429a509b8e6c21fe119a981cc21361f3bc36a</a>) move host tlsconfig update to a separate function
+  * [`fae1bf98ab`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/fae1bf98ab89e13298b701f25886f31c2f45110b" rel="nofollow">https://github.com/containerd/containerd/commit/fae1bf98ab89e13298b701f25886f31c2f45110b</a>) wrong explicitTLS value when dialTimeout is set
+* cri: copy slice in registryEndpoints and cache transports in registryHosts ([#14819](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14819" rel="nofollow">https://github.com/containerd/containerd/pull/14819</a>))
+  * [`3afd2bd3c9`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/3afd2bd3c9a4ff2b9d78cd0d118dfb75d0aefa8e" rel="nofollow">https://github.com/containerd/containerd/commit/3afd2bd3c9a4ff2b9d78cd0d118dfb75d0aefa8e</a>) cri: cache transports in registryHosts
+  * [`c95b11b1ac`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/c95b11b1ac36feddfe795b2ea1565721c2a6c406" rel="nofollow">https://github.com/containerd/containerd/commit/c95b11b1ac36feddfe795b2ea1565721c2a6c406</a>) cri: copy slice in registryEndpoints
+* CI: update Fedora to 45 ([#14814](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14814" rel="nofollow">https://github.com/containerd/containerd/pull/14814</a>))
+  * [`2de8a4c823`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/2de8a4c8233319f5b9c53498e36a5ec8b1482645" rel="nofollow">https://github.com/containerd/containerd/commit/2de8a4c8233319f5b9c53498e36a5ec8b1482645</a>) CI: update Fedora to 45
+* integration: deflake TestFailFastWhenConnectShim ([#14802](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14802" rel="nofollow">https://github.com/containerd/containerd/pull/14802</a>))
+  * [`d0d0de42df`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/d0d0de42df099a213ba7c8d0982b112882b9e87b" rel="nofollow">https://github.com/containerd/containerd/commit/d0d0de42df099a213ba7c8d0982b112882b9e87b</a>) integration: deflake TestFailFastWhenConnectShim
+* cri: pass pod annotations to the sandbox controller ([#14786](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14786" rel="nofollow">https://github.com/containerd/containerd/pull/14786</a>))
+  * [`ad68c0c8dc`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ad68c0c8dc446245ff4526ef63c6de18df6f5b15" rel="nofollow">https://github.com/containerd/containerd/commit/ad68c0c8dc446245ff4526ef63c6de18df6f5b15</a>) docs: describe the annotations passed to the sandbox controller
+  * [`2633303d90`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/2633303d90745dbcd58b07782e7e2917eddf4b4b" rel="nofollow">https://github.com/containerd/containerd/commit/2633303d90745dbcd58b07782e7e2917eddf4b4b</a>) cri: pass pod annotations to the sandbox controller
+* Set annotations parameter in CreateSandbox request ([#14782](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14782" rel="nofollow">https://github.com/containerd/containerd/pull/14782</a>))
+  * [`0710645283`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/0710645283269a2afc81560b29b9ceaf01c27ae3" rel="nofollow">https://github.com/containerd/containerd/commit/0710645283269a2afc81560b29b9ceaf01c27ae3</a>) set annotations parameter in CreateSandbox request
+* go.mod: Go v1.26, otel v1.47.0, klauspost/compress v1.20.2, moby/sys/user v0.5.1, x/net v0.60.0, etc.; update Go to 1.26.11 ([#14646](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14646" rel="nofollow">https://github.com/containerd/containerd/pull/14646</a>))
+  * [`a0cc25d690`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a0cc25d6900444f847e7ae1b281538c88240b24f" rel="nofollow">https://github.com/containerd/containerd/commit/a0cc25d6900444f847e7ae1b281538c88240b24f</a>) vendor: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/go-jose/go-jose/v4" rel="nofollow">github.com/go-jose/go-jose/v4</a> v4.1.7 (security)
+  * [`904c83820e`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/904c83820e26373cac74c168f15608fff5c88905" rel="nofollow">https://github.com/containerd/containerd/commit/904c83820e26373cac74c168f15608fff5c88905</a>) vendor: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/go-jose/go-jose/v4" rel="nofollow">github.com/go-jose/go-jose/v4</a> v4.1.6 (security)
+  * [`d976fa7e8d`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/d976fa7e8d5605417704731b2f6264dc845a229c" rel="nofollow">https://github.com/containerd/containerd/commit/d976fa7e8d5605417704731b2f6264dc845a229c</a>) vendor: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/go-jose/go-jose/v4" rel="nofollow">github.com/go-jose/go-jose/v4</a> v4.1.5
+  * [`eb3943cc6b`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/eb3943cc6bfe2e69a6727fd964dcfb0f58e4f248" rel="nofollow">https://github.com/containerd/containerd/commit/eb3943cc6bfe2e69a6727fd964dcfb0f58e4f248</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/moby/sys/user" rel="nofollow">github.com/moby/sys/user</a> v0.5.1
+  * [`431e454741`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/431e454741083f6f037930703b0cf5f1fa7945b1" rel="nofollow">https://github.com/containerd/containerd/commit/431e454741083f6f037930703b0cf5f1fa7945b1</a>) update to go1.26.11
+  * [`eb7ad9db48`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/eb7ad9db4875c7aeae2ccd8dbf388194f01e678f" rel="nofollow">https://github.com/containerd/containerd/commit/eb7ad9db4875c7aeae2ccd8dbf388194f01e678f</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/gorilla/websocket" rel="nofollow">github.com/gorilla/websocket</a> v1.5.1
+  * [`fb838e8130`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/fb838e8130452de25250951aa78f7d794838fa18" rel="nofollow">https://github.com/containerd/containerd/commit/fb838e8130452de25250951aa78f7d794838fa18</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/net" rel="nofollow">golang.org/x/net</a> v0.60.0
+  * [`6760451645`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6760451645498c7b87bf0cf3a964e0bf0e1b9f94" rel="nofollow">https://github.com/containerd/containerd/commit/6760451645498c7b87bf0cf3a964e0bf0e1b9f94</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/moby/sys/user" rel="nofollow">github.com/moby/sys/user</a> v0.4.1
+  * [`2a78bb1664`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/2a78bb166489aa15d694be3858915a0b69979486" rel="nofollow">https://github.com/containerd/containerd/commit/2a78bb166489aa15d694be3858915a0b69979486</a>) pkg/oci: update TestOpenUserFileCapsReads to use newlined data
+  * [`a7ceef63ed`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a7ceef63ed6ac96fc91bac048da2eaf0ce3d8986" rel="nofollow">https://github.com/containerd/containerd/commit/a7ceef63ed6ac96fc91bac048da2eaf0ce3d8986</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://github.com/klauspost/compress" rel="nofollow">github.com/klauspost/compress</a> v1.20.2
+  * [`6815e72d58`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6815e72d5884ec70ff39518889628c40c62d8cb8" rel="nofollow">https://github.com/containerd/containerd/commit/6815e72d5884ec70ff39518889628c40c62d8cb8</a>) go.mod: <a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel" rel="nofollow">go.opentelemetry.io/otel</a> v1.47.0
+  * [`ed60e46a83`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ed60e46a83910bbffc3ea7d3df7dbd3e968a2ac2" rel="nofollow">https://github.com/containerd/containerd/commit/ed60e46a83910bbffc3ea7d3df7dbd3e968a2ac2</a>) core/runtime/v2: remove uses of otelgrpc.UnaryClientInterceptor
+  * [`6d236b212f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/6d236b212f3b902aee067bd21324cc25ccc48591" rel="nofollow">https://github.com/containerd/containerd/commit/6d236b212f3b902aee067bd21324cc25ccc48591</a>) Update to go1.26.9
+  * [`f46458e2b7`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/f46458e2b777e2442d28852a015c0cfd1e228424" rel="nofollow">https://github.com/containerd/containerd/commit/f46458e2b777e2442d28852a015c0cfd1e228424</a>) Bump Go to 1.26.0
+  * [`c47406f06f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/c47406f06fe08549e70d96ea47fb55e919354988" rel="nofollow">https://github.com/containerd/containerd/commit/c47406f06fe08549e70d96ea47fb55e919354988</a>) fix linter issues
+* cherry-pick 2.0 runtime: invoke shim.Delete when connection is closed ([#14742](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14742" rel="nofollow">https://github.com/containerd/containerd/pull/14742</a>))
+  * [`a922597f72`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a922597f728fee7be0bebcd8d16d5984e5f2e154" rel="nofollow">https://github.com/containerd/containerd/commit/a922597f728fee7be0bebcd8d16d5984e5f2e154</a>) runtime: invoke shim.Delete when connection is closed
+* docker: fetch only from hosts with pull capability (backport of f50f9… ([#14664](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14664" rel="nofollow">https://github.com/containerd/containerd/pull/14664</a>))
+  * [`5092f25399`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/5092f25399d8ce660079a534ec7a364d740afa52" rel="nofollow">https://github.com/containerd/containerd/commit/5092f25399d8ce660079a534ec7a364d740afa52</a>) docker: fetch only from hosts with pull capability
+* contrib/apparmor: deny AF_ALG and AF_VSOCK sockets (backport of 29f1191f5, 5e1373098) ([#14681](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14681" rel="nofollow">https://github.com/containerd/containerd/pull/14681</a>))
+  * [`3e6d4fec7a`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/3e6d4fec7a151b416f1cf8c90c5827164e0d49aa" rel="nofollow">https://github.com/containerd/containerd/commit/3e6d4fec7a151b416f1cf8c90c5827164e0d49aa</a>) contrib/apparmor: Deny AF_VSOCK sockets in default container profile
+  * [`efc93108ce`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/efc93108ce0ae97ec4c5610178f6d9e57a365259" rel="nofollow">https://github.com/containerd/containerd/commit/efc93108ce0ae97ec4c5610178f6d9e57a365259</a>) contrib/apparmor: Deny AF_ALG sockets in default container profile
+* overlay: use userxattr on tmpfs when it supports user xattrs ([#14611](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14611" rel="nofollow">https://github.com/containerd/containerd/pull/14611</a>))
+  * [`2bae783660`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/2bae78366012cd50577ff4def2ff2088c159d224" rel="nofollow">https://github.com/containerd/containerd/commit/2bae78366012cd50577ff4def2ff2088c159d224</a>) overlay: use userxattr on tmpfs when it supports user xattrs
+* CI: install kernel-module-extra from image's point release ([#14617](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14617" rel="nofollow">https://github.com/containerd/containerd/pull/14617</a>))
+  * [`91b917ee3f`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/91b917ee3f27dc6a333b1bb6f85d2144161414f7" rel="nofollow">https://github.com/containerd/containerd/commit/91b917ee3f27dc6a333b1bb6f85d2144161414f7</a>) script/vm: install kernel-modules-extra from the image's point release
+* apparmor: allow signals and ptrace for stacked profile peers ([#14589](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14589" rel="nofollow">https://github.com/containerd/containerd/pull/14589</a>))
+  * [`09604a85e6`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/09604a85e654cb6b62cd5b43c450fc44eadf1707" rel="nofollow">https://github.com/containerd/containerd/commit/09604a85e654cb6b62cd5b43c450fc44eadf1707</a>) apparmor: allow signals and ptrace for unconfined stacked peers
+* remotes/docker: close request body when authorization fails ([#14515](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14515" rel="nofollow">https://github.com/containerd/containerd/pull/14515</a>))
+  * [`05f5b038c9`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/05f5b038c93e166f5048605e2e3b1301dac3e702" rel="nofollow">https://github.com/containerd/containerd/commit/05f5b038c93e166f5048605e2e3b1301dac3e702</a>) remotes/docker: close request body when authorization fails
+* overlay: don't override a configured index mount option ([#14490](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14490" rel="nofollow">https://github.com/containerd/containerd/pull/14490</a>))
+  * [`5ea335bfd6`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/5ea335bfd699482574c56b3d3a18eb0156098a6d" rel="nofollow">https://github.com/containerd/containerd/commit/5ea335bfd699482574c56b3d3a18eb0156098a6d</a>) overlay: don't override a configured index mount option
+* fixes for runtime_platforms migration ([#14425](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14425" rel="nofollow">https://github.com/containerd/containerd/pull/14425</a>))
+  * [`a8862db554`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/a8862db5547a186925f62ae6ef6e1a99dc0ebfd9" rel="nofollow">https://github.com/containerd/containerd/commit/a8862db5547a186925f62ae6ef6e1a99dc0ebfd9</a>) fixes for runtime_platforms migration
+* fixes nil config flakes for spec and runtimeoptions ([#14402](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14402" rel="nofollow">https://github.com/containerd/containerd/pull/14402</a>))
+  * [`22c79d1830`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/22c79d1830960faff5df4ea4a5b2eda817fad7d8" rel="nofollow">https://github.com/containerd/containerd/commit/22c79d1830960faff5df4ea4a5b2eda817fad7d8</a>) fixes nil config flakes for spec and runtimeoptions
+* workflows: pin runner to ubuntu-24.04 ([#14395](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14395" rel="nofollow">https://github.com/containerd/containerd/pull/14395</a>))
+  * [`d314e3253e`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/d314e3253e25571f542693bbe7146c4a549453d7" rel="nofollow">https://github.com/containerd/containerd/commit/d314e3253e25571f542693bbe7146c4a549453d7</a>) workflows: pin runner to ubuntu-24.04
+* ci: retry limactl start on VM boot failure ([#14389](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14389" rel="nofollow">https://github.com/containerd/containerd/pull/14389</a>))
+  * [`4cffe8296c`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/4cffe8296c0cb1f1d6f8defb1571ae125fd2f51f" rel="nofollow">https://github.com/containerd/containerd/commit/4cffe8296c0cb1f1d6f8defb1571ae125fd2f51f</a>) ci: retry limactl start on VM boot failure
+* workflows: update release actions to Node 24 ([#14371](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14371" rel="nofollow">https://github.com/containerd/containerd/pull/14371</a>))
+  * [`ac1af6eb3c`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/ac1af6eb3cf2fc4cf808b021e7195c6e780be463" rel="nofollow">https://github.com/containerd/containerd/commit/ac1af6eb3cf2fc4cf808b021e7195c6e780be463</a>) workflows: update release actions to Node 24
+* script/vm: mask systemd-tmpfiles-clean.timer ([#14383](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/pull/14383" rel="nofollow">https://github.com/containerd/containerd/pull/14383</a>))
+  * [`03cf8c0f2b`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/commit/03cf8c0f2b4bca8f2bf1f6f0461aaf7318e422ef" rel="nofollow">https://github.com/containerd/containerd/commit/03cf8c0f2b4bca8f2bf1f6f0461aaf7318e422ef</a>) script/vm: mask systemd-tmpfiles-clean.timer
+</p>
+</details>
+
+<h6>Changes from containerd/callscreen</h6>
+<details><summary>27 commits</summary>
+<p>
+
+* export RedactURL and strip URL fragments ([containerd/callscreen#7](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/7" rel="nofollow">https://github.com/containerd/callscreen/pull/7</a>))
+  * [`94907b5`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/94907b58b42478a66ad2c36c909bee306dcf58c4" rel="nofollow">https://github.com/containerd/callscreen/commit/94907b58b42478a66ad2c36c909bee306dcf58c4</a>) export RedactURL and strip URL fragments
+* fix proxied request body close test flake ([containerd/callscreen#6](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/6" rel="nofollow">https://github.com/containerd/callscreen/pull/6</a>))
+  * [`03b3493`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/03b3493db7575781ebaf7fa732a891a09f673f07" rel="nofollow">https://github.com/containerd/callscreen/commit/03b3493db7575781ebaf7fa732a891a09f673f07</a>) fix proxied request body close test flake
+* Address Astra findings ([containerd/callscreen#5](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/5" rel="nofollow">https://github.com/containerd/callscreen/pull/5</a>))
+  * [`5d16b7b`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/5d16b7b94154d9f695f58765c000d7f554e7c59c" rel="nofollow">https://github.com/containerd/callscreen/commit/5d16b7b94154d9f695f58765c000d7f554e7c59c</a>) validate Wrap policies and WithTarget errors
+  * [`131aaf3`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/131aaf33c605f6d1dbd6dd8e1475582da897ff62" rel="nofollow">https://github.com/containerd/callscreen/commit/131aaf33c605f6d1dbd6dd8e1475582da897ff62</a>) harden target dial, matching, and peer checks
+  * [`0fbee87`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/0fbee8738b2bd2e6e423bcd3dbf0134e5cc51273" rel="nofollow">https://github.com/containerd/callscreen/commit/0fbee8738b2bd2e6e423bcd3dbf0134e5cc51273</a>) classify additional cloud metadata addresses
+* allow constructing a policy without WithTarget ([containerd/callscreen#4](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/4" rel="nofollow">https://github.com/containerd/callscreen/pull/4</a>))
+  * [`e7c339c`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/e7c339c50411ce9b894eedecea653021b891718e" rel="nofollow">https://github.com/containerd/callscreen/commit/e7c339c50411ce9b894eedecea653021b891718e</a>) allow constructing a policy without WithTarget
+* Carbon cyber findings ([containerd/callscreen#3](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/3" rel="nofollow">https://github.com/containerd/callscreen/pull/3</a>))
+  * [`f4f2c12`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/f4f2c12dce630c172753e15120f5b1be749d99d4" rel="nofollow">https://github.com/containerd/callscreen/commit/f4f2c12dce630c172753e15120f5b1be749d99d4</a>) fix canceled-dial idle conn test flake
+  * [`129f330`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/129f330f81bb533dc4d5f01c776dc272399c6a8d" rel="nofollow">https://github.com/containerd/callscreen/commit/129f330f81bb533dc4d5f01c776dc272399c6a8d</a>) classify additional metadata endpoints
+  * [`e0c85a8`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/e0c85a8a83b5a69fb369cdcbdcc087db82b1cd9a" rel="nofollow">https://github.com/containerd/callscreen/commit/e0c85a8a83b5a69fb369cdcbdcc087db82b1cd9a</a>) reject empty hosts in RoundTrip and DialContext
+  * [`c3da936`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/c3da936a526a3277764eed06cf995f620fb04db4" rel="nofollow">https://github.com/containerd/callscreen/commit/c3da936a526a3277764eed06cf995f620fb04db4</a>) close request body on early RoundTrip errors
+  * [`a1358d5`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/a1358d5ce154c6f72a34fd5f82ad8cb123b2f8a5" rel="nofollow">https://github.com/containerd/callscreen/commit/a1358d5ce154c6f72a34fd5f82ad8cb123b2f8a5</a>) parse zoned IPv4 and fail closed in veto
+* Address Argon cyber findings ([containerd/callscreen#1](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/pull/1" rel="nofollow">https://github.com/containerd/callscreen/pull/1</a>))
+  * [`c6ca04e`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/c6ca04e613b982b163dc8ef665925bf5ba923485" rel="nofollow">https://github.com/containerd/callscreen/commit/c6ca04e613b982b163dc8ef665925bf5ba923485</a>) record the target's class on first response
+  * [`e5260a6`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/e5260a6cf5e7e728b159ef848fac1365f7cca76a" rel="nofollow">https://github.com/containerd/callscreen/commit/e5260a6cf5e7e728b159ef848fac1365f7cca76a</a>) document class scope, Wrap, and url.Error limits
+  * [`b1a1e7d`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/b1a1e7dbb3a0eecdd27276add1413f580f97f8f9" rel="nofollow">https://github.com/containerd/callscreen/commit/b1a1e7dbb3a0eecdd27276add1413f580f97f8f9</a>) classify fec0::/10, ::/96, and ::ffff:0:0:0/96
+  * [`f5c46ae`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/f5c46aea16f94d61e16e7c635fc303e5fb80d9a4" rel="nofollow">https://github.com/containerd/callscreen/commit/f5c46aea16f94d61e16e7c635fc303e5fb80d9a4</a>) add a README, the license, and CI
+  * [`e237c79`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/e237c79224e0e643bc25789954240b96f16dfbda" rel="nofollow">https://github.com/containerd/callscreen/commit/e237c79224e0e643bc25789954240b96f16dfbda</a>) add report-only mode and the denial callback
+  * [`e8f8184`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/e8f818417425c9f9e477755ef72c75f97c877ad8" rel="nofollow">https://github.com/containerd/callscreen/commit/e8f818417425c9f9e477755ef72c75f97c877ad8</a>) add the RoundTripper and installation
+  * [`ab9b17c`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/ab9b17ced2b1b3566e73941c3a460f7f376d9a49" rel="nofollow">https://github.com/containerd/callscreen/commit/ab9b17ced2b1b3566e73941c3a460f7f376d9a49</a>) record the target's class from its first attempt
+  * [`d497cb4`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/d497cb4796b7c8cb8bf21aa56202d1b9aa4ee78c" rel="nofollow">https://github.com/containerd/callscreen/commit/d497cb4796b7c8cb8bf21aa56202d1b9aa4ee78c</a>) add direct-mode dialing and the DNS test harness
+  * [`7f1d838`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/7f1d8385659ceb0ee2a5d06922d3bdf3dae46fa4" rel="nofollow">https://github.com/containerd/callscreen/commit/7f1d8385659ceb0ee2a5d06922d3bdf3dae46fa4</a>) add the policy, its options, and the decision
+  * [`96a8235`](<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/callscreen/commit/96a8235477e845d7f17e2a8bdb6acb1b79babe02" rel="nofollow">https://github.com/containerd/callscreen/commit/96a8235477e845d7f17e2a8bdb6acb1b79babe02</a>) add module and address classification
+</p>
+</details>
+
+<h6>Dependency Changes</h6>
+<ul>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/cenkalti/backoff/v5" rel="nofollow">github.com/cenkalti/backoff/v5</a></strong>                                               v5.0.3 <strong><em>new</em></strong></li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/containerd/callscreen" rel="nofollow">github.com/containerd/callscreen</a></strong>                                             v0.1.0 <strong><em>new</em></strong></li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/felixge/httpsnoop" rel="nofollow">github.com/felixge/httpsnoop</a></strong>                                                 v1.0.4 -&gt; v1.1.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/go-jose/go-jose/v4" rel="nofollow">github.com/go-jose/go-jose/v4</a></strong>                                                v4.0.5 -&gt; v4.1.7</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/go-logr/logr" rel="nofollow">github.com/go-logr/logr</a></strong>                                                      v1.4.2 -&gt; v1.4.4</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/google/go-cmp" rel="nofollow">github.com/google/go-cmp</a></strong>                                                     v0.6.0 -&gt; v0.7.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/gorilla/websocket" rel="nofollow">github.com/gorilla/websocket</a></strong>                                                 v1.5.0 -&gt; v1.5.1</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/grpc-ecosystem/grpc-gateway/v2" rel="nofollow">github.com/grpc-ecosystem/grpc-gateway/v2</a></strong>                                    v2.22.0 -&gt; v2.30.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/klauspost/compress" rel="nofollow">github.com/klauspost/compress</a></strong>                                                v1.17.11 -&gt; v1.20.2</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/moby/sys/user" rel="nofollow">github.com/moby/sys/user</a></strong>                                                     v0.3.0 -&gt; v0.5.1</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://github.com/stretchr/testify" rel="nofollow">github.com/stretchr/testify</a></strong>                                                  v1.10.0 -&gt; v1.12.1</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/auto/sdk" rel="nofollow">go.opentelemetry.io/auto/sdk</a></strong>                                                 v1.2.1 <strong><em>new</em></strong></li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc" rel="nofollow">go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc</a></strong>  v0.56.0 -&gt; v0.70.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp" rel="nofollow">go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp</a></strong>                v0.56.0 -&gt; v0.70.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel" rel="nofollow">go.opentelemetry.io/otel</a></strong>                                                     v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/exporters/otlp/otlptrace" rel="nofollow">go.opentelemetry.io/otel/exporters/otlp/otlptrace</a></strong>                            v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc" rel="nofollow">go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc</a></strong>              v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp" rel="nofollow">go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp</a></strong>              v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/log" rel="nofollow">go.opentelemetry.io/otel/log</a></strong>                                                 v1.47.0 <strong><em>new</em></strong></li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/metric" rel="nofollow">go.opentelemetry.io/otel/metric</a></strong>                                              v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/sdk" rel="nofollow">go.opentelemetry.io/otel/sdk</a></strong>                                                 v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/otel/trace" rel="nofollow">go.opentelemetry.io/otel/trace</a></strong>                                               v1.31.0 -&gt; v1.47.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.opentelemetry.io/proto/otlp" rel="nofollow">go.opentelemetry.io/proto/otlp</a></strong>                                               v1.3.1 -&gt; v1.11.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://go.yaml.in/yaml/v3" rel="nofollow">go.yaml.in/yaml/v3</a></strong>                                                           v3.0.5 <strong><em>new</em></strong></li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/crypto" rel="nofollow">golang.org/x/crypto</a></strong>                                                          v0.40.0 -&gt; v0.57.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/mod" rel="nofollow">golang.org/x/mod</a></strong>                                                             v0.26.0 -&gt; v0.41.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/net" rel="nofollow">golang.org/x/net</a></strong>                                                             v0.42.0 -&gt; v0.60.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/oauth2" rel="nofollow">golang.org/x/oauth2</a></strong>                                                          v0.30.0 -&gt; v0.36.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/sync" rel="nofollow">golang.org/x/sync</a></strong>                                                            v0.16.0 -&gt; v0.23.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/sys" rel="nofollow">golang.org/x/sys</a></strong>                                                             v0.34.0 -&gt; v0.48.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/term" rel="nofollow">golang.org/x/term</a></strong>                                                            v0.33.0 -&gt; v0.46.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://golang.org/x/text" rel="nofollow">golang.org/x/text</a></strong>                                                            v0.27.0 -&gt; v0.42.0</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://google.golang.org/genproto/googleapis/api" rel="nofollow">google.golang.org/genproto/googleapis/api</a></strong>                                    5fefd90f89a9 -&gt; 8a89bd6388cc</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://google.golang.org/genproto/googleapis/rpc" rel="nofollow">google.golang.org/genproto/googleapis/rpc</a></strong>                                    324edc3d5d38 -&gt; 8a89bd6388cc</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://google.golang.org/grpc" rel="nofollow">google.golang.org/grpc</a></strong>                                                       v1.68.1 -&gt; v1.83.2</li>
+<li><strong><a target="_blank" rel="noopener nofollow ugc" href="http://google.golang.org/protobuf" rel="nofollow">google.golang.org/protobuf</a></strong>                                                   v1.35.2 -&gt; v1.36.12</li>
+</ul>
+<p>Previous release can be found at <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/releases/tag/v2.0.14" rel="nofollow">v2.0.14</a><br>
+* <code>containerd-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz</code>:         ✅Recommended. Dynamically linked with glibc 2.31 (Ubuntu 20.04).<br>
+* <code>containerd-static-&lt;VERSION&gt;-&lt;OS&gt;-&lt;ARCH&gt;.tar.gz</code>:  Statically linked. Expected to be used on non-glibc Linux distributions. Not position-independent.</p>
+<p>In addition to containerd, typically you will have to install <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/opencontainers/runc/releases" rel="nofollow">runc</a> and <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containernetworking/plugins/releases" rel="nofollow">CNI plugins</a> from their official sites too.</p>
+<p>See also the <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/containerd/containerd/blob/main/docs/getting-started.md" rel="nofollow">Getting Started</a> documentation.</p></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/containerd/v2.3.9/">
+      <span>← Previous</span><strong>v2.3.9</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from containerd</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/containerd/v2.3.9/">v2.3.9</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:32:23Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.4/">v2.4.4</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-12-22T21:31:15Z">22 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.4.3/">v2.4.3</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-12-03T05:42:43Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.8/">v2.3.8</a>
+        <span class="chip chip-risk chip-risk-medium">Medium</span>
+        <time datetime="2026-12-03T05:39:33Z">03 Dec 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/containerd/v2.3.7/">v2.3.7</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-13T22:46:58Z">13 Oct 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>

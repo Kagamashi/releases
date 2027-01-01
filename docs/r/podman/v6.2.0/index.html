@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podman v6.2.0</title>
+<meta name="description" content="What shipped, what breaks, what you need to do about it.">
+<link rel="canonical" href="https://kagamashi.github.io/release-radar/r/podman/v6.2.0/"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Release Radar">
+<meta property="og:title" content="Podman v6.2.0">
+<meta property="og:description" content="Security · Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. · Addresses CVE-2026-111361,…">
+<meta property="og:url" content="https://kagamashi.github.io/release-radar/r/podman/v6.2.0/"><meta property="og:image" content="https://kagamashi.github.io/release-radar/og/podman--v6.2.0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Release Radar" href="https://kagamashi.github.io/release-radar/feed.xml">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=2.0.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash of the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('rf-theme');
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-mark">RF</span>
+      <span class="brand-text">Release Radar</span>
+    </a>
+
+    <nav class="nav" aria-label="Categories">
+      <a href="../../../" class="nav-link is-active">All</a>
+      <a href="../../../c/ai/"
+         class="nav-link">
+        AI &amp; Models
+      </a>
+      <a href="../../../c/data/"
+         class="nav-link">
+        Data &amp; Orchestration
+      </a>
+      <a href="../../../c/cloud/"
+         class="nav-link">
+        Cloud &amp; Azure
+      </a>
+      <a href="../../../c/k8s/"
+         class="nav-link">
+        Kubernetes
+      </a>
+      <a href="../../../c/iac/"
+         class="nav-link">
+        IaC &amp; Platform
+      </a>
+      <a href="../../../models/" class="nav-link">Model tracker</a>
+    </nav>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <span aria-hidden="true" class="theme-icon-dark">☾</span>
+      <span aria-hidden="true" class="theme-icon-light">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="release-page wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../">All releases</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../../c/k8s/">Kubernetes</a>
+    <span aria-hidden="true">/</span>
+    <span>Podman</span>
+  </nav>
+
+  <header class="release-header">
+    <div class="release-chips">
+      <span class="chip chip-category" style="--chip-color: #14b8a6">Kubernetes</span>
+      <span class="chip chip-risk chip-risk-high">High risk</span>
+<span class="chip chip-flag chip-security">Security</span><span class="chip chip-flag">Deprecation</span><span class="chip chip-tag">runtime</span><span class="chip chip-tag">containers</span>    </div>
+
+    <h1>
+      Podman
+<span class="release-version">v6.2.0</span>    </h1>
+
+    <p class="release-meta">
+      <strong>Podman</strong>
+      · published <time datetime="2026-11-10T20:01:54Z">10 Nov 2026</time>
+      (1 month ago)
+    </p>
+
+    <div class="share-bar" id="share-bar">
+      <button class="button button-primary" type="button" data-copy="url">Copy link</button>
+      <button class="button" type="button" data-copy="slack">Copy for Slack</button>
+      <button class="button" type="button" data-copy="markdown">Copy for Teams</button>
+      <a class="button" id="share-email" href="#">Share via e-mail</a>
+      <a class="button button-ghost" href="https://github.com/podman-container-tools/podman/releases/tag/v6.2.0" target="_blank" rel="noopener">Original notes ↗</a>
+      <a class="button button-ghost" href="https://github.com/podman-container-tools/podman/compare/v5.8.10...v6.2.0" target="_blank" rel="noopener">Diff ↗</a>
+      <a class="button button-ghost" href="release.md">Markdown</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+    <script type="application/json" id="share-payload">{"markdown": "**Podman v6.2.0** \u2014 10 Nov 2026\n\nSecurity \u00b7 Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. \u00b7 Addresses\u2026\n\n\n**Security**\n- Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr.\n- Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation GHSA-pggw-qqjf-6cxw.\n- Addresses CVE-2026-123876, default seccomp profile socket deny rule could be bypass by a malicious container.\n\n[Details](https://kagamashi.github.io/release-radar/r/podman/v6.2.0/) \u00b7 [Original release notes](https://github.com/podman-container-tools/podman/releases/tag/v6.2.0)", "plain": "Podman v6.2.0 - 10 Nov 2026\n\nSecurity \u00b7 Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. \u00b7 Addresses\u2026\n\n\nDetails: https://kagamashi.github.io/release-radar/r/podman/v6.2.0/\nRelease notes: https://github.com/podman-container-tools/podman/releases/tag/v6.2.0", "slack": "*Podman v6.2.0* \u2014 10 Nov 2026\nSecurity \u00b7 Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr. \u00b7 Addresses\u2026\n:lock: Security: Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr.\n:lock: Security: Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation GHSA-pggw-qqjf-6cxw.\n\u003chttps://kagamashi.github.io/release-radar/r/podman/v6.2.0/|Details\u003e \u00b7 \u003chttps://github.com/podman-container-tools/podman/releases/tag/v6.2.0|Original release notes\u003e", "subject": "[Release Radar] Podman v6.2.0", "title": "Podman v6.2.0", "url": "https://kagamashi.github.io/release-radar/r/podman/v6.2.0/"}</script>
+  </header>
+
+    <section class="summary-grid">
+      <div class="panel panel-security">
+        <h2>Security</h2>
+        <ul><li>Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units GHSA-55rm-rwr7-q2wr.</li><li>Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation GHSA-pggw-qqjf-6cxw.</li><li>Addresses CVE-2026-123876, default seccomp profile socket deny rule could be bypass by a malicious container.</li></ul>
+      </div>
+      <p class="ai-note">Pulled out of the release notes automatically. Set <code>ANTHROPIC_API_KEY</code> to get a full summary here.</p>
+    </section>
+
+  <details class="release-body" >
+    <summary><h2>Full release notes</h2></summary>
+    <div class="prose"><h6>Security</h6>
+<ul>
+<li>Addresses CVE-2026-121885, untrusted image labels could be used to trick podman auto-update into restarting incorrect systemd units <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/security/advisories/GHSA-55rm-rwr7-q2wr" rel="nofollow">GHSA-55rm-rwr7-q2wr</a>.</li>
+<li>Addresses CVE-2026-111361, malicious containers images could be able to bypass Digest and Signature validation <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/container-libs/security/advisories/GHSA-pggw-qqjf-6cxw" rel="nofollow">GHSA-pggw-qqjf-6cxw</a>.</li>
+<li>Addresses CVE-2026-123876, default seccomp profile socket deny rule could be bypass by a malicious container.</li>
+</ul>
+<h6>Features</h6>
+<ul>
+<li>The <code>podman push</code> command now supports a new option, <code>--platform</code>, which selects and pushes a single platform-specific manifest instead of the entire list.</li>
+<li>The <code>podman kube play</code> command now supports a new option, <code>--validate</code>, which determines how unrecognized YAML fields are handled (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/18332" rel="nofollow">#18332</a>).</li>
+<li>The <code>podman kube play</code> command now supports a new option, <code>--label</code>, to set labels on created containers, pods, volumes, and secrets (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/26450" rel="nofollow">#26450</a>).</li>
+<li>The <code>podman kube play</code> command can now create multiple pods if more than 1 replica is requested by a deployment using the new <code>--multiple-pods</code> option (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/26769" rel="nofollow">#26769</a>).</li>
+<li>The <code>podman kube play --build</code> command now supports building images from subdirectories of the main context directory (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28418" rel="nofollow">#28148</a>).</li>
+<li>Quadlet <code>.container</code> files now support a new key, <code>Umask</code>, to set the default umask for the created container (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25278" rel="nofollow">#25278</a>).</li>
+<li>All Quadlet files now support a new key, <code>SetMountsDependency</code>, configuring whether the generated unit will use <code>RequiresMountsFor</code>, <code>WantsMountsFor</code>, or no dependency at all on required source paths (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29946" rel="nofollow">#29946</a>).</li>
+<li>The <code>podman farm list</code> command now supports two new options, <code>--quiet</code>, which will print only the names of active farms, and <code>--noheading</code>, which omits column headers from the output.</li>
+<li>The <code>podman artifact ls</code> command now supports two new options, <code>--format=json</code>, which will output machine-readable JSON, and <code>--quiet</code>, which prints only artifact digests.</li>
+<li>The <code>podman create</code> command now supports a new option, <code>--passwd</code>, to add entries to <code>/etc/passwd</code> in the container (this has previously been available with <code>podman run</code>).</li>
+<li>The <code>podman info</code> command now includes detailed information on the features supported by OCI runtimes.</li>
+<li>The <code>podman events --filter</code> command now supports a new filter, <code>network=</code>, to filter to events pertaining to a specific network (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29387" rel="nofollow">#29387</a>).</li>
+<li>The <code>podman auto-update</code> command has been enabled on the remote Podman client.</li>
+<li>The <code>StartInterval</code> field in image healthcheck configuration is now respected, allowing images to configure startup healthchecks (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27724" rel="nofollow">#27724</a>).</li>
+<li>The <code>podman image scp</code> command now supports two new options, <code>--compression-format</code> and <code>--compression-level</code>, to compress data during transfer (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/23192" rel="nofollow">#23192</a>).</li>
+<li>The <code>podman auto-update</code> command now supports a new option, <code>--filter</code>, to selectively update only containers that match the given filters.</li>
+<li>The <code>podman ps --sort</code> command now allows sorting by pod.</li>
+<li>The <code>podman ps --filter</code> command now supports a new filter, <code>status!</code>, which matches containers not in the given state (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/21398" rel="nofollow">#21398</a>).</li>
+</ul>
+<h6>Changes</h6>
+<ul>
+<li>Podman now requires Go v1.26 or higher to build.</li>
+<li>The Podman machine WSL provider now has native systemd support, existing machines continue to be supported for now with our old custom systemd setup. We require at least WSL version 2.5.1 now, although we recommend using at least 2.7.5 for proper nftables networking support.</li>
+<li>The <code>podman kube play</code> command now uses the <code>securityContext.seccompProfile</code> fields in Kubernetes YAML for Seccomp configuration. Support for the existing annotation-based configuration of Seccomp is now deprecated, and will be removed with Podman 7.0.</li>
+<li>The <code>podman inspect</code> command on containers now includes three new fields, <code>DNSNames</code> (containing all names the container can be accessed via), <code>IsInitCtr</code> (whether the container is an init container), and <code>InitContainerType</code> (what type of init container this is, if it is one) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29811" rel="nofollow">#29811</a>).</li>
+<li>The <code>podman inspect</code> command on containers now only includes user-added DNS aliases in the <code>Aliases</code> field, which previously displayed all DNS aliases, improving Docker compatibility.</li>
+<li>The <code>podman inspect</code> command on containers now properly populates the <code>ConsoleSize</code> field for running containers (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28368" rel="nofollow">#28368</a>).</li>
+<li>Systemd units created by Podman healthchecks are now named much more clearly (<code>libpod-healthcheck-$CONTAINERID-$randsuffix.service</code>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29373" rel="nofollow">#29373</a>).</li>
+<li>Signal proxying is now enabled for attached <code>podman exec</code> commands. As such, killing a <code>podman exec</code> command with Control-C or similar should now also kill the processes started in the container (similar to how <code>podman run</code> already works) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/19486" rel="nofollow">#19486</a>).</li>
+<li>The deprecated <code>--cpu-rt-period</code> and <code>--cpu-rt-runtime</code> options for <code>podman create</code>, <code>podman run</code>, <code>podman update</code>, and <code>podman container clone</code> are now hidden and undocumented. They have not been functional since the removal of cgroups v1 support and will be removed entirely in Podman v7.</li>
+<li>The <code>--health-startup-interval</code> option to <code>podman create</code>, <code>podman run</code>, and <code>podman update</code> has a new alias, <code>--health-start-interval</code>.</li>
+<li>When a startup healthcheck interval is specified, but no startup healthcheck command, the standard healthcheck command will be used instead.</li>
+<li>When using the <code>journald</code> event driver, timestamps are no longer included in logged events, as <code>journald</code> includes a timestamp already (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29835" rel="nofollow">#29835</a>).</li>
+<li>Quadlet can now create template instances from instance-specific drop-in directories without requiring an explicit instance file or symlink (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27636" rel="nofollow">#27636</a>).</li>
+</ul>
+<h6>Bugfixes</h6>
+<ul>
+<li>Fixed a bug where passing an empty file to the <code>--ignorefile</code> option to <code>podman build</code> would cause the <code>.dockerignore</code> or <code>.containerignore</code> file in the context directory to be used, instead of not using an ignorefile at all (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25147" rel="nofollow">#25147</a>).</li>
+<li>Fixed a bug where the <code>Pod=</code> key in Quadlet <code>.container</code> files did not expand the <code>%N</code> specifier (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29108" rel="nofollow">#29108</a>).</li>
+<li>Fixed a bug where containers created with <code>--userns=auto</code> would report having a <code>private</code> user namespace in <code>podman inspect</code> after they started, but not when they were first created.</li>
+<li>Fixed a bug where logging was configured too late in the Podman init process to print errors from parsing configuration files (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25362" rel="nofollow">#25362</a>).</li>
+<li>Fixed a bug where the <code>podman system prune --build</code> command could fail if a build container was removed while it was running.</li>
+<li>Fixed a bug where <code>copy</code> events from <code>podman machine cp</code> were not properly displayed by the remote Podman client.</li>
+<li>Fixed a bug where the <code>podman farm build --tag</code> command would fail if given a tag including a colon (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25039" rel="nofollow">#25039</a>).</li>
+<li>Fixed a bug where the <code>podman machine init --image</code> command would fail when given a read-only disk image.</li>
+<li>Fixed a bug where the <code>podman machine start</code> and <code>podman machine init --now</code> commands could hang on Windows systems using the Hyper-V provider if the VM failed to start (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29455" rel="nofollow">#29455</a>).</li>
+<li>Fixed a bug where the <code>podman machine start</code> command on Windows (both Hyper-V and WSL providers) would sometimes fail due to leftover processes from previous machines (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29474" rel="nofollow">#29474</a>).</li>
+<li>Fixed a bug where the <code>podman machine start</code> command could hang indefinitely if the VM failed to start properly (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29880" rel="nofollow">#29880</a>).</li>
+<li>Fixed a bug where the <code>podman machine start</code> command could create a VM that cannot be connected to on Windows if the host was shut down or restarted when the VM was running (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29971" rel="nofollow">#29971</a>).</li>
+<li>Fixed a bug where the <code>podman machine init</code> command on Windows when using the Hyper-V provider did not correctly detach the file server process, causing VMs to lose access to host shares when the console that ran <code>podman machine init</code> closed (<a target="_blank" rel="noopener nofollow ugc" href="http://github.com/podman-container-tools/podman/issues/29573" rel="nofollow">#29573</a>).</li>
+<li>Fixed a bug where the <code>podman kube play</code> command incorrectly handled <code>emptyDir</code> volumes with <code>medium: Memory</code>, causing them to not be shared between containers in the pod and to ignore the <code>sizeLimit</code> parameter (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29555" rel="nofollow">#29555</a>).</li>
+<li>Fixed a bug where the remote Podman client's <code>podman kube play</code> command incorrectly handled authentication credentials in API requests.</li>
+<li>Fixed a bug where volumes created by the <code>podman volume import</code> command would not adjust their permissions on being mounted into a container (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25442" rel="nofollow">#25442</a>).</li>
+<li>Fixed a bug where the <code>podman build</code> command could leak temporary directories if a build failed (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/22642" rel="nofollow">#22642</a>).</li>
+<li>Fixed a bug where containers created with <code>--userns=keep-id</code> would use an image-specified user instead of forcing the same UID/GID in use on the host (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29600" rel="nofollow">#29600</a>).</li>
+<li>Fixed a bug where the remote Podman client could not function when connecting over SSH to a server which does not support the direct-streamlocal channel type (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27814" rel="nofollow">#27814</a>).</li>
+<li>Fixed a bug where the remote Podman client's <code>podman push</code>, <code>podman artifact push</code>, and <code>podman manifest push</code> commands would push an unsigned image instead of failing when the <code>--sign-by</code> or <code>--sign-by-sigstore-private-key</code> options were used.</li>
+<li>Fixed a bug where creating a container with <code>--userns=auto</code> that had overlay volume mounts would fail (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28758" rel="nofollow">#28758</a>).</li>
+<li>Fixed a bug where volume subpaths including a <code>=</code> character in the path were handled incorrectly.</li>
+<li>Fixed a bug where the remote Podman client was unable to add subjects to artifacts with the <code>podman manifest annotate --subject</code> and <code>podman manifest add --artifact subject</code> commands.</li>
+<li>Fixed a bug where the remote Podman client's <code>podman manifest add --artifact</code> command could hang under some circumstances.</li>
+<li>Fixed a bug where the <code>podman manifest annotate --os-features</code> command did not properly save the OS features in the manifest.</li>
+<li>Fixed a bug where the remote Podman client's <code>podman image prune --filter</code> did not correctly handle filters with values including the <code>=</code> character.</li>
+<li>Fixed a bug where Quadlet <code>.volume</code> units did not recreate the volume if it was removed in Podman (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27862" rel="nofollow">#27862</a>).</li>
+<li>Fixed a bug where containers with a failing startup healthcheck would not immediately transition to unhealthy when the startup period ended.</li>
+<li>Fixed a bug where containers started with <code>--sdnotify=healthy</code> and a <code>HealthStartPeriod</code> longer than the unit's <code>TimeoutStartSec</code> could be automatically killed by systemd if the healthcheck took an extended period to become healthy (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27290" rel="nofollow">#27290</a>).</li>
+<li>Fixed a bug where the <code>--pids-limit=0</code> argument to <code>podman run</code> and <code>podman create</code> was incorrectly setting a process limit, instead of removing the limit, when the <code>runc</code> OCI runtime was in use (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29826" rel="nofollow">#29826</a>).</li>
+<li>Fixed a bug where Quadlet did not search the parent directory of symlinked unit files for drop-in configuration files, which broke using Quadlets defined by root as a rootless user if drop-in overrides were in use (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29821" rel="nofollow">#29821</a>).</li>
+<li>Fixed a bug where the <code>podman ps</code> and <code>podman pod ps</code> commands would fail when the <code>--format</code> argument was used with a format string including <code>.Label</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29831" rel="nofollow">#29831</a>).</li>
+<li>Fixed a bug where the <code>podman cp</code> command did not respect volume subpaths when copying into a mounted named or image volumes in a container that is not running (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29840" rel="nofollow">#29840</a> and <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29857" rel="nofollow">#29857</a>).</li>
+<li>Fixed a bug where volume plugins were initialized when they were not required, which could cause early-boot containers started by Quadlet to error on missing plugins that the container was not actually using (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28110" rel="nofollow">#28110</a>).</li>
+<li>Fixed a bug where the <code>podman export</code> command, when run by a rootless user on a container created with <code>--userns=keep-id</code>, would create an archive with incorrect UIDs and GIDs (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29856" rel="nofollow">#29856</a>).</li>
+<li>Fixed a bug where the <code>podman system service</code> command would fail to start when run as a systemd unit and autostarted at the same time as other Podman units (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29964" rel="nofollow">#29964</a>).</li>
+<li>Fixed a bug where the <code>podman events</code> command would return incomplete output when using the <code>file</code> events backend and <code>--until</code> specified with a time in the past (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29579" rel="nofollow">#29579</a>).</li>
+<li>Fixed a bug where the <code>podman update</code> command allowed setting a startup healthcheck on a container without a normal healthcheck.</li>
+<li>Fixed a bug where the remote Podman client's <code>podman secret rm</code> command would fail when given an ambiguous name that could match multiple possible secrets.</li>
+<li>Fixed a bug where the <code>podman machine info</code> command would report the default VM type and config/image directories, not those used by the current machine.</li>
+<li>Fixed a bug where the <code>podman inspect</code> command on containers did not include <code>CheckpointLog</code> after a failed container checkpoint (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25154" rel="nofollow">#25154</a>).</li>
+</ul>
+<h6>API</h6>
+<ul>
+<li>The Libpod API now features a new endpoint, <code>POST /libpod/autoupdate</code>, which automatically updates containers with the <code>io.containers.autoupdate</code> label.</li>
+<li>The Compat API now features a new endpoint, <code>GET /distribution/{name}/json</code>, which inspects an image on a registry (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/17726" rel="nofollow">#17726</a>).</li>
+<li>The Compat Create endpoint for Containers now supports a new field, <code>HostConfig.Mounts.TmpfsOptions.Options</code>, to set additional options for tmpfs mounts.</li>
+<li>The Compat Create endpoint for Containers now allows a full Seccomp profile to be passed in the <code>HostConfig.SecurityOpt</code> field (instead of a path to a file containing a profile), improving Docker compatibility (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27710" rel="nofollow">#27710</a>).</li>
+<li>The Compat Push endpoint for Images now supports a new query parameter, <code>platform</code>, to push only a single platform-specific manifest instead of the entire list.</li>
+<li>The Compat Info endpoint now includes the status of active OCI runtimes.</li>
+<li>Fixed a bug where the Libpod Create endpoint for Containers required that the <code>auto</code> userns mode also specify full UID/GID mappings for the created container.</li>
+<li>Fixed a bug where the Compat Create endpoint for Containers would incorrectly adjust mode when setting tmpfs size.</li>
+<li>Fixed a bug where the Compat Create endpoint for Containers would incorrectly treat a healthcheck of <code>{}</code> as the user explicitly requesting no healthcheck, instead of using the image's healthcheck as Docker does (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29467" rel="nofollow">#29467</a>).</li>
+<li>Fixed a bug where the Compat Inspect endpoint for Secrets allowed the <code>showsecret</code> query parameter, which should be restricted to Libpod API requests only (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29570" rel="nofollow">#29570</a>).</li>
+<li>Fixed a bug where the Compat Inspect endpoint for Images included the <code>Created</code> field even when it was empty.</li>
+<li>Fixed a bug where the Compat List and Inspect endpoints for Networks did not include <code>IPRange</code> in the returned <code>IPAMConfig</code> (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28378" rel="nofollow">#28378</a>).</li>
+<li>Fixed a bug where the Compat List endpoint for Containers would error when passed a filter including container statuses supported by Docker but not Podman (<code>dead</code> and <code>restarting</code>) (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28904" rel="nofollow">#28904</a>).</li>
+<li>Fixed a bug where the Compat Stats endpoint for Containers could panic on containers with a memory reservation, but no memory limit, set (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29627" rel="nofollow">#29627</a>).</li>
+<li>Fixed a bug where the Compat Stats endpoint for Containers incorrectly populated <code>system_cpu_usage</code> and <code>percpu_stats</code> when not streaming (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/28761" rel="nofollow">#28761</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/24730" rel="nofollow">#24730</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/25709" rel="nofollow">#25709</a>, <a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29912" rel="nofollow">#29912</a>).</li>
+<li>Fixed a bug where the Compat Info endpoint reported an incorrect cgroup manager when running rootless with the <code>cgroupfs</code> cgroup manager (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/27824" rel="nofollow">#27824</a>).</li>
+<li>Fixed a bug where the Compat and Libpod Attach endpoints for Containers would, when doing a logs-only (<code>stream=0</code> and <code>logs=1</code>) attach, incorrectly reinitialize the container, changing its exit code and status (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29664" rel="nofollow">#29664</a>).</li>
+<li>Fixed a bug where the Compat and Libpod Update endpoints would incorrectly clear a container's restart policy when it was omitted from the request (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29790" rel="nofollow">#29790</a>).</li>
+<li>Fixed a bug where the Compat and Libpod Start endpoints for Exec sessions would return an error when trying to start an exec session with no standard streams attached without specifying <code>Detach=true</code>.</li>
+<li>Fixed a bug where the Libpod Generate Kube endpoint returned the wrong content type (<a target="_blank" rel="noopener nofollow ugc" href="https://github.com/podman-container-tools/podman/issues/29674" rel="nofollow">#29674</a>).</li>
+<li>Numerous fixes to the API's Swagger documentation have been made to ensure it accurately documents the REST API.</li>
+</ul>
+<h6>Misc</h6>
+<ul>
+<li>Fixed a number of low-level resource leaks in various parts of Podman.</li>
+<li>Waiting for <code>gvproxy</code> to start when starting a <code>podman machine</code> VM now uses a notification socket, instead of polling, improving reliability and startup time.</li>
+<li>Updated documentation for the <code>--image-volume</code> option to <code>podman create</code> and <code>podman run</code> to remove the deprecated <code>bind</code> option and add the new default, <code>anonymous</code>, which was not shown as a valid option. Using the deprecated <code>bind</code> option now prints a warning.</li>
+<li>Updated Buildah to v1.46.0</li>
+<li>Updated Common to v0.70.0</li>
+<li>Updated Image to v5.42.1</li>
+<li>Updated Storage to v1.64.2</li>
+</ul></div>
+  </details>
+
+  <nav class="release-nav" aria-label="Other releases from this source">
+    <a class="release-nav-link" href="../../../r/podman/v5.8.10/">
+      <span>← Previous</span><strong>v5.8.10</strong>
+    </a>
+    <a class="release-nav-link release-nav-next" href="../../../r/podman/v5.8.11/">
+      <span>Next →</span><strong>v5.8.11</strong>
+    </a>
+  </nav>
+
+  <section class="related">
+    <h2>More from Podman</h2>
+    <ul class="related-list">
+      <li>
+        <a href="../../../r/podman/v6.2.1/">v6.2.1</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-24T17:00:07Z">24 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/podman/v5.8.11/">v5.8.11</a>
+        <span class="chip chip-risk chip-risk-low">Low</span>
+        <time datetime="2026-11-24T16:38:17Z">24 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/podman/v5.8.10/">v5.8.10</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-11-10T19:52:42Z">10 Nov 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/podman/v6.1.4/">v6.1.4</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-12T20:59:46Z">12 Oct 2026</time>
+      </li>
+      <li>
+        <a href="../../../r/podman/v5.8.9/">v5.8.9</a>
+        <span class="chip chip-risk chip-risk-high">High</span>
+        <time datetime="2026-10-12T20:35:03Z">12 Oct 2026</time>
+      </li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+<p>
+  <a href="https://kagamashi.github.io/release-radar/">All tracked releases</a> ·
+  <a href="https://kagamashi.github.io/release-radar/c/k8s/">Kubernetes</a> ·
+  <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
+</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/release.js?v=2.0.0" defer></script>
+<script src="../../../assets/js/app.js?v=2.0.0" defer></script>
+</body>
+</html>
