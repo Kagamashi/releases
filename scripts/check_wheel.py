@@ -31,6 +31,8 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 
 SITE = "https://kagamashi.github.io/release-radar"
 TOOLS = {"list_tools", "get_latest_release", "check_version"}
+# For one server process answering three questions. It takes a few seconds.
+TIMEOUT = 120
 PIPELINE_ONLY = ("anthropic", "bleach", "bs4", "feedparser", "jinja2", "markdown", "PIL")
 
 
@@ -61,18 +63,32 @@ def network_is_up() -> bool:
     return True
 
 
-async def ask(cache: Path, log: Path) -> dict[str, object]:
+def cache_dir(home: Path) -> Path:
+    """Where the server must keep its cache for a user whose home directory this is.
+
+    Spelled out here instead of asking the package, so that a mistake in the package shows.
+    """
+    parents = {"win32": home, "darwin": home / "Library" / "Caches"}
+    return parents.get(sys.platform, home / ".cache") / "release-radar-mcp"
+
+
+def user_environment(home: Path) -> dict[str, str]:
+    """The environment of an ordinary user: none of the settings that move things."""
+    settings = ("RELEASE_RADAR_", "FRESHENER_", "XDG_")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(settings)}
+    # A TTL of zero makes the server try the network even right after a download.
+    env["RELEASE_RADAR_CATALOG_TTL_HOURS"] = "0"
+    env["LOCALAPPDATA" if sys.platform == "win32" else "HOME"] = str(home)
+    return env
+
+
+async def ask(home: Path, log: Path) -> dict[str, object]:
     """One server process, every tool called once."""
     suffix = ".exe" if os.name == "nt" else ""
     server = StdioServerParameters(
         command=str(Path(sysconfig.get_path("scripts")) / f"release-radar-mcp{suffix}"),
         args=["--verbose"],
-        # A TTL of zero makes the server try the network even right after a download.
-        env={
-            **os.environ,
-            "RELEASE_RADAR_CACHE_DIR": str(cache),
-            "RELEASE_RADAR_CATALOG_TTL_HOURS": "0",
-        },
+        env=user_environment(home),
     )
     answers: dict[str, object] = {}
     failure = ""  # raised after the client has closed, or it is buried in its traceback
@@ -95,7 +111,7 @@ async def ask(cache: Path, log: Path) -> dict[str, object]:
     return answers
 
 
-def check_answers(answers: dict[str, object], status: dict, origin: str) -> None:
+def check_answers(answers: dict[str, object], status: dict | None, origin: str) -> None:
     check(answers["names"] == TOOLS, "the server offers the three tools")
 
     tools = answers["list_tools"]["result"]
@@ -103,6 +119,9 @@ def check_answers(answers: dict[str, object], status: dict, origin: str) -> None
     check(len(tools) > 30 and bool(versions["terraform"]), f"list_tools: {len(tools)} tools")
 
     def checked_at(source: str) -> str | None:
+        # The server keeps no check times when the CDN hands out older releases with them.
+        if status is None:
+            return None
         entry = status["sources"][source]
         return None if entry["status"] == "error" else entry["checked_at"]
 
@@ -127,10 +146,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("source", choices=["downloaded", "cached", "bundled"])
     parser.add_argument(
-        "--cache",
+        "--home",
         type=Path,
         default=Path(tempfile.gettempdir()) / "release-radar-wheel-check",
-        help="Cache directory. 'downloaded' fills it and 'cached' reads it.",
+        help="Stands in for the home directory. 'downloaded' fills the cache in it and "
+        "'cached' reads it.",
     )
     args = parser.parse_args()
     print(f"{args.source}, Python {sys.version.split()[0]} on {sys.platform}")
@@ -141,14 +161,21 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as scratch:
         log = Path(scratch) / "server.log"
-        cache = Path(scratch) / "empty" if args.source == "bundled" else args.cache
-        cached = cache / "catalogue.json"
+        home = Path(scratch) / "empty" if args.source == "bundled" else args.home
+        home.mkdir(parents=True, exist_ok=True)
+        cached = cache_dir(home) / "catalogue.json"
+        support = cache_dir(home) / "state" / "eol_cache.json"
         if args.source == "cached":
             check(cached.is_file(), f"there is a cache from an earlier run ({cached})")
 
         if online:
             cached.unlink(missing_ok=True)
-        answers = asyncio.run(ask(cache, log))
+            support.unlink(missing_ok=True)
+        try:
+            answers = asyncio.run(asyncio.wait_for(ask(home, log), TIMEOUT))
+        except TimeoutError:
+            print(log.read_text(encoding="utf-8"), file=sys.stderr)
+            check(False, f"the server answers within {TIMEOUT} seconds")
         said = log.read_text(encoding="utf-8")
 
         if args.source == "bundled":
@@ -166,9 +193,17 @@ def main() -> None:
             check("release_radar_mcp.remote: could not" not in said, "nothing fell back")
 
         check_answers(answers, status, args.source)
-        if online and answers["check_version"]["eol"] is None:
+        # The server survives any error in this lookup, and mentions it only in its log.
+        check("EOL lookup for" not in said, "the support lookup did not crash")
+        verdict = answers["check_version"]["eol"]
+        if online and verdict is None:
             # Somebody else's service. Its absence is allowed, so it is not a failure here.
-            print("  note: endoflife.date did not answer, so the support verdict is untested")
+            check("endoflife.date lookup failed" in said, "endoflife.date did not answer")
+            print("  note: so the support verdict is untested")
+        elif online:
+            check(support.is_file(), "the support dates were cached")
+        elif args.source == "cached" and support.is_file():
+            check(verdict is not None, "the support verdict came from the cache")
 
 
 if __name__ == "__main__":

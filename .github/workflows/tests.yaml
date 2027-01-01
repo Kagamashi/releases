@@ -52,6 +52,7 @@ jobs:
     # the wheel or a pipeline dependency the server has started to need.
     name: wheel (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -82,17 +83,21 @@ jobs:
           uv pip install --python proof dist/*.whl
           echo "PROOF=$(ls proof/bin/python proof/Scripts/python.exe 2>/dev/null)" >> "$GITHUB_ENV"
 
-      - name: Online
-        run: $PROOF -I scripts/check_wheel.py downloaded
-
-      # A proxy nobody listens on: every request fails at once, on every system.
-      - name: Offline, with a cache
-        run: $PROOF -I scripts/check_wheel.py cached
+      # A proxy nobody listens on: every request fails at once, on every system. This
+      # one goes first because it does not depend on the site being up.
+      - name: Offline, without a cache
+        run: $PROOF -I scripts/check_wheel.py bundled
         env:
           HTTPS_PROXY: http://127.0.0.1:9
 
-      - name: Offline, without a cache
-        run: $PROOF -I scripts/check_wheel.py bundled
+      # Against the live site, so one failure is tried again before it counts.
+      - name: Online
+        run: |
+          $PROOF -I scripts/check_wheel.py downloaded ||
+            { sleep 30; $PROOF -I scripts/check_wheel.py downloaded; }
+
+      - name: Offline, with a cache
+        run: $PROOF -I scripts/check_wheel.py cached
         env:
           HTTPS_PROXY: http://127.0.0.1:9
 
