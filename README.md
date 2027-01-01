@@ -32,7 +32,7 @@ Three tools, no API key, no account:
 
 | Tool | Answers |
 |---|---|
-| `list_tools()` | Everything tracked — ~40 tools across AI, data, cloud, Kubernetes and IaC — with the newest release of each. |
+| `list_tools()` | Everything tracked — more than 40 tools across AI, data, cloud, Kubernetes and IaC — with the newest release of each. |
 | `get_latest_release(tool)` | The newest **stable** release of one tool: version, date, breaking/security flags and the TL;DR. |
 | `check_version(tool, version)` | `latest` · `outdated` · `ahead` · `end_of_life` · `unknown` — plus what you missed and whether your release series is still supported. |
 
@@ -198,6 +198,7 @@ sources, e.g. Airflow core vs. its Helm chart), `include_prerelease`, and
 `filter_any` / `exclude_any` are regexes over "title + categories" (that is how the
 Azure feed is narrowed to the services we care about), and `title_from_body` derives a
 real title for feeds that title every entry with its date (Gemini, Vertex AI).
+`title_is_version` is for a feed whose titles are plain version numbers (PostgreSQL).
 
 **`kind: html`** — last resort for vendors with no feed: parses a "heading per release"
 changelog page. Mark these `fragile: true` so a layout change warns instead of failing.

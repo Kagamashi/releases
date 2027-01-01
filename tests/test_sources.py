@@ -143,6 +143,18 @@ def test_rss_exclude_any_drops_matching_entries():
     assert not any("Quiet maintenance" in i.title for i in items)
 
 
+def test_rss_titles_can_be_the_versions():
+    entry = "<item><title>{}\n</title><pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate></item>"
+    titles = ["19 Beta 1", "18.7", "17.12"]
+    feed = f"<rss version='2.0'><channel>{''.join(map(entry.format, titles))}</channel></rss>"
+    ctx = make_ctx([FakeResponse(body=feed.encode())], limit=5)
+
+    items = rss.fetch(rss_source(title_is_version=True), ctx)
+
+    # Two series released on the same day, and a beta that is not a version to run.
+    assert [(i.version, i.slug) for i in items] == [("18.7", "18.7"), ("17.12", "17.12")]
+
+
 def test_rss_respects_max_items():
     ctx = make_ctx([FakeResponse(body=load_fixture("demo_feed.xml"))], limit=5)
     assert len(rss.fetch(rss_source(max_items=1), ctx)) == 1

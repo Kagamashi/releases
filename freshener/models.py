@@ -61,6 +61,7 @@ class Source:
     feed: str = ""
     title_strip: str = ""
     title_from_body: bool = False
+    title_is_version: bool = False
 
     # kind: rss | html - keep/drop entries by regex over title + tags
     filter_any: str = ""
