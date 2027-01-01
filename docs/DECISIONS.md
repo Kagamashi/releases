@@ -75,6 +75,19 @@ permission alone, runs no code from the repository, and uses actions pinned to c
 is no PyPI token anywhere. A tag is not created: PyPI's attestation already records the commit
 each file was built from.
 
+### The registry entry is `io.github.Kagamashi/release-radar`, and lists a package
+
+The registry grants a workflow run `io.github.<owner>/` with the owner spelled as GitHub spells
+it, and compares it exactly. The lowercase name in issue #5 would have been refused. Ownership
+of the package is proved by the `mcp-name:` line in `release_radar_mcp/README.md`, which
+becomes the description on PyPI. So PyPI comes first, and the workflow waits for it.
+
+The entry has `packages` and no `remotes`: a hosted endpoint would be the only part of this
+project that costs money. `mcp-publisher` is pinned by version and checksum.
+
+- <https://modelcontextprotocol.io/registry/package-types>
+- <https://github.com/modelcontextprotocol/registry/blob/main/internal/api/handlers/v0/auth/github_oidc.go>
+
 ### The first version will be 2.0.0
 
 The version in `release_radar_mcp/__init__.py`, which the build reads. It is the server's
