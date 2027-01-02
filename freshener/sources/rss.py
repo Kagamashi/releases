@@ -56,6 +56,14 @@ def _entry_body(entry) -> str:
     return entry.get("summary", "") or entry.get("description", "") or ""
 
 
+def _entry_link(entry, source: Source) -> str:
+    """The entry's own page. A feed can put anything here, `javascript:` included."""
+    link = (entry.get("link") or "").strip()
+    if link.lower().startswith(("https://", "http://")):
+        return link
+    return source.homepage or source.feed
+
+
 def _entry_tags(entry, source: Source) -> list[str]:
     tags = list(source.tags)
     for tag in entry.get("tags", []) or []:
@@ -127,7 +135,7 @@ def fetch(source: Source, ctx: FetchContext) -> list[ReleaseItem]:
                 version=version,
                 slug=slug,
                 title=title,
-                url=entry.get("link") or source.homepage or source.feed,
+                url=_entry_link(entry, source),
                 published_at=iso_utc(published),
                 tags=tags,
                 body=body,

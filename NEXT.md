@@ -1,6 +1,6 @@
 # Where this stands
 
-2027-01-01. The MCP server can be installed from this repository with one command, and everything
+2027-01-02. The MCP server can be installed from this repository with one command, and everything
 for PyPI and the MCP registry is ready except the steps only the owner can do.
 
 ## Works, verified
@@ -14,8 +14,8 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
   notes, `check_version` says so instead of calling it harmless.
 - **Catalogue:** 46 sources, one of them switched off. All the others were fetched for real. 17 have
   an endoflife.date product, 29 are `none`.
-- **Site:** the daily refresh is scheduled for 05:23 UTC. A run by hand on 2027-01-01 brought in the eight
-  new sources without a failure.
+- **Site:** the daily refresh is scheduled for 05:23 UTC. Its first scheduled run worked, but GitHub
+  started it about seven hours late.
 - **Release workflow:** a rehearsal on `main` passed. It publishes nothing.
 
 ## Untested
@@ -23,8 +23,6 @@ for PyPI and the MCP registry is ready except the steps only the owner can do.
 - **Publishing.** The upload to PyPI and the registry entry have never run. `server.json` passes
   the registry's own validator, offline.
 - **AI summaries on Azure.** The real SDK client was tested against a mocked endpoint only.
-- **The new daily schedule.** It has not fired yet; since the pause only runs by hand have been
-  seen. The old schedule worked, but GitHub started its last runs about seven hours late.
 
 ## Walls: what only you can do
 

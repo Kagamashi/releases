@@ -50,7 +50,7 @@ pipeline = [
   "Markdown>=3.11.5",
   "bleach>=6.4.0",
   "beautifulsoup4>=4.15.0",
-  "Pillow>=13.0.0",
+  "Pillow>=13.1.0",
   "anthropic>=2.25.0",
 ]
 dev = [

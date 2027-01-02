@@ -172,6 +172,17 @@ def test_rss_titles_can_be_the_versions():
     assert [i.body for i in items] == ["", ""]
 
 
+@pytest.mark.parametrize("link", ["javascript:alert(1)", " JavaScript:alert(1)", "data:text/html,x"])
+def test_rss_replaces_a_link_that_is_not_a_web_address(link):
+    feed = (
+        "<rss version='2.0'><channel><item><title>One</title>"
+        f"<link>{link}</link><pubDate>Fri, 01 Jan 2027 10:00:00 GMT</pubDate></item></channel></rss>"
+    )
+    ctx = make_ctx([FakeResponse(body=feed.encode())], limit=5)
+    source = rss_source(homepage="https://vendor.example/changelog")
+    assert rss.fetch(source, ctx)[0].url == "https://vendor.example/changelog"
+
+
 def test_rss_respects_max_items():
     ctx = make_ctx([FakeResponse(body=load_fixture("demo_feed.xml"))], limit=5)
     assert len(rss.fetch(rss_source(max_items=1), ctx)) == 1
