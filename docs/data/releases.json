@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T21:09:48Z",
+  "generated_at": "2027-01-02T12:28:32Z",
   "stats": {
     "total": 268,
-    "last_30_days": 137,
+    "last_30_days": 133,
     "breaking_30_days": 29,
-    "security_30_days": 33,
+    "security_30_days": 31,
     "sources": 45
   },
   "categories": [

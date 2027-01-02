@@ -75,7 +75,7 @@ What shipped, what breaks, what you need to do about it.    </p>
     <dl class="stats">
       <div class="stat">
         <dt>Releases (30 days)</dt>
-        <dd>137</dd>
+        <dd>133</dd>
       </div>
       <div class="stat stat-breaking">
         <dt>Breaking changes</dt>
@@ -83,7 +83,7 @@ What shipped, what breaks, what you need to do about it.    </p>
       </div>
       <div class="stat stat-security">
         <dt>Security fixes</dt>
-        <dd>33</dd>
+        <dd>31</dd>
       </div>
       <div class="stat">
         <dt>Sources tracked</dt>
@@ -203,7 +203,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>databricks_permissions gains zero_ops_agent_id and app_space_id arguments; app_space_id supports CAN_READ, CAN_CREATE_APP and CAN_MANAGE levels</li><li>databricks_job adds task.compute.accelerator_pool_id and task.for_each_task.task.compute.accelerator_pool_id</li><li>13 resources (including databricks_workspace_setting_v2 and databricks_lakewatch_* configs) now emit a warning on destroy and only remove themselves from Terraform state</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-30T05:51:08Z" title="30 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-terraform/v1.150.0/">Details &rarr;</a>
   </div>
@@ -241,7 +241,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">Task values in Lakeflow Jobs can now be up to 8 MB, up from 49,344 bytes, on Databricks Runtime 19 and above and on serverless environment version 6 and above. See Use task values to pass information between tasks .</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-30T00:00:00Z" title="30 Dec 2026">2 days ago</time>
+    <time datetime="2026-12-30T00:00:00Z" title="30 Dec 2026">3 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-30-pass-task-values-up-to-8-mb-between-lakeflow-job/">Details &rarr;</a>
   </div>
@@ -318,7 +318,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Sort operator rows can now be SQL expressions, e.g. length(name)</li><li>&#39;All N columns&#39; option sorts by every input column</li><li>Existing Sort operators show an upgrade banner; row order can change after upgrading</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">3 days ago</time>
+    <time datetime="2026-12-29T00:00:00Z" title="29 Dec 2026">4 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-29-lakeflow-designer-updates-for-december-29-2026/">Details &rarr;</a>
   </div>
@@ -357,7 +357,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Cross-workspace access for serverless workloads is now generally available (GA).</li><li>Account admins set allow and deny rules between workspaces on the Cross-workspace tab of a network policy.</li><li>Accounts using the Beta cross-workspace settings keep them until an upcoming upgrade (date not given in notes).</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">4 days ago</time>
+    <time datetime="2026-12-28T00:00:00Z" title="28 Dec 2026">5 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-28-cross-workspace-access-is-now-generally-availabl/">Details &rarr;</a>
   </div>
@@ -395,7 +395,7 @@ What shipped, what breaks, what you need to do about it.    </p>
   <p class="card-excerpt">The managed Outlook connector in Lakeflow Connect is now generally available. See Outlook connector .</p>
 
   <div class="card-meta">
-    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">5 days ago</time>
+    <time datetime="2026-12-27T00:00:00Z" title="27 Dec 2026">6 days ago</time>
     <span class="card-vendor">Databricks</span>
     <a class="card-permalink" href="r/databricks-azure/2026-12-27-outlook-connector-ga/">Details &rarr;</a>
   </div>
@@ -2445,7 +2445,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>mlxrunner: drafts next block behind a lone verification (PR #20590)</li><li>mlxrunner: adds NemoChonk (Mistral 5) with quantized trunk import (PR #20649)</li><li>mlxrunner: tokenizes message text that spells a control token as plain text (PR #20661)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-19T09:09:59Z" title="19 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-19T09:09:59Z" title="19 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Ollama</span>
     <a class="card-permalink" href="r/ollama/v0.40.25/">Details &rarr;</a>
   </div>
@@ -2484,7 +2484,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>GraphQL latestMaterializationByPartition now errors above 10,000 total partitions per request; over-limit requests return HTTP 400 instead of 500. Limit is configurable via DAGSTER_LATEST_MATERIALIZATION_BY_PARTITION_MAX_PARTITIONS on self-hosted.</li><li>Helm: default redis image for redis.internal: true is now bitnamilegacy/redis:7.4.3 (was 6.0.16). Upgrading rewrites saved Redis data in Redis 7 format, so rolling back the chart requires deleting the Redis PVC first.</li><li>Dagster Plus: Microsoft Teams and webhook alert destinations no longer follow HTTP redirects; a redirect is reported as a failed delivery.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T23:05:01Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T23:05:01Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">Dagster Labs</span>
     <a class="card-permalink" href="r/dagster/1.13.35/">Details &rarr;</a>
   </div>
@@ -2522,7 +2522,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>v3.74.1 (2026-12-18) contains only Performance Improvements; no Features or Bug Fixes are listed in the notes</li><li>Responses streaming: fewer copies, earlier release of snapshots, metadata, and raw events (#4487, #4488, #4502, #4495)</li><li>Parsing/validation: large JSON parsed directly from bytes, Chat Completion chunks and messages handled in one pass, lazier schema/model loading (#4483, #4478, #4500, #4475)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-18T21:48:54Z" title="18 Dec 2026">1 week ago</time>
+    <time datetime="2026-12-18T21:48:54Z" title="18 Dec 2026">2 weeks ago</time>
     <span class="card-vendor">OpenAI</span>
     <a class="card-permalink" href="r/openai-python/v3.74.1/">Details &rarr;</a>
   </div>
@@ -3936,7 +3936,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds Spark 4.3.0 support; Spark 4.0 support removed; artifacts without a Spark suffix now target Spark 4.3.0</li><li>Native S3 conditional writes (put-if-absent) for multi-driver commits without DynamoDB, requires Hadoop 3.4.2+ with matching hadoop-aws; migrating existing S3 tables requires switching all writers together</li><li>UniForm upgrades to Apache Iceberg 1.12.0; delta-iceberg_2.13 supports Spark 4.1 only; delta-hudi_2.13 not published</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-12T02:14:20Z" title="12 Dec 2026">2 weeks ago</time>
+    <time datetime="2026-12-12T02:14:20Z" title="12 Dec 2026">3 weeks ago</time>
     <span class="card-vendor">Delta</span>
     <a class="card-permalink" href="r/delta-lake/v4.5.0/">Details &rarr;</a>
   </div>
@@ -5617,7 +5617,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Patch release dated 2026-12-02 with two fixes, both in JSON schema validation of config keys</li><li>Recognizes Databricks merge_actions_explicit, row_filter, persist_constraints, environment_key and environment_dependencies configs (#16834, #16767)</li><li>Recognizes BigQuery enable_change_history and Snowflake snapshot table_format and iceberg_version configs (#16767)</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-12-02T09:30:41Z" title="02 Dec 2026">4 weeks ago</time>
+    <time datetime="2026-12-02T09:30:41Z" title="02 Dec 2026">1 month ago</time>
     <span class="card-vendor">dbt Labs</span>
     <a class="card-permalink" href="r/dbt-core/v1.12.8/">Details &rarr;</a>
   </div>
@@ -7441,7 +7441,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Adds BigQuery query reservation config at model and connection levels, plus Lake Compute support for Databricks Unity Catalog tables</li><li>Renames --run-cache-mode to --state-mode; the old flag remains as a deprecated alias that warns</li><li>Renames DBT_AI_PROVIDER to DBT_ENGINE_AI_PROVIDER and the info-schema env vars to DBT_ENGINE_ prefixed names, so existing env var settings need updating</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-11-03T09:23:42Z" title="03 Nov 2026">1 month ago</time>
+    <time datetime="2026-11-03T09:23:42Z" title="03 Nov 2026">2 months ago</time>
     <span class="card-vendor">dbt Labs</span>
     <a class="card-permalink" href="r/dbt-core/v2.0.11/">Details &rarr;</a>
   </div>
@@ -7480,7 +7480,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <li>Azure CLI 2.92.0 was published 2026-11-03 with artifacts for Linux (arm64, x86_64), macOS (arm64, x86_64), and Windows (x64 MSI, x64 zip, and a generic MSI).</li><li>The release notes contain no feature, fix, or API changes; they only list SHA256 hashes and link to the external release notes document.</li><li>No breaking changes, security fixes, or deprecations are stated in the provided notes.</li>  </ul>
 
   <div class="card-meta">
-    <time datetime="2026-11-03T00:37:22Z" title="03 Nov 2026">1 month ago</time>
+    <time datetime="2026-11-03T00:37:22Z" title="03 Nov 2026">2 months ago</time>
     <span class="card-vendor">Microsoft</span>
     <a class="card-permalink" href="r/azure-cli/azure-cli-2.92.0/">Details &rarr;</a>
   </div>
@@ -10539,7 +10539,7 @@ What shipped, what breaks, what you need to do about it.    </p>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>
-      Updated 01 Jan 2027 ·
+      Updated 02 Jan 2027 ·
       268 releases from 45 sources ·
       <a href="https://kagamashi.github.io/release-radar/feed.xml">RSS</a>
     </p>
