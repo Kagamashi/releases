@@ -1,4 +1,8 @@
-"""E-mail digests, sent straight from GitHub Actions over SMTP."""
+"""E-mail digests, sent straight from GitHub Actions over SMTP.
+
+No address may reach the log: in a public repository everyone can read it. GitHub only
+masks a secret where the whole of it is printed, not one address out of a list.
+"""
 
 from __future__ import annotations
 
@@ -113,7 +117,7 @@ def build_digests(
     default_min = cfg.settings["notify"]["daily_min_risk"] if frequency == "daily" else "low"
 
     digests: list[Digest] = []
-    for sub in cfg.subscribers:
+    for number, sub in enumerate(cfg.subscribers, start=1):
         if (sub.get("frequency") or "daily") != frequency:
             continue
         email_address = sub.get("email")
@@ -124,7 +128,7 @@ def build_digests(
         min_risk = sub.get("min_risk") or default_min
         selected = [i for i in fresh if _subscriber_wants(sub, i, min_risk)]
         if not selected:
-            log.info("%s: nothing matching since %s", email_address, start)
+            log.info("subscriber %d: nothing matching since %s", number, start)
             continue
 
         breaking = sum(1 for i in selected if i.flags.get("breaking"))
@@ -163,7 +167,10 @@ def build_digests(
 
 
 def send(digests: list[Digest]) -> int:
-    """Send over SMTP using repository secrets. Returns the number sent."""
+    """Send over SMTP using repository secrets. Returns the number sent.
+
+    One address the server refuses does not keep the digest from the others.
+    """
     host = os.environ.get("SMTP_HOST")
     if not host:
         raise NotifyError("SMTP_HOST is not set - cannot send e-mail")
@@ -175,32 +182,49 @@ def send(digests: list[Digest]) -> int:
         raise NotifyError("MAIL_FROM (or SMTP_USER) must be set")
 
     context = ssl.create_default_context()
+    try:
+        smtp: smtplib.SMTP
+        if port == 465:
+            smtp = smtplib.SMTP_SSL(host, port, context=context, timeout=60)
+        else:
+            smtp = smtplib.SMTP(host, port, timeout=60)
+        with smtp:
+            if port != 465:
+                smtp.starttls(context=context)
+            if user:
+                smtp.login(user, password)
+            return _send_each(smtp, sender, digests)
+    except smtplib.SMTPException as exc:
+        # The server's answer can quote an address, so only its code is repeated.
+        code = getattr(exc, "smtp_code", None)
+        detail = f" with code {code}" if code else ""
+        raise NotifyError(f"the mail server failed{detail} ({type(exc).__name__})") from None
+
+
+def _send_each(smtp: smtplib.SMTP, sender: str, digests: list[Digest]) -> int:
     sent = 0
-    smtp: smtplib.SMTP
-    if port == 465:
-        smtp = smtplib.SMTP_SSL(host, port, context=context, timeout=60)
-    else:
-        smtp = smtplib.SMTP(host, port, timeout=60)
-    with smtp:
-        if port != 465:
-            smtp.starttls(context=context)
-        if user:
-            smtp.login(user, password)
-        for digest in digests:
-            message = EmailMessage()
-            message["Subject"] = digest.subject
-            message["From"] = sender
-            message["To"] = digest.recipient
-            message.set_content(digest.text)
-            message.add_alternative(digest.html, subtype="html")
+    for number, digest in enumerate(digests, start=1):
+        message = EmailMessage()
+        message["Subject"] = digest.subject
+        message["From"] = sender
+        message["To"] = digest.recipient
+        message.set_content(digest.text)
+        message.add_alternative(digest.html, subtype="html")
+        try:
             smtp.send_message(message)
-            sent += 1
-            log.info(
-                "sent %r to %s (%d releases)",
-                digest.subject,
-                digest.recipient,
-                len(digest.items),
-            )
+        except smtplib.SMTPRecipientsRefused:
+            log.warning("digest %d of %d: the server refused the address", number, len(digests))
+            continue
+        sent += 1
+        log.info(
+            "digest %d of %d: sent %r (%d releases)",
+            number,
+            len(digests),
+            digest.subject,
+            len(digest.items),
+        )
+    if digests and not sent:
+        raise NotifyError("the mail server refused every address")
     return sent
 
 

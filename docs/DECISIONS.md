@@ -6,6 +6,27 @@ re-check before relying on it.
 
 ---
 
+## 2027-01-02 — A security review
+
+- **No recipient address reaches a log.** The log of a workflow in a public repository is public,
+  and GitHub masks a secret only where the whole of it is printed. The digest code logged single
+  addresses, and a mistake in `DIGEST_SUBSCRIBERS` or a mail server error could quote one. Old
+  logs are not changed by this; they have to be deleted.
+- **One refused address no longer stops the other digests.**
+- **A feed entry can only link to `http` or `https`.** A feed could put `javascript:` into the link
+  of an entry, and the page would have used it. None of the published entries does.
+- **Pages have a Content Security Policy.** Release notes come from third parties. `bleach` cleans
+  them, and now the browser would also refuse a script that slipped through, because only script
+  files of this site may run. The theme script moved into a file for that reason. Checked in Chromium.
+- **Every action is pinned to a commit,** because the refresh job may push to `main`.
+- **Two advisories for `bleach` and Pillow do not apply here.** The first needs
+  `parse_email=True`, the second `ImageMath`; this project uses neither. Pillow was updated anyway.
+  `bleach` has no fixed version yet. See
+  [GHSA-g75f-g53v-794x](https://github.com/advisories/GHSA-g75f-g53v-794x) and
+  [CVE-2026-137940](https://security-tracker.debian.org/tracker/CVE-2026-137940), read 2027-01-02.
+
+---
+
 ## 2027-01-01 — Packaging the server
 
 ### The package is `release-radar-mcp`, not `release-radar`

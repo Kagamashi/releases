@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import json
+import logging
+import re
+import smtplib
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from conftest import item, write_store
 
 from freshener import notify
@@ -122,7 +126,97 @@ def test_an_unset_or_empty_secret_leaves_the_file_in_charge():
     assert subscribers_from_env("   ") == []
 
 
+# The log of a public repository is public, and GitHub masks only a whole secret.
+class FakeSMTP:
+    refuse: frozenset[str] = frozenset()
+    error: Exception | None = None
+
+    def __init__(self, *args, **kwargs):
+        self.delivered = []
+        type(self).last = self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def starttls(self, context):
+        pass
+
+    def send_message(self, message):
+        if self.error:
+            raise self.error
+        if message["To"] in self.refuse:
+            raise smtplib.SMTPRecipientsRefused({message["To"]: (550, b"no such user")})
+        self.delivered.append(message["To"])
+
+
+@pytest.fixture
+def smtp(cfg, monkeypatch, caplog):
+    caplog.set_level(logging.DEBUG)
+    monkeypatch.setenv("SMTP_HOST", "mail.invalid")
+    monkeypatch.setenv("MAIL_FROM", "radar@lab.invalid")
+    monkeypatch.setattr(smtplib, "SMTP", FakeSMTP)
+    monkeypatch.setattr(FakeSMTP, "refuse", set())
+    monkeypatch.setattr(FakeSMTP, "error", None)
+    cfg.subscribers[:] = [{"email": "first@lab.invalid"}, {"email": "second@lab.invalid"}]
+    write_store(cfg, sample_items())
+    return FakeSMTP
+
+
+def test_sending_puts_no_address_in_the_log(cfg, smtp, caplog):
+    assert notify.run_notify(cfg, since=iso(7))["sent"] == 2
+    assert smtp.last.delivered == ["first@lab.invalid", "second@lab.invalid"]
+    cfg.subscribers.append({"email": "third@lab.invalid", "categories": ["nothing"]})
+    notify.run_notify(cfg, since=iso(7))
+    assert "subscriber 3: nothing matching" in caplog.text
+    assert "lab.invalid" not in caplog.text
+
+
+def test_one_refused_address_does_not_stop_the_others(cfg, smtp, caplog):
+    smtp.refuse = {"first@lab.invalid"}
+    assert notify.run_notify(cfg, since=iso(7))["sent"] == 1
+    assert smtp.last.delivered == ["second@lab.invalid"]
+    assert "refused the address" in caplog.text and "lab.invalid" not in caplog.text
+    smtp.refuse = {"first@lab.invalid", "second@lab.invalid"}
+    with pytest.raises(notify.NotifyError, match="every address"):
+        notify.run_notify(cfg, since=iso(7))
+
+
+def test_a_mail_server_error_does_not_quote_the_address(cfg, smtp):
+    smtp.error = smtplib.SMTPDataError(554, b"rejected for first@lab.invalid")
+    with pytest.raises(notify.NotifyError) as caught:
+        notify.run_notify(cfg, since=iso(7))
+    assert "554" in str(caught.value) and "lab.invalid" not in str(caught.value)
+    assert caught.value.__suppress_context__
+
+
+@pytest.mark.parametrize(
+    "raw", ["- email: me@lab.invalid\n  frequency: [daily", "- mail: me@lab.invalid"]
+)
+def test_a_mistake_in_the_secret_is_reported_without_quoting_it(raw):
+    with pytest.raises(ValueError) as caught:
+        subscribers_from_env(raw)
+    assert "lab.invalid" not in str(caught.value)
+    assert caught.value.__cause__ is None
+
+
 # --------------------------------------------------------------------- render
+def test_pages_run_only_scripts_that_are_files_of_the_site(cfg):
+    write_store(cfg, sample_items())
+    SiteRenderer(cfg).build(Store.load(cfg), {})
+    pages = list(cfg.paths.docs.rglob("*.html"))
+    assert len(pages) > 3
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        assert "script-src 'self';" in html
+        # Data blocks are not run. Anything else has to be a file.
+        for tag in re.findall(r"<script[^>]*>", html):
+            assert " src=" in tag or 'type="application/json"' in tag, tag
+    assert (cfg.paths.docs / "assets/js/theme.js").is_file()
+
+
 def test_build_produces_index_category_and_permalink_pages(cfg):
     store = Store(sample_items())
     stats = SiteRenderer(cfg).build(store, {"demo-tool": {"status": "ok"}})

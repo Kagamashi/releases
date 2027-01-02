@@ -202,21 +202,25 @@ def subscribers_from_env(raw: str | None) -> list[dict[str, Any]]:
         try:
             parsed = yaml.safe_load(raw)
         except yaml.YAMLError as exc:
-            raise ValueError(f"DIGEST_SUBSCRIBERS is not valid YAML: {exc}") from exc
+            # The parser quotes the text around the mistake, and the log of a public
+            # repository is public. `from None` keeps it out of a traceback too.
+            mark = getattr(exc, "problem_mark", None)
+            where = f" (line {mark.line + 1})" if mark else ""
+            raise ValueError(f"DIGEST_SUBSCRIBERS is not valid YAML{where}") from None
     if isinstance(parsed, dict):
         parsed = parsed.get("subscribers")
     if parsed is None:
         parsed = [p.strip() for p in raw.replace("\n", ",").replace(";", ",").split(",")]
 
     subscribers: list[dict[str, Any]] = []
-    for entry in parsed:
+    for number, entry in enumerate(parsed, start=1):
         if isinstance(entry, str):
             if entry.strip():
                 subscribers.append({"email": entry.strip()})
         elif isinstance(entry, dict) and entry.get("email"):
             subscribers.append(dict(entry))
         elif entry:
-            raise ValueError(f"DIGEST_SUBSCRIBERS: entry without an e-mail address: {entry!r}")
+            raise ValueError(f"DIGEST_SUBSCRIBERS: entry {number} has no e-mail address")
     return subscribers
 
 
