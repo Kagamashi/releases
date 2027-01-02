@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{# Release notes come from third parties. They are sanitised first; if something slips
+   through, the browser still runs no script that is not a file of this site. #}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ page_description|default(site.tagline) }}">
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
@@ -16,15 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ base_url }}/feed.xml">
 <link rel="stylesheet" href="{{ prefix|default('') }}assets/css/style.css?v={{ version }}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
-<script>
-  // Set the theme before first paint so there is no flash of the wrong palette.
-  (function () {
-    try {
-      var stored = localStorage.getItem('rf-theme');
-      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
-    } catch (e) {}
-  })();
-</script>
+<script src="{{ prefix|default('') }}assets/js/theme.js?v={{ version }}"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
